@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "scope": "Public pseudonymous CSV-to-aggregate arithmetic only; does not independently validate private text lengths, lexical similarities, raw rankings, or initial validity labels.",
+  "private_inputs_read": false,
+  "models_encoders_tokenizers_called": 0,
+  "new_confidence_intervals_or_hypothesis_tests": false,
+  "absolute_tolerance": 1e-12,
+  "numeric_values_compared": 640,
+  "max_absolute_difference": 0.0,
+  "checks": {
+    "text_lengths": {
+      "numeric_values_compared": 96,
+      "max_absolute_difference": 0.0,
+      "differences": []
+    },
+    "own_donor_lexical": {
+      "numeric_values_compared": 10,
+      "max_absolute_difference": 0.0,
+      "differences": []
+    },
+    "cf_lists": {
+      "numeric_values_compared": 478,
+      "max_absolute_difference": 0.0,
+      "differences": []
+    },
+    "reader_invalid_counts": {
+      "numeric_values_compared": 56,
+      "max_absolute_difference": 0.0,
+      "differences": []
+    }
+  },
+  "public_input_sha256": {
+    "text_lengths_per_user.csv": "ee9af0c9abc7710ded1ec856bff69a06fd9e0716ab762231e831f523d0dbce73",
+    "own_donor_lexical_pairs.csv": "6595c20420b314c037523f45648322323d3ee735607e717502773caf7e0d8d59",
+    "cf_list_per_user.csv": "1eb3249d1af8f7a3d17ee887d84ca63b8b2aec2e645b5d1860c6ea2de3efc45c",
+    "reader_invalid_counts.csv": "c97de70a97012d2adcd431824959b63caca89bd2745bddee809374f51496e665",
+    "text_lengths_summary.json": "ecda7be39b6a3513778a86a4571bcb88a79834ccaad4a6c6ebac33a121f678a8",
+    "own_donor_lexical_summary.json": "4060b3334bf6b4ceb664a43dc35aa32027e59cc54f561e0f2f331df53adb7a80",
+    "cf_list_summary.json": "68ef13b76c40e2bb852ab447534efff061d62a5ccd0f2313fab151ce612b6594"
+  },
+  "script_sha256": "a5ebc6fbe9f672229731409f37c116cbc7282611993bb0a0272626b46d348fda",
+  "environment": {
+    "python": "3.11.5",
+    "dependencies": "Python standard library only"
+  },
+  "reference_files_and_previous_validations_modified": false
+}

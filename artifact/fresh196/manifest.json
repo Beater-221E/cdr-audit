@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "public_files": [
+    {
+      "path": "README.md",
+      "bytes": 8217,
+      "sha256": "74a5feb31a5b62b326800c1e5b21a4033db279370850a34188cf246c9f7ed065"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 14,
+      "sha256": "320e9b35556dacfe43faa41ad0703e4080166ec7224549544e915883a3573e4c"
+    },
+    {
+      "path": "reproduce.py",
+      "bytes": 10739,
+      "sha256": "0b85214af24ba2deed6f755268b4ea27b4bc52f9c544e832ad5ab25a4b4ba37c"
+    },
+    {
+      "path": "check_public_bundle.py",
+      "bytes": 2027,
+      "sha256": "8f6e31e6c27b7d55dc56268d108422df092ed1c0e0029dff7d16c020858c23de"
+    },
+    {
+      "path": "users.csv",
+      "bytes": 14006,
+      "sha256": "cd6937831b80f1134368d867791d70712d94545f4b2327fa9f75259e4be27c93"
+    },
+    {
+      "path": "outcomes.csv",
+      "bytes": 245292,
+      "sha256": "5556edbae68ec3beaf596521619a636cde52f65d4ac49be395a1862f9b8821fd"
+    },
+    {
+      "path": "expected_results.json",
+      "bytes": 83747,
+      "sha256": "fb819ed778ab255b2e4dd53fde8cd7750b71a714d4156c2047c88eb12f1c057b"
+    },
+    {
+      "path": "recomputed_results.json",
+      "bytes": 83749,
+      "sha256": "69e2fa63b7e0888f05f132c30ce8185c31aa7723d43a85a30ca20e9413682794"
+    },
+    {
+      "path": "analysis_masks.csv",
+      "bytes": 64144,
+      "sha256": "380e0b727f19a2418995e1c3a79e5c8a6edadf032eb0c47b10fa4ddf88f8b277"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 955,
+      "sha256": "72e3118a34c458943f5198d5125b66eb1ccbe1302a60dcf02393a44cb0bc537c"
+    },
+    {
+      "path": "prompt_templates.json",
+      "bytes": 4057,
+      "sha256": "a85651f79b45c102bbc4eb9a2aa6934109a27714d537995a0bf8c92ec9588d52"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 1109,
+      "sha256": "4b816ef47102c5a9ac5be59db100ee14f17f017b071ffa405b08b324fb7c0422"
+    },
+    {
+      "path": "PUBLIC_FILES.txt",
+      "bytes": 222,
+      "sha256": "3a80e639080abd0336c3a5456d7f52657c9362cb7f12ae114e8b248aed754431"
+    }
+  ],
+  "exclude_local_preparation_tool": "export_private_sources.py",
+  "statistical_validation_passed": true,
+  "privacy_boundary": "Outcome-only pseudonyms; no original identifiers, user text, or service logs are intended. This scanner is not a formal privacy guarantee.",
+  "packing": "Package exactly the listed public_files plus this manifest.json; no wildcard directory inclusion."
+}

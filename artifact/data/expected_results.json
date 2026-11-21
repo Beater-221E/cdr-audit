@@ -1,0 +1,440 @@
+{
+  "means": [
+    {
+      "condition": "C",
+      "n_users": 840,
+      "ndcg10": 0.23672009236497063,
+      "hr10": 0.3880952380952381,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "C_hard5",
+      "n_users": 840,
+      "ndcg10": 0.09971258899431071,
+      "hr10": 0.2904761904761905,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "L0",
+      "n_users": 840,
+      "ndcg10": 0.23365580991220164,
+      "hr10": 0.38095238095238093,
+      "invalid_outputs": 3
+    },
+    {
+      "condition": "LF",
+      "n_users": 840,
+      "ndcg10": 0.23656092746034946,
+      "hr10": 0.3952380952380952,
+      "invalid_outputs": 3
+    },
+    {
+      "condition": "LM",
+      "n_users": 840,
+      "ndcg10": 0.22739815704223684,
+      "hr10": 0.3761904761904762,
+      "invalid_outputs": 3
+    },
+    {
+      "condition": "LD",
+      "n_users": 840,
+      "ndcg10": 0.22781708036288487,
+      "hr10": 0.3761904761904762,
+      "invalid_outputs": 2
+    },
+    {
+      "condition": "LF_hard5",
+      "n_users": 840,
+      "ndcg10": 0.0936037813362855,
+      "hr10": 0.27380952380952384,
+      "invalid_outputs": 1
+    },
+    {
+      "condition": "LM_hard5",
+      "n_users": 840,
+      "ndcg10": 0.08978939864719045,
+      "hr10": 0.26071428571428573,
+      "invalid_outputs": 5
+    },
+    {
+      "condition": "LDF",
+      "n_users": 840,
+      "ndcg10": 0.23640318569440205,
+      "hr10": 0.3904761904761905,
+      "invalid_outputs": 1
+    },
+    {
+      "condition": "BF_end",
+      "n_users": 840,
+      "ndcg10": 0.1834724125945817,
+      "hr10": 0.3607142857142857,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BF_legacy",
+      "n_users": 840,
+      "ndcg10": 0.16629279790086118,
+      "hr10": 0.319047619047619,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BM_end",
+      "n_users": 840,
+      "ndcg10": 0.18578034362148094,
+      "hr10": 0.35714285714285715,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BM_legacy",
+      "n_users": 840,
+      "ndcg10": 0.14770838654413815,
+      "hr10": 0.2857142857142857,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BD_end",
+      "n_users": 840,
+      "ndcg10": 0.1710569157500927,
+      "hr10": 0.3357142857142857,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BD_legacy",
+      "n_users": 840,
+      "ndcg10": 0.15110863426833993,
+      "hr10": 0.3047619047619048,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BF_competitive_end",
+      "n_users": 840,
+      "ndcg10": 0.1834724125945817,
+      "hr10": 0.3607142857142857,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BF_competitive_legacy",
+      "n_users": 840,
+      "ndcg10": 0.23672009236497063,
+      "hr10": 0.3880952380952381,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BM_competitive_end",
+      "n_users": 840,
+      "ndcg10": 0.18578034362148094,
+      "hr10": 0.35714285714285715,
+      "invalid_outputs": 0
+    },
+    {
+      "condition": "BM_competitive_legacy",
+      "n_users": 840,
+      "ndcg10": 0.23672009236497063,
+      "hr10": 0.3880952380952381,
+      "invalid_outputs": 0
+    }
+  ],
+  "effects": [
+    {
+      "contrast": "E",
+      "terms": {
+        "BM_end": 1,
+        "BM_legacy": -1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "revision_primary",
+      "stratum": "all",
+      "estimate": 0.03807195707734278,
+      "ci_low": 0.014206356883993406,
+      "ci_high": 0.06204623014492501,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "E",
+      "terms": {
+        "BM_end": 1,
+        "BM_legacy": -1
+      },
+      "metric": "ndcg10",
+      "policy": "no_own_summary_fallback",
+      "role": "primary_sensitivity",
+      "stratum": "all",
+      "estimate": 0.039043505315775336,
+      "ci_low": 0.015037891543647874,
+      "ci_high": 0.06326994682064715,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 837,
+      "n_components": 420
+    },
+    {
+      "contrast": "H",
+      "terms": {
+        "LM_hard5": 1,
+        "LF_hard5": -1,
+        "LM": -1,
+        "LF": 1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "revision_primary",
+      "stratum": "all",
+      "estimate": 0.005348387729017525,
+      "ci_low": -0.00457945840004002,
+      "ci_high": 0.01604427159980531,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "H",
+      "terms": {
+        "LM_hard5": 1,
+        "LF_hard5": -1,
+        "LM": -1,
+        "LF": 1
+      },
+      "metric": "ndcg10",
+      "policy": "no_own_summary_fallback",
+      "role": "primary_sensitivity",
+      "stratum": "all",
+      "estimate": 0.005367557577508627,
+      "ci_low": -0.004478638838496622,
+      "ci_high": 0.0160259987258542,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 837,
+      "n_components": 420
+    },
+    {
+      "contrast": "H",
+      "terms": {
+        "LM_hard5": 1,
+        "LF_hard5": -1,
+        "LM": -1,
+        "LF": 1
+      },
+      "metric": "ndcg10",
+      "policy": "strict_zero",
+      "role": "primary_sensitivity",
+      "stratum": "all",
+      "estimate": 0.00580494145229168,
+      "ci_low": -0.004729140223129774,
+      "ci_high": 0.016778513470882446,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "H",
+      "terms": {
+        "LM_hard5": 1,
+        "LF_hard5": -1,
+        "LM": -1,
+        "LF": 1
+      },
+      "metric": "ndcg10",
+      "policy": "common_valid",
+      "role": "primary_sensitivity",
+      "stratum": "all",
+      "estimate": 0.005401943077506603,
+      "ci_low": -0.004746764628449542,
+      "ci_high": 0.01612762333053021,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 829,
+      "n_components": 420
+    },
+    {
+      "contrast": "P",
+      "terms": {
+        "LF": 1,
+        "LDF": -1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "revision_primary",
+      "stratum": "all",
+      "estimate": 0.00015774176594737443,
+      "ci_low": -0.005521801978884012,
+      "ci_high": 0.005305385198126848,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "P",
+      "terms": {
+        "LF": 1,
+        "LDF": -1
+      },
+      "metric": "ndcg10",
+      "policy": "strict_zero",
+      "role": "primary_sensitivity",
+      "stratum": "all",
+      "estimate": -0.0002006272765097461,
+      "ci_low": -0.005877100467871904,
+      "ci_high": 0.00505705089644651,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "P",
+      "terms": {
+        "LF": 1,
+        "LDF": -1
+      },
+      "metric": "ndcg10",
+      "policy": "common_valid",
+      "role": "primary_sensitivity",
+      "stratum": "all",
+      "estimate": 0.00015849651123898894,
+      "ci_low": -0.005685738342079795,
+      "ci_high": 0.005416728811634722,
+      "confidence_level": 0.9833333333333333,
+      "n_users": 836,
+      "n_components": 420
+    },
+    {
+      "contrast": "BM_end-BF_end",
+      "terms": {
+        "BM_end": 1,
+        "BF_end": -1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "explanatory",
+      "stratum": "all",
+      "estimate": 0.0023079310268992285,
+      "ci_low": -0.008507540862537591,
+      "ci_high": 0.012836628564576649,
+      "confidence_level": 0.95,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "BM_end-BD_end",
+      "terms": {
+        "BM_end": 1,
+        "BD_end": -1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "explanatory",
+      "stratum": "all",
+      "estimate": 0.014723427871388242,
+      "ci_low": 0.0005531523703025075,
+      "ci_high": 0.02865309301266492,
+      "confidence_level": 0.95,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "BM_end-C",
+      "terms": {
+        "BM_end": 1,
+        "C": -1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "explanatory",
+      "stratum": "all",
+      "estimate": -0.05093974874348968,
+      "ci_low": -0.0709336625416881,
+      "ci_high": -0.031737882608067466,
+      "confidence_level": 0.95,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "BF_end-C",
+      "terms": {
+        "BF_end": 1,
+        "C": -1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "explanatory",
+      "stratum": "all",
+      "estimate": -0.053247679770388925,
+      "ci_low": -0.07350577925711187,
+      "ci_high": -0.03362301288404027,
+      "confidence_level": 0.95,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "LM_hard5-LF_hard5",
+      "terms": {
+        "LM_hard5": 1,
+        "LF_hard5": -1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "explanatory",
+      "stratum": "all",
+      "estimate": -0.003814382689095069,
+      "ci_low": -0.009320509572379522,
+      "ci_high": 0.0016901391900027223,
+      "confidence_level": 0.95,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "LDF-L0",
+      "terms": {
+        "LDF": 1,
+        "L0": -1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "explanatory",
+      "stratum": "all",
+      "estimate": 0.002747375782200425,
+      "ci_low": -0.002431018416709636,
+      "ci_high": 0.007749937712957605,
+      "confidence_level": 0.95,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "D_personal",
+      "terms": {
+        "LF": 1,
+        "LDF": -1,
+        "LM": -1,
+        "LD": 1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "explanatory",
+      "stratum": "all",
+      "estimate": 0.0005766650865954044,
+      "ci_low": -0.006200111784271931,
+      "ci_high": 0.007507186394239465,
+      "confidence_level": 0.95,
+      "n_users": 840,
+      "n_components": 420
+    },
+    {
+      "contrast": "J_end",
+      "terms": {
+        "LM": 1,
+        "L0": -1,
+        "BM_end": -1,
+        "C": 1
+      },
+      "metric": "ndcg10",
+      "policy": "cf_fallback",
+      "role": "explanatory",
+      "stratum": "all",
+      "estimate": 0.044682095873524896,
+      "ci_low": 0.025501457017501696,
+      "ci_high": 0.06487246941566045,
+      "confidence_level": 0.95,
+      "n_users": 840,
+      "n_components": 420
+    }
+  ]
+}

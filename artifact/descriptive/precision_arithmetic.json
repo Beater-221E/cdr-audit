@@ -1,0 +1,24 @@
+{
+  "Qwen": {
+    "source": "artifact/expected_results.json: models/*/policies/strict_zero/H1_M1_minus_D1/ci",
+    "n": 196,
+    "ci": [
+      -0.061224489795918366,
+      0.005102040816326531
+    ],
+    "se_approx": 0.014795763785635747,
+    "mde80_approx": 0.04561569427504266,
+    "n_at_1pp_approx": 4078.351465820553
+  },
+  "Mistral": {
+    "source": "artifact/expected_results.json: models/*/policies/strict_zero/H1_M1_minus_D1/ci",
+    "n": 196,
+    "ci": [
+      -0.04591836734693877,
+      0.04081632653061224
+    ],
+    "se_approx": 0.01934830648890828,
+    "mde80_approx": 0.059651292513517314,
+    "n_at_1pp_approx": 6974.222329125086
+  }
+}

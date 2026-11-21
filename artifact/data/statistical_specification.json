@@ -1,0 +1,21 @@
+{
+  "users": 840,
+  "donor_components": 420,
+  "replicates": 10000,
+  "seed": 20261111,
+  "primary_contrasts": {
+    "E": "BM_end - BM_legacy",
+    "H": "LM_hard5 - LF_hard5 - LM + LF",
+    "P": "LF - LDF"
+  },
+  "primary_confidence_level": 0.9833333333333333,
+  "secondary_confidence_level": 0.95,
+  "strata": "target domain, lexical order",
+  "within_stratum_component_order": "first occurrence in retained CSV order",
+  "sampler": "numpy.default_rng(seed); multinomial(number of components, uniform probabilities), blocks of 250 replicates",
+  "filtered_masks": "retain original component identity; resample surviving components, including their surviving members",
+  "domain_weights": "number of retained users in domain divided by total retained users",
+  "interval": "percentile, numpy.quantile linear interpolation",
+  "random_number_generator_independently_validated": false,
+  "legacy_original_primary_J_historical_interval_not_reestimated_here": true
+}

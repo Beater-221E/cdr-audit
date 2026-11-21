@@ -1,0 +1,60 @@
+{
+  "schema": "candidate-order-outcome-analysis-v1",
+  "cohort_users": {
+    "IO": 840,
+    "CV": 372
+  },
+  "cohort_components": {
+    "IO": 420,
+    "CV": 372
+  },
+  "conditions": [
+    "C",
+    "LF_cf",
+    "LM_cf",
+    "LF_hash",
+    "LM_hash"
+  ],
+  "metrics": [
+    "hr10",
+    "ndcg10"
+  ],
+  "policies": [
+    "cf_fallback",
+    "strict_zero",
+    "common_valid",
+    "no_summary_fallback"
+  ],
+  "seed": 20261111,
+  "replicates": 10000,
+  "confidence_level": 0.95,
+  "primary": "IO / cf_fallback / hr10 / order_interaction",
+  "all_other_comparisons": "explanatory or prespecified sensitivity, not additional primary tests",
+  "rng": "numpy.random.SeedSequence(seed).spawn(2): IO child 0, CV child 1; restart the appropriate stream for each policy",
+  "units": {
+    "IO": "original donor components with surviving members",
+    "CV": "individual users"
+  },
+  "strata": "target-domain names in lexical order",
+  "within_stratum_unit_order": "first occurrence in retained CSV order; never sort anonymized IDs",
+  "sampler": "multinomial(number of retained units, uniform probabilities), size=10000, once per domain",
+  "domain_weights": "retained users in domain / total retained users; normalize sampled component totals by sampled component sizes",
+  "common_valid": "retain users valid in all four reader conditions; C is not part of validity filtering",
+  "strict_zero": "assign zero to invalid reader outputs before every contrast; retain all users",
+  "no_summary_fallback": "exclude own-summary fallback users only; IO n=837, CV n=372",
+  "cf_fallback": "retained metrics already include the original CF top10 fallback, never the first ten hash-order candidates",
+  "interval": "percentile, NumPy linear quantiles at .025 and .975",
+  "practical_threshold": {
+    "hr10": 0.01,
+    "ndcg10": 0.01,
+    "warning": "HR 0.01 is one percentage point; it is not interchangeable with NDCG 0.01"
+  },
+  "numeric_tolerance": 1e-12,
+  "strict_boundary_decisions": "endpoints within numeric tolerance of 0 or +/-0.01 are interpreted as the boundary, never strict exclusion",
+  "cv_hr_integer_check": "all CV units have size one; sum integer sampled HR-contrast numerators across domain strata and divide by retained N. The default interaction integer quantiles are [-30,0], giving [-30/372,0].",
+  "cohort_interaction": "CV minus IO bootstrap effects with independent child RNG streams; cohorts share no users",
+  "random_number_generator_independently_validated": false,
+  "sampling_unit_preserved_after_masking": true,
+  "new_model_calls": 0,
+  "full_inference_reproduction": false
+}

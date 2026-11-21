@@ -1,0 +1,15 @@
+model,arm,n,valid,invalid,common_valid
+Qwen,F,196,196,0,194
+Qwen,N,196,194,2,194
+Qwen,M1,196,195,1,194
+Qwen,M3,196,195,1,194
+Qwen,M4,196,195,1,194
+Qwen,D1,196,195,1,194
+Qwen,M1r,196,195,1,194
+Mistral,F,196,194,2,193
+Mistral,N,196,196,0,193
+Mistral,M1,196,195,1,193
+Mistral,M3,196,196,0,193
+Mistral,M4,196,196,0,193
+Mistral,D1,196,196,0,193
+Mistral,M1r,196,195,1,193

@@ -1,0 +1,23 @@
+Third-party assets and data
+
+  No manuscript template, style, or bibliography files are included in this
+  repository.
+
+  Amazon Reviews 2023 interactions and metadata are not bundled. The artifact
+  contains pseudonymous, aggregate, or per-user outcome records derived from
+  that dataset; redistribution and reuse remain subject to the source dataset's
+  terms. Artifact-local identifiers replace original user identifiers.
+
+  Model weights for Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3 are not
+  bundled. The model cards are cited in the manuscript.
+
+Data scope
+
+  Raw Amazon data, source histories, item identifiers, full rankings, model
+  weights, and private execution logs are excluded. The historical outcome
+  artifact contains artifact-local IDs, not original IDs, and documents its own
+  reproduction limits. The separate artifact/fresh196/ package contains
+  pseudonymous held-out outcomes, pairing and failure flags, generic prompt
+  templates, and offline statistical calculations. Personalized prompts, source
+  texts, full model responses, and physical logs are not included; statistical
+  reproduction does not regenerate inference.

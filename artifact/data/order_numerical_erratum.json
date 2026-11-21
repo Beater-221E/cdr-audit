@@ -1,0 +1,33 @@
+{
+  "scope": "Numerical interpretation check only; original frozen script/results unchanged",
+  "n_cv": 372,
+  "bootstrap_resamples": 10000,
+  "seed": 20261111,
+  "rng": "SeedSequence(20261111).spawn(2)[1]",
+  "integer_sum_quantiles": [
+    -30.0,
+    0.0
+  ],
+  "exact_hr_quantiles": [
+    -0.08064516129032258,
+    0.0
+  ],
+  "original_float_quantiles": [
+    -0.08064516129032258,
+    -4.336808689942018e-19
+  ],
+  "max_float_vs_integer_scaled_difference": 1.3877787807814457e-17,
+  "upper_percentile_positions": [
+    9749,
+    9750
+  ],
+  "integer_sums_at_upper_percentile_positions": [
+    0,
+    0
+  ],
+  "replicates_exact_zero": 74,
+  "replicates_negative": 9730,
+  "replicates_positive": 196,
+  "exact_ci_excludes_zero": false,
+  "interpretation": "CV HR interaction upper endpoint is exactly zero on the integer-count scale. The tiny negative floating endpoint is rounding, not evidence for strict zero exclusion."
+}

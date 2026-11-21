@@ -1,0 +1,89 @@
+{
+  "scope": "Aggregates transcribed from the retained historical supplement; per-user model/domain followups are not in this package",
+  "reader_means": [
+    {
+      "setting": "Mistral reader IO",
+      "n": 840,
+      "C": [
+        0.23672,
+        0.3881
+      ],
+      "L0": [
+        0.22561,
+        0.37857
+      ],
+      "LF": [
+        0.21469,
+        0.36548
+      ],
+      "LM": [
+        0.20969,
+        0.35595
+      ]
+    },
+    {
+      "setting": "Explicit CF fields removed IO",
+      "n": 840,
+      "C": [
+        0.23672,
+        0.3881
+      ],
+      "L0": [
+        0.16033,
+        0.31786
+      ],
+      "LF": [
+        0.17157,
+        0.3119
+      ],
+      "LM": [
+        0.16437,
+        0.30833
+      ]
+    },
+    {
+      "setting": "Mistral writer IO",
+      "n": 840,
+      "C": [
+        0.23672,
+        0.3881
+      ],
+      "L0": [
+        0.23366,
+        0.38095
+      ],
+      "LF": [
+        0.23656,
+        0.39524
+      ],
+      "LM": [
+        0.22722,
+        0.37381
+      ]
+    },
+    {
+      "setting": "Disjoint CV",
+      "n": 372,
+      "C": [
+        0.26523,
+        0.45699
+      ],
+      "L0": [
+        0.26278,
+        0.4543
+      ],
+      "LF": [
+        0.25915,
+        0.44355
+      ],
+      "LM": [
+        0.26109,
+        0.44624
+      ]
+    }
+  ],
+  "metric_order": [
+    "NDCG@10",
+    "HR@10"
+  ]
+}

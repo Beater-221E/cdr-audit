@@ -1,0 +1,74 @@
+{
+  "rows": [
+    [
+      "Original Qwen reader (95%)",
+      -0.009162770418112592,
+      -0.015886613801594403,
+      -0.00289806944726056,
+      "reader"
+    ],
+    [
+      "Mistral writer (97.5%)",
+      -0.00934,
+      -0.01844,
+      -0.00095,
+      "reader"
+    ],
+    [
+      "Mistral reader (97.5%)",
+      -0.005,
+      -0.01697,
+      0.00682,
+      "reader"
+    ],
+    [
+      "Disjoint CV cohort (97.5%)",
+      0.00194,
+      -0.00831,
+      0.01209,
+      "reader"
+    ],
+    [
+      "Hard5 candidates (95%)",
+      -0.003814382689095069,
+      -0.009320509572379522,
+      0.0016901391900027223,
+      "reader"
+    ],
+    [
+      "IO hash-order reader (95%)",
+      -0.00552793629013854,
+      -0.014785070301275882,
+      0.004169749175652396,
+      "order"
+    ],
+    [
+      "CV hash-order reader (95%)",
+      -0.013748840016226716,
+      -0.02963072156286128,
+      0.0021601261264792677,
+      "order"
+    ],
+    [
+      "Legacy fusion (95%)",
+      -0.01858,
+      -0.03445,
+      -0.00284,
+      "fusion"
+    ],
+    [
+      "Revised adapter fusion (95%)",
+      0.0023079310268992285,
+      -0.008507540862537591,
+      0.012836628564576649,
+      "fusion"
+    ]
+  ],
+  "new_and_original_reader_source": "reports/memory_revision_v1/effects.csv",
+  "historical_sources": [
+    "paper/aaai_workshop_memory_audit_v1/main.tex",
+    "paper/aaai_workshop_memory_audit_v1/figures/aggregate_data.json"
+  ],
+  "note": "Historical follow-up rows use published rounded values. Confidence levels differ by prespecified inferential family. No new statistical tests are computed here. Order rows are prespecified explanatory comparisons; original baseline intervals retain their historical family and bootstrap draws.",
+  "order_source": "reports/memory_order_mechanism_v1/effects.csv"
+}

@@ -1,0 +1,26 @@
+{
+  "numeric_values_compared": 1198,
+  "max_absolute_difference": 5.551115123125783e-17,
+  "differences": [],
+  "passed": true,
+  "absolute_tolerance": 1e-12,
+  "users": 196,
+  "donor_components": 98,
+  "outcome_rows": 3136,
+  "rank_metric_consistency_checks": 3332,
+  "seed": 20261117,
+  "bootstrap_replicates": 10000,
+  "primary_intervals_reproduced": 12,
+  "secondary_core_intervals_reproduced": 84,
+  "layout_intervals_reproduced": 4,
+  "environment": {
+    "python": "3.9.25",
+    "numpy": "1.24.4"
+  },
+  "input_sha256": {
+    "users.csv": "cd6937831b80f1134368d867791d70712d94545f4b2327fa9f75259e4be27c93",
+    "outcomes.csv": "5556edbae68ec3beaf596521619a636cde52f65d4ac49be395a1862f9b8821fd",
+    "expected_results.json": "fb819ed778ab255b2e4dd53fde8cd7750b71a714d4156c2047c88eb12f1c057b"
+  },
+  "scope": "Outcome-level statistical reconstruction only; no independent raw-response, meaning-preservation, serving, or physical-log verification."
+}

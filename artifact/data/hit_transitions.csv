@@ -1,0 +1,5 @@
+first,second,ndcg_improved,ndcg_worsened,ndcg_unchanged,mean_improvement_when_positive,mean_decline_when_negative,hits_gained,hits_lost
+LM_hard5,LF_hard5,54,56,730,0.1450941804648584,-0.19712798578468232,22,33
+LF,LDF,32,28,780,0.17624808434931882,-0.19669412913508602,11,7
+LM,LF,38,52,750,0.14071845646048056,-0.25084670185986235,8,24
+BM_end,BM_legacy,201,143,496,0.41640845774908253,-0.3616619305076759,134,74

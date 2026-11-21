@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "numeric_output_files_recomputed": 7,
+  "numeric_output_hashes_unchanged_from_first_completed_run": true,
+  "original_identifier_values_checked": 9867,
+  "original_identifier_matches": 0,
+  "precise_calendar_date_matches": 0,
+  "per_case_alias_matches": 0,
+  "models_tokenizers_encoders_called": 0,
+  "case_illustration_omitted": true,
+  "public_analysis_files": [
+    "text_lengths_per_user.csv",
+    "text_lengths_summary.json",
+    "own_donor_lexical_pairs.csv",
+    "own_donor_lexical_summary.json",
+    "cf_list_per_user.csv",
+    "cf_list_summary.json",
+    "reader_invalid_counts.csv",
+    "retained_descriptives_methods.md",
+    "retained_descriptives_manifest.json",
+    "retained_descriptives_validation.json"
+  ],
+  "private_case_files_excluded": true,
+  "numeric_output_sha256": {
+    "text_lengths_per_user.csv": "ee9af0c9abc7710ded1ec856bff69a06fd9e0716ab762231e831f523d0dbce73",
+    "text_lengths_summary.json": "ecda7be39b6a3513778a86a4571bcb88a79834ccaad4a6c6ebac33a121f678a8",
+    "own_donor_lexical_pairs.csv": "6595c20420b314c037523f45648322323d3ee735607e717502773caf7e0d8d59",
+    "own_donor_lexical_summary.json": "4060b3334bf6b4ceb664a43dc35aa32027e59cc54f561e0f2f331df53adb7a80",
+    "cf_list_per_user.csv": "1eb3249d1af8f7a3d17ee887d84ca63b8b2aec2e645b5d1860c6ea2de3efc45c",
+    "cf_list_summary.json": "68ef13b76c40e2bb852ab447534efff061d62a5ccd0f2313fab151ce612b6594",
+    "reader_invalid_counts.csv": "c97de70a97012d2adcd431824959b63caca89bd2745bddee809374f51496e665"
+  }
+}

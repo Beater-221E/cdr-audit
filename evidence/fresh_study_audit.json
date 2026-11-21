@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-17T07:30:40.376052+00:00",
+  "records": 3956,
+  "physical_records_matched": 3956,
+  "metric_values_recomputed": 6272,
+  "frozen_entries_checked": 104,
+  "issues": [],
+  "model_calls": 0,
+  "historical840_user_global_log_gap_closed": false,
+  "scope": "New196-user study and amended continuation only; physical logs are not bundled.",
+  "original_run": {
+    "records": 1986,
+    "attempts": 1986,
+    "by_stage": {
+      "core": 1372,
+      "writer_rewrite": 392,
+      "writer_m1": 196,
+      "technical": 16,
+      "positive": 10
+    }
+  },
+  "continuation_run": {
+    "records": 1970,
+    "attempts": 1970,
+    "by_stage": {
+      "core": 1372,
+      "layout": 392,
+      "positive_v2": 190,
+      "technical": 16
+    }
+  },
+  "independent_reader_parser_checked": 3368,
+  "posthoc_explanatory_own_minus_donor_ndcg95": {
+    "Qwen2.5-7B-Instruct": {
+      "status": "ESTIMATED",
+      "n": 196,
+      "mean": -0.011593089624302153,
+      "ci": [
+        -0.025125133136939187,
+        -9.91092154647822e-05
+      ],
+      "confidence": 0.95,
+      "n_by_domain": {
+        "Industrial_and_Scientific": 98,
+        "Office_Products": 98
+      },
+      "components_by_domain": {
+        "Industrial_and_Scientific": 49,
+        "Office_Products": 49
+      },
+      "bootstrap_replicates": 10000,
+      "nonzero_user_contrasts": 15,
+      "degenerate_bootstrap": false,
+      "precision_warning": null
+    },
+    "Mistral-7B-Instruct-v0.3": {
+      "status": "ESTIMATED",
+      "n": 196,
+      "mean": 0.01418155163766862,
+      "ci": [
+        -0.011945332163088537,
+        0.04076485842361261
+      ],
+      "confidence": 0.95,
+      "n_by_domain": {
+        "Industrial_and_Scientific": 98,
+        "Office_Products": 98
+      },
+      "components_by_domain": {
+        "Industrial_and_Scientific": 49,
+        "Office_Products": 49
+      },
+      "bootstrap_replicates": 10000,
+      "nonzero_user_contrasts": 35,
+      "degenerate_bootstrap": false,
+      "precision_warning": null
+    }
+  },
+  "posthoc_note": "Additional NDCG donor intervals are explanatory95%, not registered primary comparisons or multiplicity-adjusted evidence."
+}

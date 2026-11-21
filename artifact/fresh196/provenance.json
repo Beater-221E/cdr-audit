@@ -1,0 +1,17 @@
+{
+  "source_paths_relative_to_research_checkout": [
+    "runs/memory_independent_confirmation_v1/prepared/confirmation.json",
+    "runs/memory_independent_confirmation_v1/writer_fallbacks.json",
+    "reports/memory_independent_continuation_v1/per_user.csv",
+    "reports/memory_independent_continuation_v1/analysis.json"
+  ],
+  "analysis_source_sha256": {
+    "scripts/analyze_memory_independent_v1.py": "e8570856a00975b5102371c4e5f911ffcab72009158e9cbab27589fbf93b4b69",
+    "scripts/analyze_memory_independent_continuation_v1.py": "2561bcc5db0ef385e5d868515da17d67056f8e4c7b9c169de13340fdd0ea299c"
+  },
+  "pseudonymization": "Sequential, non-hash user pseudonyms; component pseudonyms preserve original lexicographic ordering to reproduce seeded finite bootstrap draws. No reverse mapping is saved.",
+  "public_replication_scope": "Statistical reconstruction from exported target outcomes; not independent prompt-validity verification, model inference, or physical-server reconciliation.",
+  "original_user_ids_exported": false,
+  "user_content_exported": false,
+  "physical_service_logs_exported": false
+}

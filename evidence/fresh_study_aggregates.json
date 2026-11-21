@@ -1,0 +1,2631 @@
+{
+  "created_utc": "2026-11-17T06:13:40.556219+00:00",
+  "scope": "Independent new-user replication within the original IO domain pair, positive-injected 50-candidate conditional ranking; not natural retrieval or a new domain-pair replication.",
+  "cohort_n": 196,
+  "models": {
+    "Qwen": {
+      "status": "COMPLETE",
+      "n": 196,
+      "policies": {
+        "strict_zero": {
+          "H1_M1_minus_D1": {
+            "status": "ESTIMATED",
+            "n": 196,
+            "mean": -0.025510204081632654,
+            "ci": [
+              -0.061224489795918366,
+              0.005102040816326531
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 98,
+              "Office_Products": 98
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 9,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "H2_variant_minus_repeat_disagreement": {
+            "status": "ESTIMATED",
+            "n": 196,
+            "mean": 0.030612244897959183,
+            "ci": [
+              0.01020408163265306,
+              0.05442176870748299
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 98,
+              "Office_Products": 98
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 9,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "repeat_n": 196,
+          "repeat_hit_changes": 0,
+          "repeat_ordered_top10_changes": 0,
+          "variant_pair_disagreement": 0.030612244897959183,
+          "secondary": {
+            "F-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": 0.030612244897959183,
+                "ci": [
+                  0.0,
+                  0.061224489795918366
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 10,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": 0.014172827738652043,
+                "ci": [
+                  0.000684443929813973,
+                  0.02863215584011961
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 25,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M3-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.00510204081632653,
+                "ci": [
+                  -0.030612244897959183,
+                  0.015306122448979591
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 5,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.004887309051637895,
+                "ci": [
+                  -0.019272810679535426,
+                  0.006462775869825454
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 11,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M4-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": 0.01020408163265306,
+                "ci": [
+                  -0.015306122448979591,
+                  0.03571428571428571
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 6,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.003932147729348893,
+                "ci": [
+                  -0.019729282805365757,
+                  0.01025750074045863
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 15,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-N": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.020408163265306124,
+                "ci": [
+                  -0.061224489795918366,
+                  0.02040816326530612
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 14,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.013400614383364687,
+                "ci": [
+                  -0.03223823054532768,
+                  0.00290362643526345
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 24,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "F-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.005102040816326531,
+                "ci": [
+                  -0.04591836734693877,
+                  0.030612244897959183
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 15,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.004670876968391431,
+                "ci": [
+                  -0.019934605093621983,
+                  0.009421472380416959
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 29,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "N-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.015306122448979591,
+                "ci": [
+                  -0.04591836734693877,
+                  0.015306122448979591
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 9,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.005443090323678787,
+                "ci": [
+                  -0.01725261056165199,
+                  0.0054056107656535535
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 22,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.03571428571428571,
+                "ci": [
+                  -0.07653061224489796,
+                  0.0
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 15,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.018843704707043475,
+                "ci": [
+                  -0.037679626138742574,
+                  -0.0030057426369042304
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 31,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            }
+          },
+          "zero_repeat_binomial_upper95_descriptive": 0.015168135514885495
+        },
+        "common_valid": {
+          "H1_M1_minus_D1": {
+            "status": "ESTIMATED",
+            "n": 194,
+            "mean": -0.02577319587628866,
+            "ci": [
+              -0.06185567010309278,
+              0.005262027491408934
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 97,
+              "Office_Products": 97
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 9,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "H2_variant_minus_repeat_disagreement": {
+            "status": "ESTIMATED",
+            "n": 194,
+            "mean": 0.03092783505154639,
+            "ci": [
+              0.010380870561282932,
+              0.05470561721252077
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 97,
+              "Office_Products": 97
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 9,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "repeat_n": 194,
+          "repeat_hit_changes": 0,
+          "repeat_ordered_top10_changes": 0,
+          "variant_pair_disagreement": 0.030927835051546393,
+          "secondary": {
+            "F-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": 0.02577319587628866,
+                "ci": [
+                  -0.004937684786339929,
+                  0.05670103092783505
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 9,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": 0.012600726306404467,
+                "ci": [
+                  -0.0005983256722027073,
+                  0.026759159362217174
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 24,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M3-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.005154639175257732,
+                "ci": [
+                  -0.030612244897959183,
+                  0.015571305841924399
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 5,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.004937693681036223,
+                "ci": [
+                  -0.019466579473070435,
+                  0.006546314884014877
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 11,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M4-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": 0.010309278350515464,
+                "ci": [
+                  -0.01525352409004839,
+                  0.036033247180451124
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 6,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.003972685334806099,
+                "ci": [
+                  -0.01990371099732703,
+                  0.0103622981470066
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 15,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-N": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.020618556701030927,
+                "ci": [
+                  -0.061698124176420434,
+                  0.02040816326530612
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 14,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.013538765047110716,
+                "ci": [
+                  -0.03248339489056884,
+                  0.002883706077501983
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 24,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "F-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.005154639175257733,
+                "ci": [
+                  -0.04591836734693877,
+                  0.0309804608054562
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 15,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.00471903033919959,
+                "ci": [
+                  -0.02019571615938429,
+                  0.009518379135680814
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 29,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "N-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.010309278350515464,
+                "ci": [
+                  -0.04086892488954345,
+                  0.015899122807017545
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 8,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.003780991598493345,
+                "ci": [
+                  -0.015295287898007024,
+                  0.006694811763674976
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 21,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.030927835051546393,
+                "ci": [
+                  -0.06766159476339455,
+                  0.005102040816326529
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 14,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 194,
+                "mean": -0.017319756645604062,
+                "ci": [
+                  -0.0364058802123153,
+                  -0.0017198868455018447
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 30,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            }
+          },
+          "zero_repeat_binomial_upper95_descriptive": 0.015323303838732594
+        },
+        "no_writer_fallback_common_valid": {
+          "H1_M1_minus_D1": {
+            "status": "ESTIMATED",
+            "n": 192,
+            "mean": -0.02609875203472599,
+            "ci": [
+              -0.062289744981009226,
+              0.005208333333333333
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 97,
+              "Office_Products": 95
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 48
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 9,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "H2_variant_minus_repeat_disagreement": {
+            "status": "ESTIMATED",
+            "n": 192,
+            "mean": 0.031217218303490682,
+            "ci": [
+              0.010493559125777971,
+              0.05555555555555555
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 97,
+              "Office_Products": 95
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 48
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 9,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "repeat_n": 192,
+          "repeat_hit_changes": 0,
+          "repeat_ordered_top10_changes": 0,
+          "variant_pair_disagreement": 0.03125,
+          "secondary": {
+            "F-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": 0.02609875203472599,
+                "ci": [
+                  -0.0047798066595059075,
+                  0.057250268528464016
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 9,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": 0.012774085352133986,
+                "ci": [
+                  -0.000512967081464804,
+                  0.02722236728014181
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 24,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M3-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.005154639175257732,
+                "ci": [
+                  -0.026542250282965477,
+                  0.015907327347300743
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 5,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.005012521735343478,
+                "ci": [
+                  -0.019410750656491,
+                  0.006857286800779691
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 11,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M4-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": 0.010309278350515464,
+                "ci": [
+                  -0.0156786941580756,
+                  0.036408116969326144
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 6,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.004089837875656243,
+                "ci": [
+                  -0.02083867882600251,
+                  0.010542387997003955
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 15,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-N": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.021161150298426478,
+                "ci": [
+                  -0.06228870252998105,
+                  0.020184481823114487
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 14,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.013812421718337107,
+                "ci": [
+                  -0.03284481068365862,
+                  0.0033456280786848453
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 24,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "F-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.005480195333695063,
+                "ci": [
+                  -0.046606529209621994,
+                  0.031578947368421054
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 15,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.0048420574270642775,
+                "ci": [
+                  -0.020545123093037774,
+                  0.009941520796579364
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 29,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "N-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.010417797069994574,
+                "ci": [
+                  -0.041135204081632654,
+                  0.015789473684210527
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 8,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.00380372106086116,
+                "ci": [
+                  -0.015343551927912412,
+                  0.00670750097083608
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 21,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.031578947368421054,
+                "ci": [
+                  -0.06849761181068172,
+                  0.004879524633201544
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 14,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 192,
+                "mean": -0.017616142779198263,
+                "ci": [
+                  -0.03656699109303537,
+                  -0.0013276853209086411
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 97,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 30,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            }
+          },
+          "zero_repeat_binomial_upper95_descriptive": 0.015481679618674082
+        }
+      },
+      "means": {
+        "F": {
+          "n": 196,
+          "valid": 196,
+          "hr": 0.3520408163265306,
+          "ndcg": 0.21812319910341987
+        },
+        "N": {
+          "n": 196,
+          "valid": 194,
+          "hr": 0.34183673469387754,
+          "ndcg": 0.21735098574813252
+        },
+        "M1": {
+          "n": 196,
+          "valid": 195,
+          "hr": 0.32142857142857145,
+          "ndcg": 0.20395037136476785
+        },
+        "M3": {
+          "n": 196,
+          "valid": 195,
+          "hr": 0.3163265306122449,
+          "ndcg": 0.1990630623131299
+        },
+        "M4": {
+          "n": 196,
+          "valid": 195,
+          "hr": 0.33163265306122447,
+          "ndcg": 0.20001822363541893
+        },
+        "D1": {
+          "n": 196,
+          "valid": 195,
+          "hr": 0.3469387755102041,
+          "ndcg": 0.21554346098906996
+        },
+        "M1r": {
+          "n": 196,
+          "valid": 195,
+          "hr": 0.32142857142857145,
+          "ndcg": 0.20395037136476785
+        }
+      },
+      "direct_cf": {
+        "hr": 0.35714285714285715,
+        "ndcg": 0.2227940760718113
+      },
+      "family_gate": {
+        "passed": true,
+        "expected_records": 1372,
+        "observed_records": 1372,
+        "reasons": [],
+        "stage_result": {
+          "passed": true,
+          "expected": 1372,
+          "actual": 1372,
+          "invalid_by_arm": {
+            "D1": 1,
+            "N": 2,
+            "M1r": 1,
+            "M3": 1,
+            "M1": 1,
+            "M4": 1
+          },
+          "physical_receipts_verified": 1372,
+          "elapsed_seconds": 1334.8982193470001
+        }
+      }
+    },
+    "Mistral": {
+      "status": "COMPLETE",
+      "n": 196,
+      "policies": {
+        "strict_zero": {
+          "H1_M1_minus_D1": {
+            "status": "ESTIMATED",
+            "n": 196,
+            "mean": 0.0,
+            "ci": [
+              -0.04591836734693877,
+              0.04081632653061224
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 98,
+              "Office_Products": 98
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 12,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "H2_variant_minus_repeat_disagreement": {
+            "status": "ESTIMATED",
+            "n": 196,
+            "mean": 0.03741496598639456,
+            "ci": [
+              0.013605442176870748,
+              0.06462585034013606
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 98,
+              "Office_Products": 98
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 11,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "repeat_n": 196,
+          "repeat_hit_changes": 0,
+          "repeat_ordered_top10_changes": 0,
+          "variant_pair_disagreement": 0.03741496598639456,
+          "secondary": {
+            "F-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": 0.015306122448979591,
+                "ci": [
+                  -0.015306122448979593,
+                  0.04604591836734508
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 11,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": 0.017930861709040798,
+                "ci": [
+                  -0.00962512924383187,
+                  0.04728104106808466
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 33,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M3-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": 0.00510204081632653,
+                "ci": [
+                  -0.020408163265306124,
+                  0.03571428571428571
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 7,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.0016105603803431604,
+                "ci": [
+                  -0.02045919219874813,
+                  0.017753228566006248
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 21,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M4-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": 0.01020408163265306,
+                "ci": [
+                  -0.015306122448979591,
+                  0.03571428571428571
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 6,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": 0.0043338010730519395,
+                "ci": [
+                  -0.011322230334263298,
+                  0.021400426103672942
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 23,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-N": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.015306122448979591,
+                "ci": [
+                  -0.04591836734693877,
+                  0.015306122448979593
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 11,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.02325202155932743,
+                "ci": [
+                  -0.05061326374042345,
+                  0.0010818499973632213
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 32,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "F-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.015306122448979591,
+                "ci": [
+                  -0.03571428571428571,
+                  0.00510204081632653
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 5,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.018590307100125932,
+                "ci": [
+                  -0.03818016294905526,
+                  -0.0013789836201526554
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 20,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "N-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.015306122448979591,
+                "ci": [
+                  -0.03571428571428571,
+                  0.0
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 3,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.013269147249839306,
+                "ci": [
+                  -0.029782929273654227,
+                  0.0007499081998755811
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 17,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.030612244897959183,
+                "ci": [
+                  -0.0663265306122449,
+                  0.005102040816326529
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 14,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 196,
+                "mean": -0.03652116880916673,
+                "ci": [
+                  -0.0669570957976587,
+                  -0.00786727014047544
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 98,
+                  "Office_Products": 98
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 40,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            }
+          },
+          "zero_repeat_binomial_upper95_descriptive": 0.015168135514885495
+        },
+        "common_valid": {
+          "H1_M1_minus_D1": {
+            "status": "ESTIMATED",
+            "n": 193,
+            "mean": 0.005100945017182131,
+            "ci": [
+              -0.03207953650775259,
+              0.042105263157894736
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 96,
+              "Office_Products": 97
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 11,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "H2_variant_minus_repeat_disagreement": {
+            "status": "ESTIMATED",
+            "n": 193,
+            "mean": 0.034543241695303546,
+            "ci": [
+              0.013710638894733151,
+              0.05927051671732522
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 96,
+              "Office_Products": 97
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 10,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "repeat_n": 193,
+          "repeat_hit_changes": 0,
+          "repeat_ordered_top10_changes": 0,
+          "variant_pair_disagreement": 0.03454231433506045,
+          "secondary": {
+            "F-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": 0.020618556701030927,
+                "ci": [
+                  -0.005480195333695063,
+                  0.05102040816326531
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 8,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": 0.02301335468247011,
+                "ci": [
+                  -0.0014815148051513642,
+                  0.050818529557188005
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 30,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M3-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": 0.0,
+                "ci": [
+                  -0.025667999158426255,
+                  0.02593787350430411
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 6,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.0034693107485877393,
+                "ci": [
+                  -0.02176505479094061,
+                  0.014724264153975004
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 20,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M4-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": 0.005100945017182131,
+                "ci": [
+                  -0.015897992403689637,
+                  0.02610344290789761
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 5,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": 0.002552340463785463,
+                "ci": [
+                  -0.013242190708292228,
+                  0.019367805152523482
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 22,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-N": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.015410223367697595,
+                "ci": [
+                  -0.04613662255865275,
+                  0.015149642331159247
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 9,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.02323405416223955,
+                "ci": [
+                  -0.05066293438870968,
+                  0.0010582083886129408
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 30,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "F-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.010255584192439864,
+                "ci": [
+                  -0.030927835051546393,
+                  0.01009781651062487
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 4,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.01363182509263874,
+                "ci": [
+                  -0.03092462639664033,
+                  0.0012379348896225373
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 19,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "N-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.015463917525773196,
+                "ci": [
+                  -0.03571428571428571,
+                  0.0
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 3,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.013411125612869307,
+                "ci": [
+                  -0.030256358945007188,
+                  0.0007841733067992969
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 17,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.030874140893470788,
+                "ci": [
+                  -0.0663265306122449,
+                  0.0006379229323308254
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 12,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 193,
+                "mean": -0.03664517977510886,
+                "ci": [
+                  -0.0669721259392617,
+                  -0.007872069189761364
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 97
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 49
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 38,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            }
+          },
+          "zero_repeat_binomial_upper95_descriptive": 0.015402084613079015
+        },
+        "no_writer_fallback_common_valid": {
+          "H1_M1_minus_D1": {
+            "status": "ESTIMATED",
+            "n": 191,
+            "mean": 0.005317982456140351,
+            "ci": [
+              -0.03163450145019806,
+              0.04330299143721857
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 96,
+              "Office_Products": 95
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 48
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 11,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "H2_variant_minus_repeat_disagreement": {
+            "status": "ESTIMATED",
+            "n": 191,
+            "mean": 0.03490497076023391,
+            "ci": [
+              0.013888888888888888,
+              0.06002239641657334
+            ],
+            "confidence": 0.975,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 96,
+              "Office_Products": 95
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 48
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 10,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "repeat_n": 191,
+          "repeat_hit_changes": 0,
+          "repeat_ordered_top10_changes": 0,
+          "variant_pair_disagreement": 0.034904013961605584,
+          "secondary": {
+            "F-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": 0.021052631578947368,
+                "ci": [
+                  -0.005263157894736842,
+                  0.052083333333333336
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 8,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": 0.02344185578240373,
+                "ci": [
+                  -0.0016337583985928184,
+                  0.0516054271739222
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 30,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M3-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": 0.0,
+                "ci": [
+                  -0.026041666666666664,
+                  0.02631578947368421
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 6,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.0035300408320239032,
+                "ci": [
+                  -0.022153565234062644,
+                  0.014860369219646643
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 20,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M4-M1": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": 0.005317982456140351,
+                "ci": [
+                  -0.015789473684210527,
+                  0.026831940035924297
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 5,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": 0.002585692612873348,
+                "ci": [
+                  -0.012984466040646778,
+                  0.019526171990290952
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 22,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-N": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.015844298245614036,
+                "ci": [
+                  -0.047290476515309,
+                  0.015121315998485797
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 9,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.023668587162598932,
+                "ci": [
+                  -0.05175563018884243,
+                  0.0007703864347523058
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 30,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "F-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.010581140350877195,
+                "ci": [
+                  -0.031578947368421054,
+                  0.010043906569418925
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 4,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.013909612185670791,
+                "ci": [
+                  -0.03179103389980906,
+                  0.0011686600399649324
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 19,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "N-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.015789473684210527,
+                "ci": [
+                  -0.036458333333333336,
+                  0.0
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 3,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.013682880805475592,
+                "ci": [
+                  -0.03131769224836202,
+                  0.0007300339703311294
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 17,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            },
+            "M1-C": {
+              "hr": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.031633771929824556,
+                "ci": [
+                  -0.06793770139634801,
+                  0.0
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 12,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              },
+              "ndcg": {
+                "status": "ESTIMATED",
+                "n": 191,
+                "mean": -0.03735146796807453,
+                "ci": [
+                  -0.06883452653745037,
+                  -0.008897476879342987
+                ],
+                "confidence": 0.95,
+                "n_by_domain": {
+                  "Industrial_and_Scientific": 96,
+                  "Office_Products": 95
+                },
+                "components_by_domain": {
+                  "Industrial_and_Scientific": 49,
+                  "Office_Products": 48
+                },
+                "bootstrap_replicates": 10000,
+                "nonzero_user_contrasts": 38,
+                "degenerate_bootstrap": false,
+                "precision_warning": null
+              }
+            }
+          },
+          "zero_repeat_binomial_upper95_descriptive": 0.015562101543939999
+        }
+      },
+      "means": {
+        "F": {
+          "n": 196,
+          "valid": 194,
+          "hr": 0.34183673469387754,
+          "ndcg": 0.20420376897168535
+        },
+        "N": {
+          "n": 196,
+          "valid": 196,
+          "hr": 0.34183673469387754,
+          "ndcg": 0.20952492882197193
+        },
+        "M1": {
+          "n": 196,
+          "valid": 195,
+          "hr": 0.32653061224489793,
+          "ndcg": 0.18627290726264456
+        },
+        "M3": {
+          "n": 196,
+          "valid": 196,
+          "hr": 0.33163265306122447,
+          "ndcg": 0.18466234688230143
+        },
+        "M4": {
+          "n": 196,
+          "valid": 196,
+          "hr": 0.336734693877551,
+          "ndcg": 0.19060670833569648
+        },
+        "D1": {
+          "n": 196,
+          "valid": 196,
+          "hr": 0.32653061224489793,
+          "ndcg": 0.17209135562497596
+        },
+        "M1r": {
+          "n": 196,
+          "valid": 195,
+          "hr": 0.32653061224489793,
+          "ndcg": 0.18627290726264456
+        }
+      },
+      "direct_cf": {
+        "hr": 0.35714285714285715,
+        "ndcg": 0.2227940760718113
+      },
+      "family_gate": {
+        "passed": true,
+        "expected_records": 1372,
+        "observed_records": 1372,
+        "reasons": [],
+        "stage_result": {
+          "passed": true,
+          "expected": 1372,
+          "actual": 1372,
+          "invalid_by_arm": {
+            "M1": 1,
+            "M1r": 1,
+            "F": 2
+          },
+          "physical_receipts_verified": 1372,
+          "elapsed_seconds": 1575.2719366550446
+        }
+      }
+    }
+  },
+  "layout": {
+    "status": "COMPLETE",
+    "gate": {
+      "passed": true,
+      "expected_records": 392,
+      "observed_records": 392,
+      "reasons": [],
+      "stage_result": {
+        "passed": true,
+        "expected": 392,
+        "actual": 392,
+        "invalid_by_arm": {},
+        "physical_receipts_verified": 392,
+        "elapsed_seconds": 389.6849932670593
+      }
+    },
+    "contrast": "PARAGRAPH minus LINE",
+    "interpretation_limit": "Presentation intervention on the registered source records; changes can affect tokenization, position, or attention, so this does not isolate pure style or an internal mechanism.",
+    "policies": {
+      "strict_zero": {
+        "n": 196,
+        "means": {
+          "LINE": {
+            "hr": 0.3520408163265306,
+            "ndcg": 0.21812319910341993
+          },
+          "PARAGRAPH": {
+            "hr": 0.35714285714285715,
+            "ndcg": 0.2210963693638995
+          }
+        },
+        "PARAGRAPH_minus_LINE": {
+          "hr": {
+            "status": "ESTIMATED",
+            "n": 196,
+            "mean": 0.00510204081632653,
+            "ci": [
+              -0.010204081632653062,
+              0.02551020408163265
+            ],
+            "confidence": 0.95,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 98,
+              "Office_Products": 98
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 3,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "ndcg": {
+            "status": "ESTIMATED",
+            "n": 196,
+            "mean": 0.0029731702604796043,
+            "ci": [
+              -0.0032525354158862985,
+              0.010561434915755105
+            ],
+            "confidence": 0.95,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 98,
+              "Office_Products": 98
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 8,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          }
+        },
+        "hit_changes": 3,
+        "ordered_top10_common_valid_n": 196,
+        "ordered_top10_changes_common_valid": 65
+      },
+      "common_valid": {
+        "n": 196,
+        "means": {
+          "LINE": {
+            "hr": 0.3520408163265306,
+            "ndcg": 0.21812319910341993
+          },
+          "PARAGRAPH": {
+            "hr": 0.35714285714285715,
+            "ndcg": 0.2210963693638995
+          }
+        },
+        "PARAGRAPH_minus_LINE": {
+          "hr": {
+            "status": "ESTIMATED",
+            "n": 196,
+            "mean": 0.00510204081632653,
+            "ci": [
+              -0.010204081632653062,
+              0.02551020408163265
+            ],
+            "confidence": 0.95,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 98,
+              "Office_Products": 98
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 3,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          },
+          "ndcg": {
+            "status": "ESTIMATED",
+            "n": 196,
+            "mean": 0.0029731702604796043,
+            "ci": [
+              -0.0032525354158862985,
+              0.010561434915755105
+            ],
+            "confidence": 0.95,
+            "n_by_domain": {
+              "Industrial_and_Scientific": 98,
+              "Office_Products": 98
+            },
+            "components_by_domain": {
+              "Industrial_and_Scientific": 49,
+              "Office_Products": 49
+            },
+            "bootstrap_replicates": 10000,
+            "nonzero_user_contrasts": 8,
+            "degenerate_bootstrap": false,
+            "precision_warning": null
+          }
+        },
+        "hit_changes": 3,
+        "ordered_top10_common_valid_n": 196,
+        "ordered_top10_changes_common_valid": 65
+      }
+    },
+    "invalid_by_arm": {}
+  },
+  "positive_control_v2": {
+    "status": "COMPLETE",
+    "gate": {
+      "passed": true,
+      "expected_records": 190,
+      "observed_records": 190,
+      "reasons": [],
+      "stage_result": {
+        "passed": true,
+        "expected": 190,
+        "actual": 190,
+        "invalid_by_arm": {
+          "MATCH": 4
+        },
+        "physical_receipts_verified": 190,
+        "elapsed_seconds": 148.735506772995
+      }
+    },
+    "estimand": "MATCH minus MISMATCH in fraction of returned top10 aliases belonging to the fixed matching group of ten candidates.",
+    "not_target_recommendation_metrics": true,
+    "interpretation_limit": "Synthetic group-preference responsiveness and output compliance; not real-user personalization or a mechanism of summary degradation.",
+    "policies": {
+      "strict_zero": {
+        "n": 95,
+        "matching_group_fraction": {
+          "MATCH": 0.4442105263157895,
+          "MISMATCH": 0.0010526315789473684
+        },
+        "MATCH_minus_MISMATCH": {
+          "n": 95,
+          "mean": 0.44315789473684203,
+          "ci": [
+            0.4042105263157895,
+            0.48105263157894734
+          ],
+          "confidence": 0.95,
+          "bootstrap_unit": "synthetic case"
+        }
+      },
+      "common_valid": {
+        "n": 91,
+        "matching_group_fraction": {
+          "MATCH": 0.46373626373626375,
+          "MISMATCH": 0.001098901098901099
+        },
+        "MATCH_minus_MISMATCH": {
+          "n": 91,
+          "mean": 0.46263736263736266,
+          "ci": [
+            0.4274725274725275,
+            0.4978021978021977
+          ],
+          "confidence": 0.95,
+          "bootstrap_unit": "synthetic case"
+        }
+      }
+    },
+    "invalid_by_arm": {
+      "MATCH": 4
+    }
+  },
+  "original_partial_positive_control": {
+    "status": "NOT_ESTIMABLE_FAILED_STAGE_RETAINED",
+    "stage_result": {
+      "passed": false,
+      "expected": 200,
+      "actual": 10,
+      "invalid_by_arm": {
+        "MATCH": 5
+      },
+      "physical_receipts_verified": 10,
+      "elapsed_seconds": 4.650696039199829
+    },
+    "observed_records": 10,
+    "invalid_by_arm": {
+      "MATCH": 5
+    },
+    "effect_estimate": null,
+    "interpretation": "Retained as a failed output-format control; not pooled with the revised control and not evidence that text cannot guide ranking."
+  },
+  "integrity_status": "PASS"
+}

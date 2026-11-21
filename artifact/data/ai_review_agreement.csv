@@ -1,0 +1,7 @@
+label,n_cases,agreement_count,agreement_fraction,disagreement_count,both_clear_present,reviewer_A_uncertain_fraction,reviewer_B_uncertain_fraction,kappa_U_as_third_category
+unsupported_claim,95,94,0.9894736842105263,1,3,0.5263157894736842,0.5157894736842106,0.9802042092102521
+factual_contradiction,95,90,0.9473684210526315,5,15,0.021052631578947368,0.06315789473684211,0.8539360393603934
+omitted_product_or_brand,95,91,0.9578947368421052,4,28,0.0,0.0,0.9026140440799589
+omitted_model_or_specification,95,95,1.0,0,90,0.0,0.0,1.0
+omitted_rating,95,95,1.0,0,39,0.0,0.0,1.0
+omitted_date,95,95,1.0,0,87,0.0,0.0,1.0

@@ -1,0 +1,412 @@
+{
+  "n_cases": 95,
+  "reviewers": 2,
+  "human_annotation": false,
+  "reviewer_model_and_version": "not recorded in the retained review files; not inferred",
+  "labels": [
+    {
+      "label": "unsupported_claim",
+      "n_cases": 95,
+      "agreement_count": 94,
+      "agreement_fraction": 0.9894736842105263,
+      "disagreement_count": 1,
+      "both_clear_present": 3,
+      "reviewer_A_uncertain_fraction": 0.5263157894736842,
+      "reviewer_B_uncertain_fraction": 0.5157894736842106,
+      "kappa_U_as_third_category": 0.9802042092102521
+    },
+    {
+      "label": "factual_contradiction",
+      "n_cases": 95,
+      "agreement_count": 90,
+      "agreement_fraction": 0.9473684210526315,
+      "disagreement_count": 5,
+      "both_clear_present": 15,
+      "reviewer_A_uncertain_fraction": 0.021052631578947368,
+      "reviewer_B_uncertain_fraction": 0.06315789473684211,
+      "kappa_U_as_third_category": 0.8539360393603934
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "n_cases": 95,
+      "agreement_count": 91,
+      "agreement_fraction": 0.9578947368421052,
+      "disagreement_count": 4,
+      "both_clear_present": 28,
+      "reviewer_A_uncertain_fraction": 0.0,
+      "reviewer_B_uncertain_fraction": 0.0,
+      "kappa_U_as_third_category": 0.9026140440799589
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "n_cases": 95,
+      "agreement_count": 95,
+      "agreement_fraction": 1.0,
+      "disagreement_count": 0,
+      "both_clear_present": 90,
+      "reviewer_A_uncertain_fraction": 0.0,
+      "reviewer_B_uncertain_fraction": 0.0,
+      "kappa_U_as_third_category": 1.0
+    },
+    {
+      "label": "omitted_rating",
+      "n_cases": 95,
+      "agreement_count": 95,
+      "agreement_fraction": 1.0,
+      "disagreement_count": 0,
+      "both_clear_present": 39,
+      "reviewer_A_uncertain_fraction": 0.0,
+      "reviewer_B_uncertain_fraction": 0.0,
+      "kappa_U_as_third_category": 1.0
+    },
+    {
+      "label": "omitted_date",
+      "n_cases": 95,
+      "agreement_count": 95,
+      "agreement_fraction": 1.0,
+      "disagreement_count": 0,
+      "both_clear_present": 87,
+      "reviewer_A_uncertain_fraction": 0.0,
+      "reviewer_B_uncertain_fraction": 0.0,
+      "kappa_U_as_third_category": 1.0
+    }
+  ],
+  "cross_tabulation": [
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "0",
+      "reviewer_B": "0",
+      "count": 42
+    },
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "0",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "0",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "1",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "1",
+      "reviewer_B": "1",
+      "count": 3
+    },
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "1",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "U",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "U",
+      "reviewer_B": "1",
+      "count": 1
+    },
+    {
+      "label": "unsupported_claim",
+      "reviewer_A": "U",
+      "reviewer_B": "U",
+      "count": 49
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "0",
+      "reviewer_B": "0",
+      "count": 73
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "0",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "0",
+      "reviewer_B": "U",
+      "count": 1
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "1",
+      "reviewer_B": "0",
+      "count": 1
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "1",
+      "reviewer_B": "1",
+      "count": 15
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "1",
+      "reviewer_B": "U",
+      "count": 3
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "U",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "U",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "factual_contradiction",
+      "reviewer_A": "U",
+      "reviewer_B": "U",
+      "count": 2
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "0",
+      "reviewer_B": "0",
+      "count": 63
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "0",
+      "reviewer_B": "1",
+      "count": 1
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "0",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "1",
+      "reviewer_B": "0",
+      "count": 3
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "1",
+      "reviewer_B": "1",
+      "count": 28
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "1",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "U",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "U",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "omitted_product_or_brand",
+      "reviewer_A": "U",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "0",
+      "reviewer_B": "0",
+      "count": 5
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "0",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "0",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "1",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "1",
+      "reviewer_B": "1",
+      "count": 90
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "1",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "U",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "U",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "omitted_model_or_specification",
+      "reviewer_A": "U",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "0",
+      "reviewer_B": "0",
+      "count": 56
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "0",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "0",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "1",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "1",
+      "reviewer_B": "1",
+      "count": 39
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "1",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "U",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "U",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "omitted_rating",
+      "reviewer_A": "U",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "0",
+      "reviewer_B": "0",
+      "count": 8
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "0",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "0",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "1",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "1",
+      "reviewer_B": "1",
+      "count": 87
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "1",
+      "reviewer_B": "U",
+      "count": 0
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "U",
+      "reviewer_B": "0",
+      "count": 0
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "U",
+      "reviewer_B": "1",
+      "count": 0
+    },
+    {
+      "label": "omitted_date",
+      "reviewer_A": "U",
+      "reviewer_B": "U",
+      "count": 0
+    }
+  ],
+  "sample_interpretation": "Outcome-stratified sample plus all available fallback-affected cases, deduplicated; selected-sample rates are not cohort prevalence estimates.",
+  "limits": [
+    "Factuality is evaluated against the truncated source facts actually shown to the writer, not against original reviews or real-world product truth.",
+    "An omission does not establish loss of useful recommendation signal.",
+    "Outcome-stratum association cannot identify a causal mechanism.",
+    "AI agreement does not establish factual correctness or human verification.",
+    "Both reviewers are AI and may make correlated errors. Agreement is not adjudicated truth.",
+    "All pooled counts describe this selected sample, not prevalence among all 840 users.",
+    "Uncertain labels are reported separately, never converted to confirmed errors.",
+    "U is a third category for kappa; imbalanced label prevalence affects kappa.",
+    "Agreement is not accuracy, human validation, or evidence for a causal ranking mechanism."
+  ]
+}

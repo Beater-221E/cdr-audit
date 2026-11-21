@@ -1,0 +1,15 @@
+{
+  "unique_reciprocal_pairs": 98,
+  "lexical_cosine": {
+    "n": 98,
+    "min": 0.19215378456610457,
+    "median": 0.4429491855097044,
+    "q1": 0.36772880426785126,
+    "q3": 0.514541024068516,
+    "max": 0.6810910313514467,
+    "mean": 0.43880640648350294,
+    "population_sd": 0.10362264701473226
+  },
+  "exact_equal_pairs": 0,
+  "interpretation": "Lexical count-vector overlap; not a semantic, preference, factuality, or meaning-preservation measure."
+}
