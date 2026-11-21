@@ -1,0 +1,92 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{ink}{HTML}{203246}
+\definecolor{muted}{HTML}{5D6B79}
+\definecolor{rule}{HTML}{CDD6DF}
+\definecolor{blue}{HTML}{355F88}
+\definecolor{bluewash}{HTML}{F3F7FB}
+\definecolor{teal}{HTML}{286F69}
+\definecolor{tealwash}{HTML}{F0F7F5}
+\tikzset{
+  panel/.style={draw=rule,line width=.55pt,rounded corners=3pt},
+  label/.style={anchor=west,inner sep=0pt,text=ink,
+                font=\fontsize{8.2}{10}\selectfont},
+  small/.style={label,font=\fontsize{7.4}{9}\selectfont,text=muted},
+  heading/.style={label,font=\fontsize{9.2}{11}\selectfont\bfseries},
+  subhead/.style={label,font=\fontsize{8.2}{10}\selectfont\bfseries},
+  arrow/.style={-{Latex[length=4pt,width=3.3pt]},draw=muted,line width=.8pt}
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+  % Four stages read left to right. All arrows share one horizontal baseline.
+  \node[heading] at (0,0) {1\quad Inputs};
+  \node[heading] at (184,0) {2\quad Rerank};
+  \node[heading] at (284,0) {3\quad Outcomes};
+  \node[heading] at (384,0) {4\quad Evaluate};
+
+  % One input panel contains both the varied text and the fixed target task.
+  \draw[panel,fill=bluewash] (0,-14) rectangle (168,-172);
+  \node[subhead,text=blue] at (10,-27) {Source text};
+  \node[small,anchor=east,text=blue] at (158,-27) {varied};
+  \node[label,text=blue] at (10,-43) {$F$};
+  \node[label] at (43,-43) {Own records ($\leq 6$ positive)};
+  \node[label,text=blue] at (10,-56) {$N$};
+  \node[label] at (43,-56) {Token-matched neutral text};
+  \node[label,text=blue] at (10,-69) {$M_1$};
+  \node[label] at (43,-69) {Own summary};
+  \node[label,text=blue] at (10,-82) {$M_3,M_4$};
+  \node[label] at (43,-82) {Rewrites of $M_1$};
+  \node[label,text=blue] at (10,-95) {$D_1$};
+  \node[label] at (43,-95) {Other-user summary};
+  \node[label,text=blue] at (10,-108) {$M_{1r}$};
+  \node[label] at (43,-108) {Repeat of $M_1$ (same prompt)};
+  \draw[draw=rule,line width=.55pt] (10,-120) -- (158,-120);
+  \node[subhead] at (10,-133) {Target task};
+  \node[small,anchor=east] at (158,-133) {fixed};
+  \node[label,font=\fontsize{7.8}{9.5}\selectfont] at (10,-148)
+    {50 candidates; held-out positive included};
+  \node[label,font=\fontsize{7.8}{9.5}\selectfont,text=muted] at (10,-162)
+    {CF scores, ranks, and display order};
+
+  % Rerankers are alternatives, not consecutive pipeline stages.
+  \draw[panel,fill=white,draw=blue,line width=.7pt]
+    (184,-55) rectangle (268,-115);
+  \node[subhead,anchor=center,text=blue] at (226,-69) {LLM reranker};
+  \node[label,anchor=center] at (226,-85) {Qwen / Mistral};
+  \node[small,anchor=center] at (226,-102) {separate runs};
+
+  \draw[panel,fill=tealwash,draw=teal!65!white]
+    (284,-55) rectangle (368,-115);
+  \node[subhead,anchor=center,text=teal] at (326,-69) {Top-10 list};
+  \node[label,anchor=center,font=\fontsize{7.6}{9}\selectfont]
+    at (326,-85) {Hit; rank if present};
+  \node[small,anchor=center] at (326,-102) {per user / condition};
+
+  % Compare paired outcomes across conditions, rather than one isolated list.
+  \draw[panel,fill=white] (384,-14) rectangle (532,-172);
+  \node[small] at (394,-26) {Across users and conditions};
+  \node[subhead] at (394,-42) {$A$\quad User specificity};
+  \node[label] at (394,-58)
+    {$\mathrm{HR@10}(M_1)-\mathrm{HR@10}(D_1)$};
+  \draw[draw=rule,line width=.55pt] (394,-71) -- (522,-71);
+  \node[subhead] at (394,-86) {$S$\quad Rewrite sensitivity};
+  \node[label,font=\fontsize{7.8}{9.5}\selectfont] at (394,-102)
+    {Mean pairwise hit disagreement};
+  \node[label,font=\fontsize{7.8}{9.5}\selectfont] at (394,-115)
+    {$(M_1,M_3,M_4)$ $-$ repeat $(M_1,M_{1r})$};
+  \draw[draw=rule,line width=.55pt] (394,-127) -- (522,-127);
+  \node[subhead] at (394,-141) {Descriptive utility};
+  \node[label] at (394,-154) {HR@10 / NDCG@10};
+  \node[small] at (394,-166) {vs. records and direct CF};
+
+  \draw[arrow] (168,-85) -- (184,-85);
+  \draw[arrow] (268,-85) -- (284,-85);
+  \draw[arrow] (368,-85) -- (384,-85);
+\end{tikzpicture}
+\end{document}

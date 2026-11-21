@@ -1,23 +1,37 @@
-# CDR Audit — Anonymous Data and Code
+# CDR Audit — Anonymous Artifact
 
 Anonymous artifact for the submission **"User Specificity and Rewrite
 Sensitivity of Source Summaries in Cross-Domain Reranking."**
 
-This repository contains only the experiment data and the offline reproduction
-code. It does not include the manuscript source, paper figures, bibliography, or
-the manuscript build files.
+The repository has two parts: the project data and reproduction code, and the
+manuscript source in `paper/`.
 
-## Contents
+## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `artifact/fresh196/` | Frozen outcomes-only package for the 196 held-out users: pseudonymous users, per-arm outcomes, analysis masks, expected/recomputed statistics, generic prompt templates, and validation records |
-| `artifact/descriptive/` | Descriptive checks for the held-out study: input lengths, donor lexical overlap, invalid-output counts, and CF-list overlap |
+| `paper/` | Manuscript source: `main.tex`, `supplementary.tex`, bibliography, AAAI style files, figures, docs, provenance, and build/check scripts |
+| `artifact/fresh196/` | Frozen outcomes-only package for the 196 held-out users |
+| `artifact/descriptive/` | Descriptive checks: input lengths, donor lexical overlap, invalid-output counts, and CF-list overlap |
 | `artifact/` | Historical 840-user package: per-user metrics, matched-donor components, revision contrasts, and the candidate-order module |
-| `evidence/` | Retained aggregate results and execution summaries for the fresh study and historical contrasts |
+| `evidence/` | Retained aggregate results and execution summaries |
 | `THIRD_PARTY_NOTICES.txt` | Data and third-party licensing boundaries |
 
-## Reproduce the statistics
+## Manuscript
+
+```sh
+cd paper
+bash build.sh      # build/main.pdf and build/supplementary.pdf
+make check         # offline dependencies, citations, hashes, aggregates
+make package       # dist/cdr-manuscript.zip for Overleaf
+```
+
+The main text is 7 pages, 8 pages including references; the supplement is 5
+pages. Target: Second Workshop on New Frontiers in Information Retrieval
+(FrontierIR), AAAI 2027, which allows 4–7 main-text pages excluding references
+and appendices. See `paper/docs/SUBMISSION.md` for the pagination check.
+
+## Project data and reproduction
 
 All scripts are offline: no model calls, no network access, no GPU.
 
@@ -39,10 +53,9 @@ python3 reproduce.py --verify --output reproduced_results.json
 python3 reproduce_order.py --verify --output reproduced_order_results.json
 ```
 
-Python 3.10+ is recommended. A successful run writes `validation.json` /
-`recomputed_results.json` and exits zero; any mismatch beyond 1e-12 exits
-nonzero. The presence of scripts alone is not replication—check the recorded
-`passed` flags.
+A successful run writes `validation.json` / `recomputed_results.json` and exits
+zero; any mismatch beyond 1e-12 exits nonzero. The presence of scripts alone is
+not replication—check the recorded `passed` flags.
 
 ## Data scope
 
@@ -60,8 +73,3 @@ Pseudonymization and data minimization are not a formal privacy guarantee:
 domain membership and outcome patterns remain visible. Use of the underlying
 Amazon Reviews 2023 data is subject to its own terms and licenses. The study
 involves public interaction records, not human-subject recruitment.
-
-## Third-party assets
-
-Model weights for Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3 are not
-bundled. See `THIRD_PARTY_NOTICES.txt` for data and licensing boundaries.

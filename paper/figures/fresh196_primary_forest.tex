@@ -1,0 +1,84 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{muted}{HTML}{5B6773}
+\definecolor{axis}{HTML}{9AA5B1}
+\definecolor{qwen}{HTML}{2E5E8C}
+\definecolor{mistral}{HTML}{2F7A73}
+
+\tikzset{
+  ttl/.style={font=\fontsize{9}{10.8}\selectfont\bfseries, text=ink},
+  pttl/.style={font=\fontsize{8}{9.6}\selectfont\bfseries, text=ink},
+  row/.style={font=\fontsize{8}{9.6}\selectfont, text=ink},
+  tick/.style={font=\fontsize{7}{8.4}\selectfont, text=ink},
+  est/.style={font=\fontsize{6.8}{8.2}\selectfont, text=muted},
+  leg/.style={font=\fontsize{7}{8.4}\selectfont, text=muted},
+  ax/.style={draw=axis, line width=0.5pt},
+  zero/.style={draw=muted, line width=0.5pt, densely dotted},
+  ci/.style={line width=1.1pt},
+  cap/.style={line width=0.7pt}
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+
+\node[ttl] at (252,-12) {Held-out-user evaluation: 196 IO users};
+
+% ---------- panel (a) ----------
+\node[pttl] at (112,-28) {(a) Own $-$ other user: $\Delta$HR@10};
+\draw[ax] (24,-96) -- (200,-96);
+\foreach \v/\x in {-8/24,-4/68,0/112,4/156,8/200}{
+  \draw[ax] (\x,-96) -- (\x,-99);
+  \node[tick] at (\x,-106) {$\v$};
+}
+\draw[zero] (112,-44) -- (112,-96);
+\draw[ci, draw=qwen] (44.68,-56) -- (117.61,-56);
+\draw[cap, draw=qwen] (44.68,-52) -- (44.68,-60);
+\draw[cap, draw=qwen] (117.61,-52) -- (117.61,-60);
+\fill[qwen] (83.95,-56) circle (2.3pt);
+\draw[ci, draw=mistral] (61.51,-82) -- (156.88,-82);
+\draw[cap, draw=mistral] (61.51,-78) -- (61.51,-86);
+\draw[cap, draw=mistral] (156.88,-78) -- (156.88,-86);
+\fill[mistral] (112,-82) circle (2.3pt);
+\node[row, anchor=east] at (20,-56) {Qwen};
+\node[row, anchor=east] at (20,-82) {Mistral};
+\node[est, anchor=west] at (122,-56) {$-2.55\,[-6.12,+0.51]$};
+\node[est, anchor=west] at (161,-82) {$+0.00\,[-4.59,+4.08]$};
+
+% ---------- panel (b) ----------
+\node[pttl] at (368,-28) {(b) Rewrite hit disagreement ($S$)};
+\draw[ax] (280,-96) -- (456,-96);
+\foreach \v/\x in {0/280,2/324,4/368,6/412,8/456}{
+  \draw[ax] (\x,-96) -- (\x,-99);
+  \node[tick] at (\x,-106) {$\v$};
+}
+\draw[zero] (280,-44) -- (280,-96);
+\draw[ci, draw=qwen] (302.44,-56) -- (399.68,-56);
+\draw[cap, draw=qwen] (302.44,-52) -- (302.44,-60);
+\draw[cap, draw=qwen] (399.68,-52) -- (399.68,-60);
+\fill[qwen] (347.32,-56) circle (2.3pt);
+\draw[ci, draw=mistral] (309.92,-82) -- (422.12,-82);
+\draw[cap, draw=mistral] (309.92,-78) -- (309.92,-86);
+\draw[cap, draw=mistral] (422.12,-78) -- (422.12,-86);
+\fill[mistral] (362.28,-82) circle (2.3pt);
+\node[row, anchor=east] at (276,-56) {Qwen};
+\node[row, anchor=east] at (276,-82) {Mistral};
+\node[est, anchor=east] at (502,-56) {$+3.06\,[+1.02,+5.44]$};
+\node[est, anchor=east] at (502,-82) {$+3.74\,[+1.36,+6.46]$};
+
+% ---------- legend ----------
+\fill[qwen] (150,-116) circle (2.3pt);
+\node[leg, anchor=west] at (155,-116) {estimate};
+\draw[cap, draw=muted] (198,-112) -- (198,-120);
+\draw[ci, draw=muted] (198,-116) -- (214,-116);
+\draw[cap, draw=muted] (214,-112) -- (214,-120);
+\node[leg, anchor=west] at (219,-116) {97.5\% CI};
+\draw[zero] (272,-110) -- (272,-122);
+\node[leg, anchor=west] at (277,-116) {zero};
+\node[leg] at (252,-130) {Percentage-point difference};
+\end{tikzpicture}
+\end{document}

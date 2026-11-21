@@ -1,0 +1,61 @@
+% Aggregate-only input fragment. No individual histories, excerpts, aliases, or rankings.
+% The parent manuscript supplies the subsection heading.
+% Numeric provenance: analysis/retained_descriptives_manifest.json and methods trace.
+Additional descriptive calculations characterize the held-out-cohort inputs and
+outputs without changing the pre-specified comparisons.
+Table~\ref{tab:retained-lengths} reports whitespace-word counts for the actual
+retained reranker inputs, including generator fallbacks. Interaction records average 200.47 words,
+compared with 55.27 for the initial summary and 47.73/45.82 for the two rewrites.
+These comparisons are not length-controlled. They cannot distinguish content
+selection, length, and presentation, or establish information loss as a cause
+of an outcome difference. Donor summaries have the same marginal length
+distribution as own summaries because the donor assignment permutes the same
+initial texts.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Input & Mean & Median & Range \\
+\midrule
+$F$ & 200.47 & 212.5 & 33--285 \\
+$N$ & 71.25 & 69.0 & 38--230 \\
+$M_1$ & 55.27 & 54.0 & 28--120 \\
+$M_3$ & 47.73 & 46.0 & 22--120 \\
+$M_4$ & 45.82 & 45.0 & 25--74 \\
+$D_1$ & 55.27 & 54.0 & 28--120 \\
+\bottomrule
+\end{tabular}
+\caption{Retained-input whitespace words ($n=196$ per arm); neutral text is
+token-matched, not word-matched.}
+\label{tab:retained-lengths}
+\end{table}
+
+Across the 98 reciprocal donor pairs, counted once each, own--donor summary
+lexical cosine has median .443 and interquartile range [.368,.515]; no pair has
+exactly equal strings. This uses Unicode casefolded word-count vectors without
+stopword removal. It measures lexical overlap, not semantic similarity,
+preference agreement, or factual fidelity, and cannot certify that a donor
+summary is an informative counterfactual. Equal marginal length distributions
+therefore do not imply equal content, while unequal strings do not establish
+meaningfully distinct user preferences.
+
+
+
+For list diagnostics, invalid outputs are excluded rather than replaced by CF; per-arm invalid counts are 0--2, and the shared mask retains 194 Qwen and 193 Mistral users (supplement). On the shared valid-output subsets, Qwen
+$F/M_1$ have mean intersection with the CF top ten, divided by ten, of
+.8546/.8402 and mean Jaccard .7733/.7495 ($n=194$). Mistral yields
+.9627/.9140 and .9352/.8537, respectively ($n=193$). Thus the retained sets
+substantially overlap CF, while the amount differs by reranker and input.
+These are descriptive list comparisons, not evidence that CF conditioning
+causes any observed deficit. Separate arm-valid summaries and all other arms
+remain available in the artifact; no full fifty-item output ranking is inferred.
+
+The shared mask requires valid outputs in all six non-repeat arms; it is not
+reselected separately for each input contrast. Invalid exclusions apply only
+to these list diagnostics, while the pre-specified primary results retain their
+original failure policies. High set overlap also need not imply similar
+HR or NDCG: a target can cross the top-ten boundary even when most selected items
+remain unchanged. The aggregate checks document this distinction without
+identifying a text-processing mechanism or certifying summary fidelity.

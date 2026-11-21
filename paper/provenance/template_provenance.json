@@ -1,0 +1,21 @@
+{
+  "retrieved_on": "2026-11-13",
+  "official_source": "https://aaai.org/authorkit27/",
+  "official_endpoint_status": "HTTP 403; latest live official kit could not be retrieved",
+  "mirror_url": "https://raw.githubusercontent.com/yougret1/PaperToSkill/main/paper/aaai/AuthorKit27.zip",
+  "mirror_readme": "https://github.com/yougret1/PaperToSkill/blob/main/paper/aaai/README.md",
+  "archive_sha256": "e28c6ac9bc6eb3b4e2d849547d2cefb5162610ee39d0a12e0dc62d1126b44a7d",
+  "mirror_published_sha256_matches": true,
+  "files": {
+    "aaai2027.sty": {
+      "archive_member": "AuthorKit27/aaai2027.sty",
+      "sha256": "391bce82815bf698b8e382dd3ae7e30c75d7ab46df140cb295b1266016bc8623",
+      "byte_identical_to_mirrored_archive": true
+    },
+    "aaai2027.bst": {
+      "archive_member": "AuthorKit27/aaai2027.bst",
+      "sha256": "5db7765ba99de5c1e4686f9b3940a0add9c5e702f2164514462bec130ccb6e3c",
+      "byte_identical_to_mirrored_archive": true
+    }
+  }
+}

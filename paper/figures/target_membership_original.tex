@@ -1,0 +1,33 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{263746}
+\definecolor{rule}{HTML}{B9C5CF}
+\tikzset{
+  heading/.style={inner sep=0pt,text=ink,
+                  font=\fontsize{10}{12}\selectfont\bfseries},
+  label/.style={inner sep=0pt,text=ink,
+                font=\fontsize{9}{11}\selectfont},
+  count/.style={inner sep=0pt,text=ink,
+                font=\fontsize{15}{18}\selectfont\bfseries}
+}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+  % Each cell directly names target membership in the two top-10 lists.
+  % Preserve the original order: both / summary only / records only / neither.
+  \node[heading] at (112,16) {Target in top 10};
+  \draw[rule,line width=.55pt] (0,0) rectangle (224,-108);
+  \draw[rule,line width=.45pt] (112,0) -- (112,-108);
+  \draw[rule,line width=.45pt] (0,-54) -- (224,-54);
+
+  \node[label] at (56,-16) {Both lists};
+  \node[label] at (168,-16) {Summary only};
+  \node[label] at (56,-70) {Records only};
+  \node[label] at (168,-70) {Neither list};
+  \node[count] at (56,-36) {308};
+  \node[count] at (168,-36) {8};
+  \node[count] at (56,-90) {24};
+  \node[count] at (168,-90) {500};
+\end{tikzpicture}
+\end{document}

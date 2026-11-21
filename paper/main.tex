@@ -1,0 +1,245 @@
+\documentclass[letterpaper]{article}
+\usepackage[submission]{aaai2027}
+\copyrighttext{Anonymous submission.}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{booktabs}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\frenchspacing
+\setcounter{secnumdepth}{2}
+\title{User Specificity and Rewrite Sensitivity of Source Summaries\\in Cross-Domain Reranking}
+\author{Anonymous Authors}
+\affiliations{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{abstract_v2}
+\end{abstract}
+
+\section{Introduction}
+A cross-domain recommender can summarize a user's source-domain history and pass the resulting text to a target-domain reranker. A short profile offers a compact, reusable input, but also introduces a generation step between the interaction records and the ranking decision. When target-domain history already supports collaborative filtering (CF), the practical question is what this additional summary contributes. We study this setting by keeping the CF ranking and candidate pool fixed while varying the source text.
+
+We distinguish three evaluation questions. User specificity asks whether the user's own summary yields more target hits than another user's summary. Rewrite sensitivity asks whether alternative generated versions change whether the target enters the top ten. Recommendation utility asks how the resulting rankings perform relative to raw source records and direct CF. These comparisons answer different questions: a change in target membership may be a gain or a loss, and an advantage over another user's text need not imply an advantage over the existing ranker.
+
+Prior work compares profiles with histories and finds that their relative performance depends on the dataset and task \citep{jiang2025beyond,ju2026bump}; training profile generators can improve on zero-shot profiles \citep{gao2024langptune,tan2026blue}. Other studies examine sensitivity to queries, search history, and candidate order \citep{jack2026paraphrase,ding2026focalswap,bito2025position,hou2024llmrank}, while matched other-user replacements probe personalization \citep{liu2026lesspersonal}. We bring these evaluation approaches together for source-history summaries in cross-domain reranking. Applying them to the same users and fixed target tasks allows user specificity and rewrite sensitivity to be reported alongside recommendation performance.
+
+Our held-out study evaluates 196 previously unused Amazon Industrial and Scientific / Office Products (IO) users with Qwen and Mistral rerankers \citep{qwenmodel,mistralmodel}. Each user has a fixed pool of 50 candidates containing the held-out positive; CF scores, ranks, aliases, and display order are shared across all text conditions. Reciprocal summary swaps compare each user's own text with a partner's text. Two requested rewrites provide alternative summary versions, and identical-prompt repeats supply an observed repeatability reference. The two pre-specified primary endpoints are the own-minus-other HR@10 difference $A$ and the rewrite-minus-repeat hit disagreement $S$. Records and direct CF provide descriptive performance baselines; the records--summary comparison varies text length and format as well as content. The task therefore evaluates conditional reranking within sampled pools.
+
+An own-summary advantage over other-user summaries is not established: $A=-2.6$pp (97.5\% CI $[-6.1,+0.5]$) for Qwen and $0.0$pp ($[-4.6,+4.1]$) for Mistral. The latter interval still permits practically relevant advantages. Across the initial summary and two rewrites, target-hit outcomes differ for 9 Qwen users and 11 Mistral users; the corresponding mean pairwise disagreements are $S=+3.1$ and $+3.7$pp, with zero observed repeat-hit disagreement. All three summary versions have lower observed mean HR and NDCG than records and CF. Earlier IO and CDs and Vinyl / Video Games (CV) experiments contextualize the records--summary comparison: the original IO deficit was not confirmed in the additional domain pair.
+
+Our contribution is a controlled audit combining summary swaps, rewrite comparisons, and performance baselines under fixed CF. Target-level gains and losses decompose the aggregate outcomes, and an anonymous artifact reconstructs the reported held-out-study intervals from per-user results. The practical implication is to evaluate summary-user matching, input sensitivity, and ranking performance separately when deciding whether summaries belong in a recommendation pipeline.
+
+\section{Related Work}
+\paragraph{Profiles versus histories.}
+UPR constructs natural-language user profiles for recommendation and preference editing \citep{ramos2024upr}. Its reproduction separates predicted-rating changes from item-specific ranking changes \citep{mamie2026upr_reproduction}, Sections~5.2 and 5.4, Tables~2 and 5--7. Beyond Utility directly compares history-only, profile-only, and combined inputs, finding dataset-dependent accuracy effects \citep{jiang2025beyond}, Section~4.6. BUMP compares raw histories, zero-shot profiles, and trained profiles: profile benefits vary across task types, and raw history remains competitive or better for generation \citep{ju2026bump}, Section~4 and Appendix~A.6. These studies provide established baselines for comparing raw histories with profiles.
+
+\paragraph{Optimized and cross-domain representations.}
+LangPTune learns profile generation using downstream ranking rewards \citep{gao2024langptune}, Sections~3.1--3.2 and Table~5. BLUE compares raw histories, base profiles, and trained profiles under a common encoder, and examines transfer of a profile generator \citep{tan2026blue}, Sections~3.1--3.2 and Table~2. These methods optimize profile construction for downstream tasks; our audit examines unoptimized source-only summaries. LIPA reports positive Movies-to-Books cold-start retrieval results using user and item review summaries \citep{azam2026lipa}; only its publisher abstract was accessible, so we do not infer unverified controls from it. Our users have target history, and our source records contain metadata rather than review text. Learned transfer approaches such as C2DSR and UniSRec address broader representation-learning questions \citep{cao2022c2dsr,hou2022unisrec}.
+
+\paragraph{User specificity and input sensitivity.}
+ENOUGH studies user specificity using matched other-user replacements \citep{liu2026lesspersonal}, Sections~2.3 and 3.5; we use whole-summary replacement and target HR as a task-specific application of this control. CheckList's invariance tests require label-preserving perturbations \citep{ribeiro2020checklist}, Section~2.2. Our rewrites are not verified to preserve task-relevant information, so we measure input sensitivity.
+
+FocalSwap already fixes target queries and recommendation inputs while masking or replacing search state, distinguishing score changes from ranking performance \citep{ding2026focalswap}, Sections~4--5 and 7. Jack et al. compare paraphrased buyer queries with repeated requests \citep{jack2026paraphrase}, Sections~3--5. Position-bias evaluations distinguish recommendation stability from performance \citep{bito2025position}, Section~4, Tables~1--2. Candidate-order sensitivity is also documented in zero-shot LLM recommendation \citep{hou2024llmrank}, Section~3.2, Figure~3. We combine these evaluation principles for source-only compression in cross-domain reranking, using summary swaps and requested rewrites while holding CF scores and order fixed.
+
+Sampled ranking metrics need not agree with full-catalog evaluation \citep{krichene2020sampled}. We therefore state that the held-out positive is always included among sampled candidates and report candidate recall separately; performance within these pools is not end-to-end recommendation performance.
+
+\section{Experimental Setting}
+\paragraph{Notation.}
+We write $F,N$ for source records and token-matched neutral text; $M_1,M_3,M_4$ for the initial summary and two rewrites; $D_1$ for another user's summary; $M_{1r}$ for an identical-prompt repeat; and $C$ for direct CF. The endpoints $A,S$ measure own--other hit-rate difference and rewrite-minus-repeat hit disagreement.
+
+\subsection{Fixed Ranking Task}
+We use Amazon Reviews 2023 \citep{hou2024bridging}. IO contains the two reciprocal directions between Industrial and Scientific and Office Products; CV contains CDs and Vinyl and Video Games. Each user contributes one target event. A separate rank-32 SVD CF model is trained per target domain on pre-cutoff interactions, excluding shared evaluation users. Evaluation users retain strictly earlier target interactions, from which their CF representation is constructed. They are not zero-history cold-start users.
+
+Each pool contains the held-out positive and 49 hash-sampled warm, unobserved target items. Candidate identity, aliases, text, CF scores, CF ranks, and CF-sorted display order are held fixed across text arms. This is reranking with sampled candidates and a guaranteed positive. Separately, CF candidate recall@50 under natural retrieval is only 33/840 (3.93\%) in the original IO cohort; this is not a recall estimate for the held-out cohort. Target history enters the reranker through CF information, not as an additional textual history. The original exclusion of all observed items, including later observations, is a temporal-design limitation; a past-only reconstruction left the realized original pools unchanged, but does not validate historical metadata snapshots.
+
+Source interaction records $F$ contain the latest at most six positive interactions strictly before the target event, with title, category, brand, rating, and date. Title/category/brand fields are capped at 160/100/60 characters. There is no review text. The summary generator sees these records only, without candidates, target history, or labels. The reranker sees the source text after the candidates and returns ten distinct aliases. We measure $h_u=\mathbf{1}[r_u\leq10]$ and $d_u=h_u/\log_2(r_u+1)$, with zero NDCG when the target is absent. Its rank is unobserved when it is absent from the returned top ten.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/design_audit.pdf}
+\caption{Source input varies while the target task, candidates, CF scores, and display order are fixed.}
+\label{fig:design}
+\end{figure*}
+
+\subsection{Held-Out Users and Earlier Experiments}
+The held-out study contains 196 previously unused IO users, 98 per direction, with 49 user pairs per direction. Within each pair, each summary serves its own user and the other user (its recipient); the supplying user is its donor. Both histories precede both target events. This balances marginal text distributions without guaranteeing irrelevant donor preferences. The intended 400-user sample was reduced to 196 under a feasibility amendment frozen before outcomes were inspected.
+
+The seven text arms are records $F$, neutral text $N$, the initial summary $M_1$, two requested rewrites $M_3,M_4$, the partner's $M_1$ summary $D_1$, and an exact repeat $M_{1r}$. The neutral arm is not an empty/no-source arm. Rewrite instructions do not establish semantic equivalence or isolate writing style. A fixed Qwen2.5-7B-Instruct summary generator uses temperature zero and a 192-token/120-word limit. Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3 rerankers use temperature zero and a 256-token limit \citep{qwenmodel,mistralmodel}. Both rerankers share users and source texts, so agreement across rerankers is not independent population replication.
+
+The generator is instructed to retain observed preferences without inventing demographics, needs, or behavior. Rewrite requests use $M_1$, not the records: $M_3$ requests plain English; $M_4$, a concise user profile. Both request preservation of items, brands, categories, ratings, dates, and stated preferences; these properties are unverified. $N$ uses five public neutral sentences to match $M_1$'s Qwen token count. It contains no user records, can repeat sentences, and is not a preference baseline. Generic templates accompany the artifact.
+
+The instruction calls CF scores and ranks useful evidence. Direct CF uses this ranking without reranking. Summary swaps and rewrites hold CF scores and order fixed; they retain this conditioning.
+
+Table~\ref{tab:studies} separates the held-out sample from the historical cohorts. Historical no-source, extraction, generic-text, sentence-order, position, and candidate-order controls are defined and reported in the supplement with their original multiple-testing families and confidence levels. We do not relabel the research sequence as preregistered.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+Study & Users & Pair & Role \\
+\midrule
+Original & 840 & IO & Historical \\
+CV follow-up & 372 & CV & New cohort \\
+Held-out & 196 & IO & Primary \\
+\bottomrule
+\end{tabular}
+\caption{Samples are not additive; held-out execution used 588 generator and 3,368 reranker calls.}
+\label{tab:studies}
+\end{table}
+
+\subsection{Estimands, Uncertainty, and Failures}
+Two pre-specified comparisons operationalize user specificity and rewrite sensitivity for each reranker:
+\begin{align}
+A &= \mathbb{E}_u[h_u(M_1)-h_u(D_1)],\\
+S &= \mathbb{E}_u\!\left[\frac{1}{3}\!\sum_{i<j}|h_u(M_i)-h_u(M_j)|\right]\nonumber\\
+&\quad-\mathbb{E}_u[|h_u(M_1)-h_u(M_{1r})|],
+\end{align}
+where $i,j\in\{1,3,4\}$. $A$ operationalizes user specificity as an own--other-user HR difference, not a general personalization metric or gain over CF. $S$ subtracts identical-prompt disagreement from mean pairwise rewrite hit disagreement; it measures input sensitivity, not a performance gain. Domain-stratified cluster bootstrap uses 10,000 draws, resampling user pairs within domains with equal direction weights and seed 20261117. Bonferroni 97.5\% intervals cover the two endpoints within each reranker; this is not a global correction over rerankers or historical studies. Secondary comparisons use nominal 95\% bootstrap confidence intervals.
+
+Invalid-as-zero scoring assigns invalid outputs zero HR and NDCG. Sensitivity analyses use the shared valid-output subset across all six non-repeat conditions, additionally requiring repeat validity for $S$, then further exclude reciprocal pairs affected by generator fallback. These are not additional primary tests. The original historical analysis instead used CF fallback. A reference of .01 is a practical scale, not an equivalence margin.
+
+The $A$ intervals imply post-hoc normal-approximation MDEs at 80\% power of 4.6pp for Qwen and 6.0pp for Mistral; one hit is 0.51pp at $n=196$. These describe precision, not prospective power or equivalence. Sample-size projections and bootstrap implementation details are in the supplement.
+
+\section{Results}
+\subsection{An Own-Summary Advantage Is Not Established}
+An advantage of own summaries over other-user summaries is not established: the held-out own--other-user point estimate is negative for Qwen and zero for Mistral, with both intervals crossing zero (Figure~\ref{fig:forest}). Qwen's upper endpoint, +0.51pp, excludes a one-percentage-point positive advantage in this comparison under the reported interval. Mistral's interval still permits a +4.08pp advantage and a -4.59pp disadvantage. The intervals do not establish equivalence or rule out all positive advantages, and they do not show that summaries lack user-specific information.
+
+The reciprocal design controls the marginal distribution of summary texts, but it does not establish a relevant source--target preference relation for every user. A small own--other-user difference could arise from limited preference transfer, similar donor preferences, weak reranker use, or inadequate precision. The held-out study has neither a no-source arm nor a donor-records arm, so it does not fully distinguish these explanations. Neutral text provides an additional reference, not a substitute for either missing comparison: $M_1-N$ NDCG intervals span zero for both rerankers.
+
+The shared valid-output subsets likewise do not establish an own-summary advantage. Qwen's estimate is -.02577 $[-.06186,+.00526]$ on 194 users; Mistral's is +.00510 $[-.03208,+.04211]$ on 193 users (97.5\%). The corresponding no-generator-fallback estimates also have intervals spanning zero. In particular, Mistral's zero invalid-as-zero mean is not an exact balance that survives every policy.
+
+\begin{table*}[t]
+\centering
+\begin{tabular}{llrrll}
+\toprule
+Study & Contrast (metric) & $n$ & Estimate & Analysis role & Interval\\
+\midrule
+Qwen & Own $-$ other ($A$, HR) &196& $-.02551$ & Pre-specified & 97.5\% $[-.06122,+.00510]$\\
+Mistral & Own $-$ other ($A$, HR) &196& $.00000$ & Pre-specified & 97.5\% $[-.04592,+.04082]$\\
+Qwen & Rewrite $-$ repeat ($S$) &196& $+.03061$ & Pre-specified & 97.5\% $[+.01020,+.05442]$\\
+Mistral & Rewrite $-$ repeat ($S$) &196& $+.03741$ & Pre-specified & 97.5\% $[+.01361,+.06463]$\\
+\midrule
+Original IO & Summary $-$ records (NDCG) &840& $-.00916$ & Historical secondary & 95\% $[-.01589,-.00290]$\\
+CV follow-up & Summary $-$ records (NDCG) &372& $+.00194$ & Historical primary & 97.5\% $[-.00831,+.01209]$\\
+\bottomrule
+\end{tabular}
+\caption{The first four rows are held-out primary endpoints with 97.5\% intervals, corrected for two endpoints within each reranker. Historical rows retain their original levels and contextualize performance; they do not replicate $A$ or $S$. HR is an absolute fraction; $S$ is disagreement, not an HR improvement.}
+\label{tab:contrasts}
+\end{table*}
+
+\subsection{Rewrites Affect a Small Subset of Targets}
+$S$ is a pre-specified endpoint whose intervals use the primary multiplicity correction. Its interpretation is descriptive sensitivity to the tested inputs, not paraphrase invariance, semantic equivalence, or signed recommendation utility. Requested rewrites produce more target-hit disagreement than repeated identical prompts in both rerankers; the repeated responses were identical for 194 Qwen and 193 Mistral users at temperature zero. Only nine Qwen users and eleven Mistral users exhibit mixed hit outcomes across the three versions. For binary outcomes, each mixed user contributes $2/3$ to the mean of the three pairwise hit disagreements; therefore $9(2/3)/196=.03061$ and $11(2/3)/196=.03741$. One hit and two misses contribute the same disagreement as two hits and one miss; within-top-ten rank changes contribute none. The statistic describes a small affected subset, not a uniform loss of reliability across all users. For both rerankers, the identical-prompt repeat changed no user's hit outcome (\texttt{repeat\_hit\_changes = 0} across all 196 users); the two $M_{1r}$-invalid users (Qwen \texttt{u000079}, Mistral \texttt{u000098}) also have $h(M_1)=0$. The repeat term in $S$ is therefore zero, and the reported $S$ values are unchanged.
+
+Repeat counts require valid outputs across conditions and repeats. Observed zero disagreement is not a population guarantee. Sensitivity to these rewrites does not establish excess variation over stochastic decoding, or meaning preservation: length, detail selection, and abstraction can change together. Both rerankers share users and generated texts.
+
+The positive sensitivity is not solely an invalid-output effect. $S$ on the shared valid-output subset is .03093 $[.01038,.05471]$ for Qwen and .03454 $[.01371,.05927]$ for Mistral (97.5\%); ten Mistral users then have mixed outcomes. Excluding generator fallback retains positive intervals. These checks do not identify a best version: disagreement counts gains and losses alike, and per-user selection using observed outcomes would depart from the frozen policy.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fresh196_primary_forest.pdf}
+\caption{Pre-specified endpoints on 196 held-out IO users: (a) own-minus-other HR@10 difference; (b) rewrite-minus-repeat hit disagreement. Dots are estimates; bars are 97.5\% cluster-bootstrap intervals. Positive values indicate an own-summary advantage in (a), but greater disagreement in (b).}
+\label{fig:forest}
+\end{figure*}
+
+\subsection{Recommendation Performance and Earlier Experiments}
+Under the tested conditions, the three summary versions have lower descriptive means than records; this ordering is not length-controlled and does not establish a general summary deficit (Table~\ref{tab:means}). All three also have lower observed means than direct CF. For $M_1$, NDCG relative to CF is $-.01884$ for Qwen and $-.03652$ for Mistral, with nominal 95\% intervals excluding zero under all three failure policies. This compares the entire summary-based reranking pipeline with CF, not summarization alone.
+
+The descriptive, non-length-controlled $M_1-F$ comparison is sensitive to reranker and policy. Qwen's invalid-as-zero estimate is $-.01417$ $[-.02863,-.00068]$, but its interval on the shared subset is $[-.02676,+.00060]$. Mistral's invalid-as-zero $M_1-F$ estimate is $-.01793$ $[-.04728,+.00963]$. Qwen's records--CF estimate is $-.00467$ $[-.01993,+.00942]$, which does not establish equivalence. Mistral's records--CF estimate is $-.01859$ under invalid-as-zero scoring; on the shared valid-output subset it is $-.01363$ (95\% CI $[-.03092,+.00124]$; artifact \texttt{expected\_results.json}). The held-out-user results do not show a proven records gain subsequently destroyed by summarization.
+
+\paragraph{Hit counts and target ranks.}
+Equal HR need not imply equal NDCG. For Mistral, $M_1$ and $D_1$ both have HR .32653, but NDCG is .18627 and .17209, respectively. The equal hit totals include six gains and six losses under own text (Section~4.5), rather than identical successful users. NDCG weights the ranks of those gained and lost hits as well as shared hits; the aggregate means do not separate these contributions or establish a paired NDCG advantage. Likewise, Mistral's $M_3$ has higher HR than $M_1$ (.33163 versus .32653) but lower NDCG (.18466 versus .18627). These descriptive orderings explain why the HR-based $A$ endpoint and rank-sensitive performance answer different questions.
+
+\paragraph{Neutral-text reference.}
+Neutral text has observed NDCG close to records for Qwen (.21735 versus .21812) and above records for Mistral (.20952 versus .20420); it exceeds $M_1$'s mean for both. The paired $M_1-N$ differences are $-.01340$ (95\% CI $[-.03224,+.00290]$) and $-.02325$ ($[-.05061,+.00108]$), respectively. These nominal secondary intervals do not establish a summary advantage over neutral text, or equivalence. The neutral condition still receives candidate metadata and CF scores, ranks, and order: it removes user records from the source-text field, not all ranking information. Its Qwen token budget is matched to $M_1$, making it a reference for supplying text without source-history content at that budget. It is not a no-source reranker and cannot, on its own, show that the reranker ignores source text.
+
+\paragraph{Earlier domain comparison.}
+Historical records--summary comparisons are likewise descriptive and not length-controlled. Original IO gives NDCG $-.00916$ $[-.01589,-.00290]$ (95\%, secondary), whereas the CV follow-up gives $+.00194$ $[-.00831,+.01209]$ (97.5\%, historical primary). Thus the IO deficit was not confirmed in the additional domain pair: the CV interval is compatible with a small loss or a gain of about .012 NDCG. Differences in significance do not establish domain moderation: users, items, and CF change alongside domains.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Qwen} & \multicolumn{2}{c}{Mistral} \\
+Arm & HR & NDCG & HR & NDCG \\
+\midrule
+CF & .35714 & .22279 & .35714 & .22279 \\
+$F$ & .35204 & .21812 & .34184 & .20420 \\
+$N$ & .34184 & .21735 & .34184 & .20952 \\
+$M_1$ & .32143 & .20395 & .32653 & .18627 \\
+$M_3$ & .31633 & .19906 & .33163 & .18466 \\
+$M_4$ & .33163 & .20002 & .33673 & .19061 \\
+$D_1$ & .34694 & .21554 & .32653 & .17209 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out-user means (196 users, invalid-as-zero); repeat $M_{1r}$ equals $M_1$. Means are descriptive, not pairwise tests.}
+\label{tab:means}
+\end{table}
+
+\subsection{Retained Descriptive Checks}
+\input{descriptive_results}
+
+Compactness and performance also have different observed orderings (Tables~\ref{tab:means} and~\ref{tab:retained-lengths}). The concise-profile rewrite $M_4$ is shorter than $M_3$ on average (45.82 versus 47.73 words), yet has higher mean HR and NDCG for both rerankers. Relative to $M_1$, Qwen's $M_4$ has higher HR but lower NDCG, whereas Mistral's $M_4$ has higher means on both metrics. These are comparisons of the tested versions, not effects of shortening: instructions change presentation and selected detail together. Word count alone therefore does not describe their observed performance ordering.
+
+\subsection{Where the Original Target Loss Occurs}
+In the original IO descriptive comparison without length control, summaries gain eight hits and lose 24 relative to records, while 308 users hit in both conditions and 500 miss in both (Figure~\ref{fig:transitions}). Among the 308 shared hits, 30 target ranks improve, 28 worsen, and 250 stay fixed. The contributions to the mean NDCG difference are +.00016 from shared hits, +.00286 from gains, and -.01218 from losses. The negative average is concentrated in transitions from hits to misses rather than a broad deterioration of every retained target rank.
+
+The figure records $8+24=32$ top-ten membership changes; another $30+28=58$ users retain a hit but change its rank. Together these account for all 90 changed NDCG outcomes: $8+30=38$ improve and $24+28=52$ worsen. The 750 unchanged outcomes comprise 500 shared misses and 250 unchanged shared-hit ranks. The three contributions sum to $+.00016+.00286-.01218=-.00916$, recovering the historical estimate in Table~\ref{tab:contrasts}. The small net contribution of shared hits thus reflects offsetting rank changes, not an absence of such changes.
+
+These are outcome strata, not explanatory variables. The lost targets include seven ranked 1--5 under records and 17 ranked 6--10. When a target leaves the output, we cannot observe its new rank or infer an internal filtering step. A top-20 format check preserved the original top-ten prefix in only 49/120 comparisons, so extending the output does not recover that rank.
+
+A post-hoc descriptive decomposition of the released held-out-user outcomes gives the same useful distinction without adding a hypothesis test. In this descriptive comparison without length control, $M_1$ relative to records loses eight hits and gains two for Qwen, and loses seven and gains four for Mistral. Relative to direct CF, the corresponding losses/gains are 11/4 and 10/4. The own--other-user comparison is different again: own text loses seven and gains two relative to donor for Qwen, while Mistral loses six and gains six. Mistral's zero average therefore does not mean that no individual recommendation changed. These counts explain the means but do not identify which users would benefit prospectively or establish a shared cause of the losses.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/target_membership_original.pdf}
+\caption{Target-hit transitions from records to summaries on the original IO cohort ($n=840$), under its CF-fallback policy. Cells count users. This historical decomposition explains the IO performance difference; corresponding held-out counts are reported in the text.}
+\label{fig:transitions}
+\end{figure}
+
+
+
+\section{Analysis of Alternative Explanations}
+The tested controls do not identify a stable mechanism; the held-out study lacks a no-source and a donor-records arm. A small own--other-user difference is compatible with limited cross-domain relevance, similar donor preferences, weak reranker use, or inadequate precision. The retained lexical comparison is not a semantic or factual equivalence check. Likewise, observed rewrite sensitivity cannot distinguish changes in wording from changes in length, detail selection, or abstraction.
+
+There is contrary real-data evidence to a blanket claim that source text has no signal. The original IO records-versus-no-source comparison gives an HR difference of $+.01429$ $[+.00238,+.02619]$, while its NDCG difference is $+.00291$ $[-.00263,+.00827]$ (both historical secondary 95\% confidence intervals). This metric-dependent result does not establish a summary benefit or identify the content responsible.
+
+We cannot infer that rerankers ignore every textual instruction. A separate synthetic control in the held-out evaluation stage inserts an explicit preference for one constructed item group: in 95 scenarios the preferred-group fraction increases by .44316 $[.40421,.48105]$, with four invalid matched outputs. This is responsiveness to an easy instruction in that construction, not successful transfer of real-user preferences. No human factuality labels establish which retained or omitted source details matter to a target outcome.
+
+
+
+The supplement retains the eight planned historical text-control estimates, the original primary interaction, and position/candidate-order tests, plus a positive exploratory own--donor contrast after an encoder correction; it concerns another pipeline, not an overall gain. Extractive inputs omitted fields and cannot isolate information loss. These contrary results are not replaced by the held-out findings.
+
+\section{Discussion and Limitations}
+\paragraph{Implications for a fixed-ranker pipeline.}
+The comparisons address separate pipeline decisions. Direct CF versus a summary reranker asks whether adding the entire text-conditioned reranking stage improves the existing ranking. Records versus summaries asks whether replacing records with generated text improves that stage, while changing length and format together. Own versus other-user summaries instead tests assignment: reciprocal replacement uses each text once in each role, balancing the cohort-level text and length distributions. It does not equalize each recipient's two input lengths or their preference relevance. Consequently, user specificity and input sensitivity need to be reported alongside gains over records and CF, rather than used as substitutes for them.
+
+Shorter inputs may still serve a resource objective. The observed 200.47-word records and 55.27-word initial summaries document compactness, but we do not measure latency, storage savings, explainability, or reuse. For a system choosing summaries to reduce context, the relevant report would pair those resource benefits with ranking performance. Here the lower descriptive means and target-level losses show the accuracy side of that comparison; they do not determine an optimal resource--accuracy tradeoff.
+
+Guaranteed-positive pools make the target available to every text condition, so within-user differences concern ranking the same items. The design does not test whether a summary helps retrieve that target from the catalog. The original natural CF recall@50 of 3.93\% and the held-out conditional HR of .35714 concern different tasks and cohorts; combining them would not yield a measured end-to-end success rate.
+
+\paragraph{Precision and generalization.}
+The MDEs and one-point sample-size scaling are post-hoc diagnostics, not prospective calculations. Mistral permits practically relevant own-summary advantages. Historical-user reuse is not independent replication. Generalization is limited by two domain pairs, two small rerankers, one held-out-study generator family, short metadata, and fixed CF. We do not evaluate accumulation, long reviews, optimized generators, natural retrieval, or catalog-wide recommendation. Sampled and catalog-wide metrics differ \citep{krichene2020sampled}; the original candidate-recall diagnostic underscores this boundary.
+
+\paragraph{Reproducibility.}
+The anonymous artifact releases paired outcomes, cluster identifiers, failure flags, and offline statistical calculations. The held-out audit reconciles 3,956 calls and recomputes 6,272 HR/NDCG scalars without discrepancies; the supplement details interval reconstruction and accounting. Private inputs and logs prevent inference regeneration or independent physical-log verification; the original global-log gap remains open.
+
+\paragraph{Privacy and interpretation.}
+Profiles inferred from public records can expose preferences beyond an isolated review. Released outcomes are aggregate or pseudonymized, without original identifiers or source excerpts; pseudonymization gives no formal privacy guarantee. Acquisition and redistribution must follow dataset terms. Without human factuality labels, we make no claims about correctness, hallucination prevalence, or removed details causing ranking losses.
+
+\paragraph{A focused next test.}
+Unperformed controls include length-matched records--summary inputs, verified information retention, and no-source and donor-records references, with prospective power justification.
+
+\paragraph{LLM use.}
+LLMs generated summaries and rankings as specified, and assisted code, analysis checks, and drafting. Authors remain responsible for validation and claims.
+
+\section{Conclusion}
+Under fixed CF scores and sampled candidate pools, an own-summary advantage over other-user summaries is not established. Target-hit outcomes vary across generated versions for a small subset of users, with zero observed repeat-hit disagreement. All three summary versions have lower descriptive mean HR and NDCG than records and CF; the records--summary comparison also changes length and format. The historical IO deficit is not confirmed in the additional domain pair. The audit supports reporting user specificity, rewrite sensitivity, and recommendation utility separately, with target-level gains and losses alongside averages. The causes of the observed differences remain unresolved.
+
+\bibliography{references,additional}
+\end{document}

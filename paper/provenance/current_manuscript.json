@@ -1,0 +1,183 @@
+{
+ "source_version": "aaai_fall_memory_attribution_v5",
+ "source_date": "2026-11-17",
+ "title": "User Specificity and Rewrite Sensitivity of Source Summaries in Cross-Domain Reranking",
+ "source_files_sha256": {
+  "main.tex": "e86613fa3a0621da9a4a86ab2ab8c115ca62929e11e7027b28c8d872b50d3dfb",
+  "abstract_v2.tex": "ad5c15b4fb764a70cfc0d3d94b4127137097b27c4537df608819e3ffb55bfd07",
+  "descriptive_results.tex": "8887be2536e78cde5ccefc79e8992f561cb4dd454552cb366b79dd8fa7cdfff4",
+  "supplementary.tex": "b103028464fec034b0680d11a6fe5597d775b604fd26f1e1a62926d4b4844566",
+  "references.bib": "a78586fa38a1ffd53ffbf222ae5e73f272a90eca28e5d7b3feb0f40ee359b313",
+  "additional.bib": "a01302ca5dd703d598f55622b5a0984131e6c183d093f9611e8f2e33feca9e95",
+  "aaai2027.sty": "391bce82815bf698b8e382dd3ae7e30c75d7ab46df140cb295b1266016bc8623",
+  "aaai2027.bst": "5db7765ba99de5c1e4686f9b3940a0add9c5e702f2164514462bec130ccb6e3c",
+  "figures/design_audit.pdf": "d2ab293c7dfbc956829291dea6ec0a27e906a6de6c96af7401c2ac8fdff0b00c",
+  "figures/design_audit.tex": "6cfc12a6a09b0a58a46cb69280301e062f5fc8214291a5934be77b0267dc34d1",
+  "figures/fresh196_primary_forest.pdf": "ac126a24a494a66d1bf25947642d3520b1221ab11858262ba5e2b1885a3b050e",
+  "figures/fresh196_primary_forest.tex": "434bcaf89d4e86581559dc8b7c18f701ba8cbca43eb2ccca37e2bad13adaddf9",
+  "figures/target_membership_original.pdf": "375cb8256ee0b02be3304a5478f687c07826bf3b6e5da325f3ef635249325fd3",
+  "figures/target_membership_original.tex": "c11feedfbb9384b2a36dbd4e1bbea638e644e5999dfe19e2ed07d1bbf84fb23e"
+ },
+ "frozen_artifact_sha256": null,
+ "latest_changes": [
+  "H1: distinguish Mistral summary-minus-records and records-minus-CF failure policies",
+  "H2: specify invalid-user overlap and shared valid-output masks",
+  "H3: distinguish core, layout, and CF rows in execution accounting",
+  "Q1: author-confirmed zero repeat-hit changes across all 196 users in each reranker; S unchanged",
+  "FrontierIR: verified seven-page main text, eight pages including references; explanatory summary and accounting details moved to the supplement.",
+  "Figure 1: single-direction four-stage layout; no returning or vertical flow arrows; manuscript remains seven main-text pages."
+ ],
+ "model_calls_for_repository_sync": 0,
+ "statistical_reestimation_for_repository_sync": false,
+ "prior_source_layout_validation": {
+  "main": {
+   "pages": 8,
+   "overfull_or_undefined_warnings": []
+  },
+  "supplementary": {
+   "pages": 4,
+   "overfull_or_undefined_warnings": []
+  }
+ },
+ "layout_validation_note": "Main text was recompiled after the linear Figure 1 revision on 2026-11-21 and still ends on page 7 (8 pages including references). Supplementary layout was checked on the same date; prior_source_layout_validation describes an earlier version.",
+ "Q1_author_confirmed": true,
+ "Q1_repeat_hit_changes": {
+  "Qwen": 0,
+  "Mistral": 0
+ },
+ "Q1_unchanged_S": {
+  "Qwen": 0.03061,
+  "Mistral": 0.03741
+ },
+ "target_venue": "Second Workshop on New Frontiers in Information Retrieval (FrontierIR), AAAI 2027",
+ "figure_layout_revision": {
+  "date": "2026-11-20",
+  "files": [
+   "figures/design_audit.tex",
+   "figures/design_audit.pdf"
+  ],
+  "scope": "Layout and labels of the design diagram; seven conditions and A/S definitions retained.",
+  "figure_compiled_and_visually_checked": true,
+  "full_manuscript_recompiled": false,
+  "other_source_hashes_rebaselined": false
+ },
+ "figure3_layout_revision": {
+  "date": "2026-11-20",
+  "files": [
+   "figures/target_membership_original.tex",
+   "figures/target_membership_original.pdf"
+  ],
+  "scope": "Directly labeled 2-by-2 target-membership table under one shared heading, with equal cells for Both lists (308), Summary only (8), Records only (24), and Neither list (500). Redundant axes and cohort footer removed; all counts and their meaning unchanged.",
+  "counts": {
+   "retained": 308,
+   "gained": 8,
+   "lost": 24,
+   "both_miss": 500
+  },
+  "n": 840,
+  "net_hit_change": -16,
+  "figure_compiled_and_visually_checked": true,
+  "full_manuscript_recompiled": false,
+  "other_source_hashes_rebaselined": false
+ },
+ "intro_alignment_revision": {
+  "date": "2026-11-20",
+  "files": [
+   "main.tex",
+   "abstract_v2.tex"
+  ],
+  "scope": "Introduction rewritten to separate user specificity, rewrite sensitivity, and utility; abstract baselines clarified; related-work and conclusion language aligned; redundant caveats consolidated. Frozen tables, equations, methods, Q1 and limitations retained.",
+  "new_experiments": 0,
+  "model_calls": 0,
+  "full_manuscript_recompiled": false,
+  "other_source_hashes_rebaselined": false
+ },
+ "results_exposition_revision": {
+  "date": "2026-11-21",
+  "files": [
+   "main.tex"
+  ],
+  "scope": "Explain HR versus NDCG, the neutral-text reference, descriptive interpretation of the pre-specified S endpoint, and the historical target-transition decomposition. Expand interpretation of input length, reciprocal matching, and conditional reranking. Frozen table values, estimand equations, Q1 confirmation, abstract, introduction, and conclusion retained.",
+  "new_experiments": 0,
+  "model_calls": 0,
+  "statistical_reestimation": false,
+  "full_manuscript_recompiled": false,
+  "other_source_hashes_rebaselined": false
+ },
+ "submission_requirements": {
+  "verified_on": "2026-11-21",
+  "official_cfp": "https://frontier-ir-workshop.github.io/",
+  "full_paper_main_text_pages_min": 4,
+  "full_paper_main_text_pages_max": 7,
+  "excluded_from_page_limit": [
+   "references",
+   "appendices"
+  ],
+  "template": "AAAI-27",
+  "review": "double-blind"
+ },
+ "current_layout_validation": {
+  "verified_on": "2026-11-21",
+  "engine": "pdfLaTeX with BibTeX",
+  "main": {
+   "total_pages": 8,
+   "main_text_last_page": 7,
+   "references_first_page": 7,
+   "within_main_text_limit": true,
+   "overfull_or_undefined_warnings": []
+  },
+  "supplementary": {
+   "total_pages": 5,
+   "overfull_or_undefined_warnings": []
+  },
+  "visually_checked_main_pages": [
+   5,
+   7
+  ],
+  "style_font_sizes_and_margins_unchanged": true
+ },
+ "frontierir_length_revision": {
+  "date": "2026-11-21",
+  "files": [
+   "main.tex",
+   "supplementary.tex",
+   "README.md",
+   "docs/SUBMISSION.md",
+   "scripts/package_overleaf.py"
+  ],
+  "scope": "Reduce main text from eight to seven pages by moving the interpretation table and detailed reconstruction accounting into the supplement and condensing notation and precision implementation details. All main figures, frozen table values, Q1, and the four newly clarified result interpretations are preserved.",
+  "main_whitespace_word_reduction": 350,
+  "new_experiments": 0,
+  "model_calls": 0,
+  "statistical_reestimation": false,
+  "full_manuscript_recompiled": true,
+  "reviewed_source_hash_updates": [
+   "main.tex",
+   "descriptive_results.tex",
+   "supplementary.tex",
+   "figures/fresh196_primary_forest.pdf",
+   "figures/fresh196_primary_forest.tex"
+  ],
+  "preserved_prior_edits": [
+   "descriptive_results.tex",
+   "figures/fresh196_primary_forest.tex",
+   "figures/fresh196_primary_forest.pdf"
+  ]
+ },
+ "figure_linear_layout_revision": {
+  "date": "2026-11-21",
+  "files": [
+   "figures/design_audit.tex",
+   "figures/design_audit.pdf"
+  ],
+  "scope": "Four left-to-right stages: inputs, reranker, per-user top-ten outcomes, and evaluation across users and conditions. Three horizontal arrows replace the folded evaluation branches. Source variants and the fixed target task share one input panel; A/S definitions and descriptive utility are retained.",
+  "figure_compiled_and_visually_checked": true,
+  "full_manuscript_recompiled": true,
+  "main_text_last_page": 7,
+  "main_total_pages": 8,
+  "model_calls": 0,
+  "statistical_reestimation": false,
+  "other_source_hashes_rebaselined": false
+ },
+ "frozen_artifact_layout": "artifact/fresh196 and artifact/descriptive; per-file checksums in artifact/fresh196/manifest.json"
+}

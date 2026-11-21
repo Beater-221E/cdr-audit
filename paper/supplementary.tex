@@ -1,0 +1,218 @@
+\documentclass[letterpaper]{article}
+\usepackage[submission]{aaai2027}
+\copyrighttext{Anonymous submission.}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\frenchspacing
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{S\arabic{section}}
+\title{User Specificity and Rewrite Sensitivity of Source Summaries\\in Cross-Domain Reranking\\Supplementary Material}
+\author{Anonymous Authors}
+\affiliations{}
+\begin{document}
+\maketitle
+
+\section{Evidence Hierarchy and Study Precision}
+The main paper distinguishes a held-out-user study from earlier experiments and a later same-cohort rewrite analysis (SRES). A donor is another user supplying the swapped summary. Experiments retain their estimands, confidence levels, failure policies, and samples. Freezing a later intervention does not preregister the research history. The earliest offline localization's pre-analysis plan explicitly records a post-hoc stopping decision. The held-out-user primary forest plot excludes historical results.
+
+Supplement-only notation is $L_0$ for the no-source reranker, $L_F,L_M$ for records and summary rerankers, $B_M$ for summary--CF fusion, $E$ for extracted text, and v5 for the historical text-control stage. SRES results are disclosed for provenance and contrary observations, not main claims. All comparisons of interaction records with summaries here are descriptive and not length-controlled: they jointly change information quantity, selection, and format. They identify no compression, fidelity, or abstraction mechanism. This applies to tables and prose.
+
+Held-out-user statistics use 10,000 draws from a domain-stratified cluster bootstrap, with reciprocal donor pairs as clusters and equal direction weights, seed 20261117. There are 98 clusters, 49 in each direction. Two primary endpoints per reranker receive 97.5\% percentile intervals. Secondary 95\% intervals and historical multiple-testing families are not globally adjusted. Rerankers share users and summaries. Neither independent replication across rerankers nor family-wise error control across studies is warranted.
+
+\paragraph{Post-hoc precision and sample-size approximation.}
+Let $s=(U-L)/(2z_{.9875})$ for the primary 97.5\% interval. Under a normal approximation and a two-sided per-endpoint $\alpha=.025$, the 80\%-power minimum detectable effect (MDE) is $(z_{.9875}+z_{.8})s$. This gives approximately 4.6pp for Qwen $A$ and 6.0pp for Mistral $A$. The percentile intervals are discrete, clustered, and sometimes asymmetric, so this is a post-hoc precision diagnostic, not a prospective power analysis. The practical .01 reference is below these approximate MDEs; one user's hit changes unweighted HR at $n=196$ by $1/196\simeq .00510$, or 0.51pp. Neither calculation establishes equivalence.
+
+Qwen's interval width is .06632, giving approximate SE .01479 and approximate MDE .0456. Mistral's width is .08674, giving approximate SE .01935 and approximate MDE .0596. These are derived diagnostics in absolute HR units, not new experimental measurements.
+
+For a purely arithmetic projection to a .01 effect, $n_{\rm proj}=196(\mathrm{MDE}/.01)^2$ gives approximately 4,100 paired users for Qwen and 7,000 for Mistral. Square-root scaling assumes unchanged outcome variability, balanced direction weights, donor-cluster structure, and cluster size. The 196 user outcomes are not assumed independent, nor the estimated variance known without error. These are illustrative post-hoc total-sample projections, not validated prospective requirements or authorization for additional experiments.
+
+Clusters retain original user pairs, including single survivors after exclusions; users are not paired again. Each bootstrap replicate averages domain means equally despite potentially unequal retained counts; absolute arm means remain ordinary cohort means. Cluster ordering and shared draws are retained for reproduction.
+
+\paragraph{Failure policies.}
+Invalid-as-zero scoring is the held-out-user default. The shared valid-output subset uses the core-arm mask within a reranker, adding repeat validity for $S$. Excluding fallback from the summary generator removes the affected reciprocal pair. Qwen has zero invalid interaction-record outputs, two neutral invalids, and one invalid output in each of $M_1,M_3,M_4,D_1,M_{1r}$. Mistral has two invalid interaction-record outputs and one each in $M_1,M_{1r}$, with zero in the other core arms. Shared masks, rather than separate arm denominators, govern paired held-out-user contrasts. The artifact retains validity and fallback flags to reproduce all policies.
+
+\begin{table*}[t]
+\centering
+\begin{tabular}{llrll}
+\toprule
+Reranker & Policy & $n$ & $M_1-F$ NDCG, 95\% CI & $M_1-C$ NDCG, 95\% CI \\
+\midrule
+Qwen & Invalid-as-zero &196& $-.01417\ [-.02863,-.00068]$ &$-.01884\ [-.03768,-.00301]$\\
+Qwen & Shared valid subset &194& $-.01260\ [-.02676,+.00060]$ &$-.01732\ [-.03641,-.00172]$\\
+Qwen & No generator fallback &192& $-.01277\ [-.02722,+.00051]$ &$-.01762\ [-.03657,-.00133]$\\
+Mistral & Invalid-as-zero &196& $-.01793\ [-.04728,+.00963]$ &$-.03652\ [-.06696,-.00787]$\\
+Mistral & Shared valid subset &193& $-.02301\ [-.05082,+.00148]$ &$-.03665\ [-.06697,-.00787]$\\
+Mistral & No generator fallback &191& $-.02344\ [-.05161,+.00163]$ &$-.03735\ [-.06883,-.00890]$\\
+\bottomrule
+\end{tabular}
+\caption{Held-out-user secondary sensitivity contrasts. Record--summary contrasts are descriptive and not length-controlled. The no-fallback rows additionally require the shared valid-output subset. Their intervals do not replace the pre-specified primary intervals for $A$ and $S$.}
+\end{table*}
+
+\paragraph{Additional held-out-user controls.}
+A layout check has 392 valid Qwen responses, two conditions for 196 users. It changes 65 output lists, three hit outcomes, and eight NDCG outcomes. Its HR difference is +.00510 $[-.01020,+.02551]$ and NDCG difference +.00297 $[-.00325,+.01056]$ (95\%). It does not isolate every formatting property. A revised synthetic preference check has 95 constructed scenarios and 190 calls, with four invalid matched outputs. Preferred-group fraction increases by .44316 $[.40421,.48105]$; the 91-case shared-valid-subset difference is .46264 $[.42747,.49780]$. This is an instruction-responsiveness check, not a held-out purchase metric or a real-user transfer benefit. Ten calls from an earlier stopped control are included in the execution ledger, not pooled as successful synthetic evidence.
+
+\section{SRES: Outcomes and Provenance Limits}
+SRES uses the original 840 IO users (368 Industrial and Scientific targets; 472 Office Products targets). It adds two requested summary versions, donor text, and a 200-user exact-repeat sample, while reusing older baselines. $M_2$ is the historical alternate-generator arm; the rewrite comparison uses $M_1,M_3,M_4$. Its profile-like $M_4$ request changes compression and abstraction together. Stage-specific variant labels do not denote common treatments across studies. SRES supplies neither main-claim evidence nor independent confirmation of held-out-user results. $E$ is an incomplete, budget-constrained extraction operation, not an information-preservation control. Comparisons involving $F$, $E$, and a summary do not form an information-recovery ladder; in particular, record--summary differences are descriptive and not length-controlled.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Arm & Valid $n$ & HR & NDCG \\
+\midrule
+$L_0$ &837& .38112&.23407\\
+$N$ &838& .38186&.23418\\
+$F$ &837& .39546&.23705\\
+$M_1$ &837& .37634&.22702\\
+$M_2$ &839& .37426&.22749\\
+$M_3$ &839& .37783&.22814\\
+$M_4$ &836& .36364&.22117\\
+$D$ &838& .37709&.22719\\
+$E$ &839& .38260&.23237\\
+$M_{1r}$ &200& .35500&.23102\\
+\bottomrule
+\end{tabular}
+\caption{SRES descriptive valid-only means. Interaction records and summaries are not length-controlled; $E$ is not an information-preservation control. Denominators differ, so differences between these means are not paired effects. The repeat subset mean must not be compared with full-cohort $M_1$. Saved absolute-mean CIs are unavailable; contrast intervals are not substituted for them.}
+\end{table}
+
+The saved analysis gives the average HR of own $M_1,M_3,M_4$ minus other-user summary HR of -.00440176, with user-bootstrap 95\% CI $[-.01440576,+.00560224]$ on 833 common users. Descriptive pairwise rewrite hit disagreement is .02554890 $[.01756487,.03433134]$ on 835 users, including 32 mixed users. The hit-count distribution across these three versions is: zero hits for 509 users, one for 12, two for 20, and three for 294. The separate repeat sample has zero observed changes in 200 cases. A degenerate bootstrap interval at zero does not establish zero population repeat variance, and the saved analysis does not provide a paired difference interval on the same repeat sample.
+
+\begin{table*}[t]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+SRES contrast & Paired $n$ & HR estimate & Reported 95\% normal-approximation CI \\
+\midrule
+$M_1-D$ &835& .00000 & $[-.01102,+.01102]$\\
+$M_3-D$ &837& +.00119 & $[-.00954,+.01193]$\\
+$M_4-D$ &834& -.01439 & $[-.02765,-.00112]$\\
+$M_1-M_3$ &837& -.00119 & $[-.00964,+.00725]$\\
+$M_1-M_4$ &835& +.01437 & $[+.00198,+.02676]$\\
+$M_3-M_4$ &836& +.01555 & $[+.00435,+.02675]$\\
+$M_2-M_1$ &837& -.00239 & $[-.01522,+.01044]$\\
+$E-M_1$ &836& +.00598 & $[-.00424,+.01620]$\\
+$F-M_1$ &834& +.01918 & $[+.00595,+.03242]$\\
+$F-E$ &836& +.01316 & $[+.00056,+.02576]$\\
+$M_1-N$ &835& -.00479 & $[-.01721,+.00763]$\\
+$M_1-L_0$ &834& -.00480 & $[-.01678,+.00719]$\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory SRES comparisons retained from the saved contrast report. Their intervals equal estimate $\pm1.96$ reported SE. The current contrast script instead implements bootstrap intervals and does not output that SE field; generation provenance is therefore not fully reconstructed. These are not frozen 97.5\% primary tests or multiplicity-adjusted evidence and contribute no support to the main claims. Record--summary comparisons are descriptive, not length-controlled; $E$ is not an information-preservation control.}
+\end{table*}
+
+\paragraph{Execution audit.}
+The 1,680 saved summary generator records include 123 failed $M_3$ and 124 failed $M_4$ records. Failures comprise 244 connection refusals, one remote disconnection, and two connection resets. The failed rewrites affect 187 users, with both rewrites failing for 60. In all 247 corresponding reranker inputs, the fallback text equals $M_1$. Missing successful response identifiers do not establish whether a physical request was never executed.
+
+There are 3,226 retained reranker records: 2,720 additional-arm records ($840\times3+200$) and 506 baseline records. Of the latter, 500 valid new baselines are used alongside 4,540 retained older baseline outcomes. This is a hybrid baseline, not 840 independent reruns of every condition. Specified additional-arm calls and all retained executions are different accounting quantities. Archived attempts and the global physical ledger have not been reconciled to establish a lifetime total.
+
+\paragraph{Temporal and statistical audit.}
+The donor mapping forms one large cycle within each target domain, of lengths 368 and 472, rather than reciprocal pairs. A chronology check finds 422 source interaction records not earlier than the recipient target event, affecting 157 recipients. Those counts are specific to SRES; the original donor mapping had 408 later interaction records affecting 161 recipients. Neither should be substituted for the held-out-user study's temporally checked reciprocal design.
+
+The SRES freeze manifest matches the protocol, design, request files, and plan. It does not freeze the runner, contrast code, donor mapping, users, or execution queue. The plan describes stratified 97.5\% primary intervals, while the saved analysis uses unstratified 95\% user resampling. User resampling also does not model dependence induced by the cyclic donor assignments. The additional normal intervals have the code--report mismatch described above. We leave these estimates exploratory, rather than retroactively changing the frozen plan or claiming corrected confirmatory coverage. Simple feature comparisons on outcome-selected mixed users remain descriptive; they neither validate a style construct nor exclude content explanations.
+
+\section{Historical Controls and Contrary Evidence}
+The original IO study's sole primary was
+\[
+J=(L_M-L_0)-(B_M-C)=+.08275,
+\]
+with 95\% CI $[+.06244,+.10377]$. Its components are $L_M-L_0=-.00626$ and $B_M-C=-.08901$. The positive difference therefore reflects a larger decline in fixed text--CF fusion, not a beneficial summary effect on reranker performance. The original interaction comparing summaries with interaction records across routes is +.00942 $[-.00726,+.02583]$ (95\%, secondary); its constituent record--summary comparisons are descriptive and not length-controlled. The current paper retains these historical estimands without treating them as the held-out-user primary question.
+
+The encoder route uses Qwen3-Embedding-4B with 384-token content chunks and reciprocal-rank fusion, $k=60$, fixed $\lambda=.5$. An adapter audit replaces last-content-token pooling with native ending-token-conformant encoding. Its fixed-summary fusion improvement is +.03807 $[+.01421,+.06205]$ (98.333\%). However, complete historical equality of precision, backend, and batching is not established, so the improvement cannot be attributed solely to one token. After replacement, the descriptive, not length-controlled summary--records fusion contrast is +.00231 $[-.00851,+.01284]$, while own--other-user summary fusion is +.01472 $[+.00055,+.02865]$ (95\%, secondary). Summary fusion remains below CF by -.05094 $[-.07093,-.03174]$. The own--other-user contrast is positive under this historical replacement scheme, but does not establish a general recommendation benefit or improvement over CF. It contradicts a universal claim of zero own--other-user contrast. Legacy development-selected fusion weights of zero also cannot establish that text contains no information.
+
+\paragraph{Historical reranker and domain changes.}
+The following historical record--summary comparisons are descriptive and not length-controlled, including the gaps used in the setting interaction. On the original IO users, the Mistral reranker summary--records difference is -.00500 $[-.01697,+.00682]$ and the alternate-generator difference is -.00934 $[-.01844,-.00095]$, both 97.5\%. Alternate-generator summaries average 73.93 versus 56.06 words, so generator and length are not isolated. Removing explicit CF fields leaves candidate order intact; its change in the summary--records gap is +.00196 $[-.01669,+.02015]$ (97.5\%). CV's gap remains +.00194 $[-.00831,+.01209]$ under its historical primary analysis. A nonsignificant setting difference cannot establish invariance.
+
+\paragraph{Historical text-control stage (v5).}
+This stage reuses 840 IO and 372 CV users; new reranker executions on these users are not a held-out-user confirmation. $F$ is the raw source interaction-record input; $M$ is the user's original summary; $N$ is neutral text from a frozen public sentence pool; $E$ is budget-constrained extractive text; $S_{\rm order}$ deterministically changes the sentence order of $M$; $G$ is generic preference text from a separate frozen public sentence pool; and $L_0$ has no source-text field. IO additionally includes the historical alternate-generator summary $M_2$. Thus, IO has eight arms and CV seven, yielding $840\times8+372\times7=9,324$ formal reranker calls plus 16 technical checks. All arms retain the original candidate pools and aliases, CF scores/ranks and candidate order, reranker settings, and top-ten output requirement; source text remains after the candidates.
+
+$N$ and $G$ use complete sentences and exactly match the corresponding $M$ source-token count under the frozen tokenizer. This preserves a user-dependent length scalar and can introduce repeated sentences; it is not sampling from a natural distribution of neutral or generic profiles. $E$ is incomplete extraction, not an information-preservation control: selection, length, labels, and field coverage change together. $S_{\rm order}$ leaves 47/1,212 cases unchanged, which remain in the intended analysis. The four pre-specified HR contrasts per domain use 98.75\% intervals from 10,000 cluster-bootstrap draws, seed 20261111, with IO donor components and individual CV users as clusters. The domains retain separate primary multiple-testing families; these results are not pooled with the held-out-user primary endpoints.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrl}
+\toprule
+Contrast & HR & 98.75\% CI \\
+\midrule
+\multicolumn{3}{l}{IO, 840 users}\\
+$M-N$ & $-.00595$ & $[-.02143,+.00952]$\\
+$E-M$ & $+.00714$ & $[-.00595,+.02143]$\\
+$S_{\rm order}-M$ & $+.00119$ & $[-.01429,+.01667]$\\
+$G-M$ & $+.01548$ & $[-.00119,+.03333]$\\
+\midrule
+\multicolumn{3}{l}{CV, 372 users}\\
+$M-N$ & $-.00806$ & $[-.03900,+.02419]$\\
+$E-M$ & $+.00806$ & $[-.01882,+.03495]$\\
+$S_{\rm order}-M$ & $+.01075$ & $[-.01075,+.03226]$\\
+$G-M$ & $+.01075$ & $[-.01613,+.04032]$\\
+\bottomrule
+\end{tabular}
+\caption{Four-primary multiple-testing family per domain for the historical v5 text-control stage on reused users. Every interval crosses zero; several allow substantial effects. Generic text is not donor text, and $E$ is not an information-preservation control. The sentence-order operation leaves 47 cases unchanged, retained in the intended analysis.}
+\label{tab:v5}
+\end{table}
+
+\paragraph{Text and output controls.}
+The v5 exploratory IO summary--records NDCG gap is -.00999 $[-.01709,-.00342]$, compared with CV +.00463 $[-.00556,+.01538]$ (95\%); these are descriptive comparisons without length control. Under v5's invalid-as-zero policy, the IO records-to-summary target-hit transition counts are 25 lost hits, nine gained hits, 306 shared hits, and 500 shared misses. This is a descriptive, not length-controlled representation comparison. It is distinct from the original CF-fallback stage's 24 losses, eight gains, 308 shared hits, and 500 shared misses; the stages must not be interchanged. IO records--no-source HR is +.0143 $[+.0024,+.0262]$, while NDCG is +.00297 $[-.00303,+.00850]$.
+
+Neutral text changes top-ten sets relative to no source in 263/836 jointly valid IO cases and 147/372 jointly valid CV cases. Those denominators count users in shared valid-output subsets, not the full IO cohort of 840, and set changes are not necessarily target-hit changes. The complete-sample HR contrasts are +.0012 $[-.0083,+.0107]$ for IO and .0000 $[-.0188,+.0188]$ for CV (95\%). These controls demonstrate why output changes alone cannot establish improved personalization. Neutral and generic texts contain repeated sentences in about 62\% of cases; they are operational controls, not natural distributions of user language. Extractive inputs retain all fields in only 6/1,212 cases, so $E$ cannot test information-preserving compression. The failed expanded-output gate involves 60 users times two inputs, not 120 independent users. It stops before drawing conclusions from top-20/full-50 target positions.
+
+\paragraph{Position and order.}
+The source-position experiment reuses a stratified 320-user IO subset, standardized to the original 840-user composition. Its primary HR interaction is +.01048 $[-.03403,+.05612]$ (95\%). Both routes deteriorate when text moves before candidates: summary -.03506 $[-.06762,-.00321]$ and interaction records -.04554 $[-.07490,-.01863]$. The positive interaction point estimate is not an improvement in summary HR. The constituent record--summary gaps are descriptive and not length-controlled; the intervention tests the effect of source position on their difference, not a pure content or compression mechanism.
+
+The candidate-order experiment instead permutes the candidate array, retaining explicit CF scores/ranks, aliases, and source position. It adds 2,424 formal reranker calls and six technical replays on the same IO/CV users. IO's primary HR interaction is +.00238 $[-.02143,+.02738]$ (95\%). Both interaction records and summaries decline in both domains; their HR losses range from 6.72 to 10.75pp. The constituent record--summary gaps remain descriptive and not length-controlled. The CV HR interaction's stored floating upper endpoint is an approximately negative zero; its verified integer-count interval is $[-.08065,0]$, not a strictly negative interval. No hash-order no-source arm was run, and neither order experiment eliminates every CF cue.
+
+\paragraph{AI-assisted review.}
+An earlier 95-case audit uses two AI reviews without human labels. Thirty improving and thirty worsening cases are selected by outcome, with unchanged/fallback cases completing the sample. Both reviews mark factual contradiction in 6/30 improving and 5/30 worsening cases. These counts cannot estimate population error prevalence, exclude shared AI bias, or establish that factual errors cause a ranking loss. Agreement is not accuracy, and no main claim relies on those labels.
+
+
+\section{Interpretation Summary}
+\begin{table*}[t]
+\centering
+\begin{tabular}{p{.17\textwidth}p{.35\textwidth}p{.39\textwidth}}
+\toprule
+Question & Evidence in this audit & Alternative explanations / limits\\
+\midrule
+Own vs. other-user & A positive default $A$ advantage is not established. & Donor similarity, transfer relevance, reranker use, and imprecision remain compatible.\\
+Rewrite sensitivity & Pre-specified $S$ describes sensitivity; nine/eleven affected users. & Unverified semantic equivalence; length and selected detail change together.\\
+Records versus summaries & Descriptive means; no length control. & Information quantity and format co-vary; compression harm is not identified.\\
+Position and CF cues & Historical interventions in the supplement. & Other CF cues persist; no universal anchoring explanation.\\
+Output format & Historical expanded-output gate fails. & Unreturned target rank is unknown; longer lists change the measurement task.\\
+\bottomrule
+\end{tabular}
+\caption{Limits of interpretation, not identified mechanisms; historical tests are detailed above.}
+\label{tab:attribution}
+\end{table*}
+
+\section{Retained Invalid Outputs}
+
+Invalid retained core outputs under the held-out-study default policy are counted per arm in Table~\ref{tab:retained-invalid-supp}. Across the six non-repeat arms, the invalid-user union excludes 2 Qwen and 3 Mistral users, retaining 194 and 193; per-user validity flags confirm that each reranker's sole $M_{1r}$-invalid user lies in that union, so repeats are valid for all retained users. Primary invalid-as-zero scoring is unchanged.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Reranker & $F$ & $N$ & $M_1$ & $M_3$ & $M_4$ & $D_1$ & $M_{1r}$ \\
+\midrule
+Qwen & 0 & 2 & 1 & 1 & 1 & 1 & 1 \\
+Mistral & 2 & 0 & 1 & 0 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Invalid retained core outputs, out of 196 per cell.}
+\label{tab:retained-invalid-supp}
+\end{table}
+
+\section{Execution Accounting and Artifact Boundary}
+Held-out-user execution totals 3,956 reconciled calls: 588 summary-generator calls and 3,368 reranker calls. Reranker accounting is 2,744 core calls, 392 layout calls, 190 revised synthetic-control calls, ten stopped-control calls, and 32 technical checks. Independently recomputed metrics total 6,272 scalars: $(2744+392)\times2$, one HR and one NDCG value per retained core/layout record. These counts include neither independent users nor disjoint repetitions of every earlier audit. Original global server-log reconciliation remains incomplete.
+
+Reconstruction checks all 100 intervals: 12 pre-specified-endpoint intervals (four default-policy primary, eight policy sensitivities), 84 core secondary, and four layout intervals. All 1,198 numerical values agree within $10^{-12}$. Exported ranks reproduce HR/NDCG for 3,136 reranker rows: 2,744 core rows and 392 Qwen-only layout-control rows (LINE and PARAGRAPH, 196 each). The 196 unique CF rows are separate and involve no reranker calls. This validates statistical computation, not private parsing or serving; validity and fallback labels are supplied.
+
+The anonymous package preserves held-out-user domains, donor-pair clusters, paired outcomes, validity, and generator-fallback flags. An offline script reconstructs primary and secondary intervals without GPU or network access. Anonymous numbering preserves cluster order to reproduce the finite seeded draws. It excludes original account identifiers, raw reviews, user histories, personalized prompts, complete model outputs, or physical logs. Generic prompt templates describe interfaces but do not recreate personalized inputs. Retained outcomes support statistical reproducibility, not full inference regeneration or independent verification of physical execution provenance.
+
+Sources retain a claim-to-evidence table. Historical and SRES values retain labels for their original populations and CI procedures. This manuscript introduces no model calls, post-hoc threshold changes, or edits to frozen experiments. Package evaluation needs no public repository identity. The FrontierIR AAAI-27 full-paper limit is seven main-text pages, excluding references and appendices; this supplement retains details outside that limit.
+\end{document}
