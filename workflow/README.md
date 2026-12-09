@@ -17,6 +17,7 @@ under which frozen protocols, and how outcomes were aggregated.
 | `configs/` | Frozen protocol and plan JSON |
 | `runs/` | Per-run protocol, freeze, gate, and manifest metadata (evidence payloads excluded) |
 | `reports/` | Selected aggregate analyses, integrity checks, and audits (raw tables excluded) |
+| `DATASETS.md` | Dataset sources, download commands, preprocessing rules, and model assets |
 
 ## Upstream baseline
 
@@ -29,6 +30,9 @@ to satisfy imports used by `integrations/interecagent/`.
 Upstream paper: *Recommender AI Agent: Integrating Large Language Models for
 Interactive Recommendations*, ACM TOIS 43(4):96, 2025,
 [doi:10.1145/3731446](https://doi.org/10.1145/3731446).
+
+Dataset acquisition and preprocessing are documented in `DATASETS.md`; no raw
+data or model weights are bundled.
 
 ## Redactions applied for anonymous release
 

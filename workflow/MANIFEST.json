@@ -1,13 +1,17 @@
 {
- "file_count": 748,
+ "file_count": 747,
  "files": {
+  "DATASETS.md": {
+   "bytes": 2837,
+   "sha256": "f1504c26573f577562a95e5ab0fd24cc607071bcd73a4ef6514b4508e24453a4"
+  },
   "EXCLUSIONS.md": {
    "bytes": 2037,
    "sha256": "f5c594ba6e985ca5e9224b1ec73c1b9e25e73d7064c8d5f659947a1f3a92f2da"
   },
   "README.md": {
-   "bytes": 2475,
-   "sha256": "83529e5e2365b1cac2f88a9e80f1fb4340afdc1468c0142f58cb710763afc5cf"
+   "bytes": 2683,
+   "sha256": "bdc49c31b426b2961e323a4c4f0b6332979862af5815fb6878cb20347d916f31"
   },
   "THIRD_PARTY_NOTICES.md": {
    "bytes": 1182,
@@ -1372,14 +1376,6 @@
   "runs/interecagent_reproduction/real_pilot_v1/manifest.json": {
    "bytes": 16246,
    "sha256": "1240ad2ac8222e029ce6b6ca1eff08db3201de0d52aa0fd39b692b5d86332370"
-  },
-  "runs/local_qwen25_7b_v1/manifest_v3.log": {
-   "bytes": 2825,
-   "sha256": "383305d0c116002f7852188c9a7833734eaea30fc7becad3674ed38e04274e19"
-  },
-  "runs/local_qwen25_7b_v1/manifest_v4.log": {
-   "bytes": 2876,
-   "sha256": "53b2fa5379af860328d113faf6c77fada613317f641456c3c5da689c9e58340a"
   },
   "runs/local_qwen25_7b_v1/model_manifest.json": {
    "bytes": 2486,
@@ -2995,6 +2991,7 @@
   }
  },
  "files_by_top_dir": {
+  "DATASETS.md": 1,
   "EXCLUSIONS.md": 1,
   "README.md": 1,
   "THIRD_PARTY_NOTICES.md": 1,
@@ -3002,10 +2999,10 @@
   "integrations": 96,
   "personal_rec": 10,
   "reports": 129,
-  "runs": 214,
+  "runs": 212,
   "scripts": 285
  },
- "generated_utc": "2026-12-09T21:34:13+00:00",
+ "generated_utc": "2026-12-09T21:37:36+00:00",
  "leak_scan": {
   "abs_path_or_user": 0,
   "institutional_endpoint": 0,
@@ -3021,7 +3018,7 @@
   "project_path": "$PROJECT_HOME"
  },
  "schema": "cdr-audit-workflow-release-v1",
- "total_bytes": 10391771,
+ "total_bytes": 10389115,
  "upstream": {
   "commit": "0959ecb05b0794748426e73e6efc1b6b35ec433d",
   "license": "MIT",
