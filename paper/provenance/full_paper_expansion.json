@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-17",
+  "base_commit": "325987108da7d758ebd02b4ff0f98794595fb620",
+  "scope": "Expand the existing anonymous incremental-utility audit to a full-paper editorial budget while keeping one narrow research question.",
+  "page_budget": {
+    "body_pages": 8,
+    "reference_cfp": {
+      "name": "PerFM @ AAAI 2026",
+      "url": "https://personalizedllm.github.io/events/perfm-aaai26/",
+      "full_paper_pages": "6–8",
+      "exclusions": "references and appendices",
+      "status": "Historical reference previously discussed with the user; not an upcoming selected venue."
+    },
+    "contrasting_cfp": {
+      "name": "FrontierIR @ AAAI 2027",
+      "url": "https://frontier-ir-workshop.github.io/index.html",
+      "full_paper_pages": "4–7",
+      "exclusions": "references and appendices"
+    },
+    "checked_date": "2026-11-17",
+    "universal_aaai_workshop_limit_claimed": false,
+    "final_venue_selected": false,
+    "actual_page_count_verified": false
+  },
+  "changes": [
+    "Restore all fresh absolute means, including neutral and repeat arms.",
+    "Report all registered summary-versus-facts and summary-reader-versus-CF failure-policy intervals in the main paper.",
+    "Restore rewrite-quality HR/NDCG intervals and separate presentation/synthetic diagnostics.",
+    "Restore a separate historical boundary table, including unresolved CV and positive corrected-fusion donor evidence.",
+    "Expand task, donor pairing, feasibility amendment, statistical hierarchy, execution accounting, related work, and limitations.",
+    "Add a native TeX study-design schematic; preserve anonymous formatting and template."
+  ],
+  "main_whitespace_words": 5137,
+  "main_results_tables": 6,
+  "main_design_figures": 1,
+  "model_calls": 0,
+  "new_bootstrap_analyses": 0,
+  "pdf_compiled": false,
+  "page_count_verified": false,
+  "frozen_protocols_modified": false,
+  "evidence_aggregates_modified": false,
+  "historical_artifact_modified": false,
+  "template_modified": false,
+  "statistical_hierarchy": "Fresh A/S remain prespecified per-reader primaries at 97.5%; utility/version-quality/diagnostic intervals retain explanatory 95%; historical families remain separate. No all-version paired tests or global correction added.",
+  "original_J": "Retain original primary definition and qualitative decomposition. No original J CI was inserted from memory: the bundled artifact retains only corrected J_end, not the original interval.",
+  "validation": {
+    "status": "PASS",
+    "scope": "Source syntax/dependencies, evidence-linked values, and changed-file review; not TeX layout or inference reproduction.",
+    "method": "In-memory checks against the pinned GitHub base, existing aggregates and supplement; local repository check will be reported separately if it succeeds.",
+    "source_checks": 151,
+    "evidence_and_statistical_hierarchy": "PASS",
+    "independent_review": {
+      "fresh_results": "PASS after correcting the policy-variant cross-reference and clarifying the common-valid repeat sample. Omitted extra list-set/directional counts not independently traceable to the released aggregate.",
+      "historical_and_structure": "PASS after changing non-generalization wording to failure to establish a consistent deficit and removing an unreconciled interaction count."
+    },
+    "pdf_compiled": false,
+    "page_count_verified": false
+  }
+}

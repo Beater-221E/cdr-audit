@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-15",
+  "source": "https://arxiv.org/html/2305.08845v2",
+  "version": "2305.08845v2",
+  "paper": "Large Language Models are Zero-Shot Rankers for Recommender Systems",
+  "authors": "Yupeng Hou, Junjie Zhang, Zihan Lin, Hongyu Lu, Ruobing Xie, Julian McAuley, Wayne Xin Zhao",
+  "access": "Full official arXiv HTML read",
+  "evidence_location": "Section 3.2, Figure 3; Sections 2.2 and 3.1 for setup",
+  "supports": "Candidate-position sensitivity and shuffled-list aggregation precede this study. Our narrower contrast retains explicit CF fields and tests representation-by-order interaction.",
+  "not_claimed": "First discovery of position bias; equal protocols; direct reproduction."
+}

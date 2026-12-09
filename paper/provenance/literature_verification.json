@@ -1,0 +1,161 @@
+{
+  "checked_on": "2026-11-15",
+  "scope": "Source verification and literature positioning; no literature implementation was run or replicated.",
+  "comparison_fields": ["task", "history", "consumer_and_training", "candidate_protocol", "control", "evidence_location", "interpretation_limit"],
+  "records": [
+    {
+      "bibkey": "ramos2024upr",
+      "primary_url": "https://aclanthology.org/2024.acl-long.753.pdf",
+      "access": "Full primary PDF read; 14 pages; ACL bibliographic record checked.",
+      "task": "Within-dataset rating prediction and ranking on Amazon Movies and TV and TripAdvisor.",
+      "history": "Review-derived feature profiles; at most 200 generated tokens.",
+      "consumer_and_training": "GPT-2 recommendation model trained with generated profiles; Llama2/Mistral are profile generators.",
+      "candidate_protocol": "The paper's rating/ranking protocol; numerical scores are not comparable to this audit's binary positive-injected pool.",
+      "control": "CF/explainable-recommender baselines and profile feature-count ablation; no matched raw-history substitution in Table 2.",
+      "evidence_location": "Sections 4.4 and 5.1, PDF pp.6-7; Table 2; Section 5.2.",
+      "interpretation_limit": "Supports competitive readable profiles under its training objective, not universal compression gains or cross-domain source-only transfer."
+    },
+    {
+      "bibkey": "mamie2026upr_reproduction",
+      "primary_url": "https://arxiv.org/html/2609.19831v1",
+      "access": "Full primary HTML read; arXiv v1 metadata checked. Author-reported BlackBoxNLP acceptance, not independently checked against proceedings.",
+      "task": "Within-dataset UPR reproduction and context ablation.",
+      "history": "Generated profiles versus up to five recent reviews; maximum input length 300 tokens.",
+      "consumer_and_training": "Regression fine-tuning; Appendix A.1 budgets separate runs for the six context configurations.",
+      "candidate_protocol": "Test-interaction items, graded-rating NDCG; Appendix A.3.",
+      "control": "Table 2: Profile/Title .928 and Reviews/Title .928 NDCG; with descriptions .929 and .926.",
+      "evidence_location": "Section 5.2/Table 2; Appendices A.1-A.4; Section 5.4.2 and Tables 5-6,8.",
+      "interpretation_limit": "Related raw/profile comparison, not a same-checkpoint input-only intervention. Reported steering results cannot establish the mechanism in our reader."
+    },
+    {
+      "bibkey": "tan2026blue",
+      "primary_url": "https://arxiv.org/html/2605.06981v1",
+      "access": "Full primary HTML read; v1 dated 2026-05-07.",
+      "task": "Profiler transfer across datasets/domains, including frozen-encoder recommendation.",
+      "history": "Evaluated users have 20-1000 historical interactions in the evaluated domain.",
+      "consumer_and_training": "GRPO-trained profiler; frozen and adapted embedding settings distinguished.",
+      "candidate_protocol": "One target and 99 randomly sampled unobserved items.",
+      "control": "Table 2 freezes the encoder and compares raw history, base profiles, optimized profiles and hybrids. Books NDCG: All History .134, Base Profile .228, BLUE Profile .291.",
+      "evidence_location": "Sections 2.2-2.3, 3.1-3.2; Table 2; Table 6.",
+      "interpretation_limit": "Genuine favorable profile evidence. Training-domain transfer is different from transferring one user's source-only history to a target domain with a fixed CF prior."
+    },
+    {
+      "bibkey": "xia2026pamo",
+      "primary_url": "https://arxiv.org/html/2610.07588v1",
+      "access": "Full primary HTML read; v1 dated 2026-10-06.",
+      "task": "Personal-agent mediation of a fixed platform ranking.",
+      "history": "Within-platform information plus cross-platform history.",
+      "consumer_and_training": "Untrained/proprietary readers and SFT/GRPO/PAMO-trained mediation agents.",
+      "candidate_protocol": "Frozen episode candidate set and platform proposal; construction in Section 4 and Appendix A.",
+      "control": "Section 6.3 masks only cross-platform records while retaining candidates, platform proposal and within-platform history.",
+      "evidence_location": "Section 6.2/Tables 2-3; Section 6.3/Figure 2; Section 6.4.",
+      "interpretation_limit": "Supports incremental cross-platform-history use and trained mediation. It does not isolate summarization against the same raw source records; do not dismiss it as only a weak-baseline system comparison."
+    },
+    {
+      "bibkey": "azam2026lipa",
+      "primary_url": "https://www.sciencedirect.com/science/article/pii/S1110866526000988",
+      "metadata_primary_url": "https://cfd.nu.edu.pk/faculty/adeel-ashraf-cheema/",
+      "access": "Publisher and abstract URLs returned HTTP 403 on this check. Metadata corroborated on author faculty page. Abstract-level description retained from the supplied/prior verified literature record; no full-text or table verification claimed.",
+      "task": "Abstract-reported Movies-to-Books cold-start retrieval without target history.",
+      "history": "User and item review abstractions.",
+      "consumer_and_training": "Abstract-reported cosine retrieval with no target-domain training.",
+      "candidate_protocol": "Abstract describes full-catalog and genre-filtered protocols; exact implementation unverified.",
+      "control": "Abstract reports profile retrieval gains over raw text.",
+      "evidence_location": "Publisher abstract only; no verified section/table.",
+      "interpretation_limit": "Keep qualified as favorable evidence in a different regime. Do not assert matching encoder, preprocessing, budgets, significance or user-only causal attribution."
+    },
+    {
+      "bibkey": "liu2025llm4cdsr",
+      "primary_url": "https://arxiv.org/html/2504.18383v1",
+      "access": "Primary full HTML and SIGIR DOI metadata checked.",
+      "task": "Joint cross-domain sequential recommendation with source/target/mixed sequences.",
+      "history": "Cross-domain interaction sequences and hierarchical user profiles.",
+      "consumer_and_training": "Learned adapters, sequential encoders and profile alignment loss; profile module removed during serving.",
+      "candidate_protocol": "Chronological leave-one-out; Section 4.1.",
+      "control": "Profile-alignment component ablation, not frozen consumer raw-versus-summary replacement.",
+      "evidence_location": "Sections 3.4-3.5/Algorithm 1; Section 4.3/Table 3.",
+      "interpretation_limit": "Positive evidence for training with profile supervision. Its causal target differs from our source-text replacement."
+    },
+    {
+      "bibkey": "cao2022c2dsr",
+      "primary_url": "https://arxiv.org/pdf/2304.03891v1",
+      "access": "Primary full PDF read; first-page CIKM 2022 DOI checked.",
+      "task": "Jointly learned cross-domain sequential recommendation.",
+      "history": "Single-domain and cross-domain sequences.",
+      "consumer_and_training": "Graph/sequential encoders and contrastive cross-domain objective.",
+      "candidate_protocol": "One target plus 999 negatives; temporally corrected splits.",
+      "control": "Model and training-component comparisons.",
+      "evidence_location": "Sections 4.1-4.2, PDF pp.5-6; methodological motivation in Sections 1-3.",
+      "interpretation_limit": "Grounds CDR and temporal evaluation; no natural-language compression claim. Published 2022 despite the 2023 arXiv identifier."
+    },
+    {
+      "bibkey": "ma2024tricdr",
+      "primary_url": "https://arxiv.org/pdf/2304.05027v2",
+      "author_code_url": "https://github.com/hulkima/Tri-CDR",
+      "publication_url": "https://doi.org/10.1145/3638351",
+      "metadata_crosscheck_url": "https://dblp.dagstuhl.de/rec/journals/tois/MaXMCZLZ24.html",
+      "access": "Primary preprint and author repository read; publisher PDF returned 403. Formal metadata cross-checked separately.",
+      "task": "Source/target/mixed sequence learning across six directions.",
+      "history": "Chronological sequences from both domains.",
+      "consumer_and_training": "Joint sequential training with triple attention/contrastive learning.",
+      "candidate_protocol": "Leave-one-out; Section 4.1.",
+      "control": "Shared encoder/features across several CDR baselines; Section 4.2.",
+      "evidence_location": "Preprint Sections 4.1-4.2, PDF pp.11-12.",
+      "interpretation_limit": "Background for learned CDR, not summary replacement. Author README cites 2023; formal TOIS volume 42(4), article 91 is 2024."
+    },
+    {
+      "bibkey": "hou2022unisrec",
+      "primary_url": "https://arxiv.org/pdf/2206.05941v1",
+      "access": "Primary full PDF and first-page KDD DOI checked.",
+      "task": "Universal sequence representation transfer across domains/platforms.",
+      "history": "Item descriptions and interaction sequences; overlapping users/items not required.",
+      "consumer_and_training": "Multi-domain pretraining and target-domain parameter-efficient adaptation.",
+      "candidate_protocol": "All-item evaluation, chronological leave-one-out.",
+      "control": "Training/representation baselines and component ablations.",
+      "evidence_location": "Section 2.4/Table 1; Section 3.1.3, PDF p.6; Table 3.",
+      "interpretation_limit": "Transfer of a trained sequence representation differs from one user's source-history compression. Its full-catalog metric values should not be compared numerically with sampled-pool results."
+    },
+    {
+      "bibkey": "krichene2020sampled",
+      "primary_url": "https://research.google/pubs/on-sampled-metrics-for-item-recommendation/",
+      "primary_extended_abstract_url": "https://www.ijcai.org/proceedings/2021/0651.pdf",
+      "access": "Author-institution KDD record and authors' IJCAI extended abstract checked; KDD publisher page returned 403.",
+      "evidence_location": "IJCAI extended abstract Section 3.1, Tables 1-2/Figure 2; Sections 4-6.",
+      "supported_claim": "Sampled top-heavy ranking metrics need not preserve full-catalog system order, even in expectation.",
+      "interpretation_limit": "Motivates a conditional-ranking scope. It does not invalidate a correctly computed paired effect within a fixed candidate pool, nor does a five-negative stress test recover full-catalog performance."
+    },
+    {
+      "bibkey": "zhang2025qwen3embedding",
+      "primary_url": "https://arxiv.org/html/2506.05176v3",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B",
+      "tokenizer_config_url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B/blob/main/tokenizer_config.json",
+      "access": "Report, official model card and tokenizer configuration read. Large tokenizer.json raw URL was inaccessible to the web tool.",
+      "evidence_location": "Report Section 2, Embedding Models; model-card Transformers Usage; tokenizer_config added_tokens_decoder.",
+      "supported_claim": "Report specifies appending EOS and pooling its final-layer state. Model card implements last-token pooling. Official configuration maps <|endoftext|> to token ID 151643.",
+      "interpretation_limit": "Exact pinned post-processor behavior and equality of the study adapters must be demonstrated by the local tokenizer/config audit; the token's existence alone does not demonstrate automatic insertion."
+    },
+    {
+      "bibkey": "hou2024bridging",
+      "primary_url": "https://arxiv.org/abs/2403.03952v1",
+      "dataset_url": "https://amazon-reviews-2023.github.io/",
+      "access": "Versioned author record and official dataset citation checked.",
+      "evidence_location": "Dataset homepage Citation; arXiv v1 metadata.",
+      "supported_claim": "Amazon Reviews 2023 provenance and original dataset citation.",
+      "interpretation_limit": "Use v1 consistently with the 2024 title; the unversioned arXiv record has a later 2026 revision."
+    },
+    {
+      "bibkeys": ["qwenmodel", "qwenembedding", "mistralmodel"],
+      "primary_urls": ["https://huggingface.co/Qwen/Qwen2.5-7B-Instruct", "https://huggingface.co/Qwen/Qwen3-Embedding-4B", "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"],
+      "access": "Official model cards re-opened on checked_on date.",
+      "interpretation_limit": "Model cards establish model identity and usage, not recommendation efficacy; pinned local revisions belong in the artifact manifest."
+    }
+  ],
+  "positioning_constraints": [
+    "Do not claim first, rarely studied, or universal ineffectiveness of textual memory.",
+    "Separate representation replacement, own-versus-donor information, and improvement over CF.",
+    "The revised encoder result compares legacy and end-token-conformant adapters; it does not isolate an EOS-only causal effect because equivalent precision/backend/batch provenance is not established, or prove a cognitive mechanism.",
+    "A candidate-stress interaction with a confidence interval crossing zero remains unresolved.",
+    "Positive profile evidence from BLUE and history-access evidence from PAMO must be acknowledged on their actual controls.",
+    "This study does not reproduce LIPA, BLUE, PAMO, UPR or a learned CDR implementation."
+  ]
+}

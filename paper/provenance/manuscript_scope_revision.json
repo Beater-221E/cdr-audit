@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-17",
+  "base_commit": "78c4c93270f3abb73f7fd13efcd1e8d8f096f35f",
+  "title": "Do Source-History Summaries Add Value to Cross-Domain Reranking?",
+  "scope": "Source-only editorial restructuring around source-summary incremental value under fixed target CF; GitHub publication requested without PDF rendering.",
+  "changes": [
+    "Center the fresh 196-user study and put utility comparisons before sensitivity.",
+    "Move historical fusion and mechanism branches out of the main experimental design; retain contrary evidence and statistical history in the supplement.",
+    "Show existing all-version absolute means descriptively; expose existing rewrite-quality intervals in the supplement.",
+    "Retain own/donor and rewrite/repeat primary status, explanatory secondary intervals, and all original scoring policies.",
+    "Add direct literature precedents; do not claim novelty for sensitivity or a universal mechanism."
+  ],
+  "model_calls": 0,
+  "new_bootstrap_analyses": 0,
+  "pdf_compiled": false,
+  "page_count_verified": false,
+  "frozen_protocols_modified": false,
+  "evidence_aggregates_modified": false,
+  "historical_artifact_modified": false,
+  "primary_comparisons_unchanged": [
+    "Own minus donor HR (A/H1), per reader",
+    "Excess rewrite versus repeat hit disagreement (S/H2), per reader"
+  ],
+  "statistical_presentation": "The added all-version means comparison is descriptive. M3/M4-versus-F/C paired intervals have not been computed. Existing secondary M3/M4-versus-M1 intervals are reported unchanged.",
+  "validation": {
+    "status": "PASS",
+    "scope": "Source syntax/dependencies, bibliography, evidence-linked values, and changed-file review; not TeX layout or inference reproduction.",
+    "method": "In-memory source checks against pinned GitHub base and unchanged aggregate evidence; not local make check or a TeX build.",
+    "evidence_linked_checks": 72,
+    "tex_dependencies_and_labels": "PASS",
+    "bibliography_keys": "PASS",
+    "brace_and_environment_balance": "PASS",
+    "anonymous_author_declarations": "PASS",
+    "protected_evidence_and_template_files": "unchanged",
+    "independent_review": {
+      "evidence_and_constructs": "PASS",
+      "literature": "PASS after removing a misleading held-out-target novelty contrast with the UPR reproduction"
+    }
+  }
+}

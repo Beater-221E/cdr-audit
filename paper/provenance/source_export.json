@@ -1,0 +1,17 @@
+{
+ "scope": "Aggregate export; original identifiers and raw model responses excluded. No new statistical estimates or model calls were used to export these files.",
+ "source_sha256": {
+  "analysis.json": "b4428cb63ab0905862cc2820f12e0385ed062b57103b3fb0015f56acfc81e14c",
+  "integrity.json": "acca8f215844c086fbe6318d0e67ea069a5ae482609fb553eb490db5c4b1aae1",
+  "final_independent_check.json": "032e5189d7eb34b1c0ed484271803c6e9e9ed3684f4a004ee2a09c119e92510f"
+ },
+ "original_manuscript_sha256": {
+  "main.tex": "aaae7fc18fa3688778abda0cee2afc92d1992d7412ef45efb2f87001bb6dbb99",
+  "supplementary.tex": "22e2ccb6487e8219b42b511badb18f632e3d6312faa40c29368c018931dc07ab",
+  "references.bib": "659ec7bef2332a270cb8e208afd365b97e01585dcf1187ca7930bb881a5770bc"
+ },
+ "source_manuscript_version": "aaai_workshop_memory_audit_v3",
+ "fresh_results_completed_utc": "2026-11-17T06:13:40.834217+00:00",
+ "published_at_export": false,
+ "repository": "anonymous artifact repository"
+}

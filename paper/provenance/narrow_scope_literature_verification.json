@@ -1,0 +1,61 @@
+{
+  "checked_on": "2026-11-17",
+  "scope": "Primary-source checks for the incremental-utility audit; no new inference or statistical reanalysis.",
+  "records": [
+    {
+      "bibkey": "gao2024langptune",
+      "primary_url": "https://arxiv.org/html/2410.18870v1",
+      "author_pdf_url": "https://www.cs.cornell.edu/~tj/publications/gao_etal_24b.pdf",
+      "version": "Cited as arXiv v1, 2024-10-24.",
+      "access": "Primary full-text methods, tables, and version metadata checked.",
+      "evidence_location": "Sections 3.1-3.2 and Algorithm 1; Section 4.5.1/Table 5.",
+      "comparison": "Sample same-history profiles and use downstream reward differences to optimize the generator; jointly train an embedding ranker.",
+      "interpretation_limit": "Profile optimization and direct-history controls are established precedents; not a fixed-reader source-only cross-domain substitution under target CF."
+    },
+    {
+      "bibkey": "jiang2025beyond",
+      "primary_url": "https://arxiv.org/html/2411.00331v2",
+      "publication_url": "https://doi.org/10.1145/3696410.3714759",
+      "version": "WWW 2025 metadata; inspected author arXiv v2 dated 2026-09-07.",
+      "access": "Author full-text HTML and venue/DOI header checked. Publisher fetch returned 403; identity with the publisher PDF was not established.",
+      "evidence_location": "Sections 3.4.5 and 4.6/Figure 5; separate reranking evaluation in Section 4.8.",
+      "comparison": "History-only, profile-only, and combined input.",
+      "verified_result": "Section 4.6 reports near-preserved profile-only accuracy for Beauty/Sports, combined-input improvements, and profile-only accuracy losses in ML-1M/LastFM.",
+      "interpretation_limit": "Mixed raw/profile utility is already reported; this does not isolate source-only cross-domain input under our fixed target CF."
+    },
+    {
+      "bibkey": "wang2025agp",
+      "primary_url": "https://arxiv.org/html/2504.03965v1",
+      "version": "arXiv v1, 2025-04-04; preprint. Unfilled conference and DOI template fields are not publication metadata.",
+      "access": "Primary full-text HTML and metadata checked.",
+      "evidence_location": "Sections 2.1-2.3 and 3.1-3.2/Table 1.",
+      "comparison": "Position-feedback optimization of profile-generation prompts, followed by reranking LightGCN/SASRec lists.",
+      "interpretation_limit": "Relevant gains over direct rankers use trained profile construction and a different input regime; our unoptimized-summary results do not refute them."
+    },
+    {
+      "bibkey": "jack2026paraphrase",
+      "primary_url": "https://arxiv.org/html/2605.27440v1",
+      "version": "arXiv v1, 2026-05-22; no peer-reviewed venue asserted.",
+      "access": "Primary full-text methods/results and version metadata checked.",
+      "evidence_location": "Sections 3.1-3.5, Section 4.1/Table 2, Section 5.1.",
+      "comparison": "Buyer-query variants versus same-prompt reruns in production web-search recommendation; rerun and paraphrase corpora differ.",
+      "verified_result": "Cosmetic-variant recommendation Jaccard .288, clustered 95% CI [.215,.361], versus same-prompt rerun cell means .50-.61.",
+      "interpretation_limit": "Sensitivity beyond rerun variation is prior work; fixed source histories, candidates, CF and target-hit outcomes narrow our audit rather than establish a new phenomenon."
+    },
+    {
+      "bibkey": "mamie2026upr_reproduction",
+      "primary_url": "https://arxiv.org/html/2609.19831v1",
+      "version": "Existing arXiv v1 citation retained.",
+      "access": "Primary HTML context-ablation and profile-perturbation sections checked.",
+      "evidence_location": "Section 5.2/Table 2; Sections 5.4.2-5.4.3/Tables 5-7.",
+      "comparison": "Separately trained context configurations; distinguishes profile-induced rating offsets from item-specific ranking changes.",
+      "interpretation_limit": "Responsiveness versus useful personalization is an existing empirical distinction; our study changes the deployment and information regime."
+    }
+  ],
+  "exclusions": [
+    {
+      "primary_url": "https://www.mdpi.com/2504-4990/8/11/367",
+      "status": "Not cited as verified full text: search-indexed sections were unavailable on the directly opened canonical page and PDF access failed."
+    }
+  ]
+}
