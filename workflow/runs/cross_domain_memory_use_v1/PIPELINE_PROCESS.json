@@ -1,0 +1,12 @@
+{
+  "pid": 1780387,
+  "command": [
+    "$PROJECT_HOME/agent4rec/.venvs/interecagent/bin/python",
+    "-B",
+    "-u",
+    "$PROJECT_HOME/agent4rec/scripts/cross_domain_memory_use_pipeline.py"
+  ],
+  "expected_development_users": 96,
+  "expected_confirmation_users": 840,
+  "expected_total_model_calls": 4680
+}

@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-11-12T23:23:46.635014+00:00",
+  "original_freeze_sha256": "cefda155e5d824dbe726d363dbd0804db71f997daf590d67778407bc6a527d20",
+  "files": {
+    "scripts/serve_supplement_mistral_recovery_v1.py": "995a9f6cb55685d5b9ac7a3413899c7eca50ac06927e918a41c96ddc82d304c7",
+    "scripts/prepare_mistral_recovery_v1.py": "50e1df0a392bd7e03397189ecc49c96bbb1254c33483065b4169460805e6636f",
+    "scripts/recover_mistral_replication_v1.py": "74aaa06d786325aeb7542559b8494d921ea27e6a0b982abf13ecdf9b5a683628",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v1/TECHNICAL_ADDENDUM.json": "aa352458b814ab62ae9c19fefac22f4ba5526691d8293c6061f591f4833c43b6",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v1/SERVER_DIFF.patch": "564f0fd57d57272fc047e45a968eb7206562380aba2904b83a990a9ad1e4433d"
+  },
+  "model_requests_before_amendment": 0
+}

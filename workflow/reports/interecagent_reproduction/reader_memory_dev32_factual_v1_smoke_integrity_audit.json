@@ -1,0 +1,10 @@
+{
+  "schema": "reader_memory_factual_integrity_audit_v1",
+  "status": "failed",
+  "stage": "smoke",
+  "error_type": "KeyError",
+  "error": "'counts'",
+  "llm_calls_issued": 0,
+  "auditor_sha256": "5251bc5fd2daf139bcd25c8e06b7ada043f27d9a81dc29028d991eb5fe39bb0f",
+  "audited_utc": "2026-11-11T07:29:04.271786+00:00"
+}

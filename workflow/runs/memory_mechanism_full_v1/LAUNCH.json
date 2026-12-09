@@ -1,0 +1,11 @@
+{
+  "status": "LAUNCHED",
+  "utc": "2026-11-16T06:33:06.039440+00:00",
+  "pid": 224836,
+  "reader_cap": 9340,
+  "writer_cap": 0,
+  "encoder_cap": 0,
+  "automatic_retries": 0,
+  "stage2_3_4_authorized": false,
+  "execution_freeze_sha256": "d2e43cc150252bf4290190ea6f19d4c4010f6567c3071c8e5714ef90d195c828"
+}

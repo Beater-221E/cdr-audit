@@ -1,0 +1,12 @@
+{
+  "pid": 3397669,
+  "started_utc": "2026-11-13T04:24:25.243144+00:00",
+  "command": [
+    "$PROJECT_HOME/.conda/envs/bias/bin/python",
+    "-u",
+    "-B",
+    "$PROJECT_HOME/agent4rec/scripts/recover_horizontal_execution_v1.py",
+    "--mode",
+    "controller"
+  ]
+}

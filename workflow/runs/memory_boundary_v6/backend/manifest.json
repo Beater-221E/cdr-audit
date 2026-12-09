@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "seconds": 69.36062522791326,
+  "requests": 800,
+  "metric_rows": 41600,
+  "checkpoint_sha256": "ea555ea078a66d85b21e86aab9dcf1fc99ac6b89f66aefb92579470354d3204d",
+  "protocol_sha256": "0ca110e463ee2cf148b3f8fd5bd9cf934db641c2304daaf8181879ea5b3ab212",
+  "output_sha256": {
+    "scores.json": "c96c3576328eea2fca30af338d37f0cf6861449899e1176e4f5ec3f18a70aa53",
+    "offline_variants.json": "a3e0153651a81a4321a84725e3c60e2356f1db9661ec5123c7bf04ae3811cac6",
+    "metrics.json": "2f1adddac785f323170267a59dcfd537574c11142c36b467834ab87d51865649",
+    "direct_results.json": "00c9bcc07437394343fcb30f83b66b6d347a85786159fa43aa6aa89713b276d7",
+    "summary.json": "2784cebe05a0e7b1b8a263e9f6421e16f620044619fd1806204f5893fa101c20",
+    "audit.json": "02f177600eafd3f05334ce805d33b16641ef83353cf9de580a42d39837de4534"
+  }
+}

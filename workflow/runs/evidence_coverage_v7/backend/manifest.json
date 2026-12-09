@@ -1,0 +1,43 @@
+{
+  "status": "fitted_once",
+  "dimensions": 32,
+  "seed": 2026,
+  "n_iter": 7,
+  "implementation": "personal_rec.cf.fit_cf",
+  "hyperparameter_search": false,
+  "input_sha256": {
+    "runs/evidence_coverage_v7/prepared/train_events.json": "daae1f70765055ab6ba72319f9a0d2d6b74de20544c7f83c4afa440b00e3baf3",
+    "runs/evidence_coverage_v7/prepared/catalog.json": "4c1a38614cab886b48b358ed8a873c0632b01495817eac5f691f8eadc1b429f4",
+    "runs/evidence_coverage_v7/prepared/heldout_users.json": "9f138d127c7926a8502ab81b43cf0cd780650cfdd4a34abe3b1fa5409613b47a",
+    "runs/evidence_coverage_v7/prepared/manifest.json": "c56677915a04e6f445c98afbc117b3fc2ec43ee2ab1c51911a2bbcba91ab7c09",
+    "runs/evidence_coverage_v7/prepared/protocol_snapshot.json": "64c6fac68d16ed267cbfd8345bf8d3b787e60c872eccd1388cf48e646cd9b632"
+  },
+  "code_sha256": {
+    "/home/user/agent4rec/scripts/score_evidence_coverage.py": "a1c55ea99ec2f8a3630742baeb8a4f439cac3e54dac536150efd73cd0d412870",
+    "personal_rec/cf.py": "50eda1da3bc4e0bc2810c4e06038c02f9d030811869461ccc5670ed3f5879960"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "scipy": "1.13.0",
+    "sklearn": "1.4.2",
+    "openblas_num_threads": "2",
+    "omp_num_threads": "2"
+  },
+  "device": "CPU",
+  "training_events": 1012042,
+  "training_users": 164354,
+  "warm_items": 64725,
+  "training_info": {
+    "users": 164354,
+    "items": 64725,
+    "events": 1012042,
+    "dimensions": 32,
+    "explained_variance_ratio_sum": 0.03892531266842108,
+    "training_max_timestamp": 1609459189
+  },
+  "elapsed_fit_seconds": 4.024668814614415,
+  "checkpoint_sha256": "542c1cb263bb620956a15c9198133b9d373d9e40c4d1f40e55ff2191e8cd7350",
+  "training_excluded_identity_count": 9408,
+  "training_excluded_identity_overlap": 0
+}

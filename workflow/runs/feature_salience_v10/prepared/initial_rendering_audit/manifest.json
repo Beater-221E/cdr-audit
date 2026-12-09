@@ -1,0 +1,78 @@
+{
+  "status": "prepared_development_technical_pilot",
+  "total": 96,
+  "eligible_support1": 89,
+  "eligible_support2": 48,
+  "requested_pilot_size": 16,
+  "selected_pilot_size": 16,
+  "reason_counts": {
+    "no_two_supported_features_with_different_candidate_match_sets": 19,
+    "no_supported_feature_with_candidate_match_count_2_to_25": 12,
+    "no_feature_with_two_positive_unique_items": 17,
+    "eligible": 48
+  },
+  "domain_counts": {
+    "Industrial_and_Scientific": {
+      "total": 48,
+      "eligible_support1": 41,
+      "eligible_support2": 21,
+      "pilot": 7
+    },
+    "Office_Products": {
+      "total": 48,
+      "eligible_support1": 48,
+      "eligible_support2": 27,
+      "pilot": 9
+    }
+  },
+  "history_length_counts": {
+    "1_to_5": {
+      "total": 55,
+      "eligible_support1": 48,
+      "eligible_support2": 10
+    },
+    "6_to_10": {
+      "total": 21,
+      "eligible_support1": 21,
+      "eligible_support2": 18
+    },
+    "11_to_20": {
+      "total": 13,
+      "eligible_support1": 13,
+      "eligible_support2": 13
+    },
+    "21_plus": {
+      "total": 7,
+      "eligible_support1": 7,
+      "eligible_support2": 7
+    }
+  },
+  "selected_request_ids": [
+    "v7-3cd36b7142f2e32c19ff",
+    "v7-5c95af4180975c477eaf",
+    "v7-c4880963191983bdf151",
+    "v7-2c60d108bbfc391d0bf9",
+    "v7-3206a43dfaecb134f035",
+    "v7-1b944bc378a0ed631123",
+    "v7-b076a5f9c5f9aaf8d9f0",
+    "v7-98af3f636efea3cc1bc7",
+    "v7-f2f6f54eea1641af7d14",
+    "v7-dc950fda3853898d2956",
+    "v7-6b3531cb156cb6f7b95b",
+    "v7-4a943bf621689bc041cf",
+    "v7-e3ba5e4127929350b8c0",
+    "v7-fcaa19dbb0ea6ab0b5a2",
+    "v7-4b9db5ed77f5b16252b8",
+    "v7-6d6e55507b5e3aa6ff3a"
+  ],
+  "artifacts_sha256": {
+    "census.json": "11b8ce7ef2f7a8d0ff1721f81ca328ef20dffd01f3bb671c07323b18c5f1da97",
+    "protocol.json": "9463c2ee9abb5c4c8b3fb980d3d542150a4e35d98523bde1d94048d48d4d4cff",
+    "requests.json": "5f57c926f27e3e1b64dc1f62d4cfaf07afa05f9753ec96b532e7b0e0b64016f1",
+    "labels.json": "6098ba739c574f0a07ee763aecd71baf17c98095c25ac32f26b2dc08b5b0fe5f",
+    "eligible_requests.json": "a30bdb89cef48b3aa51990c343be1c9e29e158a1209b4d1a346ba2f0e24dd897"
+  },
+  "new_model_calls": 0,
+  "reserve_labels_read": false,
+  "selection_does_not_receive_target_identity": true
+}

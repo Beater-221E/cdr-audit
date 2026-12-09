@@ -1,0 +1,250 @@
+{
+  "checked_on": "2026-11-05",
+  "language": "English research notes with Chinese scope advice",
+  "evidence_scope": "Primary papers, author repositories, publisher metadata and official dataset documentation. No claim of exhaustive literature coverage.",
+  "recommended_title": "What Does the Tool Buy? Auditing Memory Interfaces for Token-Efficient Personal Recommendation",
+  "recommended_scope_zh": "把论文定位为受控实证短文：在同平台双域的固定候选下一次 review 排序中，拆分文字记忆、行为排序先验、候选压缩和 LLM 重排各自的收益与成本。双域是检验迁移是否产生干扰的设置；短历史是分层分析。不要把它写成新的通用 Personal Agent 架构。",
+  "primary_research_questions": [
+    "Under a fixed candidate pool and exact query token accounting, when does compact tool access improve quality per token relative to textual preference memory?",
+    "After controlling shortlist size, item order and score visibility, how much of the benefit remains attributable to personalization or LLM reranking?",
+    "Does adding the same user's pre-cutoff source-domain history help, and how does the effect vary with target-history length and source/target imbalance?"
+  ],
+  "decisive_ablations": [
+    {
+      "id": "interface_attribution",
+      "design": "Use the same fixed 50-item pool and identical top-M candidate subsets for a one-call LLM reranker and the two-call Agent. Hold the text summary fixed, then vary M in {10,20,50}, score visibility and candidate order. Include summary+all50, summary+shortlist-no-scores and summary+shortlist-with-scores.",
+      "measure": "Exact total query input/output tokens; shortlist target coverage; conditional top-10 success; rerank NDCG change versus the direct ranker.",
+      "interpretation": "If single-call shortlisted summary matches Agent, token savings come mainly from candidate access rather than agentic planning. If shuffled order hurts but scores do not rescue, positional anchoring is material."
+    },
+    {
+      "id": "personalization_and_prior",
+      "design": "At one matched shortlist size/interface compare CF, content-only, popularity, and a ranker with shuffled user histories. Compare tool alone, tool+LLM, and tool+summary+LLM; use candidate order controls.",
+      "measure": "Paired differences with user-clustered confidence intervals; rerank regret and amount of added LLM token cost.",
+      "interpretation": "Popularity/shuffled-history controls show whether the backend is using individual behavior. Content versus CF isolates source of signal only approximately because representation capacity differs."
+    },
+    {
+      "id": "cross_domain_selectivity",
+      "design": "For the same target and candidates compare target-only, cross-domain mean pooling, and a pre-specified domain-balanced/source-weighted state. Plot differences against target-history length and source/target count ratio. Select any source weight using a separate validation cohort.",
+      "measure": "Per-user paired cross-minus-target NDCG, including short-history strata and source-domain event coverage in the CF catalog.",
+      "interpretation": "Cross-domain harm is a useful result if associated with source dominance and tested with fixed weights. Do not tune weights on the test targets."
+    }
+  ],
+  "claims_supported_by_existing_pilot_only": [
+    "The pipeline runs with real same-platform cross-domain records and exposes exact logical token costs.",
+    "The 16-target pilot produces lower query-token use for tool-shortlisted methods than the 50-candidate textual-summary condition.",
+    "At current pilot point estimates the CF direct ranker outperforms its Agent reranker, and content-only direct ranking is competitive.",
+    "Those observations motivate attribution experiments; they do not establish quality equivalence, cold-start benefit, or robust cross-domain improvement."
+  ],
+  "critical_reporting_boundaries": [
+    "The tool-shortlist size changes the amount and type of information the LLM sees; matching the original candidate universe does not control this confound.",
+    "The CF implementation is a rating-weighted SVD item space and history average, not a trained temporal recommendation model and not a state-of-the-art CF claim.",
+    "The existing recent/target-domain-priority retrieval is a heuristic, not semantic retrieval.",
+    "Report token budgets that actually bind. Identical contexts at 2400 and 4000 tokens are one effective operating point, not a validated budget-quality curve.",
+    "Report build/update/query separately and amortize over stated query counts; actual GPU cost and latency cannot be inferred from token counts alone.",
+    "CF direct at zero LLM tokens is a necessary Pareto comparator. If it is better on the unconstrained next-item task, no need for an Agent has yet been established.",
+    "Fifty-candidate Recall@10 has a random-ranking expectation of 0.20. Sampled results cannot establish full-catalog performance.",
+    "A single held-out review yields Recall@10 equal to Hit@10. Review occurrence is not necessarily a positive preference; run a rating>=4 sensitivity analysis if feasible.",
+    "Full-period 5-core filtering selects historically active users, so short pre-cutoff histories are not unbiased new-user cold start.",
+    "Beauty/Toys are two domains on one platform. Shared reviewer IDs do not establish cross-platform transfer.",
+    "Static metadata lacks historical versions, and metadata-derived co-purchase or sales-rank fields must not enter pre-cutoff features.",
+    "Use a development cohort for design choices and an independent expanded test cohort. Do not use the pilot to both choose a favorable setting and make confirmatory claims.",
+    "The next-item task has no real-time language constraints. Any templated constraint experiment must be labeled constructed and cannot establish interactive satisfaction."
+  ],
+  "references": [
+    {
+      "key": "zhao2024toolrec",
+      "type": "inproceedings",
+      "title": "Let Me Do It For You: Towards LLM Empowered Recommendation via Tool Learning",
+      "author": "Zhao, Yuyue and Wu, Jiancan and Wang, Xiang and Tang, Wei and Wang, Dingxian and de Rijke, Maarten",
+      "year": "2024",
+      "booktitle": "Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+      "pages": "1796--1806",
+      "doi": "10.1145/3626772.3657828",
+      "url": "https://arxiv.org/abs/2405.15114",
+      "category": "recommendation tools",
+      "claim": "Conventional recommendation models have already been exposed as rank and retrieval tools to LLM-based recommendation.",
+      "implication": "The tool architecture is an established baseline, not the novelty.",
+      "verified_sources": [
+        "https://arxiv.org/abs/2405.15114",
+        "https://irlab.science.uva.nl/publications/"
+      ]
+    },
+    {
+      "key": "huang2025interecagent",
+      "type": "article",
+      "title": "Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations",
+      "author": "Huang, Xu and Lian, Jianxun and Lei, Yuxuan and Yao, Jing and Lian, Defu and Xie, Xing",
+      "year": "2025",
+      "journal": "ACM Transactions on Information Systems",
+      "volume": "43",
+      "number": "4",
+      "pages": "96:1--96:33",
+      "doi": "10.1145/3731446",
+      "url": "https://doi.org/10.1145/3731446",
+      "category": "recommendation tools",
+      "claim": "InteRecAgent combines language models, recommendation tools, user memory, planning, and reflection for interactive recommendation.",
+      "implication": "Do not claim that a personal recommender tool or memory-plus-tool composition is itself new.",
+      "verified_sources": [
+        "https://doi.org/10.1145/3731446",
+        "https://arxiv.org/abs/2308.16505"
+      ]
+    },
+    {
+      "key": "salemi2024lamp",
+      "type": "inproceedings",
+      "title": "LaMP: When Large Language Models Meet Personalization",
+      "author": "Salemi, Alireza and Mysore, Sheshera and Bendersky, Michael and Zamani, Hamed",
+      "year": "2024",
+      "booktitle": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "pages": "7370--7392",
+      "doi": "10.18653/v1/2024.acl-long.399",
+      "url": "https://aclanthology.org/2024.acl-long.399/",
+      "category": "textual personalization",
+      "claim": "LaMP evaluates retrieval from personal profiles for personalized language tasks, including semantic, term-matching, and time-aware retrieval.",
+      "implication": "A recent-history heuristic should not be described as a strong semantic memory retrieval baseline.",
+      "verified_sources": [
+        "https://aclanthology.org/2024.acl-long.399/"
+      ]
+    },
+    {
+      "key": "hou2024llmrank",
+      "type": "inproceedings",
+      "title": "Large Language Models are Zero-Shot Rankers for Recommender Systems",
+      "author": "Hou, Yupeng and Zhang, Junjie and Lin, Zihan and Lu, Hongyu and Xie, Ruobing and McAuley, Julian and Zhao, Wayne Xin",
+      "year": "2024",
+      "booktitle": "Advances in Information Retrieval (ECIR)",
+      "url": "https://arxiv.org/abs/2305.08845",
+      "category": "LLM reranking",
+      "claim": "LLMRank studies recommendation as conditional candidate ranking and documents sensitivity to prompt position, popularity, and history order.",
+      "implication": "Keep candidate order controlled; use no-score and shuffled-order ablations before attributing gains to reasoning over memory.",
+      "verified_sources": [
+        "https://arxiv.org/abs/2305.08845",
+        "https://github.com/RUCAIBox/LLMRank"
+      ]
+    },
+    {
+      "key": "hu2018conet",
+      "type": "inproceedings",
+      "title": "CoNet: Collaborative Cross Networks for Cross-Domain Recommendation",
+      "author": "Hu, Guangneng and Zhang, Yu and Yang, Qiang",
+      "year": "2018",
+      "booktitle": "Proceedings of the 27th ACM International Conference on Information and Knowledge Management",
+      "pages": "667--676",
+      "doi": "10.1145/3269206.3271684",
+      "url": "https://arxiv.org/abs/1804.06769",
+      "category": "cross-domain recommendation",
+      "claim": "CoNet transfers information across recommendation domains and investigates selective transfer of representations.",
+      "implication": "The question is when additional source-domain history helps under a particular memory interface; cross-domain transfer itself is established.",
+      "verified_sources": [
+        "https://arxiv.org/abs/1804.06769",
+        "https://researchportal.hkust.edu.hk/en/publications/conet-collaborative-cross-networks-for-cross-domain-recommendatio-5/"
+      ]
+    },
+    {
+      "key": "krichene2020sampled",
+      "type": "inproceedings",
+      "title": "On Sampled Metrics for Item Recommendation",
+      "author": "Krichene, Walid and Rendle, Steffen",
+      "year": "2020",
+      "booktitle": "Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "url": "https://research.google/pubs/on-sampled-metrics-for-item-recommendation/",
+      "category": "evaluation",
+      "claim": "Rankings of systems measured with sampled candidates need not agree with full-catalog rankings, even in expectation.",
+      "implication": "Call 50-candidate results sampled ranking; add larger-pool and full-catalog direct-ranker checks and avoid catalog-scale claims.",
+      "verified_sources": [
+        "https://research.google/pubs/on-sampled-metrics-for-item-recommendation/"
+      ]
+    },
+    {
+      "key": "he2016ups",
+      "type": "inproceedings",
+      "title": "Ups and Downs: Modeling the Visual Evolution of Fashion Trends with One-Class Collaborative Filtering",
+      "author": "He, Ruining and McAuley, Julian",
+      "year": "2016",
+      "booktitle": "Proceedings of the 25th International Conference on World Wide Web",
+      "pages": "507--517",
+      "doi": "10.1145/2872427.2883037",
+      "url": "https://cseweb.ucsd.edu/~jmcauley/pdfs/www16a.pdf",
+      "category": "dataset provenance",
+      "claim": "This is one of the two citations requested by the official Amazon 2014 dataset page.",
+      "implication": "Use the local processed cohort counts; the public raw 5-core counts differ and should not be copied as our cohort statistics.",
+      "verified_sources": [
+        "https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html",
+        "https://cseweb.ucsd.edu/~jmcauley/pdfs/www16a.pdf"
+      ]
+    },
+    {
+      "key": "chhikara2025mem0",
+      "type": "misc",
+      "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+      "author": "Chhikara, Prateek and Khant, Dev and Aryan, Saket and Singh, Taranjeet and Yadav, Deshraj",
+      "year": "2025",
+      "eprint": "2504.19413",
+      "archivePrefix": "arXiv",
+      "primaryClass": "cs.CL",
+      "url": "https://arxiv.org/abs/2504.19413",
+      "category": "memory efficiency",
+      "claim": "Mem0 compares structured persistent memory with retrieval and full-context methods, reporting token and latency costs on conversational memory tasks.",
+      "implication": "Efficiency from memory compression is prior work. Item-ranking-specific evidence and careful cost attribution are needed here.",
+      "verified_sources": [
+        "https://arxiv.org/abs/2504.19413"
+      ]
+    },
+    {
+      "key": "qu2026remem",
+      "type": "misc",
+      "title": "ReMem: Rethinking Perception and Memory in Long-Context Recommendation Agents",
+      "author": "Qu, Haohao and Jing, Yongcheng and Chan, Chun Hin and Lin, Shanru and Fan, Wenqi and Tao, Dacheng",
+      "year": "2026",
+      "eprint": "2609.37311",
+      "archivePrefix": "arXiv",
+      "primaryClass": "cs.AI",
+      "url": "https://arxiv.org/abs/2609.37311",
+      "note": "Preprint, version 2, 3 October 2026",
+      "category": "recent direct overlap",
+      "claim": "ReMem studies user-side recommendation agents with dynamic bounded memory, multimodal page perception, and trained memory policies.",
+      "implication": "Do not claim to introduce memory-efficient personal recommendation agents. Our controlled fixed-candidate attribution experiment is narrower.",
+      "verified_sources": [
+        "https://arxiv.org/abs/2609.37311",
+        "https://arxiv.org/html/2609.37311v2"
+      ]
+    },
+    {
+      "key": "zhang2026agentmemrec",
+      "type": "misc",
+      "title": "Agent Memory as Recommendation: Recommender-System Design for Long-Term Memory of LLM Agents",
+      "author": "Zhang, Xinyu and Sun, Weiwei",
+      "year": "2026",
+      "eprint": "2610.34673",
+      "archivePrefix": "arXiv",
+      "primaryClass": "cs.IR",
+      "url": "https://arxiv.org/abs/2610.34673",
+      "note": "Preprint, 26 October 2026",
+      "category": "recent conceptual overlap",
+      "claim": "AgentMemRec formalizes context-memory selection as budgeted recommendation and decomposes conversational QA accuracy across candidate and ranking stages.",
+      "implication": "Distinguish our product recommendation objective from selecting conversational memories; avoid claiming a new general cascade factorization.",
+      "verified_sources": [
+        "https://arxiv.org/abs/2610.34673",
+        "https://arxiv.org/html/2610.34673v1"
+      ]
+    }
+  ],
+  "additional_verified_related_work": [
+    {
+      "title": "RecMind: Large Language Model Powered Agent For Recommendation",
+      "authors": "Yancheng Wang et al.",
+      "year": 2024,
+      "venue": "Findings of NAACL",
+      "url": "https://aclanthology.org/2024.findings-naacl.271/",
+      "note": "Useful optional early recommendation-agent reference; omitted from the 10-entry core bibliography for space."
+    },
+    {
+      "title": "RecThinker: An Agentic Framework for Tool-Augmented Reasoning in Recommendation",
+      "authors": "Haobo Zhang, Yutao Zhu, Kelong Mao, Tianhao Li, Zhicheng Dou",
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2603.09843",
+      "note": "Uses user, item and collaborative-information tools and trained tool-use efficiency. Its arXiv HTML contains placeholder conference metadata, so cite only as a preprint."
+    }
+  ]
+}

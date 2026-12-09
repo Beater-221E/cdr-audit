@@ -1,0 +1,14 @@
+{
+  "training": {
+    "users": 140468,
+    "items": 49551,
+    "events": 864646,
+    "dimensions": 32,
+    "explained_variance_ratio_sum": 0.03774673012078518,
+    "training_max_timestamp": 1609459046
+  },
+  "events_sha256": "16aa137b38f09ab33232bc8a81b10b77fdc2321125fdea41b906ae3893bc4c71",
+  "evaluation_shared_users_excluded": 10901,
+  "domain_only": true,
+  "checkpoint_sha256": "dfb5e8f1fd69ff83177bdbee3d60b92e75300016320f8ea7a5dd0067c1f2696c"
+}

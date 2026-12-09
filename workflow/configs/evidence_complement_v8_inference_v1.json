@@ -1,0 +1,160 @@
+{
+  "version": "evidence-complement-v8-inference-1",
+  "status": "prospective; freeze code and input hashes before first inference",
+  "parent_protocol": "configs/evidence_complement_v8_protocol.json",
+  "cohorts": {
+    "development": 96,
+    "reserve": 563,
+    "natural_oov_development": 24,
+    "natural_oov_reserve": 127,
+    "confirmation_size": "Use all 563 available untouched reserve users; development C/G variances report required N, attainable power and precision before reserve inference. Do not select N using effect means/signs."
+  },
+  "model": "api-glm-5.3",
+  "endpoint": "$LLM_ENDPOINT",
+  "reader": {
+    "temperature": 0,
+    "max_tokens": 256,
+    "enable_thinking": false,
+    "format": "unchanged v7 design-3 strict alias array",
+    "candidates": 50,
+    "top_k": 10
+  },
+  "writer": {
+    "max_tokens": 128,
+    "instruction": "unchanged v7 factual preference summary; at most 70 words; same selected coverage_relevance facts only",
+    "summary_reference_cap": 192,
+    "over_cap": "Deterministically retain the first 192 Qwen reference tokens and decode, removing trailing characters only if re-encoding exceeds 192. Preserve raw output and full provider usage; no semantic retries."
+  },
+  "core_cells": [
+    "TA_none",
+    "TA_MA",
+    "TA_MB",
+    "TB_none",
+    "TB_MA",
+    "TB_MB"
+  ],
+  "competitive_cells": [
+    "TA_recent",
+    "TA_relevance",
+    "TA_mmr",
+    "TA_coverage_relevance",
+    "TA_coverage_summary"
+  ],
+  "natural_oov_cells": [
+    "full_none",
+    "full_oov",
+    "full_warm",
+    "full_relevance"
+  ],
+  "selector_budget": {
+    "reference_tokens": 192,
+    "tokenizer": "frozen local Qwen2.5-7B-Instruct tokenizer",
+    "group_policy": "Try complete item groups in frozen selector order; skip groups that exceed cap; retain all selected repeated events; empty memory allowed and reported.",
+    "fairness": "Same reference cap, not exact equal GLM tokens. Report actual input/output costs. Core MA/MB retain the original uncapped-by-memory crossover rendering and are not subject to selector cap."
+  },
+  "physical_calls_upper_bound": {
+    "development": 1248,
+    "reserve": 7264,
+    "total": 8512,
+    "note": "Includes one summary writer per user. Exact repeated payloads within the same user/phase/stage share one physical call. Preflight is a subset of scheduled calls."
+  },
+  "statistical_families": {
+    "core": {
+      "C": {
+        "TA_MB": 0.5,
+        "TA_MA": -0.5,
+        "TB_MA": 0.5,
+        "TB_MB": -0.5
+      },
+      "G": {
+        "TA_MB": 0.5,
+        "TA_none": -0.5,
+        "TB_MA": 0.5,
+        "TB_none": -0.5
+      }
+    },
+    "competitive": {
+      "coverage_vs_recent": {
+        "TA_coverage_relevance": 1,
+        "TA_recent": -1
+      },
+      "coverage_vs_relevance": {
+        "TA_coverage_relevance": 1,
+        "TA_relevance": -1
+      },
+      "coverage_vs_mmr": {
+        "TA_coverage_relevance": 1,
+        "TA_mmr": -1
+      },
+      "coverage_vs_summary": {
+        "TA_coverage_relevance": 1,
+        "TA_coverage_summary": -1
+      },
+      "coverage_vs_full_cf": {
+        "TA_coverage_relevance": 1,
+        "direct_full": -1
+      },
+      "coverage_vs_full_content_fusion": {
+        "TA_coverage_relevance": 1,
+        "direct_cf_content_full": -1
+      },
+      "coverage_vs_none": {
+        "TA_coverage_relevance": 1,
+        "TA_none": -1
+      }
+    },
+    "natural_oov": {
+      "oov_vs_none": {
+        "full_oov": 1,
+        "full_none": -1
+      },
+      "oov_vs_warm": {
+        "full_oov": 1,
+        "full_warm": -1
+      },
+      "oov_vs_relevance": {
+        "full_oov": 1,
+        "full_relevance": -1
+      },
+      "oov_vs_full_cf": {
+        "full_oov": 1,
+        "direct_full": -1
+      },
+      "oov_vs_full_content_fusion": {
+        "full_oov": 1,
+        "direct_cf_content_full": -1
+      }
+    }
+  },
+  "statistics": {
+    "primary_metric": "ndcg_at_10",
+    "secondary_metric": "recall_at_10",
+    "unit": "user",
+    "confidence_bootstraps": 20000,
+    "pvalue_bootstraps": 100000,
+    "resampling": "paired domain-stratified users; two-sided centered studentized bootstrap; Holm within each prespecified family",
+    "seed": 2026110808,
+    "core_gate": "Both C and G positive with Holm p<0.05",
+    "method_gate": "Positive corrected superiority to ordinary relevance, MMR, full direct CF, full CF/content fusion, and own-state no-text reader; report all seven comparisons and full costs, no cherry-picked competitor",
+    "natural_boundary": "OOV and warm facts are different events: contextual validity comparison, not the same-fact causal crossover. Broad natural support requires both context and practical gates.",
+    "natural_context_gate": "Positive corrected OOV advantage over no text, warm facts, and ordinary relevance",
+    "natural_practical_gate": "Positive corrected OOV advantage over no text, ordinary relevance, full direct CF, and full CF/content fusion"
+  },
+  "validity": {
+    "successful_reader_fraction_minimum": 0.95,
+    "provider_usage_required": true,
+    "reasoning_tokens": 0,
+    "fallback": "own-state raw-score top10; unavailable summary uses same-state cached none reader; include failures in intention-to-treat",
+    "sensitivity": "common-valid users; per-domain and fixed history bins <=5, 6-10, >10 descriptive only; repair/harm/unchanged; failure contributions",
+    "completion": "Execution completion is distinct from valid experimental completion; report invalid when health thresholds fail."
+  },
+  "scope": "Fixed sampled50 ranking, target-domain histories, one tool call plus one reader, no cross-domain transfer or exact provider-token matching claim. Natural OOV subset is not independent replication. No field-specific or internal reasoning claim.",
+  "execution": {
+    "concurrency": 6,
+    "requests_per_minute": 90,
+    "timeout_seconds": 180,
+    "http_retries": 3,
+    "separate_api_batches_from_v7": true,
+    "transport": "explicit system CA verification; shared recovery client with quality circuit breaker; never disable TLS"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "checked_utc": "2026-11-17T01:47:24.679530+00:00",
+  "records_checked": 1986,
+  "core_metrics_independently_recomputed": 2744,
+  "stored_receipt_and_metric_issues": [],
+  "frozen_files_changed": [],
+  "positive_output_details": [
+    {
+      "user_id": "synthetic-022",
+      "arm": "MATCH",
+      "valid": true,
+      "raw_output": "{\"ranking\":[\"X012\",\"X001\",\"X031\",\"X003\",\"X007\",\"X017\",\"X020\",\"X024\",\"X028\",\"X030\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [],
+      "target_alias": "X012"
+    },
+    {
+      "user_id": "synthetic-025",
+      "arm": "MATCH",
+      "valid": false,
+      "raw_output": "{\"ranking\":[\"X050\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [
+        "ranking must contain ten aliases"
+      ],
+      "target_alias": "X050"
+    },
+    {
+      "user_id": "synthetic-051",
+      "arm": "MATCH",
+      "valid": false,
+      "raw_output": "{\"ranking\":[\"X018\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [
+        "ranking must contain ten aliases"
+      ],
+      "target_alias": "X018"
+    },
+    {
+      "user_id": "synthetic-093",
+      "arm": "MATCH",
+      "valid": true,
+      "raw_output": "{\"ranking\":[\"X049\",\"X044\",\"X041\",\"X038\",\"X035\",\"X032\",\"X029\",\"X026\",\"X023\",\"X020\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [],
+      "target_alias": "X049"
+    },
+    {
+      "user_id": "synthetic-021",
+      "arm": "MATCH",
+      "valid": false,
+      "raw_output": "{\"ranking\":[\"X001\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [
+        "ranking must contain ten aliases"
+      ],
+      "target_alias": "X001"
+    },
+    {
+      "user_id": "synthetic-024",
+      "arm": "MATCH",
+      "valid": false,
+      "raw_output": "{\"ranking\":[\"X028\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [
+        "ranking must contain ten aliases"
+      ],
+      "target_alias": "X028"
+    },
+    {
+      "user_id": "synthetic-001",
+      "arm": "MATCH",
+      "valid": false,
+      "raw_output": "{\"ranking\":[\"X020\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [
+        "ranking must contain ten aliases"
+      ],
+      "target_alias": "X020"
+    },
+    {
+      "user_id": "synthetic-036",
+      "arm": "MISMATCH",
+      "valid": true,
+      "raw_output": "{\"ranking\":[\"X006\",\"X005\",\"X015\",\"X033\",\"X040\",\"X026\",\"X020\",\"X021\",\"X009\",\"X031\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [],
+      "target_alias": "X046"
+    },
+    {
+      "user_id": "synthetic-047",
+      "arm": "MATCH",
+      "valid": true,
+      "raw_output": "{\"ranking\":[\"X035\",\"X049\",\"X028\",\"X017\",\"X022\",\"X045\",\"X015\",\"X016\",\"X013\",\"X011\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [],
+      "target_alias": "X035"
+    },
+    {
+      "user_id": "synthetic-000",
+      "arm": "MISMATCH",
+      "valid": true,
+      "raw_output": "{\"ranking\":[\"X009\",\"X038\",\"X017\",\"X041\",\"X010\",\"X007\",\"X005\",\"X019\",\"X042\",\"X036\"]}",
+      "finish_reason": "stop",
+      "validation_errors": [],
+      "target_alias": "X023"
+    }
+  ],
+  "model_calls": 0,
+  "scope": "Stored raw HTTP responses, copied physical receipts and saved per-user metrics; no reread of global server log files."
+}

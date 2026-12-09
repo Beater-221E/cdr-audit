@@ -1,0 +1,484 @@
+{
+  "audit_date": "2026-11-05",
+  "scope": "Primary-source prior-art audit for candidate compression, textual memory, CF score/order exposure, and LLM reranking attribution.",
+  "evidence_policy": "Coverage claims are supported by inspected primary abstracts/full text. A missing intervention means not located in inspected sections, not proof that no prior work exists. No absolute first/novelty guarantee.",
+  "recommendation": {
+    "status": "inference",
+    "title_direction": "When Does Textual Memory Add Information Beyond a Recommendation Tool?",
+    "central_question": "At fixed available history, retrieved candidate set, collaborative scores, candidate order, model, and serving budget, does the correct user's textual memory improve ranking more than matched wrong-user or generic memory, and how does this incremental value change with candidate versus memory token allocation?",
+    "contribution_boundary": "An empirical identification study of residual personal information and interacting compression channels. Candidate recall ceilings, ordinary score exposure, vector memory, summary compression, and adaptive reranking are existing ideas, not standalone contributions.",
+    "distinguishable_interventions": [
+      "Correct-user vs same-domain/history-length/token-length matched wrong-user vs generic vs no-memory; candidate membership, order, CF scores, and formatter fixed.",
+      "Crossed candidate-token and memory-token budgets with total-budget operating points; vary metadata serialization separately from candidate membership.",
+      "Add/delete/restore fact-preserving evidence in memory while replaying identical candidates and scores to separate useful evidence loss from reading failure.",
+      "Separate useful reranking gains from damage to CF hits; use repeated candidate permutations and independently fitted calibration.",
+      "Report shared static profile, incremental writes, repeated reads, and inference compute rather than calling no generative maintenance zero cost."
+    ]
+  },
+  "most_direct": [
+    {
+      "key": "wang2026recall",
+      "title": "The Recall Ceiling of LLM Recommendation Reranking",
+      "authors": [
+        "Zhaohui Wang"
+      ],
+      "year": 2026,
+      "venue": "CIKM 2026 (official conference program verified)",
+      "primary_urls": [
+        "https://arxiv.org/abs/2609.27953",
+        "https://arxiv.org/html/2609.27953",
+        "https://cikm2026.diag.uniroma1.it/program/"
+      ],
+      "inspected": "Full text sections 3–7, including 6.5 score-aware prompting, 6.7 candidate budget, 7.4 oracle use.",
+      "covered_evidence_supported": [
+        "Own-window recall ceiling and NDCG/ceiling utilization; injected-positive versus realistic candidates.",
+        "Candidate K sweep, adaptive K, CF-score/rank/popularity exposure, model scaling/reasoning, hybrid retrieval, learned fusion, disjoint-user rerankers.",
+        "Primary Amazon findings of no significant reranker improvement over CF within tested low-recall regimes."
+      ],
+      "not_located_inference": [
+        "No summary/memory text matches or controlled raw-history/summary/retrieved-memory factorial in inspected full text.",
+        "No matched wrong-user memory or candidate-token × memory-token allocation."
+      ],
+      "novelty_risk": "Critical: retrieval coverage × conditional ranking and score-following are already central results.",
+      "metadata_note": "arXiv ID is 2609.27953 but abstract reports submission 27 Aug 2026; cite year and verified title/venue rather than resolving this date inconsistency."
+    },
+    {
+      "key": "chen2026covemem",
+      "title": "When Memory Takes Gradients: Collaborative Vector Memory for Agentic Recommender Systems",
+      "authors": [
+        "Hanchong Chen",
+        "Xing Tang",
+        "Lingjie Li",
+        "Xiongfeng Shan",
+        "Xiuqiang He"
+      ],
+      "date": "2026-08-27",
+      "venue": "arXiv preprint",
+      "primary_urls": [
+        "https://arxiv.org/abs/2608.26895",
+        "https://arxiv.org/html/2608.26895"
+      ],
+      "inspected": "Full text sections 3,4.3–4.5; appendix prompts.",
+      "covered_evidence_supported": [
+        "Frozen collaborative user/item vector bank; candidate-conditioned history retrieval; trained projector and LoRA reader; text profile plus soft-token memory.",
+        "Text-Recent versus Text-TA removes vector channel while varying history-title selection; no-LoRA ablation; multiple collaborative backbones.",
+        "Decision-time token frontier and separate memory-maintenance cost, beyond shared static profile."
+      ],
+      "not_located_inference": [
+        "No correct-user versus matched wrong-user/generic profile intervention in inspected full text.",
+        "No residual text-memory experiment holding CF numerical scores, candidate window and order fixed; inference is pointwise Yes-logit scoring.",
+        "No crossed candidate-token versus memory-token budget surface."
+      ],
+      "novelty_risk": "Critical for original vector-versus-text memory efficiency story; black-box rank_candidates is a different interface but interface difference alone is insufficient novelty."
+    },
+    {
+      "key": "chen2026memrec",
+      "title": "MemRec: Collaborative Memory-Augmented Agentic Recommender System",
+      "authors": [
+        "Weixin Chen",
+        "Yuhan Zhao",
+        "Jingyuan Huang",
+        "Zihe Ye",
+        "Mingxuan Ju",
+        "Tong Zhao",
+        "Neil Shah",
+        "Li Chen",
+        "Yongfeng Zhang"
+      ],
+      "year": 2026,
+      "venue": "ACL 2026",
+      "primary_urls": [
+        "https://aclanthology.org/2026.acl-long.2061/",
+        "https://arxiv.org/html/2601.08816"
+      ],
+      "inspected": "Sections 3.3–3.6; appendices A.3–A.5,D.1,D.3.",
+      "covered_evidence_supported": [
+        "Collaborative text-memory graph, separate lightweight memory synthesis and downstream ranking, asynchronous writes.",
+        "Ablates collaborative read/write and learned curation; noise injection into histories; neighbor and facet counts.",
+        "Candidate N=10/20, online cost-performance frontier, per-stage input/output token accounting; vector-similarity reader alternative."
+      ],
+      "not_located_inference": [
+        "No matched wrong-user/generic-memory swap while fixed CF scores/order are exposed.",
+        "No controlled candidate-token × personal-memory-token budget allocation."
+      ],
+      "novelty_risk": "High: collaborative memory, architectural decoupling, raw versus curated context, cost breakdown, noise and candidate-size checks all covered."
+    },
+    {
+      "key": "zhao2024toolrec",
+      "title": "Let Me Do It For You: Towards LLM Empowered Recommendation via Tool Learning",
+      "authors": [
+        "Yuyue Zhao",
+        "Jiancan Wu",
+        "Xiang Wang",
+        "Wei Tang",
+        "Dingxian Wang",
+        "Maarten de Rijke"
+      ],
+      "date": "2024-05-24",
+      "venue": "SIGIR 2024",
+      "primary_urls": [
+        "https://arxiv.org/html/2405.15114",
+        "https://doi.org/10.1145/3626772.3657828"
+      ],
+      "inspected": "Methodology; section 4.3 Decomposing ToolRec.",
+      "covered_evidence_supported": [
+        "LLM surrogate user, preference memory, attribute retrieval and ranking tools.",
+        "Single versus multiple candidate generators at matched 30 candidates; plan-first and CoT/tool ablations; round termination, model and efficiency analysis."
+      ],
+      "not_located_inference": [
+        "No full same-shortlist score/order/memory-identity factorial or two-axis context budget attribution."
+      ],
+      "novelty_risk": "High for claiming first recommendation-tool agent or first agent decomposition."
+    },
+    {
+      "key": "huang2023interecagent",
+      "title": "Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations",
+      "authors": [
+        "Xu Huang",
+        "Jianxun Lian",
+        "Yuxuan Lei",
+        "Jing Yao",
+        "Defu Lian",
+        "Xing Xie"
+      ],
+      "date": "2023-08-31",
+      "venue": "arXiv; later ACM TOIS publication",
+      "primary_urls": [
+        "https://arxiv.org/html/2308.16505",
+        "https://doi.org/10.1145/3731446"
+      ],
+      "inspected": "Sections 3.1–3.3 and experiments outline.",
+      "covered_evidence_supported": [
+        "Recommendation models as tools; Candidate Bus keeps intermediate item lists outside prompts.",
+        "Long/short-term user profiles, current expectations distinct from likes/dislikes, plan-first lower-inference-cost workflow."
+      ],
+      "not_located_inference": [
+        "Candidate-bus design does not itself identify residual profile value after fixed score/order/candidate controls."
+      ],
+      "novelty_risk": "High for tool-backed memory and withholding full candidate lists from LLM as novel architecture."
+    }
+  ],
+  "other_relevant": [
+    {
+      "key": "hou2024llmrank",
+      "title": "Large Language Models are Zero-Shot Rankers for Recommender Systems",
+      "authors": [
+        "Yupeng Hou",
+        "Junjie Zhang",
+        "Zihan Lin",
+        "Hongyu Lu",
+        "Ruobing Xie",
+        "Julian McAuley",
+        "Wayne Xin Zhao"
+      ],
+      "date": "2023-05-15",
+      "venue": "ECIR 2024",
+      "primary_urls": [
+        "https://arxiv.org/html/2305.08845"
+      ],
+      "covered_evidence_supported": [
+        "Candidate-generator effects, history prompting and length, popularity/position bias, repeated shuffled rankings; retrieved candidates without guaranteed positive."
+      ],
+      "not_located_inference": [
+        "No memory-write/read costs or crossed memory/candidate budgets."
+      ],
+      "novelty_risk": "Candidate composition and order effects are established; main candidate set is fixed around20, do not misattribute a K sweep to this paper."
+    },
+    {
+      "key": "zhang2025ur4rec",
+      "title": "Enhancing Reranking for Recommendation with LLMs through User Preference Retrieval",
+      "authors": [
+        "Haobo Zhang",
+        "Qiannan Zhu",
+        "Zhicheng Dou"
+      ],
+      "year": 2025,
+      "venue": "COLING 2025",
+      "primary_urls": [
+        "https://aclanthology.org/2025.coling-main.45/",
+        "https://aclanthology.org/2025.coling-main.45.pdf"
+      ],
+      "covered_evidence_supported": [
+        "Candidate-conditioned user preference retrieval addresses irrelevant or redundant history-derived text; trained small retriever bridges history to LLM reranking."
+      ],
+      "not_located_inference": [
+        "Not a black-box CF-score-conditioned audit of user-specific memory at fixed budgets."
+      ],
+      "novelty_risk": "Candidate-conditioned history selection is not new."
+    },
+    {
+      "key": "han2025querec",
+      "title": "Rethinking LLM-Based Recommendations: A Personalized Query-Driven Parallel Integration",
+      "authors": [
+        "Donghee Han",
+        "Hwanjun Song",
+        "Mun Yong Yi"
+      ],
+      "year": 2025,
+      "venue": "Findings of EMNLP 2025",
+      "primary_urls": [
+        "https://aclanthology.org/2025.findings-emnlp.446/",
+        "https://aclanthology.org/2025.findings-emnlp.446.pdf"
+      ],
+      "covered_evidence_supported": [
+        "Parallel semantic retrieval and CF, adaptive fusion, profile-query and item-description ablations, 3B versus70B reranking; candidate preselection bottleneck."
+      ],
+      "not_located_inference": [
+        "No matched user-memory identity intervention with identical tool output."
+      ],
+      "novelty_risk": "CF/LLM complementarity and more capable models failing to cure reranking are already examined."
+    },
+    {
+      "key": "bang2025pure",
+      "title": "LLM-based User Profile Management for Recommender System",
+      "authors": [
+        "Seunghwan Bang",
+        "Hwanjun Song"
+      ],
+      "date": "2025-02-20",
+      "version_date": "2026-04-30",
+      "venue": "SIGIR 2025 Workshop (author arXiv metadata)",
+      "primary_urls": [
+        "https://arxiv.org/abs/2502.14541",
+        "https://arxiv.org/html/2502.14541v3"
+      ],
+      "covered_evidence_supported": [
+        "Review extraction, incremental profile updates and continuous sequential recommendation; profile updater ablation; NDCG versus input tokens and history-token groups."
+      ],
+      "not_located_inference": [
+        "No fixed-CF-output residual summary value."
+      ],
+      "novelty_risk": "Incremental summaries, token savings and history-length reporting alone are not novel."
+    },
+    {
+      "key": "gao2024langptune",
+      "title": "End-to-end Training for Recommendation with Language-based User Profiles",
+      "authors": [
+        "Zhaolin Gao",
+        "Joyce Zhou",
+        "Yijia Dai",
+        "Thorsten Joachims"
+      ],
+      "year": 2024,
+      "venue": "RecSys workshop paper",
+      "primary_urls": [
+        "https://www.cs.cornell.edu/~tj/publications/gao_etal_24b.pdf",
+        "https://roegen-recsys2024.github.io/papers/recsys2024-workshops_paper_204.pdf"
+      ],
+      "covered_evidence_supported": [
+        "End-to-end optimization of profile generator for recommendation; profile length64/128/256/512 ablation and training-data sparsity."
+      ],
+      "not_located_inference": [
+        "No joint candidate-budget allocation and fixed tool-score controls."
+      ],
+      "novelty_risk": "Treating profile length as an information bottleneck is established."
+    },
+    {
+      "key": "zeng2026attngs",
+      "title": "Attn-GS: Attention-Guided Context Compression for Efficient Personalized LLMs",
+      "authors": [
+        "Shenglai Zeng",
+        "Tianqi Zheng",
+        "Chuan Tian",
+        "Dante Everaert",
+        "Yau-Shian Wang",
+        "Yupin Huang",
+        "Michael J. Morais",
+        "Rohit Patki",
+        "Jinjin Tian",
+        "Xinnan Dai",
+        "Kai Guo",
+        "Monica Xiao Cheng",
+        "Hui Liu"
+      ],
+      "year": 2026,
+      "venue": "ACL 2026",
+      "primary_urls": [
+        "https://aclanthology.org/2026.acl-long.1663/",
+        "https://aclanthology.org/2026.acl-long.1663.pdf"
+      ],
+      "covered_evidence_supported": [
+        "Attention-guided user context compression for fixed-budget personalized tasks including MovieLens and LaMP-5."
+      ],
+      "not_located_inference": [
+        "No joint CF-score/prior removal and memory-identity attribution located."
+      ],
+      "novelty_risk": "Efficient personalized summarization and budget curves require direct comparison/citation."
+    },
+    {
+      "key": "yu2026whenloss",
+      "title": "WhenLoss: Diagnosing Write and Retrieval Bottlenecks in Long-Context Memory Systems",
+      "authors": [
+        "Jiangnan Yu",
+        "Kisson Songqi Lin",
+        "Jilong Wu"
+      ],
+      "date": "2026-05-23",
+      "venue": "arXiv preprint",
+      "primary_urls": [
+        "https://arxiv.org/abs/2605.24579",
+        "https://arxiv.org/html/2605.24579v1"
+      ],
+      "covered_evidence_supported": [
+        "Four fixed-reader conditions separate write loss from retrieval loss; LongMemEval, fixed budget, expected predictive compression."
+      ],
+      "not_located_inference": [
+        "Not item recommendation with CF candidate/signal controls."
+      ],
+      "novelty_risk": "General memory-stage loss decomposition already exists."
+    },
+    {
+      "key": "zhang2026agentmemrec",
+      "title": "Agent Memory as Recommendation: Recommender-System Design for Long-Term Memory of LLM Agents",
+      "authors": [
+        "Xinyu Zhang",
+        "Weiwei Sun"
+      ],
+      "date": "2026-10-26",
+      "venue": "arXiv preprint",
+      "primary_urls": [
+        "https://arxiv.org/abs/2610.34673",
+        "https://arxiv.org/html/2610.34673v1"
+      ],
+      "covered_evidence_supported": [
+        "Budgeted memory slates, candidate-generation/rank/slate-completeness factorization and cost analysis in long-term conversational QA."
+      ],
+      "not_located_inference": [
+        "Recommendation vocabulary denotes memory selection, not next-item recommendation."
+      ],
+      "novelty_risk": "Do not claim first cascade budget or stage-completeness decomposition."
+    },
+    {
+      "key": "zhang2026recthinker",
+      "title": "RecThinker: An Agentic Framework for Tool-Augmented Reasoning in Recommendation",
+      "authors": [
+        "Haobo Zhang",
+        "Yutao Zhu",
+        "Kelong Mao",
+        "Tianhao Li",
+        "Zhicheng Dou"
+      ],
+      "date": "2026-03-10",
+      "venue": "arXiv preprint",
+      "primary_urls": [
+        "https://arxiv.org/abs/2603.09843",
+        "https://arxiv.org/html/2603.09843v1"
+      ],
+      "covered_evidence_supported": [
+        "User/item/collaborative tools, SFT and RL for accuracy/tool efficiency, individual tool and backbone/sequence-length ablations."
+      ],
+      "not_located_inference": [
+        "Not a training-free fixed-interface residual text-memory experiment."
+      ],
+      "novelty_risk": "Agent tool efficiency and information sufficiency already explored; PDF venue placeholders are not a verified venue."
+    },
+    {
+      "key": "qu2026remem",
+      "title": "ReMem: Rethinking Perception and Memory in Long-Context Recommendation Agents",
+      "authors": [
+        "Haohao Qu",
+        "Yongcheng Jing",
+        "Chun Hin Chan",
+        "Shanru Lin",
+        "Wenqi Fan",
+        "Dacheng Tao"
+      ],
+      "date": "2026-09-29",
+      "version_date": "2026-10-03",
+      "venue": "arXiv preprint",
+      "primary_urls": [
+        "https://arxiv.org/abs/2609.37311",
+        "https://arxiv.org/html/2609.37311v2"
+      ],
+      "covered_evidence_supported": [
+        "User-side recommendation agent, bounded chunk-wise dynamic memory and memory-vs-long-context ablation, history-horizon strata."
+      ],
+      "not_located_inference": [
+        "No matched CF-score/order and memory-identity experiment located."
+      ],
+      "novelty_risk": "User-side agent with bounded historical memory is established."
+    },
+    {
+      "key": "bito2026consistency",
+      "title": "Position Bias Undermines Preference Consistency in Listwise LLM-Based Reranking",
+      "authors": [
+        "Ethan Bito",
+        "Yongli Ren",
+        "Estrid He"
+      ],
+      "date": "2026-08-04",
+      "venue": "arXiv preprint",
+      "primary_urls": [
+        "https://arxiv.org/abs/2608.03091",
+        "https://arxiv.org/html/2608.03091v1"
+      ],
+      "covered_evidence_supported": [
+        "Equivalent candidate permutations, pairwise/global/listwise consistency across models/datasets/list lengths, distinction from marginal position exposure."
+      ],
+      "not_located_inference": [
+        "Does not identify correct-user memory value beyond tool scores."
+      ],
+      "novelty_risk": "Permutation instability and ranking-function validity cannot be main novelty."
+    },
+    {
+      "key": "pelaez2026position",
+      "title": "Statistical Detection of Positional Bias in LLM-Based Recommender Systems: Methodologies and Empirical Evidence",
+      "authors": [
+        "Carlos Peláez-González",
+        "Francisco Herrera",
+        "Andrés Herrera-Poyatos"
+      ],
+      "date": "2026-10-27",
+      "venue": "arXiv preprint",
+      "primary_urls": [
+        "https://arxiv.org/abs/2610.37962"
+      ],
+      "covered_evidence_supported": [
+        "Statistical detection of top1 positional bias, permutation evaluation, candidate-size and decoding-temperature robustness."
+      ],
+      "not_located_inference": [
+        "Abstract-only inspection; do not assert absence of deeper controls."
+      ],
+      "novelty_risk": "Simple shuffle/order-bias study is crowded."
+    },
+    {
+      "key": "iagent2025",
+      "title": "iAgent: LLM Agent as a Shield between User and Recommender Systems",
+      "year": 2025,
+      "venue": "Findings of ACL 2025",
+      "primary_urls": [
+        "https://aclanthology.org/2025.findings-acl.928/",
+        "https://github.com/agiresearch/iAgent"
+      ],
+      "covered_evidence_supported": [
+        "Individual user-side agent, instruction-aware reranking, static/dynamic profile memory."
+      ],
+      "not_located_inference": [
+        "Detailed attribution not inspected in this audit."
+      ],
+      "novelty_risk": "Adding live natural-language constraints or calling the system user-side is not new."
+    }
+  ],
+  "secondary_leads_not_fully_audited": [
+    {
+      "title": "Self-supervised User Profile Generation for Personalization",
+      "url": "https://arxiv.org/abs/2606.05336",
+      "status": "Primary abstract checked; BUMP learns profiles via bidirectional in-batch user-identity ranking. Identity specificity as a learning target is existing work."
+    },
+    {
+      "title": "TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation",
+      "url": "https://arxiv.org/abs/2608.09605",
+      "status": "Primary abstract checked; informative item-description token selection and efficiency."
+    },
+    {
+      "title": "AgentWebRec: Compact Evidence Fusion over the Agent Web for Personalized Recommendation",
+      "url": "https://arxiv.org/abs/2610.01705",
+      "status": "Primary abstract page opened; user-agent evidence plus conditional neighboring-agent evidence. Needs full comparison if scope includes distributed peers."
+    },
+    {
+      "title": "rEDMRec: Distilling Large Language Model Reasoning into an Editable Experience Memory for Recommendation",
+      "url": "https://arxiv.org/abs/2608.18952",
+      "status": "Primary abstract page opened; investigate only if moving to teacher-reasoning amortization."
+    }
+  ]
+}

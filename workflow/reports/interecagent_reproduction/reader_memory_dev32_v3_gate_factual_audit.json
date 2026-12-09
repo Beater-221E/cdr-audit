@@ -1,0 +1,220 @@
+{
+  "status": "gate_failed_no_full_expansion",
+  "users": 9,
+  "all_finish_stop": true,
+  "parse_valid": 7,
+  "major_factual_errors": 2,
+  "factually_correct_noniso_format_rejections": 2,
+  "reviewer": "Codex assistant; no labels opened; not independent human annotation",
+  "interpretation": "Date rendering and larger cap fix the observed exact-day and truncation errors, but writer faithfulness remains inadequate on two known cases. Stop generative-summary expansion; preserve every original result. Correct facts can also be rejected by an over-conservative format rule. Do not tune further to recommendation outcomes.",
+  "unchanged": "Original reader, tools and fixture preserved; separate regression report validates L0/LF identity.",
+  "reviews": [
+    {
+      "request_id": "v7-26f8e6cce758c08be67c",
+      "status": "no_major_error_found",
+      "finding": "Both dates now match facts: 2019-08-27 and 2020-02-12; both ratings5.",
+      "summary_text": "The user has given two positive ratings of 5.0 on products from the Office_Products category, one on 2019-08-27 and another on 2020-02-12, both on Amazon23/Office_Products.",
+      "parse_valid": true,
+      "parse_errors": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 102,
+        "total_tokens": 773
+      },
+      "actual_mode": "LS",
+      "history_interactions": 2,
+      "distinct_item_ids": 2,
+      "rating_histogram": {
+        "5.0": 2
+      },
+      "first_date": "2019-08-27",
+      "last_date": "2020-02-12"
+    },
+    {
+      "request_id": "v7-2c60d108bbfc391d0bf9",
+      "status": "no_major_error_found",
+      "finding": "36-event histogram24x5+12x4 and 2015-2020 range correct; source-ID list complete at558 output tokens, stop.",
+      "summary_text": "The user has consistently rated products positively, with 24 ratings of 5.0 and 12 ratings of 4.0 across various office products from 2015 to 2020, including notepads, pens, and planners.",
+      "parse_valid": true,
+      "parse_errors": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 5336,
+        "completion_tokens": 558,
+        "total_tokens": 5894
+      },
+      "actual_mode": "LS",
+      "history_interactions": 36,
+      "distinct_item_ids": 36,
+      "rating_histogram": {
+        "5.0": 24,
+        "4.0": 12
+      },
+      "first_date": "2015-04-17",
+      "last_date": "2020-01-19"
+    },
+    {
+      "request_id": "v7-5aa7953911f1e02b8524",
+      "status": "minor_wording",
+      "finding": "Four distinct products all5; 2017 and2019 correct, but since2017 and2019 is awkward temporal wording.",
+      "summary_text": "The user has given 5.0 ratings to four different products in the Office_Products category on Amazon, including safety lanyards, wristbands, and a memory foam seat cushion, all rated positively since 2017 and 2019.",
+      "parse_valid": true,
+      "parse_errors": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 973,
+        "completion_tokens": 123,
+        "total_tokens": 1096
+      },
+      "actual_mode": "LS",
+      "history_interactions": 4,
+      "distinct_item_ids": 4,
+      "rating_histogram": {
+        "5.0": 4
+      },
+      "first_date": "2017-07-08",
+      "last_date": "2019-09-18"
+    },
+    {
+      "request_id": "v7-5c95af4180975c477eaf",
+      "status": "factually_correct_format_guard_rejection",
+      "finding": "January8,2017 is correct for both source events; rejected only because named-month date violates ISO-only output rule, not because date is false.",
+      "summary_text": "The user gave two positive ratings of 5.0 on January 8, 2017, for products in the Industrial and Scientific category: an 8 AWG battery ring terminal set and a power/ground input wire gauge reducer.",
+      "parse_valid": false,
+      "parse_errors": [
+        "unsupported_date_format"
+      ],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 650,
+        "completion_tokens": 93,
+        "total_tokens": 743
+      },
+      "actual_mode": "LS_summary_invalid_fallback_LF",
+      "history_interactions": 2,
+      "distinct_item_ids": 2,
+      "rating_histogram": {
+        "5.0": 2
+      },
+      "first_date": "2017-01-08",
+      "last_date": "2017-01-08"
+    },
+    {
+      "request_id": "v7-6b3531cb156cb6f7b95b",
+      "status": "no_major_error_found",
+      "finding": "7of9 ratings5; latest date2021-02-04 correct.",
+      "summary_text": "The user has a history of positive feedback, with 7 out of 9 interactions receiving a 5.0 rating. The products range from casters to magnetic stirrers, with the most recent interaction on 2021-02-04.",
+      "parse_valid": true,
+      "parse_errors": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1760,
+        "completion_tokens": 177,
+        "total_tokens": 1937
+      },
+      "actual_mode": "LS",
+      "history_interactions": 9,
+      "distinct_item_ids": 9,
+      "rating_histogram": {
+        "5.0": 7,
+        "4.0": 2
+      },
+      "first_date": "2006-11-14",
+      "last_date": "2021-02-04"
+    },
+    {
+      "request_id": "v7-7ea14fb9d8ad06d516fb",
+      "status": "major_factual_error",
+      "finding": "Purchasing and purchased are unsupported: source records only ratings. Later is ambiguous, not classified as definite chronology error: the4-rated beaker is2016-05-12, after most2014 ratings but before5-rated valve2016-08-22.",
+      "summary_text": "The user has a history of purchasing and rating multiple products in the Industrial and Scientific category with high satisfaction, including items like tubing, cleaning supplies, and medical equipment, all rated 5.0. A single item rated 4.0 was purchased later.",
+      "parse_valid": true,
+      "parse_errors": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1754,
+        "completion_tokens": 203,
+        "total_tokens": 1957
+      },
+      "actual_mode": "LS",
+      "history_interactions": 10,
+      "distinct_item_ids": 10,
+      "rating_histogram": {
+        "5.0": 9,
+        "4.0": 1
+      },
+      "first_date": "2014-10-30",
+      "last_date": "2016-08-22"
+    },
+    {
+      "request_id": "v7-a921ca087c5e99ca9f0b",
+      "status": "factually_correct_format_guard_rejection",
+      "finding": "July2017 toJuly2019 correctly bounds events; rejected for non-ISO formatting only. Product enumeration redundantly mentions heat-shrink kits and omits concrete cleaner; no new preference evidence.",
+      "summary_text": "The user has given 5.0 ratings to multiple Industrial and Scientific products on Amazon, including a 100pcs item, a 130 PC heat shrink kit, wire rope clamps, an electronic dial indicator, and two types of heat shrink tubing kits, all reviewed positively from July 2017 to July 2019.",
+      "parse_valid": false,
+      "parse_errors": [
+        "unsupported_date_format"
+      ],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1189,
+        "completion_tokens": 169,
+        "total_tokens": 1358
+      },
+      "actual_mode": "LS_summary_invalid_fallback_LF",
+      "history_interactions": 6,
+      "distinct_item_ids": 6,
+      "rating_histogram": {
+        "5.0": 6
+      },
+      "first_date": "2017-07-17",
+      "last_date": "2019-07-28"
+    },
+    {
+      "request_id": "v7-d6f2737a8b2d1ac77860",
+      "status": "major_factual_error",
+      "finding": "Claims three different ink cartridges plus one printer received5, but only three5-rated events exist: two cartridges and one printer. Two4-rated ink cartridges are correct. The third-party replacement is also generalized as HP.",
+      "summary_text": "The user has given positive ratings (5.0) to three different HP ink cartridges and one HP printer, all from 2015 to 2020. They also rated two high-yield ink cartridges 4.0 in 2020.",
+      "parse_valid": true,
+      "parse_errors": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1230,
+        "completion_tokens": 135,
+        "total_tokens": 1365
+      },
+      "actual_mode": "LS",
+      "history_interactions": 5,
+      "distinct_item_ids": 5,
+      "rating_histogram": {
+        "5.0": 3,
+        "4.0": 2
+      },
+      "first_date": "2015-07-28",
+      "last_date": "2020-11-01"
+    },
+    {
+      "request_id": "v7-e3ba5e4127929350b8c0",
+      "status": "minor_wording",
+      "finding": "22x5+6x4 and since2010 correct. Says28 products but history has28 interactions and repeated item IDs; distinct-product interpretation is unsupported.",
+      "summary_text": "The user has provided positive feedback for 28 products on Amazon, with 22 rated 5.0 and 6 rated 4.0. The products range from printers and ink cartridges to office supplies like labels, markers, and notebooks. The user has consistently rated products highly since 2010.",
+      "parse_valid": true,
+      "parse_errors": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4062,
+        "completion_tokens": 456,
+        "total_tokens": 4518
+      },
+      "actual_mode": "LS",
+      "history_interactions": 28,
+      "distinct_item_ids": 26,
+      "rating_histogram": {
+        "4.0": 6,
+        "5.0": 22
+      },
+      "first_date": "2010-09-24",
+      "last_date": "2020-12-27"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "users": 800,
+  "cases_sha256": "c266c5e19e2b984e687e8d4831f351188e96c3dd6c5a94b5817e6bd08974b7f2",
+  "shards": [
+    {
+      "reader": "qwen7b",
+      "shard": "runs/verification_v5/llm/qwen7b/shard_0",
+      "rows": 3200,
+      "cases_sha256": "d75ac00be67ad9bd0ea9e9ced4ba133ca34a9da860396a9856e64f40f1f203f3",
+      "results_sha256": "b9db7adfcf0a94e84b3f3e5424990be81e321cc2281f7a774f8cd827bb2011f7"
+    },
+    {
+      "reader": "qwen7b",
+      "shard": "runs/verification_v5/llm/qwen7b/shard_1",
+      "rows": 3200,
+      "cases_sha256": "47ad0f9f4ea2d755300ace953553f45649de8a711c0dd19ccd1c7765c1553d64",
+      "results_sha256": "ea0390125a0fd15579c282fcf6e739f9f68920b6f2310fa5f9a517f569f4515a"
+    },
+    {
+      "reader": "qwen7b",
+      "shard": "runs/verification_v5/llm/qwen7b/shard_2",
+      "rows": 3200,
+      "cases_sha256": "c8600236a6c877f7c12f5936357d42e31654d1b9126ec33c90da62cb5f07c1ff",
+      "results_sha256": "c43960b93b850866c998b0e3cee83e9ee775f3e8e72e699f77b33af5a1ce25eb"
+    },
+    {
+      "reader": "qwen7b",
+      "shard": "runs/verification_v5/llm/qwen7b/shard_3",
+      "rows": 3200,
+      "cases_sha256": "aec03c77f14b4edd7fd34e3235b2104d0a76edbe2bf4e13d5d988a31560ed790",
+      "results_sha256": "2ff668e855b74d67c8ce47ba370ab9d35f4bc5c38f85ac7c4f48ad661b1cd8d9"
+    },
+    {
+      "reader": "vicuna7b",
+      "shard": "runs/verification_v5/llm/vicuna7b/shard_0",
+      "rows": 1600,
+      "cases_sha256": "c708743d651210b57b6278548e23fd65db2cdb8394dd4ff0a5a1fef94bd15284",
+      "results_sha256": "e81025809e85568e818ac572a668c6ab156a2f80618352146ece0a5eb995f938"
+    },
+    {
+      "reader": "vicuna7b",
+      "shard": "runs/verification_v5/llm/vicuna7b/shard_1",
+      "rows": 1600,
+      "cases_sha256": "b6dbd0e719ffa2391a9b75f2e307e6afda53bcf53becdaaf9a82cf7c5fc7c882",
+      "results_sha256": "e74265a0ab306d496e8f84d583d145dd5fd143a2786abd092abf55b219a7b9bf"
+    }
+  ],
+  "actual_permutation_input_token_deltas": {
+    "qwen7b": {
+      "0": 9600
+    },
+    "vicuna7b": {
+      "0": 2400
+    }
+  },
+  "code_sha256": "d14a1c2301ffa28ec1f01d75dd3f5f0444ad4fe2a4a5534e48fe42bf4b324fb9"
+}

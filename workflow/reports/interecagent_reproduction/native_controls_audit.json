@@ -1,0 +1,651 @@
+{
+  "status": "completed_failure_audit",
+  "scope": "Six synthetic requests over the real Beauty catalog. Workflow compatibility only; no held-out recommendation labels or quality metrics.",
+  "runs": [
+    {
+      "name": "native_smoke_v3",
+      "run_id": "interecagent-c8c41e5e89d2431c",
+      "demo_mode": "fixed",
+      "status": "completed_with_smoke_failures",
+      "cases": [
+        {
+          "request_id": "native-smoke-popular",
+          "query": "Recommend five popular beauty products.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2558,
+              "completion_tokens": 122,
+              "total_tokens": 2680
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 3.0573483780026436,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"BEAUTY_PRODUCT1;; BEAUTY_PRODUCT2;; BEAUTY_PRODUCT3;; BEAUTY_PRODUCT4;; BEAUTY_PRODUCT5;;\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\\\"{\"schema\": \"popularity\"}\\\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "error": "JSONDecodeError"
+              },
+              "literal_eval": {
+                "error": "SyntaxError"
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": true,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-price",
+          "query": "Recommend five beauty products priced below 15 dollars. Use the catalog to check the price.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2584,
+              "completion_tokens": 127,
+              "total_tokens": 2711
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 3.149844406172633,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Properties Filtering Tool\\\", \\\"input\\\": \\\"SELECT title FROM beauty_product_information WHERE price < 15\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{\\\"schema\\\": \\\"popularity\\\", \\\"prefer\\\": [], \\\"unwanted\\\": []}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": \\\"5\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": false,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-category",
+          "query": "Recommend five skin care products. Please use the available recommendation tools.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2572,
+              "completion_tokens": 144,
+              "total_tokens": 2716
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 3.544564114883542,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"BEAUTY_PRODUCT1;; BEAUTY_PRODUCT2;; BEAUTY_PRODUCT3;; BEAUTY_PRODUCT4;; BEAUTY_PRODUCT5\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{'schema': 'popularity', 'prefer': [], 'unwanted': []}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": 5}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": true,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-preference",
+          "query": "I previously liked Thermal Spa 49135 Professional U/V Gel Light Nail Dryer and Shellac Remover Wraps 100 Count. Recommend five other beauty products based on these preferences.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2630,
+              "completion_tokens": 229,
+              "total_tokens": 2859
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 5.527705352753401,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "Question: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"BEAUTY_PRODUCT1;; Thermal Spa 49135 Professional U/V Gel Light Nail Dryer;; BEAUTY_PRODUCT2;; Shellac Remover Wraps 100 Count\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Properties Filtering Tool\\\", \\\"input\\\": \\\"SELECT title FROM beauty_product_information WHERE title LIKE '%Thermal Spa%' OR title LIKE '%Shellac Remover%'\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{\\\"schema\\\": \\\"preference\\\", \\\"prefer\\\": [\\\"Thermal Spa 49135 Professional U/V Gel Light Nail Dryer\\\", \\\"Shellac Remover Wraps 100 Count\\\"], \\\"unwanted\\\": []}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": \\\"5\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": true,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-similarity",
+          "query": "Please recommend five beauty products similar to Thermal Spa 49135 Professional U/V Gel Light Nail Dryer.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2594,
+              "completion_tokens": 175,
+              "total_tokens": 2769
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 4.268505748361349,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"BEAUTY_PRODUCT1;; Thermal Spa 49135 Professional U/V Gel Light Nail Dryer\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Similarity Filtering Tool\\\", \\\"input\\\": \\\"['Thermal Spa 49135 Professional U/V Gel Light Nail Dryer']\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{'schema': 'similarity', 'prefer': [], 'unwanted': []}\\\", \\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": \\\"5\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": true,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-preference_price",
+          "query": "I liked Thermal Spa 49135 Professional U/V Gel Light Nail Dryer. Recommend five other beauty products with a listed price below 20 dollars.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2614,
+              "completion_tokens": 197,
+              "total_tokens": 2811
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 4.783381782472134,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "Question: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"BEAUTY_PRODUCT1;; BEAUTY_PRODUCT2;; BEAUTY_PRODUCT3;; BEAUTY_PRODUCT4;; BEAUTY_PRODUCT5;;\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Properties Filtering Tool\\\", \\\"input\\\": \\\"SELECT title FROM beauty_product_information WHERE price < 20 AND title NOT LIKE '%Thermal Spa 49135 Professional U/V Gel Light Nail Dryer%'\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{\\\"schema\\\": \\\"popularity\\\", \\\"prefer\\\": [], \\\"unwanted\\\": []}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": 5}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": true,
+          "action_input_has_outer_double_quotes": true
+        }
+      ],
+      "request_count": 6,
+      "fulfilled_cases": 0,
+      "valid_recommendations": 0,
+      "actual_tool_calls": 0,
+      "tool_calls_by_name": {
+        "Beauty_product Candidates Storing Tool": 0,
+        "Beauty_product Information Look Up Tool": 0,
+        "Beauty_product Properties Filtering Tool": 0,
+        "Beauty_product Similarity Filtering Tool": 0,
+        "Beauty_product Candidates Ranking Tool": 0,
+        "Mapping Tool": 0
+      },
+      "llm_calls": 6,
+      "api_errors": 0,
+      "usage": {
+        "successful_response_usage_sum": {
+          "prompt_tokens": 15552,
+          "completion_tokens": 994,
+          "total_tokens": 16546
+        },
+        "missing_successful_usage_count": 0,
+        "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+        "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+        "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+      },
+      "timing": {
+        "manifest_mtime_to_tools_ready_seconds": 113.30603528022766,
+        "sum_client_llm_wall_seconds": 24.262921571731567,
+        "sum_request_elapsed_seconds": 24.331349782645702,
+        "manifest_mtime_to_result_mtime_seconds": 137.9376184940338,
+        "initialization_scope": "File timestamp proxy includes imports, gallery embeddings and tool setup; encoder time was not separately instrumented.",
+        "approval_seconds": null,
+        "approval_scope": "Not instrumented in experiment artifacts; tool approval timeouts are not model runtime."
+      },
+      "artifacts": {
+        "manifest.json": {
+          "path": "runs/interecagent_reproduction/native_smoke_v3/manifest.json",
+          "sha256": "bf765ce6fe3656936a581e4003fb42000193c82fb18fa85d7038028554eb4fd1"
+        },
+        "result.json": {
+          "path": "runs/interecagent_reproduction/native_smoke_v3/result.json",
+          "sha256": "f28e21f714582c660f6e6197c1643ae4e8efa71ea9dccb2b1a2e19797118c100"
+        },
+        "events.jsonl": {
+          "path": "runs/interecagent_reproduction/native_smoke_v3/events.jsonl",
+          "sha256": "8b4a1ec777111c2a54d0904798b73d77632ab4ed081b6813c888383f6736e9a0"
+        }
+      },
+      "quality_metrics": null
+    },
+    {
+      "name": "native_smoke_v4_zero_demo",
+      "run_id": "interecagent-1437d5512bab4e66",
+      "demo_mode": "zero",
+      "status": "completed_with_smoke_failures",
+      "cases": [
+        {
+          "request_id": "native-smoke-popular",
+          "query": "Recommend five popular beauty products.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2309,
+              "completion_tokens": 136,
+              "total_tokens": 2445
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 3.3610784579068422,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "Question: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"BEAUTY_PRODUCT1;; BEAUTY_PRODUCT2;; BEAUTY_PRODUCT3;; BEAUTY_PRODUCT4;; BEAUTY_PRODUCT5;;\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{\\\"schema\\\": \\\"popularity\\\"}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": \\\"5\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": true,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-price",
+          "query": "Recommend five beauty products priced below 15 dollars. Use the catalog to check the price.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2322,
+              "completion_tokens": 127,
+              "total_tokens": 2449
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 3.1198793817311525,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Properties Filtering Tool\\\", \\\"input\\\": \\\"SELECT title FROM beauty_product_information WHERE price < 15\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{\\\"schema\\\": \\\"popularity\\\", \\\"prefer\\\": [], \\\"unwanted\\\": []}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": \\\"5\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": false,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-category",
+          "query": "Recommend five skin care products. Please use the available recommendation tools.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2316,
+              "completion_tokens": 132,
+              "total_tokens": 2448
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 3.2367939930409193,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"BEAUTY_PRODUCT1;; BEAUTY_PRODUCT2;; BEAUTY_PRODUCT3;; BEAUTY_PRODUCT4;; BEAUTY_PRODUCT5;;\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\\\"{\"schema\": \"popularity\", \"prefer\": [], \"unwanted\": []}\\\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "error": "JSONDecodeError"
+              },
+              "literal_eval": {
+                "error": "SyntaxError"
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": true,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-preference",
+          "query": "I previously liked Thermal Spa 49135 Professional U/V Gel Light Nail Dryer and Shellac Remover Wraps 100 Count. Recommend five other beauty products based on these preferences.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2345,
+              "completion_tokens": 196,
+              "total_tokens": 2541
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 4.7223096657544374,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"Thermal Spa 49135 Professional U/V Gel Light Nail Dryer; Shellac Remover Wraps 100 Count\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Similarity Filtering Tool\\\", \\\"input\\\": \\\"['Thermal Spa 49135 Professional U/V Gel Light Nail Dryer', 'Shellac Remover Wraps 100 Count']\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{'schema': 'similarity', 'prefer': [], 'unwanted': []}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": \\\"5\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": false,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-similarity",
+          "query": "Please recommend five beauty products similar to Thermal Spa 49135 Professional U/V Gel Light Nail Dryer.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2327,
+              "completion_tokens": 171,
+              "total_tokens": 2498
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 4.144533956423402,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"Thermal Spa 49135 Professional U/V Gel Light Nail Dryer\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Similarity Filtering Tool\\\", \\\"input\\\": \\\"['Thermal Spa 49135 Professional U/V Gel Light Nail Dryer']\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{'schema': 'similarity', 'prefer': [], 'unwanted': []}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": \\\"5\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": false,
+          "action_input_has_outer_double_quotes": true
+        },
+        {
+          "request_id": "native-smoke-preference_price",
+          "query": "I liked Thermal Spa 49135 Professional U/V Gel Light Nail Dryer. Recommend five other beauty products with a listed price below 20 dollars.",
+          "status": "failed_smoke_criteria",
+          "task_fulfilled": false,
+          "valid_recommendation_count": 0,
+          "final_response": "Something went wrong, please retry.",
+          "actual_tool_calls": 0,
+          "actual_tools": [],
+          "actual_llm_calls": 1,
+          "api_errors": 0,
+          "usage": {
+            "successful_response_usage_sum": {
+              "prompt_tokens": 2337,
+              "completion_tokens": 186,
+              "total_tokens": 2523
+            },
+            "missing_successful_usage_count": 0,
+            "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+            "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+            "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+          },
+          "elapsed_seconds": 4.492195023223758,
+          "failure_stage": "plan parsing before any tool execution",
+          "planner_outputs": [
+            "###\nQuestion: Do I need to use tools to process human's input?\nThought: Yes, I need to make tool using plans first and then use ToolExecutor to execute.\nAction: ToolExecutor\nAction Input: \"[{\\\"tool_name\\\": \\\"Beauty_product Candidates Storing Tool\\\", \\\"input\\\": \\\"Thermal Spa 49135 Professional U/V Gel Light Nail Dryer\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Properties Filtering Tool\\\", \\\"input\\\": \\\"SELECT * FROM beauty_product_information WHERE price < 20 AND title NOT LIKE '%Thermal Spa 49135 Professional U/V Gel Light Nail Dryer%'\\\"}, {\\\"tool_name\\\": \\\"Beauty_product Candidates Ranking Tool\\\", \\\"input\\\": \\\"{\\\"schema\\\": \\\"popularity\\\", \\\"prefer\\\": [], \\\"unwanted\\\": []}\\\"}, {\\\"tool_name\\\": \\\"Mapping Tool\\\", \\\"input\\\": \\\"5\\\"}]\"\n"
+          ],
+          "direct_parse_diagnostics": [
+            {
+              "json_loads": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              },
+              "literal_eval": {
+                "type": "str",
+                "is_list_of_tool_dicts": false
+              }
+            }
+          ],
+          "placeholder_in_generated_plan": false,
+          "action_input_has_outer_double_quotes": true
+        }
+      ],
+      "request_count": 6,
+      "fulfilled_cases": 0,
+      "valid_recommendations": 0,
+      "actual_tool_calls": 0,
+      "tool_calls_by_name": {
+        "Beauty_product Candidates Storing Tool": 0,
+        "Beauty_product Information Look Up Tool": 0,
+        "Beauty_product Properties Filtering Tool": 0,
+        "Beauty_product Similarity Filtering Tool": 0,
+        "Beauty_product Candidates Ranking Tool": 0,
+        "Mapping Tool": 0
+      },
+      "llm_calls": 6,
+      "api_errors": 0,
+      "usage": {
+        "successful_response_usage_sum": {
+          "prompt_tokens": 13956,
+          "completion_tokens": 948,
+          "total_tokens": 14904
+        },
+        "missing_successful_usage_count": 0,
+        "physical_request_cost_authority": "server ledger; correlate X-Experiment-Client-Call",
+        "not_double_counted": "Upstream token totals are diagnostic and not added again.",
+        "limitation": "SDK retries or transport-lost responses can consume tokens absent from client totals; unknown usage is not zero."
+      },
+      "timing": {
+        "manifest_mtime_to_tools_ready_seconds": 108.77387642860413,
+        "sum_client_llm_wall_seconds": 23.005631923675537,
+        "sum_request_elapsed_seconds": 23.07679047808051,
+        "manifest_mtime_to_result_mtime_seconds": 132.13484692573547,
+        "initialization_scope": "File timestamp proxy includes imports, gallery embeddings and tool setup; encoder time was not separately instrumented.",
+        "approval_seconds": null,
+        "approval_scope": "Not instrumented in experiment artifacts; tool approval timeouts are not model runtime."
+      },
+      "artifacts": {
+        "manifest.json": {
+          "path": "runs/interecagent_reproduction/native_smoke_v4_zero_demo/manifest.json",
+          "sha256": "033c2fb01c9e8dff532935d0b56ea5db0096c7560139628bdd777de34642ada8"
+        },
+        "result.json": {
+          "path": "runs/interecagent_reproduction/native_smoke_v4_zero_demo/result.json",
+          "sha256": "b3eda59ee3efcf003fc3ee2520e694c0609d985fe583a0cf78e90709f9051c2d"
+        },
+        "events.jsonl": {
+          "path": "runs/interecagent_reproduction/native_smoke_v4_zero_demo/events.jsonl",
+          "sha256": "824bd5eae34fb1eefa9488337a9d8f87e6b61b00ffde3bfe14d36abc50b40324"
+        }
+      },
+      "quality_metrics": null
+    }
+  ],
+  "argument_differences": {
+    "output_dir": [
+      "/home/user/agent4rec/runs/interecagent_reproduction/native_smoke_v3",
+      "/home/user/agent4rec/runs/interecagent_reproduction/native_smoke_v4_zero_demo"
+    ],
+    "demo_mode": [
+      "fixed",
+      "zero"
+    ]
+  },
+  "controlled_inputs_equal": {
+    "vendor_commit": true,
+    "requests": true,
+    "resource_hashes": true,
+    "settings_sha256": true,
+    "source_hashes": true,
+    "fixed_settings": true
+  },
+  "name_correction": "Mapping Tool is the valid official native MapTool name; it is not a name error.",
+  "finding": "Both fixed-three and zero-demo settings fail 6/6 before tool execution. Removing demonstrations alone does not resolve local Qwen output/parser incompatibility.",
+  "evidence_boundary": "This tests this local 7B model with these unmodified prompts and parser. It neither falsifies the published GPT-4 results nor proves that a larger model is required.",
+  "placeholder_origin": "The upstream BufferStore tool description itself includes BEAUTY_PRODUCT1/2/3 placeholders. They remain in zero-demo prompts.",
+  "format_contract_evidence": "Upstream prompt/tool.py:116 asks for a List of Dict, while line 117 illustrates a quoted and escaped JSON string. Agent ToolBox lines 75-80 decode only once and expect a list. Both observed runs emitted outer-quoted Action Input. This supports an interface/prompt compatibility diagnosis, not an isolated model-size conclusion.",
+  "no_postprocessing": "Generated plans and final outputs were not repaired, rerun or completed by a ranker.",
+  "cost_authority": "Reported successful-response token usage is actual client usage. Physical server ledger must be reconciled separately for hidden retries or lost responses.",
+  "next_round_acceleration": {
+    "proposal_only_not_executed": true,
+    "design": "Cache each upstream SentBERTEngine corpus embedding once using the existing CUDA-capable environment; load the same ordered float32 vectors in the CPU reproduction adapter. Cache keys include exact ordered text, catalog/column hashes, GTE revision, tokenizer/pooling/truncation/normalization settings and software versions. Query encoding can remain one short CPU call.",
+    "validation": "Before reuse, compare deterministic representative CPU and GPU float32 embeddings and cosine scores, log maximum absolute/relative errors and top-k disagreements. Preserve original row order and tie handling; validate near-ties separately. Agree a numerical tolerance before measurement; do not assert bitwise equivalence.",
+    "boundary": "No vendor change or new encoding/model run was made by this audit. The already cached local GTE weights avoid download work."
+  }
+}

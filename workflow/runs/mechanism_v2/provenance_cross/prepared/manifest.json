@@ -1,0 +1,24 @@
+{
+  "protocol": "post-discovery-order-score-provenance-2x2-completion",
+  "scope": "Exploratory development design completion after inspecting earlier cells; same64 previously inspected users; not confirmation or a newly selected favorable condition",
+  "method": "sasrec_cf_minmax_none",
+  "cases": 64,
+  "users": 64,
+  "logical_reader_rows_for_two_models": 128,
+  "cell": "B-order/A-score, where A=SVD and B=SASRec; no textual memory",
+  "other_cells": {
+    "A-order/A-score": "runs/attribution_v1:cf_minmax_none",
+    "A-order/B-score": "runs/mechanism_v2/backend_interface:cf_sasrec_minmax_none",
+    "B-order/B-score": "runs/mechanism_v2/backend_followup:sasrec_sasrec_minmax_none"
+  },
+  "fixed": "Original CF20 membership, item metadata, aliases, old displayed SVD minmax scores, system prompt and constrained decoding. Only candidate display order changes.",
+  "order_source": "Frozen SASRec raw-score descending order, lexicographic item-ID ties, previously prepared without target labels",
+  "cases_sha256": "5e9856ca39cc60c4e74668be8de910a2e30a0bb99321f618ead1288d2bfc74ef",
+  "max_prepared_input_tokens": 1063,
+  "source_sha256": {
+    "runs/attribution_v1/prepared/cases.json": "a1f2f8f23a264ad56040c5a6580034550a53e8e92057ca3faff353809465ce1f",
+    "runs/mechanism_v2/backend_followup/prepared/cases.json": "66974d7389ea9115ad03e99e4fed3f1abe63931a4e9f11ea18ea93929612006e",
+    "runs/mechanism_v2/backend_followup/prepared/manifest.json": "2ad50c5ff9d7a0fa49d25436a11cafc1b8bf479bc4a61b15ef8ff65920dfc553"
+  },
+  "code_sha256": "a0097242d8cb4b9f41b0de2853ff40bce14ee95de1c2371cc3ee9ae50b28b7cb"
+}

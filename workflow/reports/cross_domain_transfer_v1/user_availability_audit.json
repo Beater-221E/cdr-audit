@@ -1,0 +1,249 @@
+{
+  "schema": "cross-domain-transfer-user-audit-v1",
+  "created_utc": "2026-11-11T10:22:39.371257+00:00",
+  "dataset_root": "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23",
+  "cutoff": 1609459200,
+  "seed": "cross-domain-transfer-v1-20261111",
+  "historical_identity_files": [
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/cohort_patterns/frozen/requests.json",
+      "sha256": "998f3c71e5def167734e1a12249666c86d0c7046c223e6bc0be743a368b21661",
+      "native_users": 658
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/case_labels.json",
+      "sha256": "65b7166e12b23ed2c5a4af71f72aea6a282c2727599cdb1d5387fb4b7e0a15c2",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/census.json",
+      "sha256": "14f823934d4a5aa3f859998f8114976c35ec1378c6e8d7e82b3e06eb27974ec3",
+      "native_users": 563
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/development_requests.json",
+      "sha256": "7d1ea0be199866cffda5a184fc4d7a0633ee9bd8644ed6b130837d53ca00e474",
+      "native_users": 16
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/development_views.json",
+      "sha256": "d2e460b4f90dc917202fc9a86dbe2b7e41c5b883b50b89b3c65f30246c40317d",
+      "native_users": 16
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/manifest.json",
+      "sha256": "716f95b9572c6f10218fbe32db55e073e7ea611a870d390c756008aadbfc0b79",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/protocol.json",
+      "sha256": "191d2faefe06071fcd39345877f3ec1c8575738e27fede1e59aaecf09476eeec",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/validation_requests.json",
+      "sha256": "6f1c74605c056b6432937dea40a5664dae056183a9fb32cf97c59cf856844130",
+      "native_users": 64
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/validation_views.json",
+      "sha256": "c7d7cb037920a10e7f2ac722e7c0c5da4f57e44d6a971e28a4e050a2a69fbf62",
+      "native_users": 64
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attribution_v1/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/llm/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/confirmation_reserve.json",
+      "sha256": "aff7492cae7c7b1dc0541f7b3ba808818e05c842cfe9edf5ac7a3e553e8c660f",
+      "native_users": 563
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/development.json",
+      "sha256": "2cf4e9e6e10bf62a225d8d290a3b855b67ad26bb0bdee33fb721c4ef25008bb6",
+      "native_users": 96
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/confirmation_pool/requests.json",
+      "sha256": "91f81b863e9b988c9c8b99a6fc3268c92b19994c427398f1ad60017918705809",
+      "native_users": 2563
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/confirmation_v3/requests.json",
+      "sha256": "7e4a2c7a302a2d59954ac0171fc4d1e4ab2e408b3cb3daf0ff71bb6efb815db4",
+      "native_users": 2000
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/development/requests.json",
+      "sha256": "65760b213688c9dfee59cc43ca417da54a282ca88e8ca17c4a079d01a294d9d2",
+      "native_users": 96
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/prior_evaluated_users.json",
+      "sha256": "c97ab203c16bab7067781c5c65ebc5d5c530c9e9396d70599e0e1719ed2bb7e8",
+      "native_users": 1680
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/census.json",
+      "sha256": "afe538eb3f334a9b79b46e9a059fd7fa49f0d6ab47d1cb9a0952ffd246cdf1d8",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/eligible_requests.json",
+      "sha256": "4086cf924e1639c3fe1d900ea4937a06cb65d0455c7c08be7787ad2d317a3bb3",
+      "native_users": 42
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/manifest.json",
+      "sha256": "e8f28792dbd4dff47bd4fb73254b85c64a1bab1882b7cec0dfa92ba3636ef619",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/pre_inference_validation.json",
+      "sha256": "f2b54b3e2af03d0e389a4dc00d67319a37a7ba907eca3d46bbb0fabd6f0e054c",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/protocol.json",
+      "sha256": "74e01011c0d92c79344d6afa7014e119564b02058f1784615778aa88ef4ea822",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/requests.json",
+      "sha256": "0d8f0f937d92247095bbde279a8f5bfe08235674494621a311931386d4c97cb9",
+      "native_users": 16
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/reader_memory_dev32_v1/fixture/baseline_report.json",
+      "sha256": "cb2d249a8a1d934746ee77239711bd34777da4cd6bf5681d88203b27a4935ca2",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/reader_memory_dev32_v1/fixture/fixture_config.json",
+      "sha256": "9e9e9434aaaf2df527f85cfbf19855d89b5e385e91fb1d4325b779e4fb7c3aeb",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/reader_memory_dev32_v1/fixture/manifest.json",
+      "sha256": "bba82454cfd53b982bf110c8f2831b873c8b356c0686e6ebdf7661c5c9f0d221",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/reader_memory_dev32_v1/fixture/requests.json",
+      "sha256": "6c6ba79d0197100a07054ae2f53eab734c4118fd0f3ffd44f3a11fa109d2c7a1",
+      "native_users": 32
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/reader_memory_dev32_v1/fixture/selection.json",
+      "sha256": "e1e0ae2f340e43da6b8c37d4ddc53dbec373539947512873e0f994d908168237",
+      "native_users": 0
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/reader_memory_dev32_v1/fixture/source_requests.json",
+      "sha256": "1c23c565450253bce9508bd10163051ba917f3f4c5c0c20067fa64b3568e79e5",
+      "native_users": 32
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/reader_memory_dev32_v1/fixture/tool_states.json",
+      "sha256": "515094a68fdd1c6d379f0f62fb15001cdc92d7c68e9a099ec0d4ac013d3d7aa9",
+      "native_users": 32
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_followup/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared_e3/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/provenance_cross/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/prepared/requests.json",
+      "sha256": "621fe6456e570149c618394831db5990c7cc734d3b6120e1c3078c64f6fb67b5",
+      "native_users": 1366
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/prepared/requests.json",
+      "sha256": "2c3d05931a0fcc11b1d97dc51334cc1aae5bc8a2b2f36c70ea59cd96d09b11d9",
+      "native_users": 16
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/requests_all.json",
+      "sha256": "9207f6db599d1ad2ec8014c7476c0015886fed4db4d67b1b33e7b45f5ead6d39",
+      "native_users": 658
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/prepared/requests.json",
+      "sha256": "cd4cb057d0a48736e83482ebce59b2e1120fdaf40d991a1bdae0fd64fb67cb3f",
+      "native_users": 800
+    }
+  ],
+  "input_sha256": {
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23/Industrial_and_Scientific/interactions.jsonl": "a57fbb873083c28898d2e7e27dcb5cd78f36be1d218b4be7359477e6684a7b8e",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23/Office_Products/interactions.jsonl": "85b289e401f67d4f85f4ea3a3b7475524906f47046530610a509a76b66fcddce"
+  },
+  "heldout_bank_path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/heldout_users.json",
+  "heldout_bank_sha256": "9f138d127c7926a8502ab81b43cf0cd780650cfdd4a34abe3b1fa5409613b47a",
+  "shared_raw_users": 10901,
+  "inherited_heldout_bank": 9408,
+  "historical_users_all_datasets": 5174,
+  "historical_shared_amazon23_users": 4516,
+  "historical_users_in_bank": 4516,
+  "fresh_native_users_in_bank": 4892,
+  "shared_users_retained_in_training_before_cutoff": 1311,
+  "fresh_shared_users_outside_bank_not_used_for_this_experiment": 1493,
+  "raw_event_counts": {
+    "Industrial_and_Scientific": 298755,
+    "Office_Products": 1340686
+  },
+  "training_catalog_by_domain": {
+    "Industrial_and_Scientific": 15114,
+    "Office_Products": 49611
+  },
+  "eligible_either_direction_users": 1124,
+  "eligible_both_direction_users": 48,
+  "eligible_direction_strata_before_assignment": {
+    "Industrial_and_Scientific|5+": 299,
+    "Office_Products|5+": 472,
+    "Industrial_and_Scientific|1-4": 236,
+    "Office_Products|1-4": 165
+  },
+  "eligible_after_fixed_domain_assignment": 591,
+  "eligible_assigned_direction_strata": {
+    "Industrial_and_Scientific|5+": 145,
+    "Office_Products|5+": 245,
+    "Industrial_and_Scientific|1-4": 118,
+    "Office_Products|1-4": 83
+  },
+  "eligibility": "Native shared identity; inherited bank; no prior prepared evaluation identity; first post-cutoff singleton unseen warm target with >=1 warm target prefix event and >=1 warm source prefix event; all prefix events strict-before target; at least 50 available target catalog items.",
+  "domain_assignment": "SHA256([seed,domain,native_user]) parity BEFORE eligibility; no alternate-direction rescue.",
+  "quality_metrics_computed": false,
+  "llm_calls": 0,
+  "limitations": [
+    "Processed positive-rating full-period 5-core data; not population cold start.",
+    "Prepared identities excluded conservatively even if no completed reader result.",
+    "Shared membership uses full-period data; source evidence itself must precede prediction.",
+    "No recommendation scores, target coverage, or target ranks used for selection."
+  ],
+  "code_sha256": "88eedfc37ca84d4c592e5870074f1cdf02e2296e0db151f3f5f24e30140d7a5f",
+  "eligible_assigned_identity_sha256": "c1baa907597d0306ec426d6a6a393d30b30ecafc74e799088a83c5c0b402654b",
+  "historical_identity_union_sha256": "28e11b0b135c74812be7c8aa7577a88c441768f79069bf276ecc9407b4d072e4"
+}

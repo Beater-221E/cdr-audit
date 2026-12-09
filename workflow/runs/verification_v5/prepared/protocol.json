@@ -1,0 +1,33 @@
+{
+  "version": "verification-v5",
+  "created_unix": 1794007622.4627655,
+  "dataset": "Amazon Reviews 2023",
+  "cutoff_utc": "2021-01-01T00:00:00Z",
+  "cutoff": 1609459200,
+  "seed": "verification-v5-20261106",
+  "scope": "New same-platform two-domain shared-native-user cohort; target-only candidate-interface validation. No personal text summary and no cross-domain transfer claim.",
+  "heldout_rule": "shared native users with SHA256(seed,bank,user) mod 100 < 40; entire bank excluded from training",
+  "domain_assignment": "SHA256(seed,domain,user) mod 2; domain assignment precedes eligibility and outcomes",
+  "selection": "400 users per assigned domain by SHA256(seed,selection,user); one request per user",
+  "target": "first eligible post-cutoff singleton positive warm unseen item event with >=1 target-domain prefix event and >=1 warm target prefix event; earlier ineligible events remain in strict prefix",
+  "candidates": "target plus 49 seeded uniform warm target-domain items unseen in all strict target prefix; fixed per query; CF top20 defines every reader shortlist",
+  "primary_reader": "Qwen2.5-7B-Instruct",
+  "secondary_reader": "Vicuna-7b-v1.5-16k (existing separate Llama family)",
+  "primary_cells": "AA/AB/BA/BB order/score sources (A=SVD32,B=SASRec) crossed with aligned and permutations seeds 1701,1702,1703",
+  "primary_tests": [
+    "AB aligned minus mean(permuted seeds), NDCG@10",
+    "[(AB+BA-AA-BB)/2] aligned minus mean(permuted seeds), NDCG@10"
+  ],
+  "multiplicity": "two-sided user paired sign-flip tests, Holm(2), alpha .05; user paired bootstrap 95% CI; user mean across permutations first",
+  "secondary": "Recall@10, per-domain/history strata, fullcatalog backends, visible20 cheap rankers/RRF(k60), Vicuna AB aligned vs 3-permutation mean; descriptive/exploratory, not primary claim substitution",
+  "training": "SVD32 seed2026; SAS64,2layers,2heads,maxlen50,dropout.2,batch512,10epoch cap,patience2,train-user internal temporal validation and refit; all strict-time windows",
+  "limitations": [
+    "Processed data is rating>=4 and full-period 5-core filtered; selection bias is retained and disclosed.",
+    "Metadata is untimed; text uses title/category/brand, never average rating or future popularity.",
+    "Shared-user membership uses full period; pre-query source history is separately measured.",
+    "Artificial metadata derangement is a controlled intervention; injected target/sample50 measures conditional ranking, not retrieval effectiveness."
+  ],
+  "power_planning": "Old64 paired SD .19172: roughly389 users for delta .03,80% power,two-sided alpha .025; n800 improves H1 precision. H2 power separately estimated from old64; no guarantee.",
+  "per_domain": 400,
+  "code_sha256": "189710e9841f890e34b22a79bf9a3d6460bbcfe7069646bbc0161c7a6282a753"
+}

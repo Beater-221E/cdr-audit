@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "expected_llm_rows": 1152,
+  "observed_llm_rows": 1152,
+  "missing_rows": 0,
+  "llm_targets": 64,
+  "llm_users": 64,
+  "offline_test_targets": 613,
+  "offline_test_users": 526,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 2026,
+  "source_hashes": {
+    "runs/study/shard_0/results.json": "19766c48193d0006c6e6044649e50f66865bf6367d219d4457f6974fe2cb8ac1",
+    "runs/study/shard_1/results.json": "f84c278ffa3b7b5c65a0c28bb2293010fdcafb15a647271021d8f2cf71ba8da1",
+    "runs/study/shard_2/results.json": "9b28af6121e3f2274da3a2707feb52745f9cfe1241403f491fd9ed4e6b10a423",
+    "runs/study/shard_3/results.json": "c35df877040b5bd4603549ceb1abb3718ef2556d1156aeb824eb91e0da15c835",
+    "runs/study/prepared/offline_results.json": "20fa6aa44ec2a8472017bdb5f89c9396c9ae72d086fa4fb14350565c2435f690",
+    "runs/study/prepared/requests_llm.json": "f20be732d1694a158270106173bd8e1c83de647dc280915d0c23e14cdbdad8ef",
+    "$PROJECT_HOME/agent4rec/scripts/report_study.py": "7870724552a6657d6d789830ab1443aa4e28897ab7dfc440f864c6934bfc831f"
+  }
+}

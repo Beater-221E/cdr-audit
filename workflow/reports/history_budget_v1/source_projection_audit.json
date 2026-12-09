@@ -1,0 +1,9 @@
+{
+  "scope": "development source projection integrity only; no target relevance metrics",
+  "users_checked": 479,
+  "zero_source_profile_users": 25,
+  "nonzero_source_profile_but_all_target_scores_zero_users": 0,
+  "confirmation_users_scored": 0,
+  "llm_calls": 0,
+  "status": "PASS"
+}

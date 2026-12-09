@@ -1,0 +1,20 @@
+{
+  "protocol_sha256": "e178f38ff02512c6984871f41e2f610f50e2895335d0a18b1a7a2701262561a2",
+  "selection_sha256": "53b98c9c00b04c95172db14d5864ce099b6a6d9c527ae1570a806ecbebcb279b",
+  "created_utc": "2026-11-11T23:53:21.843921+00:00",
+  "inputs": {
+    "checkpoint_sha256": "542c1cb263bb620956a15c9198133b9d373d9e40c4d1f40e55ff2191e8cd7350",
+    "backend_manifest_sha256": "388e4291f333dfcb4648d339644a2972046a9dd16af7f49ae920f706dc941ba9",
+    "backend_done_sha256": "ff2bd3bb9d9243818fb23486055f890634833892c4dc171da05789812731ced8",
+    "train_events_sha256": "daae1f70765055ab6ba72319f9a0d2d6b74de20544c7f83c4afa440b00e3baf3",
+    "prepared_manifest_sha256": "c56677915a04e6f445c98afbc117b3fc2ec43ee2ab1c51911a2bbcba91ab7c09"
+  },
+  "code_sha256": {
+    "scripts/history_budget_feasibility_v1.py": "99a09231a2321f8c763d5611137bdb0b86ecb4bdc31de96a73f0bc662bea901f",
+    "scripts/audit_cross_domain_transfer_users_v1.py": "88eedfc37ca84d4c592e5870074f1cdf02e2296e0db151f3f5f24e30140d7a5f",
+    "scripts/prepare_cross_domain_transfer_v1.py": "44163a6130ecbc08080ca600c6dfa3a3dde0577dabf4839f89feb1797a0b3bc1",
+    "personal_rec/cf.py": "50eda1da3bc4e0bc2810c4e06038c02f9d030811869461ccc5670ed3f5879960"
+  },
+  "development_targets_scored": 0,
+  "confirmation_targets_scored": 0
+}

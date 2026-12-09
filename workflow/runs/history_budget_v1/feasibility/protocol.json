@@ -1,0 +1,58 @@
+{
+  "schema": "history-budget-feasibility-v1",
+  "created_utc": "2026-11-11T23:51:13.938455+00:00",
+  "seed": "history-budget-v1-20261111",
+  "stage": "development_only_no_llm",
+  "budgets": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "source_history_cap": 6,
+  "retrieval_k_per_backend": 50,
+  "maximum_union_candidates": 100,
+  "question": "Can source-domain textual history reduce the observable target-domain history needed for recommendation?",
+  "primary_budget_pair": [
+    1,
+    4
+  ],
+  "domain_assignment_seed": "cross-domain-transfer-v1-20261111",
+  "selection": "First post-cutoff singleton unseen warm target with at least four earlier target events and at least one source event; inherited domain assignment, no alternate-domain rescue; never filter on rank or coverage.",
+  "development": "All eligible identities in the previous 526-user selection; reconstruct the same registered target rule independently of prior results.",
+  "confirmation": "All eligible inherited-bank identities absent from every historical preparation and the full previous 526-user selection; no confirmation ranking or metrics in this stage.",
+  "visibility": "Nested most-recent k target records; source most-recent up to six before target fixed across k; only visible k enters CF, summary counts, candidate generation and seen-item filtering.",
+  "zero_history": "A uses training-event popularity; B may use source CF. All-zero target vectors at nonzero k also use the same declared fallback.",
+  "methods": {
+    "A": "target-only CF/popularity",
+    "B": "target-plus-source CF with dev-calibrated alpha",
+    "C": "B scores and target text in fixed LLM reader",
+    "D": "C plus source factual text"
+  },
+  "source_weight": "One alpha per budget, equal-weight dev native full-catalog NDCG; fixed six-value grid; ties choose smallest alpha; zero permitted.",
+  "direct_reference": "Choose A or B once using dev k=4 NDCG, ties choose A; keep this method at all budgets.",
+  "candidate_policy": "Natural union of A and B top50 at each k; C/D share it; native A/B top10 preserved; no hidden-budget candidates and no target injection.",
+  "primary_metric": "strict NDCG@10; invalid LLM outputs score zero; native-user averaging of two fixed display orders before inference.",
+  "planned_confirmatory_claim": "All four one-sided bounds must pass: reference4-reference1 > delta; D1-C1 >0; D1-reference1 >0; D1-reference4 > -delta.",
+  "noninferiority": "delta = 10% of development reference4 mean NDCG; a stated design tolerance, not an empirically established universal threshold.",
+  "family_alpha": 0.05,
+  "primary_gates": 4,
+  "one_sided_alpha_each": 0.0125,
+  "development_bootstraps": 10000,
+  "feasibility_gates": {
+    "baseline_learning": "development paired bootstrap 95% lower bound for reference4-reference1 > delta",
+    "coverage": "at least 20 naturally covered development users at both k=1 and k=4; necessary screening only, not a power guarantee",
+    "freshness": "fresh eligible confirmation users in both domains; no overlap with training or any historical prepared identity",
+    "precision": "available fresh n >= planning n using 80% power, Bonferroni one-sided alpha, delta, and max SD of dev reference1, reference4 and their paired difference"
+  },
+  "planning_variance_caveat": "LLM paired variance is unknown; backend-based power is a planning proxy, not a guarantee. Passing this screen still requires a frozen variance/inference preflight before confirmation.",
+  "failed_gate_policy": "Stop before confirmation scoring or LLM calls; preserve report; no auto-expansion, alternate direction, target injection, new K, or prompt tuning.",
+  "limitations": [
+    "Positive-rating full-period 5-core data; synthetic visible-history budgets, not observed first-ever entry.",
+    "Metadata is not a historical snapshot.",
+    "Current B is the audited joint SVD fusion baseline; failure is not evidence against all cross-domain algorithms.",
+    "Text input adds item semantics and serialization together; not a pure natural-language-format intervention."
+  ],
+  "new_llm_calls": 0,
+  "builder_sha256": "99a09231a2321f8c763d5611137bdb0b86ecb4bdc31de96a73f0bc662bea901f"
+}

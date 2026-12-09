@@ -1,0 +1,6 @@
+{
+  "status": "SUPERSEDED_BEFORE_FREEZE_AND_INFERENCE",
+  "model_calls": 0,
+  "reason": "Exact-length token-prefix placeholders frequently cut complete sentences and sometimes words; control quality revised before any outcomes to fixed complete-sentence pools and deterministic exact-budget DP.",
+  "old_artifacts_preserved": true
+}

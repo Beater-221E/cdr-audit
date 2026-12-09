@@ -1,0 +1,15 @@
+{
+  "pid": 179956,
+  "command": [
+    "/home/user/.conda/envs/bias/bin/python",
+    "-u",
+    "-B",
+    "/home/user/agent4rec/scripts/recover_horizontal_execution_v1.py",
+    "--mode",
+    "worker",
+    "--kind",
+    "alt_reader",
+    "--experiment",
+    "alt_writer"
+  ]
+}

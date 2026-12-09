@@ -1,0 +1,117 @@
+{
+  "bootstrap": {
+    "CI": "Two-sided percentile",
+    "CV": "Paired resampling of users within target-domain strata",
+    "IO": "Paired resampling of original donor components within target-domain strata",
+    "cross_cohort_user_overlap": 0,
+    "draws": 10000,
+    "rng": "numpy.random.SeedSequence(20261111).spawn(2), children assigned IO then CV",
+    "root_seed": 20261111
+  },
+  "calls": {
+    "encoder": 0,
+    "formal_reader_logical_requests": 2424,
+    "formal_retries": 0,
+    "technical_reader_requests": 6,
+    "technical_retries": 0,
+    "writer": 0
+  },
+  "candidate_order": {
+    "method": "Sort alias by SHA256(canonical_JSON([seed,cohort,user_id,target_domain,alias])); alias breaks ties",
+    "same_permutation_for_F_and_M": true,
+    "seed": "memory-order-v1-20261115"
+  },
+  "cohorts": {
+    "CV": {
+      "invalid_baseline_outputs": {
+        "LF": 3,
+        "LM": 0
+      },
+      "n_users": 372,
+      "target_domain_counts": {
+        "CDs_and_Vinyl": 187,
+        "Video_Games": 185
+      },
+      "writer_files_hashed": 372
+    },
+    "IO": {
+      "invalid_baseline_outputs": {
+        "LF": 3,
+        "LM": 3
+      },
+      "n_users": 840,
+      "target_domain_counts": {
+        "Industrial_and_Scientific": 368,
+        "Office_Products": 472
+      },
+      "writer_files_hashed": 840
+    }
+  },
+  "conditions": {
+    "new": [
+      "LF_hash",
+      "LM_hash"
+    ],
+    "reused": [
+      "LF",
+      "LM"
+    ]
+  },
+  "decision_rules": {
+    "at_least_1pp_interaction": "95% lower bound >0.01",
+    "exclude_1pp_or_greater": "95% upper bound <0.01",
+    "positive_interaction": "95% lower bound >0",
+    "summary_repair": "K>0 alone is insufficient: inspect absolute Delta_M and Delta_F; gap closure caused only by F deterioration is not summary rescue",
+    "wide_interval": "Unresolved; never treat p>0.05 as mechanism exclusion"
+  },
+  "dispatch_order": "Sort formal request_id by SHA256(canonical_JSON([seed,'execution-order',request_id])); fixed before outcomes",
+  "execution_gates": [
+    "Prepare preflight passed",
+    "Parent code review",
+    "Model/reference/template/server identity matched",
+    "Six predeclared technical replays pass exact output/ranking/usage checks",
+    "Input and code hashes frozen before formal calls"
+  ],
+  "experiment_id": "memory_order_mechanism_v1",
+  "explanatory": [
+    "NDCG interaction",
+    "CV HR and NDCG interactions",
+    "CV-minus-IO interaction differences using independent bootstrap streams",
+    "Delta_M=LM_hash-LM and Delta_F=LF_hash-LF",
+    "All four condition means",
+    "Four-condition 16-cell hit transitions",
+    "Within-order LM-LF",
+    "Invalid rates and own-summary-fallback counts"
+  ],
+  "failure_policy": {
+    "incomplete_transport": "Do not silently impute missing records; require completion and physical receipt reconciliation before final analysis",
+    "invalid_output_retry": false,
+    "primary": "Invalid reader ranking uses ORIGINAL CF top10, never hash-list prefix",
+    "sensitivity": [
+      "strict_zero",
+      "common_valid_four_conditions",
+      "exclude_own_summary_fallback"
+    ]
+  },
+  "intervention": "Only permute the historical user-JSON candidates array; preserve all other request content and settings exactly.",
+  "model_calls_authorized_by_user": true,
+  "primary": {
+    "cohort": "IO",
+    "confidence_level": 0.95,
+    "estimand": "K=(LM_hash-LF_hash)-(LM-LF)",
+    "family_size": 1,
+    "metric": "hr10",
+    "minimum_meaningful_interaction": 0.01
+  },
+  "question": "Does candidate presentation order moderate the summary-versus-facts ranking difference when explicit CF scores and ranks remain visible?",
+  "schema_version": 1,
+  "scope": [
+    "One fixed hash presentation policy",
+    "Positive-injected fixed 50-candidate conditional ranking",
+    "No claim about internal anchoring mechanism",
+    "CV is a predeclared explanatory domain check, not confirmation of a previously established CV deficit",
+    "840 IO users may not resolve a 1pp interaction"
+  ],
+  "status": "prespecified",
+  "freeze_record": "runs/memory_order_mechanism_v1/FREEZE.json"
+}

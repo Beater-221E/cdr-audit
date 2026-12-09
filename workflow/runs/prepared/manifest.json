@@ -1,0 +1,110 @@
+{
+  "seed": 2026,
+  "domains": [
+    "Beauty",
+    "Toys_and_Games"
+  ],
+  "setting_scope": "same-platform cross-domain; Amazon reviews",
+  "train_quantile": 0.8,
+  "global_cutoff_timestamp": 1391212800,
+  "n_events": 188168,
+  "n_users": 25208,
+  "n_items": 14205,
+  "genuine_shared_users": 1349,
+  "n_train_events": 150087,
+  "n_train_users": 23258,
+  "n_train_items": 13876,
+  "n_evaluation_users": 16,
+  "n_users_excluded_from_training": 16,
+  "n_requests": 32,
+  "requested_users_per_domain": 8,
+  "eligible_users_per_domain": {
+    "Beauty": 493,
+    "Toys_and_Games": 294
+  },
+  "selected_users_per_domain": {
+    "Beauty": 8,
+    "Toys_and_Games": 8
+  },
+  "exclusion_reasons": {
+    "Beauty": {
+      "no_target_after_cutoff": 377,
+      "target_unseen_in_preliminary_training": 235,
+      "ambiguous_target_timestamp": 233,
+      "insufficient_target_history": 7,
+      "no_prior_source_history": 4
+    },
+    "Toys_and_Games": {
+      "no_target_after_cutoff": 701,
+      "target_unseen_in_preliminary_training": 217,
+      "ambiguous_target_timestamp": 126,
+      "insufficient_target_history": 6,
+      "no_prior_source_history": 5
+    }
+  },
+  "candidate_size": 50,
+  "candidate_sampling": "uniform sampled target-domain training-catalog negatives plus one target; prefix seen items excluded; no future-positive filtering",
+  "feedback_semantics": "rating preserved; target is next observed review, not necessarily positive preference",
+  "timestamp_ties": "skip users whose first post-cutoff target-domain timestamp contains multiple interactions; history uses strictly earlier timestamps",
+  "history_filtering": "input 5-core preprocessing used full period; not an unbiased cold-start population",
+  "metadata_caveat": "metadata snapshot has no publication timestamp; no dynamic popularity/rating aggregates used in prompts",
+  "checks": {
+    "train_strictly_before_global_cutoff": true,
+    "evaluation_users_excluded_from_cf_training": true,
+    "personal_history_strictly_before_query": true,
+    "targets_never_in_personal_history": true,
+    "candidate_items_observed_in_cf_training": true,
+    "unique_candidates_and_single_target": true,
+    "target_and_cross_domain_pairs_match": true
+  },
+  "training_sha256": "c1a54302c5ad48dfbffb0dbcade033938e492331ccd46847233da829bc7fb741",
+  "requests_sha256": "34e43e2d01a953ed911cb482f1d6f5409287298a62974d228231b532c8712b7b",
+  "domain_statistics": {
+    "Beauty": {
+      "events": 116037,
+      "users": 15750,
+      "items": 7819,
+      "min_timestamp": 1024185600,
+      "max_timestamp": 1406073600
+    },
+    "Toys_and_Games": {
+      "events": 72131,
+      "users": 10807,
+      "items": 6386,
+      "min_timestamp": 975715200,
+      "max_timestamp": 1405987200
+    }
+  },
+  "cf": {
+    "users": 23258,
+    "items": 13876,
+    "events": 150087,
+    "dimensions": 32,
+    "explained_variance_ratio_sum": 0.07027129939392454,
+    "training_max_timestamp": 1391126400
+  },
+  "training_seconds_cf_and_content": 29.50478745100554,
+  "configuration": {
+    "command": "prepare",
+    "data_root": "../llm4rec-bias-Integrated/data/processed/amazon14",
+    "domains": [
+      "Beauty",
+      "Toys_and_Games"
+    ],
+    "output": "runs/prepared",
+    "users": 8,
+    "candidates": 50,
+    "train_quantile": 0.8,
+    "dimensions": 32,
+    "seed": 2026
+  },
+  "input_files": {
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Beauty/interactions.jsonl": "a0036cb98e8a04e335dca3b03ec9a342657e908c30721600986ea67823adde63",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Beauty/item_meta.json": "52f7e3545806e8e0c25c35b8eedc8eaccac279bee480431dcb14ea525df97eab",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Beauty/stats.json": "c5b9c418415445550e01221213dc63bc5ece1726ded7bf07646510554ff0f73e",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Toys_and_Games/interactions.jsonl": "b1df37dff6e6627634dbc82b06f1478e2053c072c01d9da66489fb3c567a6c3a",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Toys_and_Games/item_meta.json": "6e42e98f9cbeec040291854f3a78a005d18a1d2c5aabe4afc66283a1321ae134",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Toys_and_Games/stats.json": "92ab9548b7a42187f47cb63c03176c764f81db201b333effb7d06ae94fd82912"
+  },
+  "actual_evaluation_users": 16
+}

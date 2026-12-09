@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "scope": "Independent standard-library replay of completed-report contrasts and Holm arithmetic",
+  "users": 800,
+  "H1": -0.00019158016639435753,
+  "H2": 0.004982923348419355,
+  "holm_family": 2
+}

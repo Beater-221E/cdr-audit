@@ -1,0 +1,181 @@
+{
+  "schema": "text-memory-value-v12-cached-pairing-audit-1",
+  "audit_date_local": "2026-11-09",
+  "audit_timezone": "US/Pacific",
+  "audit_recorded_utc": "2026-11-10T00:58:12Z",
+  "status": "completed_read_only_integrity_audit",
+  "scope": {
+    "new_model_calls": 0,
+    "new_quality_transition_analysis_performed": false,
+    "source_data_modified": false,
+    "source_file_hashes_collected": false,
+    "purpose": "Identify valid cached C / L0 / LT comparisons for a new post-hoc decomposition. C is the direct ranking from the same tool state; L0 lacks personal-memory text but still sees candidate metadata and tool scores; LT adds personal-memory text."
+  },
+  "files": {
+    "v7_predictions": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/api/confirmation/predictions.jsonl",
+    "v7_direct": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/api/confirmation/direct_results.json",
+    "v7_development_predictions": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/api/development/predictions.jsonl",
+    "v7_confirmation_requests": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/confirmation_v3/requests.json",
+    "v7_development_requests": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/development/requests.json",
+    "v7_completion": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/SCIENTIFIC_DONE.json",
+    "v8_predictions": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/local_qwen7b_v1/api/confirmation/predictions.jsonl",
+    "v8_direct": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/local_qwen7b_v1/api/confirmation/direct_results.jsonl",
+    "v8_cases": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/confirmation_reserve.json",
+    "v8_labels": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/labels.json",
+    "v8_existing_report": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/local_qwen7b_v1/report/results.json",
+    "v11_lists": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/pilot_v1/list_predictions.jsonl",
+    "v11_development_requests": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/development_requests.json",
+    "v11_validation_requests": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/validation_requests.json"
+  },
+  "source_functions_inspected": [
+    "scripts/run_evidence_coverage_api.py:make_case",
+    "scripts/run_evidence_coverage_api.py:memory_row",
+    "scripts/run_evidence_complement_api.py:make_case",
+    "scripts/run_evidence_complement_api.py:memory_for",
+    "scripts/prepare_evidence_coverage_text.py:render_facts",
+    "scripts/prepare_evidence_coverage_text.py:item_text",
+    "scripts/prepare_evidence_complement_v8.py:make_case",
+    "scripts/prepare_evidence_complement_v8.py:fact_memory"
+  ],
+  "shared_reader_identity_observed": {
+    "api_model_returned": "Qwen2.5-7B-Instruct",
+    "system_fingerprint": "local-qwen25-7b-a20ae373175ebafd03d98b88",
+    "v7_rows_matching_identity": 12512,
+    "v8_rows_matching_identity": 6701,
+    "note": "All audited v7/v8 final confirmation rows share this identity. Do not pool historical hosted-model or transport-diagnostic namespaces into these comparisons."
+  },
+  "v7": {
+    "prediction_rows": 12512,
+    "unique_requests": 2000,
+    "unique_users": 2000,
+    "duplicate_request_method_keys": 0,
+    "direct_rows": 4000,
+    "direct_methods": {"direct_full": 2000, "direct_masked": 2000},
+    "pairing_groups": [
+      {"tool_state": "full", "C": "direct_full or each matched prediction.direct_ranking", "L0": "full_none", "LT": ["full_facts", "full_summary"], "requests": 2000, "missing_rows": 0, "mismatch_counts": {}},
+      {"tool_state": "masked", "C": "direct_masked or each matched prediction.direct_ranking", "L0": "masked_none", "LT": ["masked_facts", "masked_summary"], "requests": 2000, "missing_rows": 0, "mismatch_counts": {}}
+    ],
+    "all_rows_checked_within_each_pairing_group": ["candidates_sha256", "candidate_payload_sha256", "direct_ranking", "tool_state", "user_id", "config_sha256"],
+    "memory_semantics": {
+      "facts": "Only the frozen B item block is rendered. All repeated events for B are retained; it is not the full personal history.",
+      "full": "The behavior tool includes B.",
+      "masked": "B is removed from the behavior tool state; use this state's own direct CF ranking as C.",
+      "summary": "The writer summarizes the same B facts. Reader rows expose writer_call_id and writer token usage.",
+      "serialization": "Each event has date, domain, rating, visible title/category. Metadata is clipped to fit a 96 reference-token per-event budget; this is not a global 96-token memory budget. Static metadata serialization clips title to 90 characters and category to 50 characters."
+    },
+    "candidate_interface": "The same ordered 50-candidate list is shown with stable aliases, six-decimal displayed tool scores, and title/category text. Direct C is the raw-score top 10. This dataset does not manipulate candidate compression.",
+    "additional_exploratory_controls": {"full_donor": 128, "masked_donor": 128, "noisy_full_facts": 128, "noisy_full_none": 128},
+    "development": {"requests": 96, "rows": 832, "note": "Contains repeated primary-arm observations. Include replicate_id in the key or predefine replicate selection; do not silently collapse request_id/method duplicates."},
+    "prediction_label_fields": ["target_id"],
+    "query_cost_fields": ["input_tokens", "output_tokens", "reasoning_tokens", "usage_complete", "unknown_cost_attempts", "reader_call_executed", "call_id"],
+    "writer_cost_fields": ["writer_call_id", "writer_input_tokens", "writer_output_tokens", "writer_reasoning_tokens", "writer_unknown_cost_attempts", "writer_valid", "writer_truncated"]
+  },
+  "v8": {
+    "prediction_rows": 6701,
+    "unique_requests": 563,
+    "unique_users": 563,
+    "duplicate_request_method_keys": 0,
+    "direct_rows": 8445,
+    "pairing_groups": [
+      {"tool_state": "TA", "C": "direct_TA or prediction.direct_ranking", "L0": "TA_none", "LT": ["TA_MA", "TA_MB", "TA_recent", "TA_relevance", "TA_mmr", "TA_coverage_relevance", "TA_coverage_summary"], "requests": 563, "missing_rows": 0, "mismatch_counts": {}},
+      {"tool_state": "TB", "C": "direct_TB or prediction.direct_ranking", "L0": "TB_none", "LT": ["TB_MA", "TB_MB"], "requests": 563, "missing_rows": 0, "mismatch_counts": {}},
+      {"tool_state": "full", "C": "direct_full or prediction.direct_ranking", "L0": "full_none", "LT": ["full_oov", "full_warm", "full_relevance"], "requests": 127, "missing_rows": 0, "mismatch_counts": {}, "eligibility": "Natural OOV subset; do not generalize this matched full-state set to all 563 users."}
+    ],
+    "all_rows_checked_within_each_pairing_group": ["candidate_pool_sha256", "candidate_payload_sha256", "direct_ranking", "tool_state", "user_id", "config_sha256"],
+    "state_semantics": {
+      "TA": "Full state minus B, retaining A and the remainder.",
+      "TB": "Full state minus A, retaining B and the remainder.",
+      "TA_MA": "Covered A facts.",
+      "TA_MB": "Omitted B facts.",
+      "TB_MA": "Omitted A facts.",
+      "TB_MB": "Covered B facts.",
+      "MA_MB": "Identical fact bytes are reused across the two states. Blocks are chosen before outcomes; their selected repeated events are retained."
+    },
+    "direct_vs_prediction_ranking_mismatches": {"TA": 0, "TB": 0, "full": 0},
+    "duplicate_baseline_aliases": {
+      "direct_TA_equals_direct_cf_TA_mismatches": 0,
+      "direct_TB_equals_direct_cf_TB_mismatches": 0,
+      "direct_full_equals_direct_cf_full_mismatches": 0,
+      "note": "These duplicate names are the same ranking, not independent baselines. Other direct_content and direct_cf_content methods change the scoring rule and must not replace state-matched C in the primary decomposition."
+    },
+    "label_schema": {"type": "dict", "key": "request_id", "entries": 659, "fields": ["target_id", "target_timestamp", "target_rating"], "note": "Includes 96 development and 563 reserve requests. Inference make_case whitelists inputs and does not consume these labels."},
+    "query_cost_fields": ["input_tokens", "output_tokens", "reasoning_tokens", "usage_complete", "unknown_cost_attempts", "reader_call_executed", "call_id"],
+    "writer_cost_fields": ["writer_call_id", "writer_input_tokens", "writer_output_tokens", "writer_reasoning_tokens", "writer_unknown_cost_attempts", "writer_valid", "writer_reference_budget_clipped"]
+  },
+  "observed_method_counts": {
+    "column_definitions": ["n", "fallback", "raw_strict_invalid", "alias_normalized", "unknown_reader_usage_rows", "distinct_nonempty_writer_call_ids"],
+    "v7": {
+      "full_donor": [128, 5, 10, 5, 0, 0],
+      "full_facts": [2000, 32, 99, 67, 0, 0],
+      "full_none": [2000, 16, 123, 107, 0, 0],
+      "full_summary": [2000, 20, 80, 60, 0, 2000],
+      "masked_donor": [128, 1, 5, 4, 0, 0],
+      "masked_facts": [2000, 26, 65, 39, 0, 0],
+      "masked_none": [2000, 15, 75, 60, 0, 0],
+      "masked_summary": [2000, 24, 72, 48, 0, 2000],
+      "noisy_full_facts": [128, 4, 8, 4, 0, 0],
+      "noisy_full_none": [128, 1, 8, 7, 0, 0]
+    },
+    "v8": {
+      "TA_MA": [563, 7, 16, 9, 0, 0],
+      "TA_MB": [563, 9, 19, 10, 0, 0],
+      "TA_coverage_relevance": [563, 9, 22, 13, 0, 0],
+      "TA_coverage_summary": [563, 8, 18, 10, 0, 563],
+      "TA_mmr": [563, 7, 18, 11, 0, 0],
+      "TA_none": [563, 1, 17, 16, 0, 0],
+      "TA_recent": [563, 11, 22, 11, 0, 0],
+      "TA_relevance": [563, 7, 14, 7, 0, 0],
+      "TB_MA": [563, 8, 23, 15, 0, 0],
+      "TB_MB": [563, 6, 24, 18, 0, 0],
+      "TB_none": [563, 5, 20, 15, 0, 0],
+      "full_none": [127, 1, 3, 2, 0, 0],
+      "full_oov": [127, 1, 4, 3, 0, 0],
+      "full_relevance": [127, 0, 1, 1, 0, 0],
+      "full_warm": [127, 2, 4, 2, 0, 0]
+    },
+    "unknown_reader_usage_definition": "input_tokens is null OR output_tokens is null OR unknown_cost_attempts is nonzero; checked on every audited prediction row.",
+    "fallback_policy": "own_state_raw_score_top10",
+    "interpretation": "Persisted ranking includes fallback, so failures can return C exactly. Report deployed-pipeline decomposition plus a clearly labeled both-reader-valid sensitivity analysis, keeping exclusions visible. Alias-normalized output is distinct from raw-format-valid output."
+  },
+  "v11": {
+    "list_rows": 640,
+    "distinct_view_request_ids": 128,
+    "validation_users": 64,
+    "views_per_source_request": 2,
+    "arms": {"repeat_A": 128, "repeat_B": 128, "selected4_Aplus": 128, "selected4_Bplus": 128, "selected4_sham": 128},
+    "eligible_for_primary_C_L0_LT_decomposition": false,
+    "reason": "Every arm's base prompt already contains complete visible history facts. selected4_sham is an attention-operation control, not a no-personal-memory L0. Repeat arms repeat a lexical feature; steering changes attention while retaining the text.",
+    "aggregation": "Group the two candidate-order views by source_request_id/user_id. Do not count 128 view requests as 128 independent users.",
+    "use": "Exploratory attention/process and order-sensitivity evidence only for this new memory-value question."
+  },
+  "cohort_overlap_counts": {
+    "v7_confirmation_users": 2000,
+    "v8_confirmation_users": 563,
+    "shared_v7_v8_confirmation_users": 0,
+    "development_users": 96,
+    "development_overlap_v7_confirmation": 0,
+    "development_overlap_v8_confirmation": 0,
+    "v11_development_users": 16,
+    "v11_development_overlap_development96": 16,
+    "v11_development_overlap_v7_confirmation": 0,
+    "v11_development_overlap_v8_confirmation": 0,
+    "v11_validation_users": 64,
+    "v11_validation_overlap_v8_confirmation": 64,
+    "v11_validation_overlap_v7_confirmation": 0,
+    "v11_validation_overlap_development96": 0,
+    "v11_development_validation_overlap": 0,
+    "confirmation_scope": "All these outcomes have already been generated and inspected. Existing confirmation naming remains provenance for the earlier frozen hypotheses, but these users are exploratory for the new text-repairs-CF-versus-reader-loss hypothesis. The v8 reserve563 and v11 validation64 are not fresh final holdouts."
+  },
+  "cost_and_scope_cautions": [
+    "Query input_tokens already include candidate metadata, tool scores, and memory text entering the LLM; do not add candidate or tool-context tokens a second time.",
+    "facts_reference_tokens and memory_reference_tokens measure the reference tokenizer memory length; they are not substitutes for actual API reader usage.",
+    "Compare both total LT query cost relative to C and incremental LT minus L0 cost. C uses zero LLM tokens, not zero backend compute.",
+    "Summary construction must be reported separately. Deduplicate actual construction by writer_call_id and actual physical inference by call_id/origin; cached/imported logical rows must not double-count provider calls.",
+    "Existing per-request histories do not constitute a longitudinal memory-update experiment. Update/amortization costs require explicit assumptions or a later dedicated replay; do not label an assumed amortization as measured.",
+    "All main v7/v8 candidates are fixed 50-item pools containing the held-out target. This supports conditional ranking analysis and does not estimate full-catalog retrieval quality.",
+    "The reader receives precomputed scores for the entire fixed candidate pool. This is a controlled tool-result reader experiment, not evidence that the agent learned when to invoke a tool or compress candidates.",
+    "Raw-score C can distinguish scores whose six-decimal displayed versions tie. Keep that interface limitation explicit.",
+    "A matched full-state v7 comparison is the cleanest practical C/L0/LT anchor. Artificially masked v7/v8 states answer an omission diagnostic and cannot establish benefit over a fully informed tool by themselves.",
+    "Do not select whichever text arm has the best inspected quality and call the resulting comparison confirmatory. Freeze a primary text policy before any new independent evaluation."
+  ]
+}

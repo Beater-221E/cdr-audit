@@ -1,0 +1,88 @@
+{
+  "schema": "cross-domain-memory-use-v1-20261111",
+  "created_utc": "2026-11-12T04:13:45.362593+00:00",
+  "question": "Does the incremental value of the same source-domain summary depend on its use by an LLM reader versus a fixed text/CF fusion?",
+  "domains": [
+    "Industrial_and_Scientific",
+    "Office_Products"
+  ],
+  "cutoff": 1609459200,
+  "seed": "cross-domain-memory-use-v1-20261111",
+  "population": "Fresh native shared users; all previously prepared identities excluded. New CF excludes ALL shared users from training, including those outside the inherited v7 bank.",
+  "eligibility": "One first eligible post-cutoff event per user, assigned domain by hash before eligibility. >=1 warm prior target event and source event, unseen warm target, singleton timestamp. No alternate-domain rescue.",
+  "sample": {
+    "development_per_domain": 48,
+    "confirmation_max_per_domain": 500,
+    "rule": "Fixed label-blind hash order, all remaining eligible users up to cap. No outcome-based sample-size changes; dev variance used only to disclose precision."
+  },
+  "source": "Latest up to 6 source events strictly before target. Same capped metadata/date/rating bytes for raw reader, summary writer and raw encoder. No full-history statistics.",
+  "target_information": "Full strict-before target history used only by frozen target-only CF; no raw target history exposed to either text route.",
+  "candidate_protocol": "One positive plus 49 uniform-hash sampled warm unobserved target items, without replacement. Negative pool excludes all observed target-domain items (offline label construction). This estimates conditional ranking, not retrieval or end-to-end utility.",
+  "candidate_display": "CF descending order, pseudorandom aliases independent of relevance; identical for every reader condition.",
+  "methods": [
+    "C",
+    "L0",
+    "LF",
+    "LM",
+    "BF",
+    "BM",
+    "LD",
+    "BD"
+  ],
+  "summary": {
+    "model": "Qwen2.5-7B-Instruct",
+    "max_tokens": 192,
+    "max_words": 120,
+    "retries": 0,
+    "invalid_fallback": "original source text; report validity and valid-only sensitivity"
+  },
+  "reader": {
+    "model": "Qwen2.5-7B-Instruct",
+    "max_tokens": 256,
+    "temperature": 0,
+    "retries": 0,
+    "invalid_fallback": "CF top10; strict-zero and common-valid sensitivity"
+  },
+  "encoder": {
+    "model": "Qwen3-Embedding-4B-pinned",
+    "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+    "input": "full source text or exact generated summary; candidate uses exact title/category/brand text also provided to reader",
+    "chunk_tokens": 384,
+    "pooling": "L2 normalize each last-token chunk embedding; token-count-weighted mean then L2 normalize; include every input token once, no truncation",
+    "instruction_prefix": null
+  },
+  "fusion": {
+    "rule": "weighted reciprocal rank fusion, k=60; ties item_id ascending",
+    "attribution_lambda": 0.5,
+    "competitive_dev_grid": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "tuning": "separate F and M mean dev NDCG10; ties choose smaller lambda; freeze before confirmation scoring"
+  },
+  "donor": "Within phase and source domain, sort by source event count, source text length and user hash; adjacent pairs swap, final odd triple cycles. Same donor at both readers. Cluster inference by donor component.",
+  "statistics": {
+    "primary": "J=(LM-L0)-(BM-C)",
+    "secondary": "I=(LM-LF)-(BM-BF), plus raw/summary/donor and net-CF contrasts",
+    "metric": "NDCG@10 primary, HR@10 secondary",
+    "ci": 0.95,
+    "bootstrap": 10000,
+    "bootstrap_seed": 20261111,
+    "meaningful_delta": 0.01,
+    "unit": "native user; source-domain-stratified donor-component bootstrap",
+    "null_interpretation": "p>0.05 is not no effect; report upper bound versus 0.01",
+    "stopping": "Completion of fixed schedule; technical failure only, never outcome direction"
+  },
+  "limitations": [
+    "Two directions between related Amazon domains, one LLM, one encoder and one CF family.",
+    "Positive-only processed 5-core data and full-period metadata; no population-cold-start claim.",
+    "Sampled candidates do not quantify full-catalog retrieval.",
+    "Summary vs raw changes both compression and representation; no pure abstraction claim."
+  ],
+  "code_sha256": {
+    "scripts/prepare_cross_domain_memory_use.py": "03c812f0bc7fa9bd5c5b6b806f6a6efd6c641279a2cd1da570fa585e5a01169d"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "checked_utc": "2026-11-17T01:47:24.679530+00:00",
+  "completion": "HALTED_AFTER_COMPLETE_QWEN_CORE",
+  "valid_scope": "196 fresh IO users, Qwen reader, target-history CF-conditioned, positive-injected 50-candidate conditional ranking",
+  "uncompleted": [
+    "positive control (10 of 200)",
+    "layout control (0 of 392)",
+    "Mistral technical and core (0 of 1388)"
+  ],
+  "primary_H1": {
+    "result": {
+      "status": "ESTIMATED",
+      "n": 196,
+      "mean": -0.025510204081632654,
+      "ci": [
+        -0.061224489795918366,
+        0.005102040816326531
+      ],
+      "confidence": 0.975,
+      "n_by_domain": {
+        "Industrial_and_Scientific": 98,
+        "Office_Products": 98
+      },
+      "components_by_domain": {
+        "Industrial_and_Scientific": 49,
+        "Office_Products": 49
+      },
+      "bootstrap_replicates": 10000,
+      "nonzero_user_contrasts": 9,
+      "degenerate_bootstrap": false,
+      "precision_warning": null
+    },
+    "interpretation": "Upper CI bound below +0.01 HR for own-minus-donor, including sensitivities; no supported own-memory advantage of that size under this design. Not equivalence: meaningful negative differences remain compatible."
+  },
+  "primary_H2": {
+    "result": {
+      "status": "ESTIMATED",
+      "n": 196,
+      "mean": 0.030612244897959183,
+      "ci": [
+        0.01020408163265306,
+        0.05442176870748299
+      ],
+      "confidence": 0.975,
+      "n_by_domain": {
+        "Industrial_and_Scientific": 98,
+        "Office_Products": 98
+      },
+      "components_by_domain": {
+        "Industrial_and_Scientific": 49,
+        "Office_Products": 49
+      },
+      "bootstrap_replicates": 10000,
+      "nonzero_user_contrasts": 9,
+      "degenerate_bootstrap": false,
+      "precision_warning": null
+    },
+    "interpretation": "Rewriting-induced target-hit disagreement exceeds same-text repeat disagreement; all prespecified sensitivities support this. Not proof of factual preservation, pure style, compression loss, or a unified mechanism."
+  },
+  "secondary_facts_minus_summary": {
+    "strict_zero": {
+      "hr": {
+        "status": "ESTIMATED",
+        "n": 196,
+        "mean": 0.030612244897959183,
+        "ci": [
+          0.0,
+          0.061224489795918366
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 98,
+          "Office_Products": 98
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 49
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 10,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      },
+      "ndcg": {
+        "status": "ESTIMATED",
+        "n": 196,
+        "mean": 0.014172827738652043,
+        "ci": [
+          0.000684443929813973,
+          0.02863215584011961
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 98,
+          "Office_Products": 98
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 49
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 25,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      }
+    },
+    "common_valid": {
+      "hr": {
+        "status": "ESTIMATED",
+        "n": 194,
+        "mean": 0.02577319587628866,
+        "ci": [
+          -0.004937684786339929,
+          0.05670103092783505
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 97,
+          "Office_Products": 97
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 49
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 9,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      },
+      "ndcg": {
+        "status": "ESTIMATED",
+        "n": 194,
+        "mean": 0.012600726306404467,
+        "ci": [
+          -0.0005983256722027073,
+          0.026759159362217174
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 97,
+          "Office_Products": 97
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 49
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 24,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      }
+    },
+    "interpretation": "Negative summary direction persists, but F-M1 NDCG interval includes zero in common-valid and no-writer-fallback sensitivities; not a robust confirmation. Secondary intervals are not globally multiplicity-adjusted."
+  },
+  "secondary_summary_minus_cf": {
+    "strict_zero": {
+      "hr": {
+        "status": "ESTIMATED",
+        "n": 196,
+        "mean": -0.03571428571428571,
+        "ci": [
+          -0.07653061224489796,
+          0.0
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 98,
+          "Office_Products": 98
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 49
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 15,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      },
+      "ndcg": {
+        "status": "ESTIMATED",
+        "n": 196,
+        "mean": -0.018843704707043475,
+        "ci": [
+          -0.037679626138742574,
+          -0.0030057426369042304
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 98,
+          "Office_Products": 98
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 49
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 31,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      }
+    },
+    "common_valid": {
+      "hr": {
+        "status": "ESTIMATED",
+        "n": 194,
+        "mean": -0.030927835051546393,
+        "ci": [
+          -0.06766159476339455,
+          0.005102040816326529
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 97,
+          "Office_Products": 97
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 49
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 14,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      },
+      "ndcg": {
+        "status": "ESTIMATED",
+        "n": 194,
+        "mean": -0.017319756645604062,
+        "ci": [
+          -0.0364058802123153,
+          -0.0017198868455018447
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 97,
+          "Office_Products": 97
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 49
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 30,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      }
+    },
+    "no_writer_fallback_common_valid": {
+      "hr": {
+        "status": "ESTIMATED",
+        "n": 192,
+        "mean": -0.031578947368421054,
+        "ci": [
+          -0.06849761181068172,
+          0.004879524633201544
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 97,
+          "Office_Products": 95
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 48
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 14,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      },
+      "ndcg": {
+        "status": "ESTIMATED",
+        "n": 192,
+        "mean": -0.017616142779198263,
+        "ci": [
+          -0.03656699109303537,
+          -0.0013276853209086411
+        ],
+        "confidence": 0.95,
+        "n_by_domain": {
+          "Industrial_and_Scientific": 97,
+          "Office_Products": 95
+        },
+        "components_by_domain": {
+          "Industrial_and_Scientific": 49,
+          "Office_Products": 48
+        },
+        "bootstrap_replicates": 10000,
+        "nonzero_user_contrasts": 30,
+        "degenerate_bootstrap": false,
+        "precision_warning": null
+      }
+    }
+  },
+  "prior_M4_disadvantage": "Not confirmed: new M4-M1 HR point estimate positive, both HR/NDCG CIs include zero.",
+  "recommended_claim": "Within this fixed-candidate, CF-conditioned cross-domain setting, rewriting summaries changes target hits more than identical-text repetition, without a reliable own-summary advantage over matched donor summaries; a uniform summary deficit and its mechanism remain unestablished.",
+  "human_factuality_verified": false,
+  "new_model_calls": 0
+}

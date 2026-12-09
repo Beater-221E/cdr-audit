@@ -1,0 +1,75 @@
+InteRecAgent upstream CPU interface verification
+==============================================
+
+Actual completed run: 2026-11-09. Six of six checks passed (exit 0).
+Report: reports/interecagent_reproduction/upstream_contracts.json
+Official upstream commit: 0959ecb05b0794748426e73e6efc1b6b35ec433d
+
+Environment:
+  .venvs/interecagent/bin/python: CPython 3.9.25
+  torch 1.13.1+cpu, torchvision 0.14.1+cpu
+  uv 0.13.7 bootstrapped inside .cache/interecagent-bootstrap
+  68 installed packages; uv pip check passed.
+  requirements-cpu-contracts.lock.txt captures every installed package version.
+  requirements-cpu-contracts.txt records direct version constraints.
+
+This matches the upstream Python 3.9 / torch <=1.13.1 requirements. The main
+agent4rec project's Python >=3.11 requirement does not apply to this separate
+vendor environment; agent4rec itself is not installed into it. No existing
+conda/bias/model-serving environment was modified. Conda environment creation
+failed before this task with exit 139; managed Python via uv succeeded.
+
+The environment is deliberately the minimal import/runtime subset for these
+contracts, not the complete upstream application. Gradio, Chroma, guidance,
+and UniRec are not required by this check and were not installed. Actual CF
+checkpoint loading and the full evaluator require additional dependencies.
+HuggingFace hub and transformers are pinned for sentence-transformers 2.2.2
+compatibility; modern hub releases removed APIs used by that old version.
+The OpenAI SDK is import-only here; no client or API request is constructed.
+
+From the agent4rec project root, recreate/install and check:
+  bash integrations/interecagent/reproduce-contracts.sh
+
+The script prefers the existing full lock over the direct requirements, installs
+only under .venvs and .cache, then checks dependencies and writes the report.
+Package/interpreter installation needs network; the contract checker blocks
+network connections and OpenAICall.call, disables CUDA visibility, and sets
+HuggingFace offline modes. No model artifacts are loaded by the fixtures.
+
+Rerun only the offline contracts in the existing environment:
+  PYTHONDONTWRITEBYTECODE=1 .venvs/interecagent/bin/python integrations/interecagent/check_upstream_contracts.py --output reports/interecagent_reproduction/upstream_contracts.json
+
+Checks use real upstream CandidateBuffer, FuncToolWrapper, MapTool, ToolBox,
+UserProfileMemory, CRSAgentPlanFirstOpenAI, and DialogueMemory classes. They verify:
+  1. clear resets candidates/plans/similarity; clear_tracks resets retained traces.
+  2. BufferStore restores supplied candidate IDs, using the actual ';;' separator.
+  3. Map returns the first requested items up to its configured cap, then resets.
+  4. JSON store -> ranking -> map passes candidates and exposes only map output.
+  5. history + like merge into prefer; unwanted merges with request exclusions;
+     the stored profile remains unchanged, and omitted Map is automatically added.
+  6. Agent.run resets candidates and traces before its executor is invoked.
+
+Synthetic boundaries: six fictitious items, exact-match corpus adapter, a
+recording reverse-ID ranker, and a stub executor for the run-lifecycle check.
+No LLM planning, text-memory extraction, CF model, fuzzy retrieval, recommendation
+quality, GPU inference, or full-paper reproduction is evaluated. A successful
+report establishes interface/lifecycle behavior only. Import failures produce
+missing_dependencies or failed status and nonzero exit; they never count as pass.
+
+Official UniRec/SASRec checkpoint load + predict: NOT RUN.
+UniRec was not installed. Two dependency-resolution dry-run requests did not
+start because automatic approval review timed out; this was not a safety
+rejection or an observed package/model incompatibility. No further install was
+attempted after the stop instruction. The original contract lock is preserved.
+
+Pending backend dependency check (not executed):
+  UV_CACHE_DIR="$PWD/.cache/interecagent-uv" TMPDIR="$PWD/.cache/interecagent-tmp" .cache/interecagent-bootstrap/bin/uv pip install --python .venvs/interecagent/bin/python --dry-run -c integrations/interecagent/requirements-cpu-contracts.lock.txt 'unirec==0.0.1a4'
+
+If that resolves compatibly, the same command without --dry-run installs UniRec
+while constraining every already-tested package. Preserve the contract freeze;
+record any later backend dependency freeze separately. The upstream ranking
+code uses unirec.utils.general.load_model_freely(checkpoint, 'cpu'), followed by
+model.predict with item_seq, item_seq_len, and item_id tensors. Pending official
+checkpoint: third_party/artifacts/interecagent/resources/beauty_product/SASRec-SASRec.pth.
+Any future smoke with arbitrary valid IDs must be reported as synthetic input,
+real checkpoint scoring, without recommendation-quality metrics.

@@ -1,0 +1,8 @@
+{
+  "stage": "readers_complete",
+  "updated_utc": "2026-11-12T14:24:59.797634+00:00",
+  "experiment": "p2_cf_fields",
+  "planned": 2520,
+  "completed": 2520,
+  "invalid": 9
+}

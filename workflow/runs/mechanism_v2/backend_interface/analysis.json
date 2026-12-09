@@ -1,0 +1,943 @@
+{
+  "status": "exploratory_development_64_users",
+  "summary": [
+    {
+      "reader": "qwen3b",
+      "score_backend": "sasrec",
+      "memory": "correct",
+      "n": 64,
+      "ndcg_at_10": 0.22138597880647287,
+      "recall_at_10": 0.34375,
+      "input_tokens": 981.703125,
+      "output_tokens": 61.0,
+      "total_tokens": 1042.703125,
+      "memory_build_input": 629.078125,
+      "memory_build_output": 50.390625,
+      "memory_update_input": 183.703125,
+      "memory_update_output": 44.984375,
+      "elapsed_seconds": 1.2833022699633148,
+      "valid_fraction": 1.0
+    },
+    {
+      "reader": "qwen3b",
+      "score_backend": "sasrec",
+      "memory": "none",
+      "n": 64,
+      "ndcg_at_10": 0.24919594491239622,
+      "recall_at_10": 0.40625,
+      "input_tokens": 939.109375,
+      "output_tokens": 61.0,
+      "total_tokens": 1000.109375,
+      "memory_build_input": 0.0,
+      "memory_build_output": 0.0,
+      "memory_update_input": 0.0,
+      "memory_update_output": 0.0,
+      "elapsed_seconds": 1.285875562520232,
+      "valid_fraction": 1.0
+    },
+    {
+      "reader": "qwen3b",
+      "score_backend": "sasrec",
+      "memory": "retrieved_facts128",
+      "n": 64,
+      "ndcg_at_10": 0.2832429193247954,
+      "recall_at_10": 0.421875,
+      "input_tokens": 1035.859375,
+      "output_tokens": 61.0,
+      "total_tokens": 1096.859375,
+      "memory_build_input": 0.0,
+      "memory_build_output": 0.0,
+      "memory_update_input": 0.0,
+      "memory_update_output": 0.0,
+      "elapsed_seconds": 1.2876613683474716,
+      "valid_fraction": 1.0
+    },
+    {
+      "reader": "qwen7b",
+      "score_backend": "sasrec",
+      "memory": "correct",
+      "n": 64,
+      "ndcg_at_10": 0.3089466383694329,
+      "recall_at_10": 0.46875,
+      "input_tokens": 981.703125,
+      "output_tokens": 61.0,
+      "total_tokens": 1042.703125,
+      "memory_build_input": 629.078125,
+      "memory_build_output": 50.390625,
+      "memory_update_input": 183.703125,
+      "memory_update_output": 44.984375,
+      "elapsed_seconds": 1.5663121849647723,
+      "valid_fraction": 1.0
+    },
+    {
+      "reader": "qwen7b",
+      "score_backend": "sasrec",
+      "memory": "none",
+      "n": 64,
+      "ndcg_at_10": 0.3622250646550037,
+      "recall_at_10": 0.5,
+      "input_tokens": 939.109375,
+      "output_tokens": 61.0,
+      "total_tokens": 1000.109375,
+      "memory_build_input": 0.0,
+      "memory_build_output": 0.0,
+      "memory_update_input": 0.0,
+      "memory_update_output": 0.0,
+      "elapsed_seconds": 1.5625069680099841,
+      "valid_fraction": 1.0
+    },
+    {
+      "reader": "qwen7b",
+      "score_backend": "sasrec",
+      "memory": "retrieved_facts128",
+      "n": 64,
+      "ndcg_at_10": 0.341092486826207,
+      "recall_at_10": 0.46875,
+      "input_tokens": 1035.859375,
+      "output_tokens": 61.0,
+      "total_tokens": 1096.859375,
+      "memory_build_input": 0.0,
+      "memory_build_output": 0.0,
+      "memory_update_input": 0.0,
+      "memory_update_output": 0.0,
+      "elapsed_seconds": 1.5765831107855774,
+      "valid_fraction": 1.0
+    }
+  ],
+  "direct_summary": [
+    {
+      "method": "cf_direct",
+      "n": 64,
+      "ndcg_at_10": 0.3088097899293582,
+      "recall_at_10": 0.484375,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "total_tokens": 0.0
+    },
+    {
+      "method": "sasrec_direct_on_cf20",
+      "n": 64,
+      "ndcg_at_10": 0.29833053869452353,
+      "recall_at_10": 0.421875,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "total_tokens": 0.0
+    }
+  ],
+  "contrasts": [
+    {
+      "reader": "qwen3b",
+      "contrast": "sasrec_scores_minus_svd_scores:none",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.000558494353451542,
+        "ci95": [
+          -0.08325195862342581,
+          0.08225603927235658
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.03125,
+        "ci95": [
+          -0.078125,
+          0.140625
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "reader": "qwen3b",
+      "contrast": "LLM_none_minus_sasrec_direct_on_cf20",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.04913459378212731,
+        "ci95": [
+          -0.1110299588695013,
+          0.011029957810290474
+        ]
+      },
+      "recall_at_10": {
+        "delta": -0.015625,
+        "ci95": [
+          -0.09375,
+          0.0625
+        ]
+      },
+      "input_tokens": {
+        "delta": 939.109375,
+        "ci95": [
+          923.84375,
+          954.406640625
+        ]
+      },
+      "output_tokens": {
+        "delta": 61.0,
+        "ci95": [
+          61.0,
+          61.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 1000.109375,
+        "ci95": [
+          984.84375,
+          1015.406640625
+        ]
+      }
+    },
+    {
+      "reader": "qwen3b",
+      "contrast": "sasrec_scores_minus_svd_scores:correct",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.00016177835346437887,
+        "ci95": [
+          -0.08649445303863562,
+          0.08634005400824855
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.0,
+        "ci95": [
+          -0.109375,
+          0.109375
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "reader": "qwen3b",
+      "contrast": "LLM_correct_minus_sasrec_direct_on_cf20",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.07694455988805068,
+        "ci95": [
+          -0.16510309322383104,
+          0.004476320540502642
+        ]
+      },
+      "recall_at_10": {
+        "delta": -0.078125,
+        "ci95": [
+          -0.1875,
+          0.03125
+        ]
+      },
+      "input_tokens": {
+        "delta": 981.703125,
+        "ci95": [
+          965.312109375,
+          997.78125
+        ]
+      },
+      "output_tokens": {
+        "delta": 61.0,
+        "ci95": [
+          61.0,
+          61.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 1042.703125,
+        "ci95": [
+          1026.312109375,
+          1058.78125
+        ]
+      }
+    },
+    {
+      "reader": "qwen3b",
+      "contrast": "sasrec_scores_minus_svd_scores:retrieved_facts128",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.04995471133102655,
+        "ci95": [
+          -0.03645600845633779,
+          0.13809167013563145
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.0625,
+        "ci95": [
+          -0.046875,
+          0.171875
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "reader": "qwen3b",
+      "contrast": "LLM_retrieved_facts128_minus_sasrec_direct_on_cf20",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.015087619369728137,
+        "ci95": [
+          -0.07895002540999574,
+          0.04782735154755907
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.0,
+        "ci95": [
+          -0.09375,
+          0.09375
+        ]
+      },
+      "input_tokens": {
+        "delta": 1035.859375,
+        "ci95": [
+          1020.03046875,
+          1051.06328125
+        ]
+      },
+      "output_tokens": {
+        "delta": 61.0,
+        "ci95": [
+          61.0,
+          61.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 1096.859375,
+        "ci95": [
+          1081.03046875,
+          1112.06328125
+        ]
+      }
+    },
+    {
+      "reader": "qwen3b",
+      "contrast": "memory_correct_minus_none:with_sasrec_scores",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.027809966105923383,
+        "ci95": [
+          -0.1169452747534037,
+          0.05710161703569928
+        ]
+      },
+      "recall_at_10": {
+        "delta": -0.0625,
+        "ci95": [
+          -0.15625,
+          0.03125
+        ]
+      },
+      "input_tokens": {
+        "delta": 42.59375,
+        "ci95": [
+          38.921875,
+          46.5625
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 42.59375,
+        "ci95": [
+          38.921875,
+          46.5625
+        ]
+      }
+    },
+    {
+      "reader": "qwen3b",
+      "contrast": "memory_retrieved_facts128_minus_none:with_sasrec_scores",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.034046974412399164,
+        "ci95": [
+          -0.03438870982320488,
+          0.10165843188170327
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.015625,
+        "ci95": [
+          -0.0625,
+          0.09375
+        ]
+      },
+      "input_tokens": {
+        "delta": 96.75,
+        "ci95": [
+          92.718359375,
+          100.609375
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 96.75,
+        "ci95": [
+          92.718359375,
+          100.609375
+        ]
+      }
+    },
+    {
+      "reader": "qwen3b",
+      "contrast": "interaction:facts_minus_none_under_sasrec_minus_under_svd",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.05051320568447809,
+        "ci95": [
+          -0.0112378348031424,
+          0.11334148341594931
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.03125,
+        "ci95": [
+          -0.0625,
+          0.125
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "sasrec_scores_minus_svd_scores:none",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.0915090804795303,
+        "ci95": [
+          0.021100994613739002,
+          0.16092359128539266
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.09375,
+        "ci95": [
+          0.0,
+          0.1875
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "LLM_none_minus_sasrec_direct_on_cf20",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.06389452596048012,
+        "ci95": [
+          0.01954411221512039,
+          0.10943281027828575
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.078125,
+        "ci95": [
+          0.0,
+          0.15625
+        ]
+      },
+      "input_tokens": {
+        "delta": 939.109375,
+        "ci95": [
+          923.84375,
+          954.406640625
+        ]
+      },
+      "output_tokens": {
+        "delta": 61.0,
+        "ci95": [
+          61.0,
+          61.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 1000.109375,
+        "ci95": [
+          984.84375,
+          1015.406640625
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "sasrec_scores_minus_svd_scores:correct",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.06565426449755744,
+        "ci95": [
+          -0.004140801494251324,
+          0.1357946593569008
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.078125,
+        "ci95": [
+          0.0,
+          0.171875
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "LLM_correct_minus_sasrec_direct_on_cf20",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.010616099674909413,
+        "ci95": [
+          -0.06777661425151017,
+          0.08575660738526211
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.046875,
+        "ci95": [
+          -0.0625,
+          0.140625
+        ]
+      },
+      "input_tokens": {
+        "delta": 981.703125,
+        "ci95": [
+          965.312109375,
+          997.78125
+        ]
+      },
+      "output_tokens": {
+        "delta": 61.0,
+        "ci95": [
+          61.0,
+          61.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 1042.703125,
+        "ci95": [
+          1026.312109375,
+          1058.78125
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "sasrec_scores_minus_svd_scores:retrieved_facts128",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.06936702334856643,
+        "ci95": [
+          -0.003890734867096468,
+          0.14804724470763692
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.0625,
+        "ci95": [
+          -0.015625,
+          0.15625
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "LLM_retrieved_facts128_minus_sasrec_direct_on_cf20",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": 0.042761948131683505,
+        "ci95": [
+          -0.003397398901597434,
+          0.08823138294703442
+        ]
+      },
+      "recall_at_10": {
+        "delta": 0.046875,
+        "ci95": [
+          -0.03125,
+          0.125
+        ]
+      },
+      "input_tokens": {
+        "delta": 1035.859375,
+        "ci95": [
+          1020.03046875,
+          1051.06328125
+        ]
+      },
+      "output_tokens": {
+        "delta": 61.0,
+        "ci95": [
+          61.0,
+          61.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 1096.859375,
+        "ci95": [
+          1081.03046875,
+          1112.06328125
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "memory_correct_minus_none:with_sasrec_scores",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.05327842628557071,
+        "ci95": [
+          -0.11353015688564379,
+          0.0027350063823202205
+        ]
+      },
+      "recall_at_10": {
+        "delta": -0.03125,
+        "ci95": [
+          -0.109375,
+          0.046875
+        ]
+      },
+      "input_tokens": {
+        "delta": 42.59375,
+        "ci95": [
+          38.921875,
+          46.5625
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 42.59375,
+        "ci95": [
+          38.921875,
+          46.5625
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "memory_retrieved_facts128_minus_none:with_sasrec_scores",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.021132577828796618,
+        "ci95": [
+          -0.05721985006802862,
+          0.009427719772522792
+        ]
+      },
+      "recall_at_10": {
+        "delta": -0.03125,
+        "ci95": [
+          -0.078125,
+          0.0
+        ]
+      },
+      "input_tokens": {
+        "delta": 96.75,
+        "ci95": [
+          92.718359375,
+          100.609375
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 96.75,
+        "ci95": [
+          92.718359375,
+          100.609375
+        ]
+      }
+    },
+    {
+      "reader": "qwen7b",
+      "contrast": "interaction:facts_minus_none_under_sasrec_minus_under_svd",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.02214205713096387,
+        "ci95": [
+          -0.06869262450133011,
+          0.023018260975850677
+        ]
+      },
+      "recall_at_10": {
+        "delta": -0.03125,
+        "ci95": [
+          -0.109375,
+          0.046875
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "reader": "no_llm",
+      "contrast": "sasrec_direct_on_cf20_minus_cf_direct",
+      "n": 64,
+      "bootstrap_unit": "user/request;64 distinct users",
+      "multiplicity": "unadjusted exploratory",
+      "ndcg_at_10": {
+        "delta": -0.010479251234834657,
+        "ci95": [
+          -0.09116510052207104,
+          0.06710379537198326
+        ]
+      },
+      "recall_at_10": {
+        "delta": -0.0625,
+        "ci95": [
+          -0.15625,
+          0.03125
+        ]
+      },
+      "input_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "baseline_counterpart_counts": {
+    "('qwen3b', 'correct')": 64,
+    "('qwen3b', 'none')": 64,
+    "('qwen3b', 'retrieved_facts128')": 64,
+    "('qwen7b', 'correct')": 64,
+    "('qwen7b', 'none')": 64,
+    "('qwen7b', 'retrieved_facts128')": 64
+  },
+  "scope": "Only numeric score channel changes; SVD20 membership/order/aliases/content stay fixed. Source memory exactly reused.",
+  "caveats": [
+    "All64 users were previously inspected; no confirmation claims.",
+    "SASRec scores may conflict with SVD display order; interaction is an interface effect, not whole-backend replacement.",
+    "Facts have a128-token cap, original summary has its original variable length; unequal-memory-budget comparison.",
+    "Intervals are unadjusted exploratory; no general positive/negative memory claim from isolated contrasts.",
+    "Root E3 source-score fact contrasts are omitted until all64 counterparts exist."
+  ]
+}

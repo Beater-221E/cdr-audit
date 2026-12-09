@@ -1,0 +1,39 @@
+{
+  "schema": "memory-boundary-v6-dependencies-1",
+  "files": {
+    "runs/verification_v5/prepared/manifest.json": "a340002d9dd3db3171b293d19296660a4eb855af90a8e90218ae5dea426f857f",
+    "runs/verification_v5/prepared/requests.json": "cd4cb057d0a48736e83482ebce59b2e1120fdaf40d991a1bdae0fd64fb67cb3f",
+    "runs/verification_v5/prepared/train_events.json": "1295bc293c1111c3dd8a16a207ba65d0c8d364002d6ad4ad0f8ccf9e4638b7e4",
+    "runs/verification_v5/prepared/catalog.json": "d40c88013d668ed705bb9a5844150fbd8ab79d9db6805331ec656aa056eed3df",
+    "runs/verification_v5/prepared/heldout_users.json": "da2d3d34bbbbb2334468e723811a8c5a895c6dea144350d470cb58e142b0ba9e",
+    "runs/verification_v5/backend/DONE": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+    "runs/verification_v5/backend/cf.npz": "6075e9b9959d27bc7d938f80df26481d9de27e246b6297d9b44f2e307c07ab5d",
+    "runs/verification_v5/backend/checkpoint.pt": "ea555ea078a66d85b21e86aab9dcf1fc99ac6b89f66aefb92579470354d3204d",
+    "runs/verification_v5/backend/popularity.npy": "d2ea793b8bd2361d086bf7f7c7c59559ff37bb8f7ea2d2bae170531931966646",
+    "runs/verification_v5/llm/prepared/content.npz": "36008d9f9bc3c65e2b15ad7f69d6b6e1a6f0d032b862dd09ac45e1e49e3c36db",
+    "../llm4rec-bias-Integrated/src/llm4rec/cf/sasrec.py": "6c8e3fce131bf695326842fe6caf2ecefae5f59a1087e65487cbd21d7ef91579",
+    "personal_rec/cf.py": "50eda1da3bc4e0bc2810c4e06038c02f9d030811869461ccc5670ed3f5879960",
+    "personal_rec/run.py": "1c582088b6def063f83c04ea5490e70aca72186a23279b08e851b245f10c71f0",
+    "personal_rec/metrics.py": "53283248bece24fd88023643be2f859e1375af4af6becc809870f0ca04c2eda8",
+    "../llm4rec-bias-Integrated/data/processed/amazon23/Industrial_and_Scientific/interactions.jsonl": "a57fbb873083c28898d2e7e27dcb5cd78f36be1d218b4be7359477e6684a7b8e",
+    "../llm4rec-bias-Integrated/data/processed/amazon23/Industrial_and_Scientific/item_meta.json": "e8338bc939055464404f19c468e5b27b9804265240872c6bc6aa46c6a4b471ee",
+    "../llm4rec-bias-Integrated/data/processed/amazon23/Office_Products/interactions.jsonl": "85b289e401f67d4f85f4ea3a3b7475524906f47046530610a509a76b66fcddce",
+    "../llm4rec-bias-Integrated/data/processed/amazon23/Office_Products/item_meta.json": "0a8119496f68162ba90fcb88cb533c7de1f9786686fab6e7472f3314bd8e5440",
+    "data/models/Qwen2.5-7B-Instruct/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "data/models/Qwen2.5-7B-Instruct/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "data/models/Qwen2.5-7B-Instruct/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "data/models/Qwen2.5-7B-Instruct/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+  },
+  "package_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "tokenizers": "0.23.1",
+    "matplotlib": "3.11.2"
+  },
+  "reference_tokenizer": "Qwen2.5-7B-Instruct; selection length reference only",
+  "sasrec": "Existing sibling implementation and checkpoint; no fitting",
+  "python": "3.11"
+}

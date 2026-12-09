@@ -1,0 +1,86 @@
+{
+  "run_id": "reader-memory-8ce4fee2840f4829",
+  "created_utc": "2026-11-10T23:38:25.213206+00:00",
+  "configuration": {
+    "schema": "controlled_reader_memory_v1",
+    "model": "Qwen2.5-7B-Instruct",
+    "base_url": "http://127.0.0.1:18093/v1",
+    "fixture_inputs": {
+      "requests.json": "6c6ba79d0197100a07054ae2f53eab734c4118fd0f3ffd44f3a11fa109d2c7a1",
+      "tool_states.json": "515094a68fdd1c6d379f0f62fb15001cdc92d7c68e9a099ec0d4ac013d3d7aa9",
+      "manifest.json": "bba82454cfd53b982bf110c8f2831b873c8b356c0686e6ebdf7661c5c9f0d221"
+    },
+    "source_hashes": {
+      "integrations/interecagent/reader_memory_run.py": "06e4ddb7415aa395fa2ae9cf8972350018e61944167425cfec839cfcaa149b9b",
+      "integrations/interecagent/reader_memory_core.py": "5fa255363aa6d80f334b9908648ca5c27f3161479964a3971969b286fadaef00",
+      "integrations/interecagent/tool_safety_adapter.py": "902f4eb10414a77e6e757d76d5d8d250c4ef001e04835731c1cee22806ddb909",
+      "integrations/interecagent/run_fixed_candidate_pilot.py": "0b03b02e1a8513f6d03eeb49467445daddad21851aef54ea1bc07fdde179d488"
+    },
+    "cohort_request_ids": [
+      "v7-a921ca087c5e99ca9f0b",
+      "v7-6b3531cb156cb6f7b95b",
+      "v7-efae6ef453cc43f8d57e",
+      "v7-5c95af4180975c477eaf",
+      "v7-9acdb7dcb4e87b97e3ff",
+      "v7-7ea14fb9d8ad06d516fb",
+      "v7-c26172e254081079661e",
+      "v7-700c1f28c3429f93dde8",
+      "v7-4a943bf621689bc041cf",
+      "v7-971b49fdcccec4c480a2",
+      "v7-7b266675f309acd8c7e6",
+      "v7-39c82baf7ae826ef15e0",
+      "v7-3f009b99dc1c7fdd24ff",
+      "v7-3cd36b7142f2e32c19ff",
+      "v7-69f6060ca098b091b5c0",
+      "v7-fcaa19dbb0ea6ab0b5a2",
+      "v7-5aa7953911f1e02b8524",
+      "v7-e3ba5e4127929350b8c0",
+      "v7-2f5ec9eccb1b942d0e7b",
+      "v7-6d6e55507b5e3aa6ff3a",
+      "v7-3f599340d143b7fc4630",
+      "v7-d6f2737a8b2d1ac77860",
+      "v7-f185cde4500bf30a7a9b",
+      "v7-b076a5f9c5f9aaf8d9f0",
+      "v7-ecb20a24507ed1c24396",
+      "v7-5e97275de4dba71a06b5",
+      "v7-26f8e6cce758c08be67c",
+      "v7-8ab8ca2ec644309e14ff",
+      "v7-fbde43daeb9d1ede7d0c",
+      "v7-2c60d108bbfc391d0bf9",
+      "v7-febefcbb466d68814dbf",
+      "v7-b217890dc8fbcf598f38"
+    ],
+    "shard_index": 2,
+    "num_shards": 3,
+    "arms": [
+      "L0",
+      "LF",
+      "LS"
+    ],
+    "orders": [
+      "cf",
+      "shuffle"
+    ],
+    "temperature": 0,
+    "seed": 0,
+    "reader_max_tokens": 384,
+    "summary_max_tokens": 512,
+    "http_retries": 0,
+    "format_retries": 0,
+    "invalid_reader_policy": "strict invalid-as-zero; deployed CF top10 fallback; keep all rows",
+    "invalid_summary_policy": "record invalid and use the same LF facts; actual_mode declared",
+    "transport_unknown_usage_tool_failure_policy": "stop shard immediately; do not fabricate zero tokens or complete remaining rows",
+    "architecture": "controlled fixed CF -> display permutation -> upstream Map(max_rec_num=50) -> explicit reader; no autonomous planner",
+    "scope": "exploratory reused development users; all 50 candidates exposed; frozen collaborative prior; no original-paper result reproduction",
+    "labels_read_by_runner": false,
+    "memory_scope": "full target-domain prefix, same behavior state for all arms",
+    "llm_cost_phases": {
+      "planner": 0,
+      "LF_construction": 0,
+      "L0_construction": 0,
+      "LS_construction": "actual cached summary call usage",
+      "updates": "not measured",
+      "query": "actual reader input/output including all tool output"
+    }
+  }
+}

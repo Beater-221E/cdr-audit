@@ -1,0 +1,155 @@
+{
+  "schema": "memory-mechanism-full-research-freeze-v1",
+  "status": "RESEARCH_INPUTS_FROZEN_NOT_AUTHORIZED_NOT_RUN",
+  "created_utc": "2026-11-16T05:52:01.311498+00:00",
+  "model_calls": 0,
+  "reader_calls_authorized": 0,
+  "formal_requests": 9324,
+  "technical_requests": 16,
+  "total_stage1_requests": 9340,
+  "bootstrap_seed": 20261111,
+  "construction_and_schedule_salt": "memory_mechanism_full_v1_20261115",
+  "independent_preparation_validation": "PASS",
+  "stage1_research_inputs_frozen": true,
+  "stage2_designs_are_candidates_only": true,
+  "stage3_4_are_conditional_only": true,
+  "execution_runner_and_analyzer_frozen": false,
+  "execution_freeze_required_before_calls": true,
+  "readers_or_effects_frozen": false,
+  "files": {
+    "reports/memory_mechanism_full_v1/alias_projection_16_restricted.csv": {
+      "sha256": "1263c3cd3e355467b1f19c79405a21d4194d74bff8f69bb6cf73f915db9b0b1b",
+      "bytes": 283
+    },
+    "reports/memory_mechanism_full_v1/alias_projection_20_environment.csv": {
+      "sha256": "c89ff00f8e8746079373506dc1d65244a369eeb5adb2bb7e6f36cd2d9c2d6f32",
+      "bytes": 782
+    },
+    "reports/memory_mechanism_full_v1/alias_projection_32_environment.csv": {
+      "sha256": "e060e5e334f7a3cde64aad26aad5516ff73d7399b2049bfbfaf3aeb663e8a15b",
+      "bytes": 223
+    },
+    "reports/memory_mechanism_full_v1/candidate_design_16_restricted_rejected.csv": {
+      "sha256": "94979b7c7209e95f279423e78a3b062f899da4f5da315f9fb4fcabdf2ec31062",
+      "bytes": 2125
+    },
+    "reports/memory_mechanism_full_v1/candidate_design_20_doptimal.csv": {
+      "sha256": "27fa7f351f078c9ed214be56624e721ae74ad4249240ec2eff42839bd2c2193e",
+      "bytes": 2195
+    },
+    "reports/memory_mechanism_full_v1/candidate_design_32_half_fraction.csv": {
+      "sha256": "5a385587c9bb2575364a8fddb80327f059a0c8bbf18f9969f1ae4abda5f53d15",
+      "bytes": 3781
+    },
+    "reports/memory_mechanism_full_v1/construct_review.md": {
+      "sha256": "911db23a0f5bac95459614f446c8361108f03ca059196b8f29c0edab5ff5751b",
+      "bytes": 9018
+    },
+    "reports/memory_mechanism_full_v1/design_matrix.csv": {
+      "sha256": "61f3c64418482c2e073b2cc49a75417f728c730a552b96d74d9f061229a4738e",
+      "bytes": 56503
+    },
+    "reports/memory_mechanism_full_v1/evidence_audit.json": {
+      "sha256": "1daafa4589920c2491f9060f5086d1c4b8ae39ecff9dc08da96387da88b4d999",
+      "bytes": 45287
+    },
+    "reports/memory_mechanism_full_v1/factorial_design_audit.json": {
+      "sha256": "65c90b29d1c6862dc87113beab897118eff8786422667f4cc909f5a7e8959b0c",
+      "bytes": 7107
+    },
+    "reports/memory_mechanism_full_v1/mechanism_taxonomy.md": {
+      "sha256": "b6e1ccdd27bdb6078280c3eabc4fb0e633ceb42029fddaf9f9eda2429d55455d",
+      "bytes": 5132
+    },
+    "reports/memory_mechanism_full_v1/pre_analysis_plan_full_v1.md": {
+      "sha256": "824210a70a33281a00adaefc29fdc67bd13d3d0de8cfe979b2b6e0bdd52e476e",
+      "bytes": 20278
+    },
+    "reports/memory_mechanism_full_v1/preparation_independent_validation.json": {
+      "sha256": "56f8987b40ce7ad79e98f9a0203a9fb6c12d3e155c90537b173480269ab9e579",
+      "bytes": 1508
+    },
+    "reports/memory_mechanism_full_v1/source_inventory_evidence.json": {
+      "sha256": "b95b9b8dbe345e522802d4afba37cc92204fa589fd6e8fbc0da4eb35c641cbae",
+      "bytes": 7164
+    },
+    "reports/memory_mechanism_full_v1/statistical_design_review.md": {
+      "sha256": "860921c4d09e190d8a92f856ef19b50524af26010cd651d093845f3256994f88",
+      "bytes": 12056
+    },
+    "reports/memory_mechanism_full_v1/text_construction_audit.csv": {
+      "sha256": "4f99684bd58a1cefabdbc4eddea6eb378d14d141bea91fe0f44e08bb2a5075bf",
+      "bytes": 1235343
+    },
+    "reports/memory_mechanism_full_v1/text_construction_audit.json": {
+      "sha256": "130ffd9af6a9862c162432e8e4879d33ffeb985653d8468e6dd994ab248b2f1f",
+      "bytes": 6296
+    },
+    "reports/memory_mechanism_full_v1/text_construction_details.json": {
+      "sha256": "878970e35072f3caa914d0a64c3f7cf764a3ef572033cb228f3c6dfbc3370176",
+      "bytes": 15783726
+    },
+    "runs/memory_mechanism_full_v1/evaluation_labels.json": {
+      "sha256": "2326bb50fc5320370b26ce0baead2cefce1703bab1789b6d1aedc66dd1fac10e",
+      "bytes": 1984676
+    },
+    "runs/memory_mechanism_full_v1/input_manifest.json": {
+      "sha256": "3fe8bb32825168502b468d686b7472321175fdfecb650e34452fd698c33cdcfe",
+      "bytes": 1630499
+    },
+    "runs/memory_mechanism_full_v1/preparation_validation.json": {
+      "sha256": "e399ba4e1717274c0dd728fd65ae70baefadb75c31c552d5cf3a90cff55ce0db",
+      "bytes": 894
+    },
+    "runs/memory_mechanism_full_v1/prepare_full.py": {
+      "sha256": "9b7e8377749255fdf49244bd8451326cae833d08c970decdc4055b081f97f11c",
+      "bytes": 36589
+    },
+    "runs/memory_mechanism_full_v1/prepared_requests.json": {
+      "sha256": "f39820bcc49a6e50c59f4223199367ca78f45870dde468f9fe39635d7cbc2940",
+      "bytes": 154243979
+    },
+    "runs/memory_mechanism_full_v1/protocol.json": {
+      "sha256": "52dc4f17c6cb5b40e6b05e495d6d3c7e47fe656d3f03229b0abfc2becd299adf",
+      "bytes": 6319
+    },
+    "runs/memory_mechanism_full_v1/sample_manifest.csv": {
+      "sha256": "6c3de45cafa02f6aed8f2d76a46e8c22d81c17c68a385b5e14f1a0df078de106",
+      "bytes": 291906
+    },
+    "runs/memory_mechanism_full_v1/source_texts.json": {
+      "sha256": "27321c930570c4236f3f49566b4ed6e51bc98125ee9e033db8ddbf903df81308",
+      "bytes": 7827696
+    },
+    "runs/memory_mechanism_full_v1/technical_sample_manifest.csv": {
+      "sha256": "2f84b220d8dedd786397ccd8fc20a17019f63955fce279b5c10381ddf932f45e",
+      "bytes": 293
+    },
+    "runs/memory_mechanism_full_v1/text_construction.json": {
+      "sha256": "ed73ccca062cd4692240a63217fa3fc5d4594c56c47423a21b37c63a5fba300e",
+      "bytes": 1761
+    },
+    "runs/memory_mechanism_full_v1/validate_preparation_full.py": {
+      "sha256": "b8bb96c07ab14d12c1639a63d0b13e5121cba7737c7f0aafd67d824e15dca0fb",
+      "bytes": 25595
+    },
+    "runs/memory_mechanism_full_v1/verify_factorial_design.py": {
+      "sha256": "b10a916e5ddeea00196d68df1d99f692651bc5532fdd66140a550f35fe9e2c41",
+      "bytes": 10647
+    }
+  },
+  "source_request": {
+    "path": "$PROJECT_HOME/.codex/attachments/18823e2b-a721-42d9-8fad-6e5d574c5180/已粘贴的文本.txt",
+    "sha256": "f7a9543a9ccf98a8a8296a50694336ffd687090eb79e4534b3b8b7a4ef8289b8"
+  },
+  "excluded_mutable_outputs": [
+    "reports/memory_mechanism_full_v1/analysis.json",
+    "reports/memory_mechanism_full_v1/effects.csv",
+    "reports/memory_mechanism_full_v1/means.csv",
+    "reports/memory_mechanism_full_v1/hit_transitions.csv",
+    "reports/memory_mechanism_full_v1/decision.md",
+    "reports/memory_mechanism_full_v1/mechanism_report_v5.md",
+    "runs/memory_mechanism_full_v1/reader/"
+  ],
+  "historical_inputs": "All old inputs are addressed by frozen input_manifest.json; none changed by this task. Independent validator verified 6536 input hashes."
+}

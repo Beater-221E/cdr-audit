@@ -1,0 +1,16 @@
+{
+  "training_events": 1012042,
+  "training_users": 164354,
+  "maximum_timestamp": 1609459189.0,
+  "cutoff_timestamp": 1609459200,
+  "query_user_overlap": [],
+  "input_hashes_match": {
+    "runs/evidence_coverage_v7/prepared/train_events.json": true,
+    "runs/evidence_coverage_v7/prepared/catalog.json": true,
+    "runs/evidence_coverage_v7/prepared/heldout_users.json": true,
+    "runs/evidence_coverage_v7/prepared/manifest.json": true,
+    "runs/evidence_coverage_v7/prepared/protocol_snapshot.json": true
+  },
+  "checkpoint_matches": true,
+  "passed": true
+}

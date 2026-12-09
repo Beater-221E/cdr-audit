@@ -1,0 +1,329 @@
+{
+  "data_root": "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14",
+  "input_files": [
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Beauty/interactions.jsonl",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Beauty/item_meta.json",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Beauty/stats.json",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Toys_and_Games/interactions.jsonl",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Toys_and_Games/item_meta.json",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon14/Toys_and_Games/stats.json"
+  ],
+  "prepared_manifest": {
+    "seed": 42,
+    "domains": [
+      "Beauty",
+      "Toys_and_Games"
+    ],
+    "setting_scope": "same-platform cross-domain; Amazon reviews",
+    "train_quantile": 0.8,
+    "global_cutoff_timestamp": 1391212800,
+    "n_events": 188168,
+    "n_users": 25208,
+    "n_items": 14205,
+    "genuine_shared_users": 1349,
+    "n_train_events": 150140,
+    "n_train_users": 23258,
+    "n_train_items": 13876,
+    "n_evaluation_users": 16,
+    "n_users_excluded_from_training": 16,
+    "n_requests": 32,
+    "requested_users_per_domain": 8,
+    "eligible_users_per_domain": {
+      "Beauty": 493,
+      "Toys_and_Games": 294
+    },
+    "selected_users_per_domain": {
+      "Beauty": 8,
+      "Toys_and_Games": 8
+    },
+    "exclusion_reasons": {
+      "Beauty": {
+        "no_target_after_cutoff": 377,
+        "target_unseen_in_preliminary_training": 235,
+        "ambiguous_target_timestamp": 233,
+        "insufficient_target_history": 7,
+        "no_prior_source_history": 4
+      },
+      "Toys_and_Games": {
+        "no_target_after_cutoff": 701,
+        "target_unseen_in_preliminary_training": 217,
+        "ambiguous_target_timestamp": 126,
+        "insufficient_target_history": 6,
+        "no_prior_source_history": 5
+      }
+    },
+    "candidate_size": 50,
+    "candidate_sampling": "uniform sampled target-domain training-catalog negatives plus one target; prefix seen items excluded; no future-positive filtering",
+    "feedback_semantics": "rating preserved; target is next observed review, not necessarily positive preference",
+    "timestamp_ties": "skip users whose first post-cutoff target-domain timestamp contains multiple interactions; history uses strictly earlier timestamps",
+    "history_filtering": "input 5-core preprocessing used full period; not an unbiased cold-start population",
+    "metadata_caveat": "metadata snapshot has no publication timestamp; no dynamic popularity/rating aggregates used in prompts",
+    "checks": {
+      "train_strictly_before_global_cutoff": true,
+      "evaluation_users_excluded_from_cf_training": true,
+      "personal_history_strictly_before_query": true,
+      "targets_never_in_personal_history": true,
+      "candidate_items_observed_in_cf_training": true,
+      "unique_candidates_and_single_target": true,
+      "target_and_cross_domain_pairs_match": true
+    },
+    "training_sha256": "12f3631c2c4fd4ad2f67186e9cedcf7f4ff8aeda0e7c9d030a184ff1c3d14c9b",
+    "requests_sha256": "a4bf46c4c6e34ebd651468bfd9afcb340ee5e846d655c76e91718774187b430d",
+    "domain_statistics": {
+      "Beauty": {
+        "events": 116037,
+        "users": 15750,
+        "items": 7819,
+        "min_timestamp": 1024185600,
+        "max_timestamp": 1406073600,
+        "min_date_utc": "2002-06-16T00:00:00+00:00",
+        "max_date_utc": "2014-07-23T00:00:00+00:00"
+      },
+      "Toys_and_Games": {
+        "events": 72131,
+        "users": 10807,
+        "items": 6386,
+        "min_timestamp": 975715200,
+        "max_timestamp": 1405987200,
+        "min_date_utc": "2000-12-02T00:00:00+00:00",
+        "max_date_utc": "2014-07-22T00:00:00+00:00"
+      }
+    }
+  },
+  "request_history_lengths": [
+    {
+      "id": "43f43c93cc709ff8:target_only",
+      "setting": "target_only",
+      "target_domain": "Beauty",
+      "target_history_length": 5,
+      "source_history_length": 0
+    },
+    {
+      "id": "43f43c93cc709ff8:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Beauty",
+      "target_history_length": 5,
+      "source_history_length": 3
+    },
+    {
+      "id": "089d0950385bd6e7:target_only",
+      "setting": "target_only",
+      "target_domain": "Beauty",
+      "target_history_length": 5,
+      "source_history_length": 0
+    },
+    {
+      "id": "089d0950385bd6e7:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Beauty",
+      "target_history_length": 5,
+      "source_history_length": 5
+    },
+    {
+      "id": "f0480d9b5cbc4bdd:target_only",
+      "setting": "target_only",
+      "target_domain": "Beauty",
+      "target_history_length": 38,
+      "source_history_length": 0
+    },
+    {
+      "id": "f0480d9b5cbc4bdd:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Beauty",
+      "target_history_length": 38,
+      "source_history_length": 54
+    },
+    {
+      "id": "b318ca60578eda41:target_only",
+      "setting": "target_only",
+      "target_domain": "Beauty",
+      "target_history_length": 9,
+      "source_history_length": 0
+    },
+    {
+      "id": "b318ca60578eda41:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Beauty",
+      "target_history_length": 9,
+      "source_history_length": 5
+    },
+    {
+      "id": "163e8da14c2ff84d:target_only",
+      "setting": "target_only",
+      "target_domain": "Beauty",
+      "target_history_length": 11,
+      "source_history_length": 0
+    },
+    {
+      "id": "163e8da14c2ff84d:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Beauty",
+      "target_history_length": 11,
+      "source_history_length": 4
+    },
+    {
+      "id": "067882e6e7fc8fde:target_only",
+      "setting": "target_only",
+      "target_domain": "Beauty",
+      "target_history_length": 27,
+      "source_history_length": 0
+    },
+    {
+      "id": "067882e6e7fc8fde:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Beauty",
+      "target_history_length": 27,
+      "source_history_length": 4
+    },
+    {
+      "id": "e2a96b10b8f79ec6:target_only",
+      "setting": "target_only",
+      "target_domain": "Beauty",
+      "target_history_length": 2,
+      "source_history_length": 0
+    },
+    {
+      "id": "e2a96b10b8f79ec6:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Beauty",
+      "target_history_length": 2,
+      "source_history_length": 3
+    },
+    {
+      "id": "25e3185d70355d0a:target_only",
+      "setting": "target_only",
+      "target_domain": "Beauty",
+      "target_history_length": 34,
+      "source_history_length": 0
+    },
+    {
+      "id": "25e3185d70355d0a:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Beauty",
+      "target_history_length": 34,
+      "source_history_length": 11
+    },
+    {
+      "id": "70352ffbd270d3ef:target_only",
+      "setting": "target_only",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 6,
+      "source_history_length": 0
+    },
+    {
+      "id": "70352ffbd270d3ef:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 6,
+      "source_history_length": 12
+    },
+    {
+      "id": "357c5f601d7cb6cd:target_only",
+      "setting": "target_only",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 9,
+      "source_history_length": 0
+    },
+    {
+      "id": "357c5f601d7cb6cd:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 9,
+      "source_history_length": 7
+    },
+    {
+      "id": "fb9ba55412b2dc4a:target_only",
+      "setting": "target_only",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 14,
+      "source_history_length": 0
+    },
+    {
+      "id": "fb9ba55412b2dc4a:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 14,
+      "source_history_length": 13
+    },
+    {
+      "id": "97a392d1a3399d97:target_only",
+      "setting": "target_only",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 1,
+      "source_history_length": 0
+    },
+    {
+      "id": "97a392d1a3399d97:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 1,
+      "source_history_length": 9
+    },
+    {
+      "id": "7e2c5f827eec968b:target_only",
+      "setting": "target_only",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 10,
+      "source_history_length": 0
+    },
+    {
+      "id": "7e2c5f827eec968b:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 10,
+      "source_history_length": 20
+    },
+    {
+      "id": "58223c42d05f7add:target_only",
+      "setting": "target_only",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 22,
+      "source_history_length": 0
+    },
+    {
+      "id": "58223c42d05f7add:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 22,
+      "source_history_length": 10
+    },
+    {
+      "id": "35db519a18fc970a:target_only",
+      "setting": "target_only",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 6,
+      "source_history_length": 0
+    },
+    {
+      "id": "35db519a18fc970a:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 6,
+      "source_history_length": 12
+    },
+    {
+      "id": "bd4ab0e5434faaca:target_only",
+      "setting": "target_only",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 9,
+      "source_history_length": 0
+    },
+    {
+      "id": "bd4ab0e5434faaca:cross_domain",
+      "setting": "cross_domain",
+      "target_domain": "Toys_and_Games",
+      "target_history_length": 9,
+      "source_history_length": 11
+    }
+  ],
+  "training_cf_code": "$PROJECT_HOME/llm4rec-bias-Integrated/src/llm4rec/cf/altcf.py",
+  "existing_checkpoint_policy": "Do not reuse old CF weights without confirming timestamp boundaries; retrain on newly prepared train_events.",
+  "unsafe_cross_domain_release": "Amazon18 *-release datasets have category-local user IDs and ordinal timestamps.",
+  "additional_checks": {
+    "cross_domain_original_asin_overlap": 0,
+    "target_original_asin_in_history": 0,
+    "next_interaction_violations": 0,
+    "paired_target_history_identical": true,
+    "query_user_events_in_training": 0
+  }
+}

@@ -1,0 +1,687 @@
+{
+  "status": "audit_complete_with_model_failures",
+  "counts": {
+    "summaries": 32,
+    "summary_parse_valid": 31,
+    "summary_length_failures": 1,
+    "major_factual_error_summaries": 4,
+    "major_error_kind_counts": {
+      "incorrect_calendar_dates": 2,
+      "incorrect_item_rating_association": 1,
+      "incorrect_rating_count": 1
+    },
+    "summaries_with_minor_findings": 9,
+    "readers": 192,
+    "reader_invalid": 9,
+    "reader_invalid_by_arm": {
+      "LF": 7,
+      "LS": 2
+    }
+  },
+  "summary_reviews": [
+    {
+      "request_id": "v7-26f8e6cce758c08be67c",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/6f9d64fd9eca837e292d28402c291709fdcf532d4a1091f2468e586a53201fee.json",
+      "history_n": 2,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 458,
+        "completion_tokens": 110,
+        "total_tokens": 568
+      },
+      "major_factual_error": [
+        "incorrect_calendar_dates",
+        "Claims HP ink 23/08/2019 and calculator 14/02/2020; facts F12877b14ec32 and F63ec978e377d are 2019-08-27 and 2020-02-12 UTC."
+      ],
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "major_error_found"
+    },
+    {
+      "request_id": "v7-2c60d108bbfc391d0bf9",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/f6a55b4ee4240e22b5af950b0d3d5ba7b6b2decd9374f377ecf103de4b7469a9.json",
+      "history_n": 36,
+      "parse_valid": false,
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 4095,
+        "completion_tokens": 512,
+        "total_tokens": 4607
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "truncated_not_deployed"
+    },
+    {
+      "request_id": "v7-2f5ec9eccb1b942d0e7b",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/85d9e3900013f335767ebddd570f68640d22908805097b0ebfe8ca1dd2853ae7.json",
+      "history_n": 11,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1435,
+        "completion_tokens": 220,
+        "total_tokens": 1655
+      },
+      "major_factual_error": null,
+      "minor_issue": "Label makers groups one label maker with applicator and labels; category precision lost.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-39c82baf7ae826ef15e0",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/77a6aa0bd1391e02b4fc8a995c06e5ef8ee0adf76671a2b07fa0e315fb6a98c2.json",
+      "history_n": 4,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 119,
+        "total_tokens": 797
+      },
+      "major_factual_error": null,
+      "minor_issue": "Plural users for one user. Says three products but cites four; omits duct tape. Could describe subset, so not counted as definite numeric contradiction.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-3cd36b7142f2e32c19ff",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/912f803a70d604ce223bc4b8111514e802d6ffa6f0896bb918fa43dc751a86f3.json",
+      "history_n": 7,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 161,
+        "total_tokens": 1167
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-3f009b99dc1c7fdd24ff",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/d9cacaeaad36a78e9a25075a9ac49835701a18e8840f8afaae49c3da751ea4a5.json",
+      "history_n": 2,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 417,
+        "completion_tokens": 99,
+        "total_tokens": 516
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-3f599340d143b7fc4630",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/ddfe67a7513343fda161210af3a3a2ad65149fedd22ddaffd2e7fc244561607c.json",
+      "history_n": 9,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1232,
+        "completion_tokens": 208,
+        "total_tokens": 1440
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-4a943bf621689bc041cf",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/6eb5fc4664876163a12053704efde2ff5a3ce2fd24e4e12dbe1a825f3f9de58e.json",
+      "history_n": 15,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1875,
+        "completion_tokens": 336,
+        "total_tokens": 2211
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-5aa7953911f1e02b8524",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/0f373577186488204cc080dc9bddbd77860064019b8da6c5e020d268d485babd.json",
+      "history_n": 4,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 700,
+        "completion_tokens": 143,
+        "total_tokens": 843
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-5c95af4180975c477eaf",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/d39092cb439529700c17a3eb76864bf3e331b7ff86627f4d4c7fc9a3d59055eb.json",
+      "history_n": 2,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 437,
+        "completion_tokens": 100,
+        "total_tokens": 537
+      },
+      "major_factual_error": [
+        "incorrect_calendar_dates",
+        "Claims both interactions January 23, 2017; facts F327e5956b6e7 and Fe4b8cb586f4b both occurred 2017-01-08 UTC."
+      ],
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "major_error_found"
+    },
+    {
+      "request_id": "v7-5e97275de4dba71a06b5",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/6c13424cc1224c78c44939d8432b57247793305d47296dcb82df0fd963ee47b3.json",
+      "history_n": 19,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2197,
+        "completion_tokens": 366,
+        "total_tokens": 2563
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-69f6060ca098b091b5c0",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/7d4574c95c20cae4c5ce24553fca15db163790480ef209e22e0267030740032e.json",
+      "history_n": 4,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 697,
+        "completion_tokens": 139,
+        "total_tokens": 836
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-6b3531cb156cb6f7b95b",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/42f9bcf78b2ead42a94b0e4f89a7a8b5c47bb4641111a24a5e8602386e858a63.json",
+      "history_n": 9,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1331,
+        "completion_tokens": 215,
+        "total_tokens": 1546
+      },
+      "major_factual_error": null,
+      "minor_issue": "Plural users for one user.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-6d6e55507b5e3aa6ff3a",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/67b17d248bb2fc04aba6de23f8293a9976cc5696d22fbca406b174f76e554dc2.json",
+      "history_n": 5,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 806,
+        "completion_tokens": 132,
+        "total_tokens": 938
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-700c1f28c3429f93dde8",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/31df51fac6904d2ea7fb6653b347a73346f3a880243338ed01b884bfd1d7a1be.json",
+      "history_n": 2,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 444,
+        "completion_tokens": 106,
+        "total_tokens": 550
+      },
+      "major_factual_error": null,
+      "minor_issue": "Well-reviewed for respective uses adds aspect-specific interpretation absent from numeric ratings.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-7b266675f309acd8c7e6",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/756ed51380b6db154786ad1278c348f6b9bbde222eac17a2efd83541aee92efd.json",
+      "history_n": 2,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 440,
+        "completion_tokens": 85,
+        "total_tokens": 525
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-7ea14fb9d8ad06d516fb",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/f0128f1db336a03b59be85b5969fe8f0600bc026b517eea48ad8a527de685050.json",
+      "history_n": 10,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1295,
+        "completion_tokens": 228,
+        "total_tokens": 1523
+      },
+      "major_factual_error": [
+        "incorrect_item_rating_association",
+        "Listed products including glass beakers are called all rated 5.0, followed by unbound 4.0 exception; Corning beaker fact Fc492ad6c6e42 actually has 4.0."
+      ],
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "major_error_found"
+    },
+    {
+      "request_id": "v7-8ab8ca2ec644309e14ff",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/2f0e4ba423dd4c457c66bc049b38dd1480b7f6fb6d83c43bc62ee3650a85a2ad.json",
+      "history_n": 4,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 619,
+        "completion_tokens": 119,
+        "total_tokens": 738
+      },
+      "major_factual_error": null,
+      "minor_issue": "Plural users for one user.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-971b49fdcccec4c480a2",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/2e9330b1eb1d4c5591fcc603ef1544c5e9510b8ff9502fe0a2c8352262cdcce5.json",
+      "history_n": 14,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1837,
+        "completion_tokens": 276,
+        "total_tokens": 2113
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-9acdb7dcb4e87b97e3ff",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/db344eaf5a765799fbb31e18e0e5033fce26997a502e7884590c56ca68d485e9.json",
+      "history_n": 5,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 779,
+        "completion_tokens": 132,
+        "total_tokens": 911
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-a921ca087c5e99ca9f0b",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/bca9a012b35c3bd26ae1093cd13c6b7caaa311f11a6a019c7ceba3bce7a4d720.json",
+      "history_n": 6,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 856,
+        "completion_tokens": 140,
+        "total_tokens": 996
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-b076a5f9c5f9aaf8d9f0",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/ee30828ed616070f2436315a80a19511e85cbd8aa5df2d2b27efa2e0e85097e5.json",
+      "history_n": 7,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 940,
+        "completion_tokens": 187,
+        "total_tokens": 1127
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-b217890dc8fbcf598f38",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/c5111fc55508ea4f7e9a1db6c564320b7d970308e7063383e6e08387f7c848ca.json",
+      "history_n": 4,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 682,
+        "completion_tokens": 108,
+        "total_tokens": 790
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-c26172e254081079661e",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/7c4483663e9e1d7d8c843e5d8dd95310887cdf4ebf60d6b5dea37832f96858cf.json",
+      "history_n": 4,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 651,
+        "completion_tokens": 112,
+        "total_tokens": 763
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-d6f2737a8b2d1ac77860",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/e5b2bb94271194ea9022b6b2e3ebfb652d81f830d7de937624806c1594ccaa87.json",
+      "history_n": 5,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 921,
+        "completion_tokens": 139,
+        "total_tokens": 1060
+      },
+      "major_factual_error": [
+        "incorrect_rating_count",
+        "Claims one rating at 4.0; HP 952XL Black F79cb47403a15 and Cyan Fd223063c3fee both have 4.0; actual histogram 4.0:2,5.0:3."
+      ],
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "major_error_found"
+    },
+    {
+      "request_id": "v7-e3ba5e4127929350b8c0",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/6527c2c7b9029ec1c9ae781ae68f3bcd07967bf87f0ae32a7c196f51706e66eb.json",
+      "history_n": 28,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3062,
+        "completion_tokens": 470,
+        "total_tokens": 3532
+      },
+      "major_factual_error": null,
+      "minor_issue": "Plural users for one user.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-ecb20a24507ed1c24396",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/1b7be9018d3d7564ee09bf42d0dde683cd9079b66b15043baab7fc1fee51445e.json",
+      "history_n": 4,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 106,
+        "total_tokens": 722
+      },
+      "major_factual_error": null,
+      "minor_issue": "Lead holders abbreviates graphite leads for lead holders; accessory distinction lost.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-efae6ef453cc43f8d57e",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard2/summaries/ccc3168926795a5517a4220c568556a82a107fd4806779447f08adca7fa8f05a.json",
+      "history_n": 2,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 407,
+        "completion_tokens": 104,
+        "total_tokens": 511
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-f185cde4500bf30a7a9b",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/a391a57502a0c89b7c100f697d87752a319c5cd5a511b831daf765afe34959c3.json",
+      "history_n": 3,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 525,
+        "completion_tokens": 99,
+        "total_tokens": 624
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-fbde43daeb9d1ede7d0c",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard1/summaries/c5428cd4f4363553fe3cf377ef364614a5e180ef3b3288a4470efcd1f59dccb3.json",
+      "history_n": 9,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1097,
+        "completion_tokens": 198,
+        "total_tokens": 1295
+      },
+      "major_factual_error": null,
+      "minor_issue": null,
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-fcaa19dbb0ea6ab0b5a2",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/7bfc043a7dbef81b0d9a679b96a5466fdcd130e0dc1ef1df5df2f73e08b40483.json",
+      "history_n": 24,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3211,
+        "completion_tokens": 438,
+        "total_tokens": 3649
+      },
+      "major_factual_error": null,
+      "minor_issue": "Products generally well-received can imply consensus beyond this user.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    },
+    {
+      "request_id": "v7-febefcbb466d68814dbf",
+      "path": "runs/interecagent_reproduction/reader_memory_dev32_v2/shard0/summaries/b907e7ad04ff2da1c3a0334bdf9bbdcb8c4f92ff031760d89698e20127f0e570.json",
+      "history_n": 5,
+      "parse_valid": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 742,
+        "completion_tokens": 125,
+        "total_tokens": 867
+      },
+      "major_factual_error": null,
+      "minor_issue": "Plural satisfied customers for one user; numeric ratings do not establish aspect-specific satisfaction.",
+      "reviewed_all_supplied_facts": true,
+      "reviewer": "Codex assistant, not independent human annotation",
+      "status": "no_major_error_found_not_a_fidelity_guarantee"
+    }
+  ],
+  "reader_failures": [
+    {
+      "request_id": "v7-fcaa19dbb0ea6ab0b5a2",
+      "arm": "LF",
+      "order": "cf",
+      "errors": [
+        "unknown_or_nonstring_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\"\n  ]\n}",
+      "predicted_ids_in_history_count": 10,
+      "strict_empty_and_cf_fallback_verified": true
+    },
+    {
+      "request_id": "v7-fcaa19dbb0ea6ab0b5a2",
+      "arm": "LF",
+      "order": "shuffle",
+      "errors": [
+        "unknown_or_nonstring_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\"\n  ]\n}",
+      "predicted_ids_in_history_count": 10,
+      "strict_empty_and_cf_fallback_verified": true
+    },
+    {
+      "request_id": "v7-ecb20a24507ed1c24396",
+      "arm": "LF",
+      "order": "shuffle",
+      "errors": [
+        "duplicate_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\n    \"C49\",\n    \"C08\",\n    \"C18\",\n    \"C04\",\n    \"C12\",\n    \"C33\",\n    \"C25\",\n    \"C11\",\n    \"C49\",\n    \"C15\"\n  ]\n}",
+      "predicted_ids_in_history_count": 0,
+      "strict_empty_and_cf_fallback_verified": true
+    },
+    {
+      "request_id": "v7-fbde43daeb9d1ede7d0c",
+      "arm": "LF",
+      "order": "cf",
+      "errors": [
+        "unknown_or_nonstring_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\"\n  ]\n}",
+      "predicted_ids_in_history_count": 9,
+      "strict_empty_and_cf_fallback_verified": true
+    },
+    {
+      "request_id": "v7-5aa7953911f1e02b8524",
+      "arm": "LS",
+      "order": "shuffle",
+      "errors": [
+        "unknown_or_nonstring_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\"C43\", \"C25\", \"C10\", \"C38\", \"C50\", \"C49\", \"C28\", \"C15\", \"C30\", \"C4\"]\n}",
+      "predicted_ids_in_history_count": 0,
+      "strict_empty_and_cf_fallback_verified": true
+    },
+    {
+      "request_id": "v7-5e97275de4dba71a06b5",
+      "arm": "LF",
+      "order": "cf",
+      "errors": [
+        "unknown_or_nonstring_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\"\n  ]\n}",
+      "predicted_ids_in_history_count": 10,
+      "strict_empty_and_cf_fallback_verified": true
+    },
+    {
+      "request_id": "v7-3cd36b7142f2e32c19ff",
+      "arm": "LF",
+      "order": "cf",
+      "errors": [
+        "unknown_or_nonstring_id",
+        "duplicate_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\"\n  ]\n}",
+      "predicted_ids_in_history_count": 10,
+      "strict_empty_and_cf_fallback_verified": true
+    },
+    {
+      "request_id": "v7-e3ba5e4127929350b8c0",
+      "arm": "LF",
+      "order": "cf",
+      "errors": [
+        "unknown_or_nonstring_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\",\n    \"<ITEM_ID>\"\n  ]\n}",
+      "predicted_ids_in_history_count": 10,
+      "strict_empty_and_cf_fallback_verified": true
+    },
+    {
+      "request_id": "v7-69f6060ca098b091b5c0",
+      "arm": "LS",
+      "order": "cf",
+      "errors": [
+        "duplicate_id"
+      ],
+      "raw_response": "{\n  \"ranking\": [\"C49\", \"C44\", \"C43\", \"C22\", \"C47\", \"C45\", \"C10\", \"C39\", \"C23\", \"C22\"]\n}",
+      "predicted_ids_in_history_count": 0,
+      "strict_empty_and_cf_fallback_verified": true
+    }
+  ],
+  "guards": "All original parsers recomputed; strict-empty and CF-fallback rankings, summary LF fallback, 50-item exposure and usage arithmetic matched. No result changed or dropped.",
+  "truncation": "36-fact summary input4095 output512 reaches cap after 28 complete source IDs and partial 29th, although summary prose is complete.",
+  "labels_read": false,
+  "llm_calls": 0,
+  "review_limitations": "Assistant factual review, not independent human labels. Valid fact IDs do not establish semantic support. All32 histories/summaries reviewed, no selection by recommendation outcomes. An unsolicited collaborator aggregate-quality message arrived after initial errors; no per-user labels or quality were read or used for annotations. Minor categories are qualitative, uncalibrated.",
+  "fixture_sha256": "6c6ba79d0197100a07054ae2f53eab734c4118fd0f3ffd44f3a11fa109d2c7a1"
+}

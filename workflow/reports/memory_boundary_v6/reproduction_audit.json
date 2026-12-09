@@ -1,0 +1,33 @@
+{
+  "status": "passed_offline_review",
+  "reviewed_utc": "2026-11-07T06:06:20.501250+00:00",
+  "network_calls": 0,
+  "model_inference_calls": 0,
+  "real_llm_quality_read": false,
+  "full_fresh_experiment_rerun": false,
+  "findings_fixed": [
+    "Flash method CLI mismatch identified; root fixed parser to accept whitespace/comma filters and normalize the frozen method set. Exact pipeline syntax passed check-only.",
+    "Fresh backend analysis now accepts --backend/--prepared/--output and is invoked for the new run, preserving original defaults.",
+    "Dependency check now verifies 22 frozen file hashes, Python/package versions, local tokenizer and source imports; no weights or GPU inference.",
+    "Fresh wrapper rejects existing run/report directories and explicitly fixes 400 users/domain and SASRec batch512.",
+    "Report accepts canonical method filters, keeps two GLM primary tests with Holm, and explicitly distinguishes same-evidence from equal-token claims.",
+    "Report separates exact bare-alias normalization from true failures, retains fallback users, pairs valid sensitivities, and preserves unmetered attempt counts.",
+    "H2 reports short/long components and domain-by-history secondary cells; positive interaction is not automatically positive summary benefit."
+  ],
+  "checks": {
+    "fresh_wrapper_check_only": "passed",
+    "backend_analysis_parameterized_check_only": "passed without analysis",
+    "report_mock_tests": "passed; all HTTP mocked",
+    "pipeline_flash_five_method_check_only": "passed: 5 jobs / 1 smoke request / 0 network calls",
+    "bash_and_python_syntax": "passed"
+  },
+  "file_sha256": {
+    "scripts/reproduce_memory_boundary.sh": "e82f0e9954f3b0bd7357e5929a80a3a2611a2a21196e74a83ec6b9e8a5662693",
+    "scripts/check_memory_boundary_dependencies.py": "8b69d718bebba62cd7be04119fbe534064aaf835da65e89df3529d17f3fba9e8",
+    "configs/memory_boundary_v6_dependencies.json": "372376945e5b1f0ac38f78da4a04903071df928bfb00fc3ff5da11fd83432bfb",
+    "reports/memory_boundary_v6/backend_analysis.py": "6bf3adea9fd5345a29a48e8a64b944466ce03cdbfc4d0315b14d5086d5f64734",
+    "reports/memory_boundary_v6/reproduction.html": "18dfbdf28325c484bdcde23506d5e21f6898eb1c745ca79dac428a7c13d1247d",
+    "scripts/report_memory_boundary.py": "5585250c74dee1580be0170e684152ec67d18c12f26c15f96fb67407335feab9",
+    "scripts/test_memory_boundary_report.py": "870ce33678acb165cae46cc5873f30ac2924bb268a358baa5204a4cfc1fc2ac3"
+  }
+}

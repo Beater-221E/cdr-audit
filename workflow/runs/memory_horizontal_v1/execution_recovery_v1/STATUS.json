@@ -1,0 +1,6 @@
+{
+  "stage": "technical_error_requires_reconciliation",
+  "passed": false,
+  "error": "CalledProcessError: Command '['$PROJECT_HOME/.conda/envs/bias/bin/python', '-u', '$PROJECT_HOME/agent4rec/scripts/analyze_memory_horizontal_v1.py']' returned non-zero exit status 1.",
+  "finished_utc": "2026-11-13T05:48:51.254920+00:00"
+}

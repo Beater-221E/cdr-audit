@@ -1,0 +1,15 @@
+{
+  "status": "completed_new_cohort_backend",
+  "seconds": 649.38022566773,
+  "selected_epochs": 7,
+  "request_rows": 800,
+  "metric_rows": 3200,
+  "protocol_sha256": "e03392dcd1eb5a6a726b6f622c22caea10702a6b2c1ca8ee974a567b12da4bbf",
+  "output_sha256": {
+    "cf.npz": "6075e9b9959d27bc7d938f80df26481d9de27e246b6297d9b44f2e307c07ab5d",
+    "checkpoint.pt": "ea555ea078a66d85b21e86aab9dcf1fc99ac6b89f66aefb92579470354d3204d",
+    "scores.json": "bdf61d2fb0cea7d4e7db2aba96dc15f68ffbcd41cbbeb5d1d30a2c0d0af0c7ae",
+    "metrics.json": "92b4b7526679eb5a43e94e56d2e4f6b7de8ac651c53f86df26c2bc72d388c5ba",
+    "summary.json": "44a91660d73f0067775f4bb3568c66d224325678c0d951489f986e4027950551"
+  }
+}

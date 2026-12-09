@@ -1,0 +1,14 @@
+{
+  "status": "LAUNCHED",
+  "pid": 254725,
+  "host": "user-1928703",
+  "utc": "2026-11-16T14:25:41.559038+00:00",
+  "caps": {
+    "writer": 588,
+    "qwen_reader": 1980,
+    "mistral_reader": 1388,
+    "encoder": 0,
+    "automatic_retries": 0
+  },
+  "freeze_sha256": "60a7b81ef749a7bcf5f9ad5b1fcaba3eb7f8075d9cb8ce2510552e622956f3fa"
+}

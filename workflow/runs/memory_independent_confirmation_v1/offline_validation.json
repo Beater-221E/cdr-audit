@@ -1,0 +1,35 @@
+{
+  "syntax": "PASS",
+  "positive_control_invariants": "PASS",
+  "component_bootstrap_fixture": "PASS",
+  "strict_zero_metric_fixture": "PASS",
+  "model_calls": 0,
+  "Qwen2.5-7B-Instruct": {
+    "synthetic_prompt_tokens_min": 2288,
+    "max": 2288,
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  },
+  "Mistral-7B-Instruct-v0.3": {
+    "synthetic_prompt_tokens_min": 2500,
+    "max": 2500,
+    "chat_template_sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826"
+  },
+  "latest_code_sha256": {
+    "scripts/run_memory_independent_v1.py": "7cc18b406c27c3ad731bc67d9ef24c89275db1b8219a81f76aae6e82225ebfd2",
+    "scripts/analyze_memory_independent_v1.py": "e8570856a00975b5102371c4e5f911ffcab72009158e9cbab27589fbf93b4b69",
+    "scripts/prepare_memory_independent_v1.py": "82c629109d643eb8dc9a3965f538e387337bcca89902a3a71a1772a031e20689"
+  },
+  "final_fixture_check": {
+    "syntax": true,
+    "paired_bootstrap": true,
+    "strict_zero": true,
+    "positive_control_candidate_equality": true,
+    "neutral_token_budget": true,
+    "independent_parser": true,
+    "model_calls": 0,
+    "frozen_service_identity_policy": true,
+    "amended_n196_pair_bootstrap": true,
+    "degenerate_interval_warning": true,
+    "amended_source_syntax": true
+  }
+}

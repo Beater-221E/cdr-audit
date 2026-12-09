@@ -1,0 +1,41 @@
+{
+  "status": "revised_protocol_and_executed_development_diagnostics_validated",
+  "new_api_calls": 0,
+  "new_model_training": false,
+  "new_v7_confirmatory_results": false,
+  "cached_v6_users": 800,
+  "old_checkpoint_development_users": 96,
+  "confirmed_sample_size": null,
+  "repeat_jobs_planned": 384,
+  "repeat_calls_executed": 0,
+  "local_links_checked": 27,
+  "checks": [
+    "cached metrics and signed transitions independently recomputed from saved diagnostic counts",
+    "source and output hashes verified",
+    "96 numerical null/mask/restoration controls passed",
+    "restoration rankings and displayed scores identical",
+    "repeat identities distinct, selection source current, execution disabled",
+    "six cells and two primary tests preserved"
+  ],
+  "tests": {
+    "state_implementation": "7 tests passed in existing numeric pod; synthetic checks only",
+    "repeat_tool": "self-test passed on host; synthetic checks only"
+  },
+  "sha256": {
+    "configs/evidence_coverage_v7_protocol.json": "64c6fac68d16ed267cbfd8345bf8d3b787e60c872eccd1388cf48e646cd9b632",
+    "personal_rec/evidence_coverage.py": "0ccfcf23ed54f09cac5bfb7dbe5e9f41a08e7367a9d0da42131e9a9024c4701a",
+    "scripts/audit_evidence_coverage_state.py": "83cc541501c15d00c66ee1b52cbbccc8f7c1ba0de121bb328d96938a5e6527d0",
+    "scripts/test_evidence_coverage_state.py": "ccd3da4fe220fe2ec7a4af848d81f03edfc52f0e18aa6810a599d3659064cd20",
+    "scripts/analyze_memory_boundary_transitions.py": "ebf51d62bb599f3f1f129b97666c1ab9171926d02a7764c5689390e9f5d0ed2d",
+    "scripts/evidence_coverage_repeats.py": "6fb7e9f3854b28ea1475e7b9a130a697fd1a834abb9a66432cb9e493bb4dd581",
+    "reports/evidence_coverage_v7/plan.html": "5db9f13544fbd5fbcb5ec528b05affdeeaf558e15866a654a1e0317838e0e985",
+    "reports/evidence_coverage_v7/implementation_update.html": "f0602b1b911b8e124eff0ac53371fa847ad3b92168d2b4e056eaa5c5117873f8",
+    "reports/evidence_coverage_v7/agent_attribution_literature_2026_11_07.html": "03b238c66439324ddf9b19ed8d653b701791d2df80be271e38a84df08347a591",
+    "reports/evidence_coverage_v7/fresh_assets.json": "d07b325166c46429f5d6f698d7651bdb0b084b97ac85456c80ab1cbdc10945bc",
+    "reports/evidence_coverage_v7/expansion_assets.json": "972d543052a4475b4afc764e1c50b87ff93b648688d0011e83367b785eef1fd3",
+    "reports/evidence_coverage_v7/repetition_plan_development.json": "0a3df8b563400ea427facaf4ed18f657c1bd723507b41ff57998bf092c0b1a5f",
+    "reports/evidence_coverage_v7/cached_v6_attribution/diagnostics.json": "bf478f1b4d76cf1e9100bc074c2df0603c8c111cee72a59453032b7eac73f527",
+    "reports/evidence_coverage_v7/state_development_audit/summary.json": "adb4e222a5719e9cbd96927982467e2dd1c48cb1a069aec7c1768863351a306f",
+    "reports/evidence_coverage_v7/state_development_audit/manifest.json": "d9c3e7b88ed74f55146ec306cdab2bbe97278d39d22d6faec4134214a1d150d4"
+  }
+}

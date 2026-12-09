@@ -1,0 +1,25 @@
+{
+  "schema": "memory-order-freeze-v1",
+  "created_utc": "2026-11-15T10:32:47.953026+00:00",
+  "formal_reader_budget": 2424,
+  "technical_reader_budget": 6,
+  "inference_retry_budget": 0,
+  "new_writer_budget": 0,
+  "source_sha256": {
+    "scripts/run_memory_order_mechanism.py": "0c022d9c7c57b77485930953f68122b16cd1177286b294d4052bfd46b9cb24ca",
+    "scripts/prepare_memory_order_mechanism.py": "7acf59a626f84c7b0b4579a3b200f40ac953ea6b0b3d69957cb37977b9ce8523",
+    "scripts/analyze_memory_order_mechanism.py": "6d418408b3916cc441f4f6c6fbcee7363084f7b9134f550dd2d5f0e9f8c825e4",
+    "scripts/run_cross_domain_memory_use.py": "b6ffa9f0c61e7a45fce974d14bc7de89e03d59af65e5a21a09b3844090f6e45f",
+    "scripts/run_memory_revision.py": "1fe44c804758549a5a9386e506485f06c190fce626551f43675195d0d305626f",
+    "integrations/interecagent/serve_local.py": "fa70c280e265d998aeb0f3dfee12eb0b33cfd12cb7348ca38336ff6b0fb8797e"
+  },
+  "metadata_sha256": {
+    "runs/memory_order_mechanism_v1/protocol.json": "530af61afc527927e50927e38ee915caf5380d2f40974979ef2fe798d73f5dd4",
+    "runs/memory_order_mechanism_v1/inputs.json": "1f4b5dc821aeb92116ab7ec44c36f84538d72a95cd51c845806b810227f82e6e",
+    "runs/memory_order_mechanism_v1/prepared/episodes.json": "e4cdb7f6aade6a2a331b4a4113f3e61bba2751cc169da9fec7ca7a7236803e01",
+    "runs/memory_order_mechanism_v1/prepared/requests.json": "237e6753a9f6c26555a344893063ffab563468f711c00b636d44d20e8a3fec37",
+    "runs/memory_order_mechanism_v1/prepared/preflight.json": "5490431f18ce6de44309206aff7a13e53dbc4fbc5ac3a1435596a2351ae95cc3",
+    "runs/memory_order_mechanism_v1/technical/requests.json": "f48127d387c37d01798e0f3c56b77c7c23bb92bec3d78148799e5cc447841fbf"
+  },
+  "resource_policy": "Reuse two verified existing Qwen services; no process stops or model replacement."
+}

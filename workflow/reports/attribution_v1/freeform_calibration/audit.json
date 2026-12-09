@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "freeform_calls": 64,
+  "paired_calls": 64,
+  "selection": "First 16 frozen request indices; cf_minmax_none/correct; not outcome-selected",
+  "interpretation": "Small exploratory decoding calibration, not E1/E2 primary or independent confirmation",
+  "prompt_and_model_identity_equal": true,
+  "dtype": "bfloat16",
+  "max_freeform_new_tokens": 96,
+  "main_results_unchanged": true,
+  "excluded_from_main_1280": true,
+  "source_files": [
+    {
+      "path": "runs/attribution_v1/freeform/qwen3b/results.json",
+      "rows": 32,
+      "sha256": "7d1a988baa85c664b95c062fe22364fd416c63187758e9c2e0de02141f19af1b"
+    },
+    {
+      "path": "runs/attribution_v1/freeform/qwen7b/results.json",
+      "rows": 32,
+      "sha256": "5523bdb1ba470cd58b57e92be93d0b53a65fb8c8ae99cdcbb94f77f774077444"
+    }
+  ]
+}

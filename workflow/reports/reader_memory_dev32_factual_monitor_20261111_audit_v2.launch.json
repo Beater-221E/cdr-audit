@@ -1,0 +1,7 @@
+{
+  "pid": 721323,
+  "output_directory": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/reader_memory_dev32_factual_monitor_20261111_audit_v2",
+  "log": "$PROJECT_HOME/agent4rec/reports/reader_memory_dev32_factual_monitor_20261111_audit_v2.launch.log",
+  "stop_method": "create output_directory/STOP",
+  "model_calls": 0
+}

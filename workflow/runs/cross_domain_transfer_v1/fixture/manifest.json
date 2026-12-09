@@ -1,0 +1,39 @@
+{
+  "schema": "cross-domain-transfer-v1",
+  "status": "frozen_offline_fixture",
+  "requests": 398,
+  "users": 398,
+  "phase_counts": {
+    "confirm": 398
+  },
+  "cohort_users": 526,
+  "cohort_phase_counts": {
+    "confirm": 398,
+    "dev": 128
+  },
+  "domain_phase_strata": {
+    "confirm|Office_Products|1-4": 50,
+    "confirm|Office_Products|5+": 149,
+    "confirm|Industrial_and_Scientific|1-4": 91,
+    "confirm|Industrial_and_Scientific|5+": 108,
+    "dev|Industrial_and_Scientific|1-4": 27,
+    "dev|Office_Products|5+": 45,
+    "dev|Office_Products|1-4": 19,
+    "dev|Industrial_and_Scientific|5+": 37
+  },
+  "source_alpha": 0.0,
+  "source_cf_abandoned_if_alpha_zero": true,
+  "metadata_input_sha256": {
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23/Industrial_and_Scientific/item_meta.json": "e8338bc939055464404f19c468e5b27b9804265240872c6bc6aa46c6a4b471ee",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23/Office_Products/item_meta.json": "0a8119496f68162ba90fcb88cb533c7de1f9786686fab6e7472f3314bd8e5440"
+  },
+  "historical_user_overlap": 0,
+  "training_user_overlap": 0,
+  "candidate_pool_size": 50,
+  "target_injection": false,
+  "target_coverage_selection": false,
+  "reader_has_target_labels": false,
+  "new_llm_calls": 0,
+  "elapsed_seconds": 913.5905042450177,
+  "confirm_metrics_used_for_design": false
+}

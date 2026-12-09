@@ -1,0 +1,236 @@
+{
+  "schema": "memory-mechanism-full-text-audit-v1",
+  "status": "PASS",
+  "model_calls": 0,
+  "tokenizer": {
+    "path": "/home/user/agent4rec/data/models/Qwen2.5-7B-Instruct",
+    "class": "Qwen2Tokenizer",
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "offline_only": true,
+    "model_weights_loaded": false
+  },
+  "users": 1212,
+  "formal_cells": 9324,
+  "gates": [],
+  "arms_by_cohort": {
+    "IO": [
+      "L0",
+      "N",
+      "F",
+      "M",
+      "M2",
+      "E",
+      "S",
+      "G"
+    ],
+    "CV": [
+      "L0",
+      "N",
+      "F",
+      "M",
+      "E",
+      "S",
+      "G"
+    ]
+  },
+  "cohorts": {
+    "IO": {
+      "users": 840,
+      "token_distributions": {
+        "L0": {
+          "n": 840,
+          "min": 0,
+          "median": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "N": {
+          "n": 840,
+          "min": 41,
+          "median": 82,
+          "max": 377,
+          "mean": 84.64404761904763
+        },
+        "F": {
+          "n": 840,
+          "min": 60,
+          "median": 481,
+          "max": 661,
+          "mean": 439.83690476190475
+        },
+        "M": {
+          "n": 840,
+          "min": 41,
+          "median": 82,
+          "max": 377,
+          "mean": 84.64404761904763
+        },
+        "M2": {
+          "n": 840,
+          "min": 49,
+          "median": 109,
+          "max": 566,
+          "mean": 114.72261904761905
+        },
+        "E": {
+          "n": 840,
+          "min": 28,
+          "median": 79,
+          "max": 370,
+          "mean": 82.06428571428572
+        },
+        "S": {
+          "n": 840,
+          "min": 41,
+          "median": 82,
+          "max": 377,
+          "mean": 84.65833333333333
+        },
+        "G": {
+          "n": 840,
+          "min": 41,
+          "median": 82,
+          "max": 377,
+          "mean": 84.64404761904763
+        }
+      },
+      "E_empty": 0,
+      "E_all_fields_retained": 5,
+      "E_field_coverage": {
+        "date": {
+          "available": 4229,
+          "retained": 1113
+        },
+        "rating": {
+          "available": 4229,
+          "retained": 1227
+        },
+        "Title": {
+          "available": 4229,
+          "retained": 778
+        },
+        "Category": {
+          "available": 4141,
+          "retained": 599
+        },
+        "Brand": {
+          "available": 4226,
+          "retained": 904
+        }
+      },
+      "S_eligible": 816,
+      "S_identity": 24,
+      "S_bpe_multiset_equal": 333,
+      "S_token_delta": {
+        "n": 840,
+        "min": 0,
+        "median": 0,
+        "max": 1,
+        "mean": 0.014285714285714285
+      },
+      "N_G_roundtrip_failed": 0,
+      "N_G_sentence_cut": 1517,
+      "N_G_word_cut": 22
+    },
+    "CV": {
+      "users": 372,
+      "token_distributions": {
+        "L0": {
+          "n": 372,
+          "min": 0,
+          "median": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "N": {
+          "n": 372,
+          "min": 38,
+          "median": 87,
+          "max": 162,
+          "mean": 89.51612903225806
+        },
+        "F": {
+          "n": 372,
+          "min": 54,
+          "median": 321,
+          "max": 537,
+          "mean": 309.35752688172045
+        },
+        "M": {
+          "n": 372,
+          "min": 38,
+          "median": 87,
+          "max": 162,
+          "mean": 89.51612903225806
+        },
+        "E": {
+          "n": 372,
+          "min": 37,
+          "median": 86,
+          "max": 161,
+          "mean": 87.1263440860215
+        },
+        "S": {
+          "n": 372,
+          "min": 38,
+          "median": 87,
+          "max": 162,
+          "mean": 89.51612903225806
+        },
+        "G": {
+          "n": 372,
+          "min": 38,
+          "median": 87,
+          "max": 162,
+          "mean": 89.51612903225806
+        }
+      },
+      "E_empty": 0,
+      "E_all_fields_retained": 1,
+      "E_field_coverage": {
+        "date": {
+          "available": 1998,
+          "retained": 685
+        },
+        "rating": {
+          "available": 1998,
+          "retained": 702
+        },
+        "Title": {
+          "available": 1998,
+          "retained": 576
+        },
+        "Category": {
+          "available": 1983,
+          "retained": 472
+        },
+        "Brand": {
+          "available": 1997,
+          "retained": 513
+        }
+      },
+      "S_eligible": 349,
+      "S_identity": 23,
+      "S_bpe_multiset_equal": 137,
+      "S_token_delta": {
+        "n": 372,
+        "min": -1,
+        "median": 0,
+        "max": 1,
+        "mean": 0.0
+      },
+      "N_G_roundtrip_failed": 0,
+      "N_G_sentence_cut": 700,
+      "N_G_word_cut": 13
+    }
+  },
+  "details_file": "text_construction_details.json",
+  "requests_prepared": false,
+  "interpretation": {
+    "N_G": "Public semantics but user-specific M length retained; exact-length truncated placeholders, not natural text controls.",
+    "E": "Whole source fields greedily retained under M budget; structured extractive control, not guaranteed all fields or a pure content intervention.",
+    "S": "Sentence-unit order intervention; character/word multiset exact; BPE audited, never assumed. Identity cases retained in ITT.",
+    "M2": "Existing alternative-writer summary, not a length-matched paraphrase replicate.",
+    "overlap": "Natural overlap only audited. No construction accepts target, candidate, or outcome information."
+  }
+}

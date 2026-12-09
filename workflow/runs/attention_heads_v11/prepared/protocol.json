@@ -1,0 +1,40 @@
+{
+  "schema": "attention_heads_v11_preparation_v1",
+  "created_utc": "2026-11-09T18:27:29.029843+00:00",
+  "status": "development_and_reused_v8_validation_prepared",
+  "seed": "attention-heads-v11-validation-20261109",
+  "development": "Frozen v10 selected 16; A/B and all visible facts unchanged",
+  "validation": "From563 previously used v8 reserve requests: apply lexical/full-history/user-disjoint/token-length eligibility; take lowest request hash per user; then take up to64 users by independent user hash. No outcome-dependent selection.",
+  "validation_is_new_final_holdout": false,
+  "feature_rules": "Same v10 visible lexical parsing, positive rating>=4 unique-item support>=2, candidate matches2..25, different A/B sets, exclude title90/category50 boundary fragments",
+  "predeclared_v11_clarification": "Exclude simple A/B singular-plural variants (s, es, y-to-ies); frozen development16 already satisfy. No semantic orthogonality claim.",
+  "feature_tie_hash": "feature-salience-v10-dev-pilot-20261109",
+  "candidate_views": [
+    "original",
+    "hash_permuted"
+  ],
+  "candidate_alias_rule": "Reassign C01..C50 according to each view's display order; identical view shared by all intervention arms",
+  "scores_and_item_content_unchanged_across_views": true,
+  "time_check": "Every visible event timestamp strictly before prediction cutoff; require all history events visible",
+  "token_eligibility_before_hash_selection": "For both original and permuted views, use exact v10 prompt and Qwen2.5-7B chat template to count sham/repeat_A/repeat_B tokens; maximum<=6144; do not truncate history",
+  "forbidden_selection_inputs": [
+    "target identity",
+    "recommendation outputs",
+    "quality metrics"
+  ],
+  "new_model_calls": 0,
+  "input_sha256": {
+    "v10_parser": "664c8d02d50dafbcab542eb14ba7dc973f7850e096424b41dbed741df645f6b3",
+    "v10_development_cases": "0d8f0f937d92247095bbde279a8f5bfe08235674494621a311931386d4c97cb9",
+    "v7_development_requests": "65760b213688c9dfee59cc43ca417da54a282ca88e8ca17c4a079d01a294d9d2",
+    "v8_reserve_membership": "aff7492cae7c7b1dc0541f7b3ba808818e05c842cfe9edf5ac7a3e553e8c660f",
+    "pool_requests": "91f81b863e9b988c9c8b99a6fc3268c92b19994c427398f1ad60017918705809",
+    "pool_scores": "bbaad1eea6426f736b5672778c2164563e49ec5a0dfa2a1263e7f35ffb9c9399",
+    "occurrences": "79f57ac2cc8156dcc8282b3191bbd22b4845ee9099d566d454bfe31e00ba2987",
+    "texts": "14dad80ffd04b85ae632f00b2c52b9a6c4253ffc6ae7e1bd392aa7ba54574dac",
+    "v10_prompt_renderer": "d8b112c02817c7fcf42ef6b731a0e03b01b446d517edfbd41a6608c2c7824020",
+    "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+  },
+  "script_sha256": "c4a8b81f442f8dcbf3ef799cc13bfec8bf56a06f7e41301673a47d55212c3ee4"
+}

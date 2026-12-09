@@ -1,0 +1,39 @@
+{
+  "schema": "evidence-coverage-v7-auxiliary-v1",
+  "users": 128,
+  "allocation": {
+    "Industrial_and_Scientific": 60,
+    "Office_Products": 68
+  },
+  "reader_jobs": 512,
+  "unavailable_donors": 0,
+  "selection_seed": "coverage-v7-aux-20261107",
+  "noise_seed": "coverage-v7-noise-20261107",
+  "donor_seed": "coverage-v7-donor-20261107",
+  "grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.8,
+    1.6
+  ],
+  "source_sha256": {
+    "runs/evidence_coverage_v7/prepared/confirmation_v3/requests.json": "7e4a2c7a302a2d59954ac0171fc4d1e4ab2e408b3cb3daf0ff71bb6efb815db4",
+    "runs/evidence_coverage_v7/prepared/development/requests.json": "65760b213688c9dfee59cc43ca417da54a282ca88e8ca17c4a079d01a294d9d2",
+    "runs/evidence_coverage_v7/prepared/confirmation_pool/requests.json": "91f81b863e9b988c9c8b99a6fc3268c92b19994c427398f1ad60017918705809",
+    "runs/evidence_coverage_v7/prepared/items.json": "87a6be1cc521a321b38596bfc950e38244ff25508776a8a8c6c0fa8f5cf15719",
+    "runs/evidence_coverage_v7/scored/score_calibration.json": "e2f5a1af9ffcaea36ea6bc30ae7311ba1c61dd8b0a0da7693d9f874f64b179e2",
+    "runs/evidence_coverage_v7/scored/development/scores.json": "3b3cdaf1bf7d0fb443d88547506d96f901c39c1f108966b51ec09289a4bcdc86",
+    "runs/evidence_coverage_v7/scored/confirmation_pool/scores.json": "bbaad1eea6426f736b5672778c2164563e49ec5a0dfa2a1263e7f35ffb9c9399",
+    "/home/user/agent4rec/scripts/prepare_evidence_coverage_auxiliary.py": "f651d2b27437e0d5159e19e5e1df6df0a838c767fbf66849036d55b1481710be",
+    "/home/user/agent4rec/scripts/prepare_evidence_coverage_text.py": "3ef0b3a3280bb7813948758e5a65399115431a0d341fce8fdab9223a6297f0bd"
+  },
+  "uses_confirmation_reader_outcomes": false,
+  "limitations": [
+    "Average quality matching does not control all confidence or ranking-strength differences.",
+    "Donor text can share broad domain preferences; it is not a semantic-irrelevance oracle.",
+    "Missing donors do not remove users from the six primary cells."
+  ]
+}

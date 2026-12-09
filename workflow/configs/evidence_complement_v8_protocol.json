@@ -1,0 +1,76 @@
+{
+  "version": "evidence-complement-v8-design-1",
+  "date": "2026-11-08 America/Los_Angeles",
+  "status": "Prospective offline preparation only; reader, baseline and power gates remain before supplemental inference.",
+  "objective": "Test the positive marginal value of the same facts conditional on their coverage by a recommendation tool, then require an advantage over competitive memory access and cheap backend alternatives.",
+  "active_v7": "Continue frozen v3 unchanged. Its effects have not been inspected to design this addendum. Its full/masked interaction is necessary but not a complete semantic or deployment explanation.",
+  "cohorts": {
+    "development": "Reuse the existing 96 development users.",
+    "reserve": "The frozen pool minus the 2000 v7 confirmation users; verify previous evaluation and training exclusions.",
+    "reserve_n": 563,
+    "domains": {"Industrial_and_Scientific": 266, "Office_Products": 297},
+    "natural_oov_n": 127,
+    "natural_oov_domains": {"Industrial_and_Scientific": 61, "Office_Products": 66},
+    "unit": "One user, regardless of conditions, blocks or generations.",
+    "overlap": "Natural OOV is a prospectively defined subset, not an independent replication of the crossover.",
+    "selection": "Prepare all reserve inputs without examining quality. Freeze inference N after a NEW crossover variance audit on development; do not reuse v7 P1/P2 variance as crossover power.",
+    "future_learning": "If completed v7 outcomes later train a selector, disclose them as method-development data and freeze the selector before any v8 reserve outcomes."
+  },
+  "crossover": {
+    "seed": "evidence-complement-v8-blocks-20261108",
+    "selection": "Warm item groups sorted by SHA256(seed|user_id|domain|item_id); k=min(3,m//2); first k are A, next k are B. All repeated events of an item stay together. Never use candidates, target identity, relevance or ranks to choose groups.",
+    "TA": "Full history minus B contributions: R+A.",
+    "TB": "Full history minus A contributions: R+B.",
+    "full": "R+A+B. Every state retains the original full-history denominator, rating weights and OOV-zero convention.",
+    "cells": ["TA_none", "TA_MA", "TA_MB", "TB_none", "TB_MA", "TB_MB"],
+    "covered": ["TA_MA", "TB_MB"],
+    "omitted": ["TA_MB", "TB_MA"],
+    "memory": "Reuse v7 facts renderer: date/domain/rating/title90/category50, 96 reference tokens per event, no dropped selected events. MA and MB each reused byte-for-byte in both tool states; no new brand or description field.",
+    "candidate_interface": "Unchanged sampled50, aliases, display order, metadata and development affine calibration. No shortlist.",
+    "balance": "Covered and omitted composites each use MA and MB once and each tool state once. Equal item counts do not imply equal event counts or exact provider token counts; report both.",
+    "boundary": "Event-vector inclusion is not a claim that all semantic information in an event is represented."
+  },
+  "primary_tests": {
+    "C": "0.5*((TA_MB-TA_MA)+(TB_MA-TB_MB))",
+    "G": "0.5*((TA_MB-TA_none)+(TB_MA-TB_none))",
+    "metric": "NDCG@10",
+    "gate": "Both C and G positive with two-sided paired domain-stratified user bootstrap and Holm-adjusted p<0.05. C alone can reflect less harm; G alone does not identify coverage specificity.",
+    "population": "All frozen users, including failures and unchanged rankings; report common-valid sensitivity, failure contribution, repairs and harms.",
+    "precision": "Do not promise adequate power for 563 crossover users or 127 OOV users; measure development variance and disclose uncertainty."
+  },
+  "mechanism": {
+    "checks": "Null intervention, contribution/restoration identities, candidate identity and exact reuse of each fact text.",
+    "alternatives": "Interpret with v7 donor and noisy-tool controls. Nonsignificant controls do not prove alternative explanations absent.",
+    "observable_use": "Candidate movements, alignment with missing-block contributions and movement toward full CF are diagnostics. They are not relevance ground truth and cannot replace improved held-out NDCG/Recall.",
+    "field_boundary": "No claim that brand, category, time or internal reasoning caused a gain without a separate prospective field intervention. LLM self-explanations or summary string retention are not causal evidence.",
+    "data": "Real histories and held-out targets only. Synthetic fixtures test code, not research claims."
+  },
+  "natural_oov": {
+    "definition": "Actual pre-target items absent from frozen cf.npz, with title metadata; not an arbitrary low-score threshold.",
+    "state": "Full available CF; no artificial warm-history deletion.",
+    "comparisons": "Own OOV facts versus own covered warm facts, no text and ordinary retrieval from the identical available history.",
+    "limitation": "Untimed metadata snapshot; do not claim historically verified metadata availability or general cold-start benefit."
+  },
+  "competitive_baselines": {
+    "backend": ["partial direct CF", "restored/full direct CF", "same-fields content embedding ranking", "development-frozen CF/content fusion"],
+    "text_access": ["recent history", "candidate-aware relevance retrieval using all 50 unlabeled candidates", "relevance plus MMR redundancy reduction", "same-source preference summary with construction cost"],
+    "time_claim": "Requires a recency-weighted CF comparator.",
+    "proposed": "Prioritize candidate-relevant facts outside verifiable tool coverage. Learned conditional utility requires an identically trained relevance/unconditional-utility control.",
+    "no_oracle": "No test target, target rank or realized gain may select facts, methods, budgets or weights.",
+    "method_gate": "Freeze strong comparisons and multiplicity before reserve inference. Require held-out improvement over ordinary retrieval and the cheap CF/content alternative, with full cost. Beating only a weakened tool is insufficient.",
+    "adaptations": "Label uniform-interface adaptations as adaptations, not full reproductions of trained soft-token or RL systems.",
+    "content_provenance": "Cached Qwen3 vectors include richer source fields and lack a per-cache encoder/text manifest. Rebuild from frozen title/category for the primary matched-information comparison; any richer-cache result is separate."
+  },
+  "budget": {
+    "reader": "Same api-glm-5.3 and v3 generation/output-format settings, with separate inference identity and preflight checks.",
+    "cost": "Provider input/output including tool results, selector calls and retries; unknown attempts separate. Count memory construction, update and learned-selector probes separately; embedding compute is not free.",
+    "fairness": "Budget points chosen on development only. A Qwen reference-token cap is not an exact GLM token cap; report actual cost and withhold strict equal-provider-token claims without verified enforcement."
+  },
+  "novelty": {
+    "candidate": "Same-fact, same-user crossover attribution given tool state, linked to a competitive conditional memory-access policy.",
+    "not_claimed": ["first vector/text memory", "first atomic memory", "first candidate-aware retrieval", "first conditional context utility", "first semantic/CF ensemble"],
+    "primary_sources": ["https://arxiv.org/abs/2608.26895", "https://arxiv.org/abs/2609.04882", "https://arxiv.org/html/2605.07129v2", "https://arxiv.org/html/2606.08151v2", "https://arxiv.org/html/2610.34673", "https://aclanthology.org/2025.findings-emnlp.446/"],
+    "scope": "Specific gap in inspected literature, not a first-ever guarantee."
+  },
+  "execution_gate": ["Offline preparation and invariants pass", "Freeze reader and strong same-information baselines", "Development crossover and variance/precision audit", "Freeze reserve population, budgets and statistical families", "Separate supplemental API execution from active v7"]
+}

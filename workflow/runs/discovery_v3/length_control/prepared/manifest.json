@@ -1,0 +1,17 @@
+{
+  "protocol": "discovery-v3-length-control",
+  "cases": 256,
+  "cases_sha256": "ef58bf3b39730285f212b4095f1f9d6bdb45bdd57cbf685359f9469910d9cdaf",
+  "source": "runs/discovery_v3/llm/prepared",
+  "source_reused_cases_sha256": "dd75c8def5846b6126ed287f23e3f54aca5e4af163bf0f90982cafabb1db362b",
+  "code_sha256": "114162d0ce7af7320d03fe86c655016b03b15abe9b0f786e471347c584d86287",
+  "logical_cases_per_reader": 256,
+  "logical_total": 512,
+  "filler": " unknown",
+  "row_adjustment_counts": {
+    "-1": 4864,
+    "0": 256
+  },
+  "all_complete_input_counts_exact": true,
+  "both_reader_tokenizers_checked": true
+}

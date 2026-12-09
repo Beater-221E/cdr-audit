@@ -1,0 +1,19 @@
+{
+  "scope": "Post-discovery completion, old64 users; A=SVD B=SASRec; candidates always A20; no personal text.",
+  "logical_new_rows": 128,
+  "physical": {
+    "qwen3b": {
+      "calls": 64,
+      "input_tokens": 60103,
+      "output_tokens": 3904
+    },
+    "qwen7b": {
+      "calls": 64,
+      "input_tokens": 60103,
+      "output_tokens": 3904
+    }
+  },
+  "complete": true,
+  "per_request_tokens_identical_all_four_cells": true,
+  "new_tokens_and_metrics_recomputed": true
+}

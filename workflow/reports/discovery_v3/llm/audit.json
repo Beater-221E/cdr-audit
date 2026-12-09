@@ -1,0 +1,255 @@
+{
+  "complete": true,
+  "scope": "Exploratory old64; D1 state faults are hypothetical, D2 permutation is synthetic metadata corruption; real heldout interactions unchanged",
+  "users": 64,
+  "logical_reader_rows": 2688,
+  "logical_new_reader_rows": 1920,
+  "reused_baseline_rows": 768,
+  "new_physical_reader_calls": 1876,
+  "new_writer_calls": 0,
+  "checked_prompt_metric_grammar_rows": 2688,
+  "conditions_per_reader": 21,
+  "users_per_condition": 64,
+  "lag_changed_users": 42,
+  "lag_unchanged_users": 22,
+  "lag_empty_users": 3,
+  "candidate_filter": "Clean SVD top-20 for every condition; conditional reranking only",
+  "cases_sha256": "e11c5ef754aad05f0318779b18135a1e9fbc0e35f67e6c32edf32c4208a99a8e",
+  "reused_cases_sha256": "dd75c8def5846b6126ed287f23e3f54aca5e4af163bf0f90982cafabb1db362b",
+  "report_script_sha256": "992330378a8a99571ccb1474eb401145d712178bd4649ef27c3c61719ede8eca",
+  "manifest_sha256": "98b17e25241d7a7ebaef2684e909d174efbc54af54c4293fe81548dc0cf4d47f",
+  "states_sha256": "ea37db7b0e27ca3ad65b01ef7fe4bf8d73d424de82219d35d455857e4899a4fc",
+  "direct_results_sha256": "e9c80691d9b6ed6ae90594f904484d0338632e9c4d1cc7bfc0b39e4d77f4cac0",
+  "model_identities": {
+    "qwen3b": {
+      "model_path": "/home/user/agent4rec/data/models/Qwen2.5-3B-Instruct",
+      "model_type": "qwen2",
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "config_sha256": "496e5075e656f2fda85c893fdb1c7fd22b4eb568b1a96c95444dff041eb7f388",
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "context_limit": 32768,
+      "dtype": "torch.bfloat16",
+      "seed": 2026,
+      "decoding": "greedy",
+      "local_files_only": true,
+      "download_provenance": {
+        "model_id": "Qwen/Qwen2.5-3B-Instruct",
+        "requested_revision": "main",
+        "resolved_commit": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "downloaded_at_utc": "2026-11-06T00:33:56.117524+00:00",
+        "destination": "$PROJECT_HOME/agent4rec/data/models/Qwen2.5-3B-Instruct",
+        "public_anonymous_download": true
+      }
+    },
+    "qwen7b": {
+      "model_path": "/home/user/agent4rec/data/models/Qwen2.5-7B-Instruct",
+      "model_type": "qwen2",
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "config_sha256": "6099a1597f92a281ceb7bc98197660b531da703b9e3f6ce6361331666ba227fb",
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "context_limit": 32768,
+      "dtype": "torch.bfloat16",
+      "seed": 2026,
+      "decoding": "greedy",
+      "local_files_only": true,
+      "download_provenance": {
+        "model_id": "Qwen/Qwen2.5-7B-Instruct",
+        "requested_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "resolved_commit": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "downloaded_at_utc": "2026-11-06T07:37:06.815376+00:00",
+        "destination": "/home/user/agent4rec/data/models/Qwen2.5-7B-Instruct",
+        "public_anonymous_download": true
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "runs/attribution_v1/qwen3b/shard_0/results.json",
+      "sha256": "ad0ffaba81cae963b5f00021916c3427ff4a80a2910de9f444bfeabbc5c75bdf",
+      "config_sha256": "dd81e0f5ef160b093fcd1ea0c1c0e583954d6079b39876dd758e1fb5fa1e06b8",
+      "ledger_sha256": "57cfc64e31b53e9a99c9571f8771879aa4ea2a3274b153c5c5d92d526a22c1cc",
+      "done_sha256": "9d503f7064adc092e9f252ba6e451f96c42e03c994c97bcc518fe60ac5583f6f",
+      "rows": 320,
+      "new_run": false
+    },
+    {
+      "path": "runs/attribution_v1/qwen3b/shard_1/results.json",
+      "sha256": "21b6affd03495b65a9cc49dffecde0111b3c8786a43ea74cb543fb74c1542d5e",
+      "config_sha256": "056a57cfbfa80d6cb9863bc8c40ad8662526385907a694fddd6329289026e433",
+      "ledger_sha256": "9ac6362fca84d1c675d2890ab9afd453bf829682e7b6004f04c25f3cb529ed2b",
+      "done_sha256": "7e9b3716d97fc15450a280b4194a5ca2e09347d94fe0af7fb72fdf034d641185",
+      "rows": 320,
+      "new_run": false
+    },
+    {
+      "path": "runs/discovery_v3/llm/qwen3b/shard_0/results.json",
+      "sha256": "867ea295d44e4ec5e2b41535543817fb07d24543b3410febdf848d79e9c443fd",
+      "config_sha256": "81b7c46bfba9333f645759583d1c96b780960fc7a85a5b28caff2ee0883cff53",
+      "ledger_sha256": "72aa4aae7f41db2c50875acc0236bf4b427c50757c59b4a425b65ff35e94d012",
+      "done_sha256": "a270aededadaf8444501b6cdfe6ccc219e2f11b860fb4e96b188be99569e79ee",
+      "rows": 480,
+      "new_run": true
+    },
+    {
+      "path": "runs/discovery_v3/llm/qwen3b/shard_1/results.json",
+      "sha256": "475c8c73aea98b9b088b510fa79be010001c60007c2a0accc318e41f78dc8a7f",
+      "config_sha256": "df7ecd1033b4b5b37c5ad7976a8e9b6a52e3d91ed417909d69e2a4a3d6d5b158",
+      "ledger_sha256": "d8f417bc0e362e0f126253267cef475a472c61f221c266b6de5d20640a41f6c4",
+      "done_sha256": "d4bd3b91db6b1526ec74815031afe527d5250159826492eb66f82c3d65c548a4",
+      "rows": 480,
+      "new_run": true
+    },
+    {
+      "path": "runs/mechanism_v2/backend_followup/qwen3b/shard_0/results.json",
+      "sha256": "ba30582799cca64fd1e972da2df42a465a5c38b572906e2b749fdde849ad7f5a",
+      "config_sha256": "b6c6edd76652af1ab4b393b842619b17120bb2944577cd37dac5699abed1ec01",
+      "ledger_sha256": "6cc5c8030f091053d45c4f83ac848aae390f34645497d6e370fe8bdaf3841345",
+      "done_sha256": "50eba88e5194e49bd018c70b4d37145f2e8c1c1d0bcfbb729c1679b330e23925",
+      "rows": 96,
+      "new_run": false
+    },
+    {
+      "path": "runs/mechanism_v2/backend_followup/qwen3b/shard_1/results.json",
+      "sha256": "5d590d8db0adfd0a184ddb024d41b86fa1991cf66cb1604c8d7bb9d1ad890506",
+      "config_sha256": "990a7df76471e71c17f9a67958ae91180e8b5b4dcd3373480ad37ea0da4b8980",
+      "ledger_sha256": "e67f54ee829319df74af63e0b10079975d752b593c8a2160093ecc1d0aec980d",
+      "done_sha256": "3735f619ef9eef21b06028d32aff889403acb7ae3ea58641aa829ab136d0724b",
+      "rows": 96,
+      "new_run": false
+    },
+    {
+      "path": "runs/mechanism_v2/backend_interface/qwen3b/shard_0/results.json",
+      "sha256": "6f3424487f3f75ab090737db9cfa3b708473561264751ae1b7844647ba74fa42",
+      "config_sha256": "51a7eb9ac48bf8cf2515cdfc428b8eb6b6bc66938b2dc1fba834102ead9f25c8",
+      "ledger_sha256": "46ab841fed6185be689e2b73565528f6654850f8ce4585fcbbee8710238d44c2",
+      "done_sha256": "55918be656f43a3881953958a22d0f7394b9746ca0ff4bea9ed556e27920a724",
+      "rows": 192,
+      "new_run": false
+    },
+    {
+      "path": "runs/mechanism_v2/provenance_cross/qwen3b/shard_0/results.json",
+      "sha256": "744445420ab4023078736d5d354a9eeec6ab6f408e0b0d85251cddc72a1ea47f",
+      "config_sha256": "973a028fc4ce4bda16f23fa8795a303b51828d15619489af351a55b34de27334",
+      "ledger_sha256": "88a61421ab117e2332e852ce2c97eb5aea3e5ae436890ab449a5554a6e607d41",
+      "done_sha256": "bc43ac0067b211c74cc6689a27b1682a6bbc1bb78731c28aeed28cbf2043faf5",
+      "rows": 32,
+      "new_run": false
+    },
+    {
+      "path": "runs/mechanism_v2/provenance_cross/qwen3b/shard_1/results.json",
+      "sha256": "751fc019a998baf315908e1ac9863520702d173662e7112d8cb40e5112946f0e",
+      "config_sha256": "1c15b200529a554bb931372c6fc15642d79de17e13af6e1e75e52a6c75bff14c",
+      "ledger_sha256": "9a1386b849a66f9b72bfa658e16adfab2b5e502c11683bd38b86c0a736981d6d",
+      "done_sha256": "4d287119724d8cce8095e1f8be53ce0c468ab81440bcdcec77b59008bab04716",
+      "rows": 32,
+      "new_run": false
+    },
+    {
+      "path": "runs/attribution_v1/qwen7b/shard_0/results.json",
+      "sha256": "b7d535d110e7d6fe87cb71a42723a5cc2777eabe33775c1de8251986281b7cbd",
+      "config_sha256": "5a1adc0da9c2db447b0b2fb14c3255dece565c63f82e086be170af2c55b51289",
+      "ledger_sha256": "0b8cb61889728366dc6e3ebc79c3d1779841e2c8f4546494a1551ad139c340ef",
+      "done_sha256": "e26450232b87964085c5428fc2fdeb8cdddbfd0f7db45d377fe8ec14ab2def66",
+      "rows": 320,
+      "new_run": false
+    },
+    {
+      "path": "runs/attribution_v1/qwen7b/shard_1/results.json",
+      "sha256": "7bc946566bc8453e76ebcf52412f7f62af83f90b6f86ffa94da8690885be3ab2",
+      "config_sha256": "349b1a99b4d1aee06903e79c4616a274f9d71c7dafab1e39d1236ce408825a11",
+      "ledger_sha256": "42d6d2f295e10ed788963001cdac255cd22924008e747af104175d567d5923dd",
+      "done_sha256": "e44c6d15195f016dd71158a048837848af5c16712c7dc723255cd5b41636b063",
+      "rows": 320,
+      "new_run": false
+    },
+    {
+      "path": "runs/discovery_v3/llm/qwen7b/shard_0/results.json",
+      "sha256": "199e4d3c4884e338d7114a15d001096280761e3c6fcfff86de6424640c8c59df",
+      "config_sha256": "16513d9287b9acd6a24e250934c32283f0c79b68838927a04bfdced9b657658e",
+      "ledger_sha256": "4b9a9da6eee256d9579afc9b0fb8c240ac2b69da959b57549da5b7bff21066db",
+      "done_sha256": "e64041f65412df104dfd0b41927484c5e8f9f35290f803dce98aef3565cce90a",
+      "rows": 480,
+      "new_run": true
+    },
+    {
+      "path": "runs/discovery_v3/llm/qwen7b/shard_1/results.json",
+      "sha256": "d6ae76931a386dd183d79c12f08a59a9b773e2d8fb9dc7307370a15ee28da90d",
+      "config_sha256": "d8e3d89f3697b2ce3e96ecd21267ecb5231a0035ad560da25fd823b2b1958817",
+      "ledger_sha256": "41eee69bcb6b58c747889d82be5b140b536f57e76f8138f5e8461742d2162170",
+      "done_sha256": "4393ee488f423367c902ac82cc0114a355f51fdde6215cbcc0eb1f39dbf39093",
+      "rows": 480,
+      "new_run": true
+    },
+    {
+      "path": "runs/mechanism_v2/backend_followup/qwen7b/shard_0/results.json",
+      "sha256": "cf5a677ead19f23a90749ab386bc8ae82ba905d8d5d57cc26dd6a3217e0e7c5a",
+      "config_sha256": "55225a9dc0ebdfb3ba62691f94c1272532f441a5eebd0c31c81faa978fd2df8d",
+      "ledger_sha256": "c84b1b9992d9c6f3e92f0ae1d56cec693f3f6b84a6011ada5904dff63e9ae5dc",
+      "done_sha256": "05e0b02260f7f395bf86231d03afff2157da5cfb88a2f45b3ea3290a30dff384",
+      "rows": 96,
+      "new_run": false
+    },
+    {
+      "path": "runs/mechanism_v2/backend_followup/qwen7b/shard_1/results.json",
+      "sha256": "04a37de12ae75f6ec8c3f103e615a4652e28ccd38ad7b81a072ca71f4279106b",
+      "config_sha256": "8d36fbe8bd5001983fed6a798cc95728b575178a8f8a668699e36cdae1811827",
+      "ledger_sha256": "11ff0aa01fc073452274c773773790bfee82df48ef03c91fa5307763d322fef8",
+      "done_sha256": "e76f97bbf70e25571d4a5ef88ea99e2e92834703bd87c4c02c0dea7aa9ce6e70",
+      "rows": 96,
+      "new_run": false
+    },
+    {
+      "path": "runs/mechanism_v2/backend_interface/qwen7b/shard_0/results.json",
+      "sha256": "67396ff9bc2a7a10cbc67faefcca9177ed650bcbb6d48547284e5bffd01c2ef1",
+      "config_sha256": "a9b14e4e1d147f806ee74a314498d2ae848f0067e6556638cd599c92922b79fb",
+      "ledger_sha256": "7879bb9f3118845f99c00ad64e0adf74b57291177a8b4ccdd28e6fcd002e9be4",
+      "done_sha256": "b25a05ce39dc4cd70d7531bac44d978b7fd8ab579d01215003ecc94b06acd1a9",
+      "rows": 192,
+      "new_run": false
+    },
+    {
+      "path": "runs/mechanism_v2/provenance_cross/qwen7b/shard_0/results.json",
+      "sha256": "b51ebc312d2067d69b1147cea827c21a94c46c26a5a4659344742cb84b801b84",
+      "config_sha256": "72daa5ea0cd4430247f4ce9bf3b5741bfb99b8529c0c5cd12e228c729283a294",
+      "ledger_sha256": "f57dfd4d2daa650befce2592963c5ca95ab7c48a6739a96c654a4bb3b535a234",
+      "done_sha256": "1926e83a65ae29ef7cba75568cd91d84bd0b5e3903a799814baa50735a5884bd",
+      "rows": 32,
+      "new_run": false
+    },
+    {
+      "path": "runs/mechanism_v2/provenance_cross/qwen7b/shard_1/results.json",
+      "sha256": "ca66aa24cde52cefd2cb1644e4d6049269ae61440ba274ba1802af623005443e",
+      "config_sha256": "e7e5a290a5e22fab95e4c184195f2dfe75d14e848117c098667deb0b77f046d0",
+      "ledger_sha256": "610b05105ce7acee138e50c1b5c02b508e3b848ff1a41f28932cbad3ed9c8531",
+      "done_sha256": "67839cfe56e2adf062699bade52cefcf2f025981ab02496d9e4b971565a3179c",
+      "rows": 32,
+      "new_run": false
+    }
+  ],
+  "checks": [
+    "All DONE markers and required files verified before opening any outcome",
+    "Exact case-key coverage and 64 users per condition",
+    "Original and reused prompt equality before method remapping",
+    "Actual tokenizer input, actual generated token IDs, unique-ranking grammar",
+    "Recomputed ranking metrics and alias-to-item mapping",
+    "Same BF16 model identity per reader, including model commit and decoding",
+    "Deduplicated new physical call ledger, historical calls excluded",
+    "Historical writer build/update costs verified from call cache",
+    "Chronological state cutoff, fixed candidates, exact metadata transformations"
+  ],
+  "statistics": {
+    "bootstrap_replicates": 4000,
+    "signflip_replicates": 20000,
+    "primary_local_families": "D1 reader/metric/cohort:10; D2 reader/metric:11",
+    "primary_global_families": {
+      "D1": 80,
+      "D2": 44,
+      "all_primary": 124
+    },
+    "status": "exploratory; no equivalence or independent confirmation"
+  }
+}

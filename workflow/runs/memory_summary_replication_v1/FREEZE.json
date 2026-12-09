@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-11-16T10:01:32.193954+00:00",
+  "files": {
+    "runs/memory_summary_replication_v1/protocol.json": "72a5bf990ad785d94cf3a38a53d213a1ce1962665760eae5e18c208b03c51a5d",
+    "runs/memory_summary_replication_v1/design.json": "52d062ef54d61da9434550bf647e83b97109478bdb009a845ea3d7e9d7efe86f",
+    "runs/memory_summary_replication_v1/writer_requests.json": "4bd123f71fc1c72de78c04b398d586528b0b560d97156aeacd801be814c1a0ae",
+    "runs/memory_summary_replication_v1/reader_requests.json": "dc2242d37f94348c054d05b9d4f4acc05cfffc7bcfeae812f58158017e47810c",
+    "runs/memory_summary_replication_v1/pre_analysis_plan.md": "e291b236b3a63c0bfdaf47abd1f73ece0853f1eaba47e2c55aed70cb50b59e3f"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "Data description only; no LLM outcomes inspected or quality slicing performed",
+  "definition": "CF OOV means item ID absent from the frozen pre-cutoff training catalog. Event counts retain repeated historical events; distinct item counts are separate.",
+  "history_strata": "Target-domain strict-prefix event count: 1–4 versus5+, before any warm-item restriction.",
+  "interpretation": "Text has metadata for all listed OOV events, subject to each condition evidence selection budget. CF ignores OOV item contributions but divides state by full event count. Counts do not imply every OOV event was selected into a text prompt, nor establish that OOV explains any quality effect.",
+  "inputs_sha256": {
+    "requests.json": "621fe6456e570149c618394831db5990c7cc734d3b6120e1c3078c64f6fb67b5",
+    "catalog.json": "d40c88013d668ed705bb9a5844150fbd8ab79d9db6805331ec656aa056eed3df",
+    "items.json": "4f19ce0d45884f4d57c4996c29b77864acea5ba4810d33fc05f07530537b4d13"
+  },
+  "rows": [
+    {
+      "group": "all",
+      "scope": "target",
+      "users": 800,
+      "users_with_history": 800,
+      "history_events": 6502,
+      "cf_oov_events": 650,
+      "cf_oov_event_fraction": 0.09996924023377422,
+      "users_with_cf_oov": 155,
+      "users_with_cf_oov_fraction": 0.19375,
+      "users_with_cf_oov_fraction_among_nonempty": 0.19375,
+      "cf_oov_distinct_items": 613,
+      "cf_oov_events_with_metadata": 650
+    },
+    {
+      "group": "all",
+      "scope": "source",
+      "users": 800,
+      "users_with_history": 768,
+      "history_events": 6430,
+      "cf_oov_events": 538,
+      "cf_oov_event_fraction": 0.08367029548989113,
+      "users_with_cf_oov": 136,
+      "users_with_cf_oov_fraction": 0.17,
+      "users_with_cf_oov_fraction_among_nonempty": 0.17708333333333334,
+      "cf_oov_distinct_items": 517,
+      "cf_oov_events_with_metadata": 538
+    },
+    {
+      "group": "history_1_4",
+      "scope": "target",
+      "users": 334,
+      "users_with_history": 334,
+      "history_events": 891,
+      "cf_oov_events": 77,
+      "cf_oov_event_fraction": 0.08641975308641975,
+      "users_with_cf_oov": 52,
+      "users_with_cf_oov_fraction": 0.15568862275449102,
+      "users_with_cf_oov_fraction_among_nonempty": 0.15568862275449102,
+      "cf_oov_distinct_items": 77,
+      "cf_oov_events_with_metadata": 77
+    },
+    {
+      "group": "history_1_4",
+      "scope": "source",
+      "users": 334,
+      "users_with_history": 305,
+      "history_events": 1993,
+      "cf_oov_events": 140,
+      "cf_oov_event_fraction": 0.07024586051179127,
+      "users_with_cf_oov": 50,
+      "users_with_cf_oov_fraction": 0.1497005988023952,
+      "users_with_cf_oov_fraction_among_nonempty": 0.16393442622950818,
+      "cf_oov_distinct_items": 140,
+      "cf_oov_events_with_metadata": 140
+    },
+    {
+      "group": "history_5_plus",
+      "scope": "target",
+      "users": 466,
+      "users_with_history": 466,
+      "history_events": 5611,
+      "cf_oov_events": 573,
+      "cf_oov_event_fraction": 0.10212083407592229,
+      "users_with_cf_oov": 103,
+      "users_with_cf_oov_fraction": 0.22103004291845493,
+      "users_with_cf_oov_fraction_among_nonempty": 0.22103004291845493,
+      "cf_oov_distinct_items": 540,
+      "cf_oov_events_with_metadata": 573
+    },
+    {
+      "group": "history_5_plus",
+      "scope": "source",
+      "users": 466,
+      "users_with_history": 463,
+      "history_events": 4437,
+      "cf_oov_events": 398,
+      "cf_oov_event_fraction": 0.08970024791525806,
+      "users_with_cf_oov": 86,
+      "users_with_cf_oov_fraction": 0.18454935622317598,
+      "users_with_cf_oov_fraction_among_nonempty": 0.1857451403887689,
+      "cf_oov_distinct_items": 382,
+      "cf_oov_events_with_metadata": 398
+    }
+  ]
+}

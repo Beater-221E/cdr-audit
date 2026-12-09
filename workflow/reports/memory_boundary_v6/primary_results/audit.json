@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "users": 800,
+  "requests": 800,
+  "logical_rows": 15008,
+  "cases_sha256": "372f2c2b455a257932a44aee3418c0e8bcb533a4ad5f3df7858bbf5ae79ae894",
+  "shards": [
+    {
+      "reader": "glm53",
+      "shard": "runs/memory_boundary_v6/llm/glm53/shard_0",
+      "rows": 8608,
+      "valid_outputs": 8584,
+      "ranking_format_counts": {
+        "json": 8056,
+        "bare_alias_array": 528
+      },
+      "reader_code_sha256": "21dadaff6775be6f9965637e79bb23be431aedbc636bb2201f51224b13a291c0",
+      "results_sha256": "3586a5914fbbfeadc002a4ae5b498c4136f7661423a73dd391f286ddd6e742f7"
+    }
+  ],
+  "memory_physical_ledger_provided": true,
+  "design_checks": {
+    "status": "passed",
+    "core_users": 800,
+    "auxiliary_users": 256,
+    "prepared_cases": 8608,
+    "core_methods": [
+      "cf_compressed128",
+      "cf_none",
+      "cf_recent128",
+      "cf_retrieved128",
+      "cf_summary128"
+    ],
+    "H1_exact_evidence": true,
+    "primary_candidate_payload_identical": true,
+    "auxiliary_hash_selection_exact": true,
+    "persistent_writer_uses_only_history": true,
+    "cross_preserves_all_target_evidence": true,
+    "text50_retrieval_uses_full50": true
+  },
+  "writer_checks": {
+    "status": "passed",
+    "physical_writer_calls": 2851,
+    "case_cost_references_verified": 8608,
+    "writer_text_unchanged": true,
+    "writer_predecessors_and_prompts_verified": true
+  },
+  "report_code_sha256": "5585250c74dee1580be0170e684152ec67d18c12f26c15f96fb67407335feab9"
+}

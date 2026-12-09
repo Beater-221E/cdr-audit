@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETED",
+  "utc": "2026-11-17T06:13:40.834217+00:00",
+  "automatic_retries": 0,
+  "continuation_calls": {
+    "qwen_reader": 582,
+    "mistral_reader": 1388
+  },
+  "infrastructure_recovery": 1,
+  "original_status_unchanged": "HALTED"
+}

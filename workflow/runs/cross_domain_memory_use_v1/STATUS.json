@@ -1,0 +1,7 @@
+{
+  "updated_utc": "2026-11-12T10:27:59.742753+00:00",
+  "stage": "complete",
+  "recovery": "recovery_v1",
+  "report": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/analysis/confirmation.json",
+  "physical_calls": 4680
+}

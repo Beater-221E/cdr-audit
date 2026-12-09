@@ -1,0 +1,8 @@
+{
+  "stage": "readers_complete",
+  "updated_utc": "2026-11-13T01:47:24.478994+00:00",
+  "experiment": "p1_reader_replication",
+  "planned": 2520,
+  "completed": 2520,
+  "invalid": 12
+}

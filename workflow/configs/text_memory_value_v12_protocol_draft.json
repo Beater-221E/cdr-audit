@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "text_memory_value_v12",
+  "title_zh": "固定推荐工具之上的文字记忆边际价值：统计与实验设计草案",
+  "status": "draft_not_preregistered",
+  "execution_enabled": false,
+  "preregistered": false,
+  "frozen": false,
+  "implementation_status": "design_only_not_implemented",
+  "created_date": "2026-11-09",
+  "purpose": "先分析旧缓存，区分文字修复 LLM 损失与超越 CF 的贡献，再小规模开发；不启动正式实验或大规模推理。",
+  "offline_label_boundary": "纠错、损害和命中仅指离线留出下一次观测交互的排名变化；未观测候选不是已证伪负偏好，不等同真实用户满意度或逐商品偏好因果。",
+  "cached_audit_context": {
+    "v7": "2000 用户，full 与 masked 各三臂的候选、分数 payload 与 direct_ranking 配对差异为零；facts/summary 仅呈现 B block，并非全部历史。full 含 B，masked 去 B，必须使用各 state 自己的 C。",
+    "v8": "TA=full 去 B，TB=full 去 A；TA_MA 是已覆盖信息、TA_MB 是遗漏信息，TB 相反。TA 563 请求八臂、TB 563 请求三臂、full 127 请求四臂的对应候选、分数 payload 与 direct_ranking 匹配差异为零。",
+    "user_overlap": "v7 与 v8 确认用户互斥，但两者现均已被探索；v11 development 16 来自 development 96，validation 64 来自 v8 confirmation 563，不能称全新研究 holdout。",
+    "existing_model": "Qwen2.5-7B-Instruct；fingerprint local-qwen25-7b-a20ae373175ebafd03d98b88；上述缓存 token unknown 记录为零。",
+    "primary_baseline_recommendation": "新主实验 C 优先使用完整可用历史建立行为状态，不能默认沿用 masked CF 弱工具。v7 full-state 更接近原问题，masked 单列探索。",
+    "next_stage_gate": "先做旧缓存分解；若收益主要修复 reader 损失且仍低于 C，不预设后续门控或摘要优化一定能成功，也不一次启动所有缺失预算实验。",
+    "workflow_boundary": "v7/v8 是全部 50 候选及预计算 CF scores 进入 LLM 的受控工具结果读取/重排，不是候选压缩或自主工具调用。不得把 token 节省归因给尚未发生的候选压缩，也不得把静态脚本行为称为自主 agent 规划。"
+  },
+  "decision_question": "当冻结 CF 工具已经利用行为历史后，文字事实及其摘要是否仍提供可重复的质量增益，并在可接受质量损失内降低总 LLM token 成本？",
+  "notation": {
+    "P": "共同候选池；候选是否包括留出目标与候选生成方式必须记录。",
+    "V": "进入 LLM 上下文且允许其排序的候选窗，是 P 的固定子集或 P 本身；主归因比较不得随 arm 改变。",
+    "C": "冻结 CF 在共同可输出候选集合上的确定性排序；C 不是候选池覆盖指标。",
+    "L0": "相同 V、CF 分数与元数据的 LLM 排名；不读取个人历史事实文本或摘要。",
+    "LF": "L0 加该用户的选定历史事实列表。",
+    "LS": "L0 加从 LF 完全相同的选定事实生成的摘要。",
+    "CF_CONTENT": "共同候选池上的 CF 与冻结内容 embedding 分数融合；不使用 LLM 重排。"
+  },
+  "proposed_parameters": {
+    "status": "proposal_not_frozen",
+    "diagnostic_candidate_pool_size": 50,
+    "recommendation_k": 10,
+    "candidate_orders_per_user": 2,
+    "primary_summary_token_budget": 256,
+    "budget_grid": [
+      128,
+      256,
+      512
+    ],
+    "complete_prompt_token_budget": null,
+    "complete_prompt_budget_decision": "仅指单次调用输入上限，开发集预飞后冻结；含候选、工具返回、指令和记忆。不得把 256 误称完整 prompt 预算，也不得将输入上限称为输入加输出的总查询预算。",
+    "visible_window_size": null,
+    "visible_window_decision": "开发预飞后冻结；主归因中所有 LLM arm 相同，并记录 P 与 V 各自目标覆盖率。",
+    "llm_model": null,
+    "tokenizer": null,
+    "generation_parameters": null,
+    "cf_model_and_checkpoint": null,
+    "content_embedding_model": null,
+    "cf_content_fusion_normalization_and_weight": null,
+    "history_fact_selection_policy": null,
+    "history_fact_selection_decision": "只能利用预测前历史、请求和合法候选内容；策略及事实数在开发集选择后冻结，禁止使用留出标签。",
+    "summary_writer_model_and_prompt": null,
+    "summary_factuality_failure_policy": null,
+    "summary_factuality_failure_decision": "冻结前确定固定重试与统一事实列表回退规则，并保留所有失败及重试成本；不得在确认集中按标签或收益筛除摘要。",
+    "confirmation_sample_size_users": null,
+    "noninferiority_epsilon_ndcg_proposal": 0.005,
+    "noninferiority_epsilon_status": "proposal_requires_justification_and_freeze_before_confirmation",
+    "cross_domain_and_sparse_extensions": "later_preregistered_extensions_not_current_confirmatory_claims",
+    "total_query_input_plus_output_token_budget": null,
+    "total_query_budget_decision": "相同总查询预算实验的硬上限覆盖每请求所有实际模型调用的输入加输出，含规划、读取工具结果、失败和重试；在开发预飞后冻结，与单次完整 prompt 输入上限分开。"
+  },
+  "arms": [
+    {
+      "id": "C",
+      "role": "CF 工具直接排序；系统基准和统一排名失败回退",
+      "uses_llm_reader": false,
+      "uses_personal_fact_text": false
+    },
+    {
+      "id": "L0",
+      "role": "工具 + LLM，不加个人事实文本；测 reader 自身影响",
+      "uses_llm_reader": true,
+      "uses_personal_fact_text": false
+    },
+    {
+      "id": "LF",
+      "role": "工具 + LLM + 本人选定事实列表；文本证据基线",
+      "uses_llm_reader": true,
+      "uses_personal_fact_text": true,
+      "fact_set": "F_star"
+    },
+    {
+      "id": "LS",
+      "role": "工具 + LLM + 相同 F_star 的摘要；主文本方案",
+      "uses_llm_reader": true,
+      "uses_personal_fact_text": true,
+      "fact_set": "F_star"
+    },
+    {
+      "id": "CF_CONTENT",
+      "role": "CF + 内容 embedding 融合；检查简单语义工具能否解释收益",
+      "uses_llm_reader": false,
+      "uses_personal_fact_text": false
+    }
+  ],
+  "two_distinct_experiments": {
+    "same_fact_attribution": {
+      "purpose": "隔离选定事实的表达方式，不能把证据选择变化归因给摘要。",
+      "shared_fact_set": "每请求冻结 F_star 及 fact IDs；LF 与 LS 同源、同事实。不能仅因摘要来自同一历史就认定事实等同。",
+      "factuality_checks": "逐项核查来源、事实覆盖与不支持断言；审计不读取留出标签。摘要若丢失事实，必须报告为 lossy-compression 效应，不能把 LS-LF 称为纯表达因果；不得按最终质量选择通过审计的案例。",
+      "token_matching_required": false,
+      "budget_interpretation": "256 是 LS 的候选预算；LF 保留相同事实，实际 token 可不同。若表达无法满足共同完整上下文上限，应在开发阶段调整事实选择，不能在确认时静默删除事实。",
+      "contrasts": [
+        "LF-L0",
+        "LS-LF",
+        "LS-L0"
+      ],
+      "clean_contrast_proposal": "可在开发阶段预定较小、标签盲选择的事实集合，并要求逐项保真改写，作为干净的同事实对照；事实集合及失效处理须在确认前冻结。"
+    },
+    "equal_total_budget_system_comparison": {
+      "purpose": "比较完整可部署记忆访问方式在相同总查询预算下的质量。",
+      "complete_query_budget_includes": [
+        "all_actual_model_call_input_tokens",
+        "all_actual_model_call_output_tokens",
+        "system_and_request",
+        "candidate_metadata",
+        "tool_call_and_result_when_in_context",
+        "personal_memory",
+        "failed_calls_and_retries"
+      ],
+      "same_fact_set_required": false,
+      "information_difference_must_be_logged": true,
+      "interpretation": "事实截断、检索和摘要可使用不同的信息组合；这是系统预算效率比较，不再是纯表达方式归因。",
+      "budget_grid_status": "128/256/512 仅是候选记忆预算网格；完整 prompt 输入上限与所有调用输入加输出的总查询硬上限，均由开发预飞分别确定并冻结。",
+      "output_budget_policy": "同 reader 和解码参数；输出 token 纳入所有调用合计的总查询硬上限，实际输出另报；各调用输出上限不得使总预算超额。",
+      "hard_budget_rule": "每请求所有模型调用输入加输出之和不得超过冻结硬上限；单次完整 prompt 上限只是输入限制。调用前按剩余额度预留最大输出，剩余额度不足按冻结规则回退并记 budget_exhausted，不能静默超额。"
+    }
+  },
+  "data_and_leakage": {
+    "history_cutoff": "各请求只使用预测时点之前的本人行为、反馈、时间和来源。",
+    "cf_prior_cutoff": "离线多用户协同训练的时间边界必须可审计，不能包含预测时点之后的信息；无法核实则不得作无泄漏确认结论。",
+    "item_metadata_cutoff": "记录元数据来源与时间可用性；避免目标反馈或未来评论进入历史和候选内容。",
+    "paired_request_invariants": [
+      "user_id",
+      "prediction_time",
+      "target_id",
+      "P",
+      "V",
+      "CF_scores",
+      "candidate_metadata",
+      "request",
+      "available_history_snapshot"
+    ],
+    "candidate_target_injection": "若在 P 或 V 人工加入真实目标，只能报告条件重排；不得称自然检索端到端召回。",
+    "candidate_metrics": [
+      "target_coverage_in_P",
+      "target_coverage_in_V",
+      "unconditional_quality_when_natural_candidates_are_used",
+      "conditional_quality_with_denominator_explicit"
+    ],
+    "old_data_status": "v7/v8 以及复用其用户的 v11 均属于已探索材料，不可重新命名为独立确认集。",
+    "confirmation_preference": "优先从未分析用户建立确认集；备选是预先冻结的新时间 cohort，明确可能复用用户。",
+    "confirmation_user_overlap_audit": {
+      "required_against": [
+        "all_analyzed_users_in_v1_through_v11",
+        "v7",
+        "v8",
+        "v10",
+        "v11",
+        "all_v12_development_users"
+      ],
+      "required_fields": [
+        "hashed_user_id_manifest",
+        "intersection_count_by_source",
+        "same_user_new_time_count",
+        "request_and_label_overlap_count"
+      ],
+      "decision": "启动确认前必须覆盖 v1–v11 所有已分析用户并公开交集；同旧用户的新时间请求不等于全新用户确认。"
+    },
+    "cohort_selection": "只用预测前信息和预定纳入条件；不按目标属性、观察增益或正向效果筛用户。"
+  },
+  "estimands_and_testing": {
+    "population": "确认 cohort 中符合预定纳入条件的用户；每个用户权重相同。",
+    "independent_unit": "user",
+    "within_user_aggregation": "先对两种候选顺序及预定请求权重平均，再计算跨用户均值；重复请求和跨域记录按同一用户聚类。",
+    "primary_metric": "NDCG@10",
+    "primary_contrast": "LS-L0",
+    "necessary_system_value_contrast": "LS-C",
+    "claim_gate": "先检验 LS-L0；只有通过预定主检验，才沿固定序列检验 LS-C。声称同时有文字增量且优于工具，要求两者均支持正向增益。LS-C 无论显著与否均完整报告。",
+    "primary_alpha_two_sided": 0.05,
+    "confidence_interval": "用户聚类、配对 bootstrap 95% CI；抽样时保留同用户所有 arm、顺序和时间点。",
+    "bootstrap_replicates_proposal": 10000,
+    "bootstrap_seed_status": "冻结时记录；当前未决定。",
+    "secondary_quality_metrics": [
+      "Recall@10",
+      "MRR_optional_if_preregistered"
+    ],
+    "secondary_contrasts": [
+      "LF-L0",
+      "LS-LF",
+      "LS-CF_CONTENT"
+    ],
+    "multiplicity": "上述三个次要 NDCG 对照组成预定 Holm family；Recall、成本和预算曲线的检验 family/层级在冻结前另行明确。探索性转移和曝光图不作为额外未校正主检验。",
+    "effect_reporting": [
+      "paired_mean_difference",
+      "95_percent_CI",
+      "user_count",
+      "positive_zero_negative_user_differences",
+      "gross_gains_and_losses",
+      "invalid_output_rate"
+    ],
+    "subgroup_policy": "历史稀疏、跨域等属于后续预注册扩展；需直接检验交互，不用一组显著另一组不显著推断异质性。",
+    "causal_boundary": "文本暴露、八格转移及分数分解不能单独证明自然摘要机制、中介效应或 attention 因果路径。质量与机制指标各自报告独立 CI；不以曝光显著替代质量显著。"
+  },
+  "hit_transition_decomposition": {
+    "bit_order": [
+      "C_hit10",
+      "L0_hit10",
+      "LS_hit10"
+    ],
+    "weighting": "每用户等权；先计算该用户在两顺序及请求上的各格比例，再平均。",
+    "cells": [
+      {
+        "bits": "000",
+        "meaning": "三者都未命中"
+      },
+      {
+        "bits": "001",
+        "meaning": "文本救回 CF 与无文本 LLM 都未命中的目标"
+      },
+      {
+        "bits": "010",
+        "meaning": "文本毁掉无文本 LLM 对 CF 错误的纠正"
+      },
+      {
+        "bits": "011",
+        "meaning": "无文本 LLM 已纠正 CF，文本维持命中"
+      },
+      {
+        "bits": "100",
+        "meaning": "CF 命中，两个 LLM 都丢失"
+      },
+      {
+        "bits": "101",
+        "meaning": "文本修复无文本 LLM 丢掉的 CF 命中"
+      },
+      {
+        "bits": "110",
+        "meaning": "文本新增破坏"
+      },
+      {
+        "bits": "111",
+        "meaning": "三者都命中"
+      }
+    ],
+    "net_formula": "Recall10(LS)-Recall10(L0) = p001 + p101 - p010 - p110",
+    "target_assumption": "每请求一个留出正目标，此时 Hit@10 等于 Recall@10。",
+    "interpretation": "这是后验结果描述，不能把 001 自动等同于发现了 CF 未编码的语义信息，也不能用转移格选择确认样本。"
+  },
+  "ndcg_additive_decomposition": {
+    "symbols": "c=NDCG(C), l=NDCG(L0), t=NDCG(LS), x_plus=max(x,0)",
+    "identity": "t-l = [min(t,c)-min(l,c)] + [(t-c)_plus-(l-c)_plus]",
+    "below_baseline_change": "a=min(t,c)-min(l,c)",
+    "above_baseline_change": "b=max(t-c,0)-max(l-c,0)",
+    "four_nonnegative_terms": {
+      "repair": "max(a,0)",
+      "exceed": "max(b,0)",
+      "lose_excess": "max(-b,0)",
+      "worsen_deficit": "max(-a,0)"
+    },
+    "net_identity": "t-l = repair + exceed - lose_excess - worsen_deficit",
+    "aggregation": "逐请求计算后按预定用户权重平均；精确恒等式应在分析器中做数值自检。",
+    "interpretation": "分数基准以下的回补与基准以上的增益是代数分解，不是自然语言信息的因果机制鉴定。"
+  },
+  "invalid_outputs_and_costs": {
+    "ranking_failure_rule": "各 LLM arm 采用相同校验、同固定重试上限；仍无效则返回同一候选窗的 C 排名。",
+    "required_output_checks": [
+      "legal_item_ids",
+      "no_duplicates",
+      "required_list_length",
+      "parseability",
+      "no_out_of_window_items"
+    ],
+    "primary_analysis": "保留所有预定请求与实际回退，按系统真实策略做 intention-to-treat 比较。",
+    "sensitivity": "共同有效请求上的配对分析；明确它可能存在结果选择偏差，不替代主结果；报告纳入用户数与有效顺序数。",
+    "report_by_arm": [
+      "first_attempt_invalid_rate",
+      "final_fallback_rate",
+      "retry_count",
+      "fallback_reason",
+      "quality_with_fallback",
+      "common_valid_quality"
+    ],
+    "token_ledger_fields": [
+      "build_input_tokens",
+      "build_output_tokens",
+      "update_input_tokens",
+      "update_output_tokens",
+      "query_input_tokens_including_tool_returns",
+      "query_output_tokens",
+      "failed_and_retry_tokens"
+    ],
+    "construction_sharing": "若多个 arm 共用缓存，系统方案独立计入其部署所需成本；另报本次实验实际产生的调用成本，避免两者混淆。",
+    "amortized_formula": "mean_tokens = (all_unique_build_call_input_and_output + all_unique_update_call_input_and_output + all_unique_query_call_input_and_output)/Q; failures_and_retries_are_already_included_once",
+    "cache_and_update_policy": "所有对照采用一致、预先冻结的服务时间窗与更新触发规则；不得将一组每次重建与另一组永久缓存直接比较。",
+    "non_llm_costs": "CF 训练、embedding、索引和工具时延另外报告；CF 无 LLM 输入输出 token 不能被描述为有可节省的 LLM 成本。",
+    "feature_exposure": "仅为探索性次要诊断，不能替代 NDCG/Recall 主结果。",
+    "tool_stage_accounting": "固定工具阶段按真实执行记账：静态调用工具且不使用 LLM 时不虚构规划或二次 API token；若未来加入自主工具调用，只按实际模型请求、工具返回再次进入上下文及真实 usage 计成本，另设独立对照。",
+    "deduplication_rule": "以唯一 call_id 的实际 input/output usage 作为可加成本账本。工具 payload 已计入 query_input 时不能再加，failed_and_retry_tokens 若已包含在对应 build/update/query 输入输出中仅作诊断子集，不能二次求和。"
+  },
+  "budget_and_noninferiority": {
+    "same_quality_claim": "未检出显著差异不等于质量相同。",
+    "reference_arm_proposal": "LF；如另加原始全历史参照，必须在确认前明确加入并冻结，不能事后更换参照。",
+    "quality_margin_ndcg_proposal": 0.005,
+    "decision_rule": "便宜方案相对预定参照的 NDCG 差 95% CI 下界高于 -epsilon，且总 LLM token 成本差的 95% CI 上界低于 0，才支持质量非劣且节省 token。",
+    "distinction": "非劣效表示质量未低于可接受界值；若宣称双向等效，应额外预定等效检验。",
+    "budget_selection": "预算、事实选择、prompt、候选窗与融合权重仅在开发集选择；确认集不得选择最佳点。",
+    "cross_validation": "若开发使用交叉验证，按用户分折；每折的选择只看其他折标签，保留 out-of-fold 预测。外层确认集仍不得参与选择。",
+    "curve_policy": "若全部预算点用于确认，必须预定同时置信区间或比较 family；否则曲线仅探索性，冻结的一个工作点作确认。",
+    "gate_status": "具体统计 family、成本观察窗、epsilon 科学依据、模型和工作点尚未决定，确认禁止执行。"
+  },
+  "precision_and_sample_size": {
+    "final_n_users": null,
+    "current_status": "not_decided_recompute_from_user_level_cache_before_freeze",
+    "illustrative_paired_sd_range": [
+      0.18,
+      0.23
+    ],
+    "sd_source_note": "旧 v7/v8 配对差提供约略尺度；不能直接替代新 LS-L0 协议的实际方差。",
+    "planning_formula": "N approximately ((z_0.975 + z_0.80) * paired_sd / delta)^2",
+    "planning_assumptions": "单一双侧 alpha=.05、80% power、正态近似、独立用户；未包含多重比较、聚类设计变化、失效或分组交互。",
+    "scenarios": [
+      {
+        "absolute_ndcg_gain": 0.01,
+        "approximate_users_rounded_range": [
+          2600,
+          4200
+        ]
+      },
+      {
+        "absolute_ndcg_gain": 0.02,
+        "approximate_users_rounded_range": [
+          650,
+          1050
+        ]
+      }
+    ],
+    "noninferiority_precision_note": "epsilon=.005 比检测 .01 更苛刻；若真差接近零，粗略 N 可能约一万至一万七千，仍需按确认协议重算，不据此自动启动。",
+    "prohibition": "不得使用事后 power 将非显著结果解释为无效；报告 CI 相对于预定最小有意义效应的位置。"
+  },
+  "staged_plan": [
+    {
+      "phase": 1,
+      "id": "cached_exploratory_decomposition",
+      "execution": "CPU analysis only after separate implementation review",
+      "actions": [
+        "核对 v7/v8 同请求和 payload 不变量",
+        "在真实可对应的 C/L0/LF/LS 缓存上计算净效应、八格与连续分解",
+        "审计 v11 各 arm 已含历史文本，不将其 sham 误作 L0",
+        "估计用户级配对方差"
+      ],
+      "new_inference": false
+    },
+    {
+      "phase": 2,
+      "id": "small_budget_development",
+      "execution": "not_started_pending_protocol_preflight",
+      "actions": [
+        "确定模型、事实选择及同事实审计",
+        "预飞完整 prompt 和 token 上限",
+        "验证日志、fallback、候选顺序与成本统计",
+        "只在开发集选择预算与融合参数"
+      ],
+      "call_budget": null
+    },
+    {
+      "phase": 3,
+      "id": "freeze_and_confirmation",
+      "execution": "blocked_by_draft_status",
+      "actions": [
+        "签定用户交集审计、全局时间切分与候选规则",
+        "确定样本量、epsilon、统计 family、全部模型与提示词",
+        "记录代码、数据、配置和候选清单哈希并外部留存时间戳",
+        "之后另行启用确认，不复用开发标签作确认"
+      ],
+      "new_inference": false
+    }
+  ],
+  "unresolved_before_freeze": [
+    "候选生成是否自然检索或人工注入目标；P/V 大小与任务覆盖范围",
+    "模型、tokenizer、CF checkpoint 及全局时间切分",
+    "事实选择策略、事实同一性标准、摘要事实失败和重试规则",
+    "单次完整 prompt 输入上限、所有调用输入加输出的总查询硬上限、prompt 与随机种子",
+    "确认用户与旧 cohort 交集、请求和标签重合审计",
+    "独立用户样本量与固定停止规则",
+    "epsilon=.005 是否有合理实际意义及非劣效检验 family",
+    "统一缓存更新政策与摊销服务时间窗",
+    "CF_CONTENT 融合方法及开发集选择规则",
+    "分析器实现、恒等式自检与输出校验；当前文件仅设计草案"
+  ],
+  "evidence_links": [
+    {
+      "label": "v7/v8 缓存配对与工作流审计",
+      "path": "reports/text_memory_value_v12/cached_pairing_audit.json",
+      "role": "paired_payload_and_workflow_audit"
+    },
+    {
+      "label": "v7 主张审计",
+      "path": "reports/v7_claim_audit_2026_11_08.json",
+      "role": "exploratory_evidence"
+    },
+    {
+      "label": "v8 主张审计",
+      "path": "reports/v8_claim_audit_2026_11_08.json",
+      "role": "exploratory_evidence"
+    },
+    {
+      "label": "v7/v8 执行审计",
+      "path": "reports/v7_v8_execution_audit_2026_11_08.html",
+      "role": "audit"
+    },
+    {
+      "label": "v11 完成报告与限制",
+      "path": "reports/attention_heads_v11/pilot/index.html",
+      "role": "mechanism_limits_not_L0_comparison"
+    },
+    {
+      "label": "旧配对差精度审计",
+      "path": "reports/feature_salience_v10/weak_effect_precision.json",
+      "role": "planning_only"
+    },
+    {
+      "label": "UPR，ACL 2024 主会",
+      "url": "https://aclanthology.org/2024.acl-long.753/",
+      "role": "verified_related_work_text_profiles_and_feature_exposure"
+    },
+    {
+      "label": "ReLLa，WWW 2024",
+      "url": "https://arxiv.org/html/2308.11131",
+      "role": "verified_related_work_retrieval_and_tuning_ablation"
+    },
+    {
+      "label": "LUPE，Findings EMNLP 2026",
+      "url": "https://aclanthology.org/2026.findings-emnlp.338/",
+      "role": "verified_related_work_trained_profile_writer_frozen_reader"
+    }
+  ],
+  "novelty_boundary": "已有研究讨论文字画像、历史检索和 token 压缩；本草案拟量化固定 CF 工具之上的条件增量及其成本，尚未声称首次、创新性已确认或机制已证明。"
+}

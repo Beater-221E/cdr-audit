@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "scope": "Independent raw-data reconstruction without model outcomes",
+  "requests": 800,
+  "native_user_overlap_old_amazon14": 0,
+  "shared_users": 10901,
+  "heldout_bank": 4408,
+  "training_events": 1082287,
+  "training_users": 168690,
+  "candidate_items_checked": 40000,
+  "source_prefix_available": 768,
+  "history_bins": {
+    "1-4": 314,
+    "5+": 486
+  },
+  "source_rows": {
+    "Industrial_and_Scientific": 298755,
+    "Office_Products": 1340686
+  },
+  "source_sha256": {
+    "Industrial_and_Scientific": "a57fbb873083c28898d2e7e27dcb5cd78f36be1d218b4be7359477e6684a7b8e",
+    "Office_Products": "85b289e401f67d4f85f4ea3a3b7475524906f47046530610a509a76b66fcddce"
+  },
+  "first_eligible_target_skips": {
+    "cold_target": 9778,
+    "no_warm_prefix": 361,
+    "repeat_target": 15
+  },
+  "eligible_by_domain": {
+    "Industrial_and_Scientific": 986,
+    "Office_Products": 1040
+  },
+  "manifest_sha256": "bab0f992439998248d8421257fda77db851af360b8519897cefbda07bbd40cca",
+  "code_sha256": "061bedbd83c35b4826f0f8b73c2a4f70834f88de8dca36345d3f051a6cc91039",
+  "limitations": [
+    "Processed data is rating>=4 and full-period 5-core filtered; selection bias is retained and disclosed.",
+    "Metadata is untimed; text uses title/category/brand, never average rating or future popularity.",
+    "Shared-user membership uses full period; pre-query source history is separately measured.",
+    "Artificial metadata derangement is a controlled intervention; injected target/sample50 measures conditional ranking, not retrieval effectiveness.",
+    "Native IDs across anonymous dataset versions do not establish physical-person nonoverlap."
+  ]
+}

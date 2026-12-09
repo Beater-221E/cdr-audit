@@ -1,0 +1,25 @@
+{
+  "schema": "pre-inference-feasibility-amendment-v1",
+  "date_utc": "2026-11-16",
+  "model_calls_at_amendment": 0,
+  "authorization": "User authorized non-human-review experiments and background execution; this reduces the announced call budget.",
+  "original_target_users": 400,
+  "original_feasibility_gate": "FAILED; preserved in prepared/inventory_corrected.json, with the initial over-conservative inventory also retained",
+  "corrected_inventory": {
+    "shared_users": 10901,
+    "historically_exposed_or_prepared_users": 6260,
+    "unused_users": 4641,
+    "eligible_by_target_domain": {"Industrial_and_Scientific": 98, "Office_Products": 113},
+    "time_compatible_pairs_by_target_domain": {"Industrial_and_Scientific": 49, "Office_Products": 56}
+  },
+  "new_target_users": 196,
+  "new_per_domain_users": 98,
+  "selection": "Same seed 20261117, original eligibility, same deterministic time-compatible pairing and pair hash; use 49 pairs per target domain, the largest balanced available cohort. No target ranks or model outcomes used in this revision.",
+  "repeat_users": "All 196 users, 98 complete donor pairs; primary H2 retains nearly the original planned repeat sample size of 200.",
+  "layout_users": "All 196; exact normalized text, <=5% source-token difference, at least ceil(0.9*196)=177 changed texts or skip without retuning.",
+  "invalid_gate": "Maximum 4 reconciled format-invalid responses per writer version / reader arm, approximately the original 2% threshold; any technical invalidity or unknown transport stops.",
+  "maximum_calls": {"writer": 588, "qwen_reader": 1980, "mistral_reader": 1388, "encoder": 0, "total": 3956},
+  "interpretation": "Sample-limited independent-user replication, not completion of the originally planned 400-user confirmation. The intervals may be too wide to exclude the 0.01 practical threshold. No null-as-equivalence or unified-mechanism claim.",
+  "unchanged": ["source eligibility", "target event rule", "CF checkpoints", "candidate seed and construction", "writer and reader prompts", "temperature and token limits", "same-version donor contrast", "paired repeat estimand", "bootstrap method and confidence families"],
+  "frozen_historical_runs_modified": false
+}

@@ -1,0 +1,25 @@
+{
+  "version": "memory-boundary-v6",
+  "created_unix": 1794026943.637421,
+  "dataset": "Amazon Reviews 2023",
+  "cutoff_utc": "2021-01-01T00:00:00Z",
+  "cutoff": 1609459200,
+  "seed": "verification-v5-20261106",
+  "scope": "Independent same-platform two-domain cohort for personal-memory and backend attribution; pretrained backends; no v5 users reused.",
+  "heldout_rule": "shared native users with SHA256(seed,bank,user) mod 100 < 40; entire bank excluded from training",
+  "domain_assignment": "SHA256(seed,domain,user) mod 2; domain assignment precedes eligibility and outcomes",
+  "selection": "Exclude v5 selected native users; next400 per assigned domain in original v5 SHA256(seed,selection,user) order; one request per user",
+  "target": "first eligible post-cutoff singleton positive warm unseen item event with >=1 target-domain prefix event and >=1 warm target prefix event; earlier ineligible events remain in strict prefix",
+  "candidates": "target plus49 seeded uniform warm target-domain unseen items; original v5 seed; backend attribution on original50 with full-catalog sensitivity",
+  "backends": "Reuse frozen v5 SVD32, SASRec checkpoint, and content TF-IDF/LSA64; no fitting or model selection.",
+  "offline_conditions": "CF/content last1,last3,all target histories x source weight0,.1,1; domain-average states combined as target_state+weight*source_state; empty and length-matched donor history; SAS/popularity target-only.",
+  "donor_rule": "Same target domain, different heldout user, recipient-hash rotation of donor hash order. Prefer first donor with enough strict pre-query events, then most recent matching count. If none long enough, longest available with unmatched flag. No target-based filtering.",
+  "limitations": [
+    "Processed data is rating>=4 and full-period 5-core filtered; selection bias is retained and disclosed.",
+    "Metadata is untimed; text uses title/category/brand, never average rating or future popularity.",
+    "Shared-user membership uses full period; pre-query source history is separately measured.",
+    "Injected target/sample50 measures conditional ranking, not retrieval effectiveness."
+  ],
+  "per_domain": 400,
+  "code_sha256": "ae6f13fcf8d2b4f052b446f7f4be8d9c6587127289e312ea6f661cfbb58e3572"
+}

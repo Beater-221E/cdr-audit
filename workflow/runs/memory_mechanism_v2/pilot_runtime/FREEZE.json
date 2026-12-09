@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-11-15T23:26:13.264622+00:00",
+  "reader_cap": 376,
+  "technical_cap": 16,
+  "formal_cap": 360,
+  "automatic_retries": 0,
+  "files": {
+    "runs/memory_mechanism_v2/pilot_prepared/evaluation_labels.json": "fb9e4af46e7142a39f7bcdfadecd5078638e6e080692350a2a786d9e71cbdb35",
+    "runs/memory_mechanism_v2/pilot_prepared/requests.jsonl": "42dcc38b48b7c961a03862ed132dfe1bd47d776ae52ba80805525cc852b1e95d",
+    "runs/memory_mechanism_v2/pilot_prepared/input_manifest.json": "b14936d5ed5c072f1dbbeeb4332d7458d0525835b97e868d5aa6acf8fa2f5caf",
+    "runs/memory_mechanism_v2/pilot_prepared/protocol.json": "5337b3975cf8af11647fffa001a207ea32ac97d102f85de4205206a5b6ebbacf",
+    "runs/memory_mechanism_v2/pilot_runtime/AUTHORIZATION.json": "2df0457786a0bf2a7ef42f9cf4be473c3fc8fac667c68b60944f0b2de8f53664",
+    "runs/memory_mechanism_v2/pilot_runtime/PREFLIGHT.json": "aba768dc1bb6cac80bf3e366c50dd4a5b20dffccdcd3df9bebebce98260437a9",
+    "scripts/run_memory_measurement_pilot_v2.py": "584a68237d73d769a24f40190643bc989ee157a5f5c7c8e2a9cef78f1bd524cf",
+    "scripts/prepare_memory_measurement_pilot_v2.py": "a646e9e520a131cdeb71546a6c0bab72fd1c7557bc7696d84fa87840a5005f90",
+    "scripts/run_memory_revision.py": "1fe44c804758549a5a9386e506485f06c190fce626551f43675195d0d305626f",
+    "scripts/run_cross_domain_memory_use.py": "b6ffa9f0c61e7a45fce974d14bc7de89e03d59af65e5a21a09b3844090f6e45f",
+    "integrations/interecagent/serve_local.py": "fa70c280e265d998aeb0f3dfee12eb0b33cfd12cb7348ca38336ff6b0fb8797e"
+  }
+}

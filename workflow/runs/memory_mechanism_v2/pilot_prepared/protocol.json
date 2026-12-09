@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_RUN",
+  "new_model_calls": 0,
+  "technical_reader_cap": 16,
+  "formal_reader_cap": 360,
+  "total_reader_cap": 376,
+  "writer_cap": 0,
+  "encoder_cap": 0,
+  "implicit_retries_allowed": 0,
+  "technical_gate": "16/16 valid and untruncated before format phase",
+  "formal_gate": {
+    "valid_top20": ">=118/120",
+    "exact_ordered_repeat10": ">=114/120",
+    "exact_ordered_top10_vs_top20_prefix_using_repeat1": ">=114/120"
+  },
+  "stop_after_stage": "format: requires separate authorization for pilot extension or main",
+  "on_failure": "retain records and stop; no automatic full50 or prompt/budget tuning",
+  "labels_isolated_from_payload": true,
+  "server_identity_check": "PENDING_BEFORE_EXECUTION",
+  "resource_check": "NOT_PERFORMED_THIS_PREPARATION",
+  "runner": "NO_MODEL_EXECUTION_IMPLEMENTED_BY_THIS_PREPARER",
+  "interpretation": "new output task; does not recover old hidden ranks"
+}

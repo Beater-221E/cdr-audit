@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "scope": "Reader-independent frozen-case replay; no LLM outcomes read",
+  "cases": 12800,
+  "users": 800,
+  "permutation_input_token_deltas": {
+    "0": 9600
+  },
+  "actual_changed_descriptions": {
+    "20": 2400
+  },
+  "checks": [
+    "identity/history/candidate hashes",
+    "identical membership and alias assignment",
+    "A/B order and scores recomputed from frozen backend maps",
+    "three pre-specified cycle derangements",
+    "correct item-title-category binding",
+    "samepair exact serialized Qwen token count",
+    "full prompt budget"
+  ],
+  "cases_sha256": "c266c5e19e2b984e687e8d4831f351188e96c3dd6c5a94b5817e6bd08974b7f2",
+  "code_sha256": "42d91f16bbdfbe541a4604a316f1e7b69d2fd403e77692be1e6b8a8d71822c56"
+}

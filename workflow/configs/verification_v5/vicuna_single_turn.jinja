@@ -1,0 +1,4 @@
+{%- if messages|length != 2 or messages[0]['role'] != 'system' or messages[1]['role'] != 'user' -%}
+{{- raise_exception('This frozen Vicuna adapter requires exactly system and user messages.') -}}
+{%- endif -%}
+{{- bos_token + ' ' + messages[0]['content'] + ' USER: ' + messages[1]['content'] + ' ASSISTANT:' -}}

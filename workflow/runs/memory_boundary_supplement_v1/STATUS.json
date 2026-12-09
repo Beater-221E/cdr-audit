@@ -1,0 +1,32 @@
+{
+  "schema": "memory-boundary-completed-status-v1",
+  "updated_utc": "2026-11-13T01:57:23.344767+00:00",
+  "status": "all_authorized_experiments_and_analysis_completed",
+  "p1": {
+    "completed": 2520,
+    "planned": 2520,
+    "invalid": 12,
+    "active_execution": "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p1_reader_replication/ACTIVE_EXECUTION.json",
+    "receipt": "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/FINISHED.json"
+  },
+  "p2": {
+    "completed": 2520,
+    "planned": 2520,
+    "invalid": 9,
+    "receipt": "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p2_cf_fields/FINISHED.json"
+  },
+  "ai_review": {
+    "completed": true,
+    "cases": 95,
+    "reviews": 2,
+    "human_annotation": false,
+    "receipt": "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/human_review/AI_REVIEW_STATUS.json"
+  },
+  "independent_audit_passed": true,
+  "metric_mismatches": 0,
+  "conclusions": "$PROJECT_HOME/agent4rec/reports/memory_boundary_supplement_v1/conclusions_and_claim_comparison.txt",
+  "evidence": "$PROJECT_HOME/agent4rec/reports/memory_boundary_supplement_v1/completed_evidence.json",
+  "historical_failure_status_preserved": true,
+  "original_global_server_log_reconciliation": false,
+  "new_optional_experiments_started": false
+}

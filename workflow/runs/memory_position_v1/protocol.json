@@ -1,0 +1,95 @@
+{
+  "schema": "memory-position-v1",
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_RUN",
+  "new_model_calls": 0,
+  "reader_calls_authorized": 0,
+  "formal_users": 320,
+  "formal_domain_bucket_cells": 8,
+  "formal_users_per_cell": 40,
+  "formal_arms": [
+    "F_after",
+    "M_after",
+    "F_before",
+    "M_before"
+  ],
+  "repeats": 2,
+  "formal_reader_cap": 2560,
+  "technical_users": 8,
+  "technical_reader_cap": 16,
+  "total_reader_cap": 2576,
+  "new_writer_cap": 0,
+  "new_encoder_cap": 0,
+  "automatic_retries": 0,
+  "requested_k": 10,
+  "model": "Qwen2.5-7B-Instruct",
+  "temperature": 0,
+  "max_tokens": 256,
+  "source_payload": "original confirmation LF/LM request_payload",
+  "after_top_level_key_order": [
+    "candidates",
+    "source_evidence",
+    "target_domain"
+  ],
+  "before_top_level_key_order": [
+    "source_evidence",
+    "candidates",
+    "target_domain"
+  ],
+  "only_intervention": "move source_evidence to first top-level key; all other payload content unchanged",
+  "technical_selection": "one main-excluded user per domain x CF bucket, minimum fixed SHA256; each user one arm repeated twice",
+  "technical_bucket_arm_map": {
+    "1-5": "F_after",
+    "6-10": "M_after",
+    "11-20": "F_before",
+    "21-50": "M_before"
+  },
+  "technical_gate": {
+    "valid": 16,
+    "exact_repeat_pairs": 8
+  },
+  "formal_gate": {
+    "per_arm_requests": 640,
+    "minimum_valid_per_arm": 628,
+    "maximum_invalid_per_arm": 12,
+    "per_arm_repeat_pairs": 320,
+    "minimum_exact_repeat_pairs_per_arm": 304,
+    "minimum_total_exact_repeat_pairs": 1216,
+    "maximum_failed_repeat_pairs_per_arm": 16,
+    "invalid_pairs_fail": true
+  },
+  "primary": "K_position_HR10=(M_before-F_before)-(M_after-F_after)",
+  "primary_metric": "HR@10",
+  "effect_margin": 0.02,
+  "ci": 0.95,
+  "weights": "N_domain_bucket/40; fixed eight-stratum population proportions N_h/840",
+  "bootstrap": {
+    "unit": "full-840 donor components retained after subset selection",
+    "stratification": "target_domain",
+    "replicates": 10000,
+    "seed": 20261111,
+    "quantile_method": "linear",
+    "replicate_normalization": "within each of eight domain x CF bucket strata, then fixed N_h/840",
+    "cross_domain_component_policy": "stop before execution",
+    "max_attempts": 100000,
+    "max_empty_draw_fraction": 0.01,
+    "degenerate_range_tolerance": 1e-12,
+    "degenerate_ci_width_tolerance": 1e-12,
+    "degenerate_policy": "report numeric CI but no equivalence/mechanism inference"
+  },
+  "invalid_policy": "strict-zero for verified executed invalid generations; rank NA; no CF fallback",
+  "missing_policy": "missing/unexecuted/uncertain executions are not zero; no complete primary on partial formal run",
+  "common_valid": "all 8 requests valid per user; eight-stratum standardization; preserve component IDs; undefined if any stratum empty",
+  "schedule_salt": "memory_position_v1_20261115",
+  "stage_order": [
+    "technical",
+    "formal"
+  ],
+  "all_requests_fresh": true,
+  "branches_authorized": false,
+  "branch_requests_prepared": 0,
+  "post_A_action": "STOP and write decision; all B variants require separate protocol and explicit authorization",
+  "resource_preflight": "PENDING_AFTER_AUTHORIZATION",
+  "execution_code_freeze": "PENDING_BEFORE_INFERENCE",
+  "interpretation": "exploratory within previously observed IO cohort; no identified internal mediator; no universal deficit claim",
+  "comparison_precision": "Use unrounded values; equality at a boundary does not exclude it"
+}

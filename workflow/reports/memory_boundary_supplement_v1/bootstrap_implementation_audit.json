@@ -1,0 +1,73 @@
+{
+  "audit_type": "independent_analytic_sanity_checks_and_code_review",
+  "created_utc": "2026-11-13T00:42:05.922567+00:00",
+  "read_current_p1_model_outputs": false,
+  "read_current_p2_model_outputs": false,
+  "called_models": false,
+  "modified_frozen_inputs_or_scripts": false,
+  "passed": true,
+  "checks": [
+    {
+      "name": "single_component_exact_mean",
+      "passed": true
+    },
+    {
+      "name": "fixed_user_weighted_domain_shares",
+      "passed": true
+    },
+    {
+      "name": "unequal_component_denominator_exact_enumeration",
+      "passed": true
+    },
+    {
+      "name": "exact_interval_levels_and_shared_resamples",
+      "passed": true
+    },
+    {
+      "name": "hand_computed_contrast_and_interaction_signs",
+      "passed": true
+    },
+    {
+      "name": "frozen_donor_component_validation_and_reciprocity",
+      "passed": true
+    }
+  ],
+  "frozen_population": {
+    "users": 840,
+    "target_domain_counts": {
+      "Industrial_and_Scientific": 368,
+      "Office_Products": 472
+    },
+    "components": 420,
+    "component_counts_by_domain": {
+      "Industrial_and_Scientific": 184,
+      "Office_Products": 236
+    },
+    "component_size_distribution": {
+      "2": 420
+    }
+  },
+  "implementation_findings": [
+    "No implementation error identified in checked_components, paired_bootstrap, contrast_arrays, or analyze_subset.",
+    "Resampling uses whole donor components within target domain, equal component sampling probabilities, fixed observed user-weighted domain shares, and sampled-user denominators.",
+    "All contrast columns use the same resampling counts, preserving paired differences and difference-in-differences.",
+    "Percentiles are 2.5/97.5 for ci95 and 1.25/98.75 for ci97_5; the latter provides approximate Bonferroni protection for the two prespecified primary contrasts only.",
+    "Main population has 420 reciprocal pairs; restricted sensitivities can have singleton surviving components and correctly resample those observed subsets using their own domain shares.",
+    "Common-valid selects users with all six outputs valid; no-summary-fallback excludes either own or donor fallback across all six records; these are selected populations, not unbiased replacements for the all-user main estimand."
+  ],
+  "interpretation_constraints": [
+    "Use ci97_5 when making a joint confirmatory claim about the two supplement primary contrasts; ci95 alone is marginal and explanatory elsewhere.",
+    "An interval crossing zero is not proof of no effect. An upper endpoint below +0.01 excludes that magnitude of benefit at the reported confidence level but does not prove equivalence unless the full interval is inside [-0.01,+0.01].",
+    "A negative interval excluding zero establishes direction under the bootstrap assumptions, not necessarily a loss exceeding 0.01; that requires an upper endpoint below -0.01.",
+    "These follow-ups reuse the already analyzed cohort; intervals describe uncertainty under the sampling/bootstrap assumptions and do not turn this into independent-user replication.",
+    "Strata and numerous secondary contrasts remain descriptive/explanatory; no multiplicity correction for all such comparisons is implemented or claimed.",
+    "Finite-sample percentile bootstrap coverage is approximate; a correct implementation does not guarantee nominal coverage or eliminate sampling and model-family limitations."
+  ],
+  "source_sha256": {
+    "scripts/analyze_memory_boundary_supplement_v1.py": "01c3926c8a64184275930e56ebecdf2a43cadd795128c869261fe9f0d6146673",
+    "runs/cross_domain_memory_use_v1/prepared/confirmation.json": "e5b44327c500e682b03ef95660a3b45b5f50267b8040f0c882838a2424a85f8e",
+    "runs/cross_domain_memory_use_v1/reader/confirmation/donors.json": "ef096bea31f5cb03388efdeb29a1876247ad773eb061b88e7d0aaca87269a23d",
+    "runs/memory_boundary_supplement_v1/protocol.json": "fd19c3c1ef3d2d952bb9ea8bb3515f0221d76ef0acb5dcc055cc0b87839b207a",
+    "scripts/audit_memory_boundary_bootstrap_v1.py": "ef95759aa7fad022ff6a3c90ec316f6771d22be923c801e17a02f31c881a3108"
+  }
+}

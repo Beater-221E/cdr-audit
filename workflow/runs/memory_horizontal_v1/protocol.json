@@ -1,0 +1,139 @@
+{
+  "schema": "memory-horizontal-v1",
+  "created_utc": "2026-11-13T02:45:43.330787+00:00",
+  "authorization": "User: 请你继续进行横向实验; new independent domain pair and one alternative writer.",
+  "original_experiments_immutable": true,
+  "new_domain_selection_plan_sha256": "7185b2beaaf4d22f6ee3c09117d5970cd61b18108e2d2ebf61d05faafcccc3d3",
+  "experiments": {
+    "new_domain": {
+      "domains": [
+        "CDs_and_Vinyl",
+        "Video_Games"
+      ],
+      "max_users_per_target_domain": 420,
+      "max_users": 840,
+      "minimum_policy": "All eligible assigned users if fewer than cap; no reassignment, replacement domain or outcome-dependent expansion.",
+      "writer": "Qwen2.5-7B-Instruct",
+      "reader": "Qwen2.5-7B-Instruct",
+      "arms": [
+        "C",
+        "L0",
+        "LF",
+        "LM"
+      ],
+      "planned_calls": "N writers + 3N readers; N <= 840",
+      "primary": "LM - LF",
+      "bootstrap_unit": "user, stratified by target_domain",
+      "independent_users": "Exclude all prior experiment users and all 10901 original shared users.",
+      "cf_exclusion": "Exclude every shared user of the NEW domain pair from CF training.",
+      "interpretation": "External task replication; domain, cohort, items and trained CF jointly differ. No causal domain-effect claim."
+    },
+    "alt_writer": {
+      "n_users": 840,
+      "writer": "Mistral-7B-Instruct-v0.3",
+      "reader": "Qwen2.5-7B-Instruct",
+      "writer_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "changed": "Only writer model family/revision and its native tokenizer/chat template.",
+      "fixed": [
+        "Original F, target histories, CF, candidates and reader payload construction",
+        "writer system instruction, temperature=0, max_tokens=192, prose<=120 words",
+        "original parser and writer->F / reader->CF fallback"
+      ],
+      "primary": "LM_MistralWriter - LF_original",
+      "exploratory_writer_comparison": "LM_MistralWriter - LM_QwenWriter",
+      "bootstrap_unit": "original donor-component, stratified by target_domain",
+      "planned_writer_calls": 840,
+      "planned_reader_calls": 840,
+      "note": "Equal upper-bound rules do not imply equal realized tokens, words, information or compression.",
+      "baselines_reused": [
+        "C",
+        "L0",
+        "LF",
+        "LM_QwenWriter"
+      ]
+    }
+  },
+  "qwen": {
+    "model": "Qwen2.5-7B-Instruct",
+    "base_url": "http://127.0.0.1:18090",
+    "pod": "user-1928703",
+    "server_log": "runs/interecagent_reproduction/local_server/requests.jsonl",
+    "expected_server_identity": {
+      "model": "Qwen2.5-7B-Instruct",
+      "reference_manifest_sha256": "53b2fa5379af860328d113faf6c77fada613317f641456c3c5da689c9e58340a",
+      "server_source_sha256": "fa70c280e265d998aeb0f3dfee12eb0b33cfd12cb7348ca38336ff6b0fb8797e",
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+    }
+  },
+  "mistral_writer": {
+    "model": "Mistral-7B-Instruct-v0.3",
+    "base_url": "http://127.0.0.1:18120",
+    "pod": "user-1929223",
+    "server_log": "runs/memory_horizontal_v1/alt_writer/server/requests.jsonl",
+    "expected_server_identity": {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "reference_manifest_sha256": "0b7a6b71710cf978501658872a8ea107f9ee191d900008d06a3dd53e0ddc68ad",
+      "server_source_sha256": "73da0cf626a8e9b5a4bb0b3788d715f8c3bb3deb2eb34b117f184b04ae930442",
+      "chat_template_sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826"
+    },
+    "resources": "Existing validated CPU staging; same BF16 16+16 layer placement on GPU1/GPU2; 0.24 allocator fractions; spare-memory admission only."
+  },
+  "statistics": {
+    "primary_metric": "NDCG@10",
+    "secondary_metric": "HR@10",
+    "two_new_primary_comparisons_only": true,
+    "primary_ci_level": 0.975,
+    "multiplicity": "Bonferroni family of these TWO new primary contrasts, not all historical/explanatory tests.",
+    "explanatory_ci_level": 0.95,
+    "bootstrap_replicates": 10000,
+    "seed": 20261111,
+    "practical_delta_ndcg_only": 0.01,
+    "explanatory_contrasts": [
+      "LM-L0",
+      "LF-L0",
+      "LM-C",
+      "alt LM_new-LM_old"
+    ],
+    "sensitivity": [
+      "strict-zero invalid readers",
+      "common-valid readers",
+      "exclude own summary fallback; report changed population"
+    ],
+    "alt_common_valid_definition": "L0, LF, original LM and new LM all valid.",
+    "alt_no_fallback_definition": "Exclude users with either original Qwen-own or new Mistral-own summary fallback; donor-only fallback is not an exclusion.",
+    "cross_category_item_overlap": "Descriptively count source/target-item and source/candidate-item overlaps; do not change selected users or main analysis.",
+    "no_joint_equivalence_or_mechanism_claim": true,
+    "precision": "840 or fewer users is a fixed resource cap, not a guarantee of narrow CI; no interim effect/power-based expansion.",
+    "new_domain_and_old_domain": "Side-by-side results only; no paired cross-cohort inference."
+  },
+  "execution": {
+    "workers": 4,
+    "timeout_seconds": 900,
+    "automatic_model_retries": 0,
+    "writer_format_policy": "Retain every output; invalid prose or length uses original F fallback. No format-based writer search or replacement.",
+    "reader_format_gate": "Halt if >=3 invalid among first min(30,total) production outputs; preserve all attempts; no ranking scores inspected.",
+    "transport_failure": "Halt new submissions; retain all START/DONE, raw responses and physical server logs; do not blindly resubmit.",
+    "qwen_stages": "Serialize through a shared filesystem service lock.",
+    "model_calls_upper_bound": 5040,
+    "technical_canary_calls": 1,
+    "effects_access": "Only after both experiments complete, physical call reconciliation and independent metric checks.",
+    "no_unrelated_process_termination": true
+  },
+  "canary": {
+    "model": "Mistral-7B-Instruct-v0.3",
+    "temperature": 0,
+    "stream": false,
+    "max_tokens": 192,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant."
+      },
+      {
+        "role": "user",
+        "content": "Return exactly the word OK, with no other text."
+      }
+    ],
+    "acceptance": "content.strip() == OK; excluded from recommendation metrics"
+  }
+}

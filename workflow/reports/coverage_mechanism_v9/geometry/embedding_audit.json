@@ -1,0 +1,20 @@
+{
+  "catalog_size": 64725,
+  "dimensions": 32,
+  "gram_max_absolute_error": 6.148744113865234e-08,
+  "gram_frobenius_error": 2.23268410101876e-07,
+  "orthogonality_tolerance": 1e-05,
+  "dimension_catalog_baseline": 0.0004943993820007725,
+  "catalog_item_leverage": {
+    "n": 64725,
+    "mean": 0.000494399379997201,
+    "std": 0.01894317697206345,
+    "minimum": 8.127213277699246e-51,
+    "q10": 1.4866467195117983e-09,
+    "q25": 4.9651974485395564e-08,
+    "median": 1.114810608886056e-06,
+    "q75": 3.853386795915079e-06,
+    "q90": 1.4641653442489704e-05,
+    "maximum": 0.9926821727709134
+  }
+}

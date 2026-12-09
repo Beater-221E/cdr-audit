@@ -1,0 +1,27 @@
+{
+  "attempts": 1986,
+  "records": 1986,
+  "unique_attempt_ids": 1986,
+  "physical_receipts_verified": 1986,
+  "unknown_execution": 0,
+  "independent_output_discrepancies": [],
+  "frozen_inputs_unchanged": true,
+  "by_model_stage": {
+    "Qwen2.5-7B-Instruct/core": 1372,
+    "Qwen2.5-7B-Instruct/writer_rewrite": 392,
+    "Qwen2.5-7B-Instruct/writer_m1": 196,
+    "Qwen2.5-7B-Instruct/technical": 16,
+    "Qwen2.5-7B-Instruct/positive": 10
+  },
+  "invalid_by_model_stage_arm": {
+    "Qwen2.5-7B-Instruct/positive/MATCH": 5,
+    "Qwen2.5-7B-Instruct/writer_m1/M1": 1,
+    "Qwen2.5-7B-Instruct/core/N": 2,
+    "Qwen2.5-7B-Instruct/core/M1r": 1,
+    "Qwen2.5-7B-Instruct/writer_rewrite/M3": 1,
+    "Qwen2.5-7B-Instruct/core/M3": 1,
+    "Qwen2.5-7B-Instruct/core/M1": 1,
+    "Qwen2.5-7B-Instruct/core/D1": 1,
+    "Qwen2.5-7B-Instruct/core/M4": 1
+  }
+}

@@ -1,0 +1,1473 @@
+{
+  "status": "passed",
+  "reader": "glm53flash",
+  "reviewed_utc": "2026-11-07T09:02:14.908028+00:00",
+  "results_path": "runs/memory_boundary_v6/llm/glm53flash/shard_0/results.jsonl",
+  "results_sha256": "f255f9f7bac65909cdc3090de659261dd6069dd3e888479a8e5a7ec656de32a7",
+  "rows": 1280,
+  "methods": {
+    "cf_none": 256,
+    "cf_recent128": 256,
+    "cf_retrieved128": 256,
+    "cf_compressed128": 256,
+    "cf_summary128": 256
+  },
+  "format_counts": {
+    "json": 1159,
+    "invalid": 120,
+    "bare_alias_array": 1
+  },
+  "failed_rows": [
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3010299956639812,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3010299956639812,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3010299956639812,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.5,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3010299956639812,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.43067655807339306,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3010299956639812,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3010299956639812,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.38685280723454163,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.43067655807339306,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3562071871080222,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.31546487678572877,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.5,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.5,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.2890648263178879,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.2890648263178879,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.31546487678572877,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.31546487678572877,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3562071871080222,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.5,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3010299956639812,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.5,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3333333333333333,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.5,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_retrieved128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": null,
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.2890648263178879,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.2890648263178879,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3010299956639812,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    }
+  ],
+  "every_ranking_and_metric_recomputed": true,
+  "fallback_rule_verified": true,
+  "invisible_targets_retained_at_zero": true,
+  "provider_api_calls": 0,
+  "model_inference_calls": 0,
+  "primary_point_estimates": [
+    {
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "ndcg_at_10",
+      "users": 256,
+      "mean": 0.027802760491665003
+    },
+    {
+      "contrast": "H2_summary_benefit_short_minus_long",
+      "metric": "ndcg_at_10",
+      "users": 256,
+      "short_users": 111,
+      "long_users": 145,
+      "short_mean": -0.027213702703650623,
+      "long_mean": 0.02702518470135414,
+      "mean": -0.054238887405004765
+    },
+    {
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "recall_at_10",
+      "users": 256,
+      "mean": 0.03125
+    },
+    {
+      "contrast": "H2_summary_benefit_short_minus_long",
+      "metric": "recall_at_10",
+      "users": 256,
+      "short_users": 111,
+      "long_users": 145,
+      "short_mean": -0.018018018018018018,
+      "long_mean": 0.020689655172413793,
+      "mean": -0.03870767319043181
+    }
+  ],
+  "valid_paired_point_estimates": [
+    {
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "ndcg_at_10",
+      "users": 218,
+      "mean": 0.03181007038659965
+    },
+    {
+      "contrast": "H2_summary_benefit_short_minus_long",
+      "metric": "ndcg_at_10",
+      "users": 193,
+      "short_users": 92,
+      "long_users": 101,
+      "short_mean": -0.02694616992967586,
+      "long_mean": 0.02478147734869617,
+      "mean": -0.05172764727837203
+    },
+    {
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "recall_at_10",
+      "users": 218,
+      "mean": 0.045871559633027525
+    },
+    {
+      "contrast": "H2_summary_benefit_short_minus_long",
+      "metric": "recall_at_10",
+      "users": 193,
+      "short_users": 92,
+      "long_users": 101,
+      "short_mean": -0.021739130434782608,
+      "long_mean": 0.019801980198019802,
+      "mean": -0.041541110632802414
+    }
+  ],
+  "core_summary": [
+    {
+      "method": "cf_none",
+      "cohort": "all",
+      "users": 256,
+      "ndcg_at_10": 0.2826461559767283,
+      "recall_at_10": 0.44921875,
+      "input_tokens": 1021.03515625,
+      "output_tokens": 62.23046875,
+      "total_tokens": 1083.265625,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1083.265625,
+      "valid_users": 236,
+      "fallback_users": 20,
+      "target_visible_users": 156
+    },
+    {
+      "method": "cf_none",
+      "cohort": "history:1-4",
+      "users": 111,
+      "ndcg_at_10": 0.28018812442134855,
+      "recall_at_10": 0.4144144144144144,
+      "input_tokens": 1017.6666666666666,
+      "output_tokens": 62.73873873873874,
+      "total_tokens": 1080.4054054054054,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1080.4054054054054,
+      "valid_users": 101,
+      "fallback_users": 10,
+      "target_visible_users": 64
+    },
+    {
+      "method": "cf_none",
+      "cohort": "history:5+",
+      "users": 145,
+      "ndcg_at_10": 0.28452782151222594,
+      "recall_at_10": 0.47586206896551725,
+      "input_tokens": 1023.6137931034483,
+      "output_tokens": 61.84137931034483,
+      "total_tokens": 1085.4551724137932,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1085.4551724137932,
+      "valid_users": 135,
+      "fallback_users": 10,
+      "target_visible_users": 92
+    },
+    {
+      "method": "cf_recent128",
+      "cohort": "all",
+      "users": 256,
+      "ndcg_at_10": 0.27855377271288695,
+      "recall_at_10": 0.44140625,
+      "input_tokens": 1114.05859375,
+      "output_tokens": 131.15234375,
+      "total_tokens": 1245.2109375,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1245.2109375,
+      "valid_users": 242,
+      "fallback_users": 14,
+      "target_visible_users": 156
+    },
+    {
+      "method": "cf_recent128",
+      "cohort": "history:1-4",
+      "users": 111,
+      "ndcg_at_10": 0.2489586211338357,
+      "recall_at_10": 0.3783783783783784,
+      "input_tokens": 1101.918918918919,
+      "output_tokens": 127.15315315315316,
+      "total_tokens": 1229.0720720720722,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1229.0720720720722,
+      "valid_users": 104,
+      "fallback_users": 7,
+      "target_visible_users": 64
+    },
+    {
+      "method": "cf_recent128",
+      "cohort": "history:5+",
+      "users": 145,
+      "ndcg_at_10": 0.3012093715078848,
+      "recall_at_10": 0.4896551724137931,
+      "input_tokens": 1123.3517241379311,
+      "output_tokens": 134.21379310344827,
+      "total_tokens": 1257.5655172413792,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1257.5655172413792,
+      "valid_users": 138,
+      "fallback_users": 7,
+      "target_visible_users": 92
+    },
+    {
+      "method": "cf_summary128",
+      "cohort": "all",
+      "users": 256,
+      "ndcg_at_10": 0.2861536980923187,
+      "recall_at_10": 0.453125,
+      "input_tokens": 1085.671875,
+      "output_tokens": 166.3125,
+      "total_tokens": 1251.984375,
+      "memory_build_input_tokens": 476.12109375,
+      "memory_build_output_tokens": 68.63671875,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1796.7421875,
+      "valid_users": 209,
+      "fallback_users": 47,
+      "target_visible_users": 156
+    },
+    {
+      "method": "cf_summary128",
+      "cohort": "history:1-4",
+      "users": 111,
+      "ndcg_at_10": 0.2529744217176979,
+      "recall_at_10": 0.3963963963963964,
+      "input_tokens": 1071.882882882883,
+      "output_tokens": 151.19819819819818,
+      "total_tokens": 1223.081081081081,
+      "memory_build_input_tokens": 202.5045045045045,
+      "memory_build_output_tokens": 58.21621621621622,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1483.8018018018017,
+      "valid_users": 100,
+      "fallback_users": 11,
+      "target_visible_users": 64
+    },
+    {
+      "method": "cf_summary128",
+      "cohort": "history:5+",
+      "users": 145,
+      "ndcg_at_10": 0.3115530062135801,
+      "recall_at_10": 0.496551724137931,
+      "input_tokens": 1096.2275862068966,
+      "output_tokens": 177.88275862068966,
+      "total_tokens": 1274.1103448275862,
+      "memory_build_input_tokens": 685.5793103448276,
+      "memory_build_output_tokens": 76.61379310344827,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 2036.3034482758621,
+      "valid_users": 109,
+      "fallback_users": 36,
+      "target_visible_users": 92
+    },
+    {
+      "method": "cf_retrieved128",
+      "cohort": "all",
+      "users": 256,
+      "ndcg_at_10": 0.2586082245102067,
+      "recall_at_10": 0.41796875,
+      "input_tokens": 1114.59375,
+      "output_tokens": 130.40625,
+      "total_tokens": 1245,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1245,
+      "valid_users": 245,
+      "fallback_users": 11,
+      "target_visible_users": 156
+    },
+    {
+      "method": "cf_retrieved128",
+      "cohort": "history:1-4",
+      "users": 111,
+      "ndcg_at_10": 0.24402387341128942,
+      "recall_at_10": 0.38738738738738737,
+      "input_tokens": 1102.2342342342342,
+      "output_tokens": 135.35135135135135,
+      "total_tokens": 1237.5855855855855,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1237.5855855855855,
+      "valid_users": 103,
+      "fallback_users": 8,
+      "target_visible_users": 64
+    },
+    {
+      "method": "cf_retrieved128",
+      "cohort": "history:5+",
+      "users": 145,
+      "ndcg_at_10": 0.26977279673075716,
+      "recall_at_10": 0.4413793103448276,
+      "input_tokens": 1124.0551724137931,
+      "output_tokens": 126.62068965517241,
+      "total_tokens": 1250.6758620689654,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1250.6758620689654,
+      "valid_users": 142,
+      "fallback_users": 3,
+      "target_visible_users": 92
+    },
+    {
+      "method": "cf_compressed128",
+      "cohort": "all",
+      "users": 256,
+      "ndcg_at_10": 0.23080546401854168,
+      "recall_at_10": 0.38671875,
+      "input_tokens": 1071.22265625,
+      "output_tokens": 141.15234375,
+      "total_tokens": 1212.375,
+      "memory_build_input_tokens": 170.55859375,
+      "memory_build_output_tokens": 54.1875,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1437.12109375,
+      "valid_users": 228,
+      "fallback_users": 28,
+      "target_visible_users": 156
+    },
+    {
+      "method": "cf_compressed128",
+      "cohort": "history:1-4",
+      "users": 111,
+      "ndcg_at_10": 0.214868643231138,
+      "recall_at_10": 0.34234234234234234,
+      "input_tokens": 1068.7567567567567,
+      "output_tokens": 146.54054054054055,
+      "total_tokens": 1215.2972972972973,
+      "memory_build_input_tokens": 161.56756756756758,
+      "memory_build_output_tokens": 55.090090090090094,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1431.954954954955,
+      "valid_users": 99,
+      "fallback_users": 12,
+      "target_visible_users": 64
+    },
+    {
+      "method": "cf_compressed128",
+      "cohort": "history:5+",
+      "users": 145,
+      "ndcg_at_10": 0.2430053751040714,
+      "recall_at_10": 0.4206896551724138,
+      "input_tokens": 1073.1103448275862,
+      "output_tokens": 137.02758620689656,
+      "total_tokens": 1210.1379310344828,
+      "memory_build_input_tokens": 177.44137931034481,
+      "memory_build_output_tokens": 53.49655172413793,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1441.0758620689655,
+      "valid_users": 129,
+      "fallback_users": 16,
+      "target_visible_users": 92
+    }
+  ],
+  "domain_history_summary_increment": [
+    {
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "metric": "ndcg_at_10",
+      "users": 52,
+      "mean": -0.015740177150510657
+    },
+    {
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "metric": "ndcg_at_10",
+      "users": 76,
+      "mean": 0.048007374275790465
+    },
+    {
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "metric": "ndcg_at_10",
+      "users": 59,
+      "mean": -0.03732596251319771
+    },
+    {
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "metric": "ndcg_at_10",
+      "users": 69,
+      "mean": 0.003914367199076441
+    },
+    {
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "metric": "recall_at_10",
+      "users": 52,
+      "mean": 0.038461538461538464
+    },
+    {
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "metric": "recall_at_10",
+      "users": 76,
+      "mean": 0.039473684210526314
+    },
+    {
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "metric": "recall_at_10",
+      "users": 59,
+      "mean": -0.06779661016949153
+    },
+    {
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "metric": "recall_at_10",
+      "users": 69,
+      "mean": 0.0
+    }
+  ],
+  "core_increment_over_direct_cf": [
+    {
+      "method": "cf_none",
+      "metric": "ndcg_at_10",
+      "users": 256,
+      "agent_mean": 0.2826461559767283,
+      "tool_mean": 0.2826461559767283,
+      "increment": 0.0
+    },
+    {
+      "method": "cf_none",
+      "metric": "recall_at_10",
+      "users": 256,
+      "agent_mean": 0.44921875,
+      "tool_mean": 0.44921875,
+      "increment": 0.0
+    },
+    {
+      "method": "cf_recent128",
+      "metric": "ndcg_at_10",
+      "users": 256,
+      "agent_mean": 0.27855377271288695,
+      "tool_mean": 0.2826461559767283,
+      "increment": -0.004092383263841372
+    },
+    {
+      "method": "cf_recent128",
+      "metric": "recall_at_10",
+      "users": 256,
+      "agent_mean": 0.44140625,
+      "tool_mean": 0.44921875,
+      "increment": -0.0078125
+    },
+    {
+      "method": "cf_summary128",
+      "metric": "ndcg_at_10",
+      "users": 256,
+      "agent_mean": 0.2861536980923187,
+      "tool_mean": 0.2826461559767283,
+      "increment": 0.0035075421155903548
+    },
+    {
+      "method": "cf_summary128",
+      "metric": "recall_at_10",
+      "users": 256,
+      "agent_mean": 0.453125,
+      "tool_mean": 0.44921875,
+      "increment": 0.00390625
+    },
+    {
+      "method": "cf_retrieved128",
+      "metric": "ndcg_at_10",
+      "users": 256,
+      "agent_mean": 0.2586082245102067,
+      "tool_mean": 0.2826461559767283,
+      "increment": -0.024037931466521643
+    },
+    {
+      "method": "cf_retrieved128",
+      "metric": "recall_at_10",
+      "users": 256,
+      "agent_mean": 0.41796875,
+      "tool_mean": 0.44921875,
+      "increment": -0.03125
+    },
+    {
+      "method": "cf_compressed128",
+      "metric": "ndcg_at_10",
+      "users": 256,
+      "agent_mean": 0.23080546401854168,
+      "tool_mean": 0.2826461559767283,
+      "increment": -0.05184069195818664
+    },
+    {
+      "method": "cf_compressed128",
+      "metric": "recall_at_10",
+      "users": 256,
+      "agent_mean": 0.38671875,
+      "tool_mean": 0.44921875,
+      "increment": -0.0625
+    }
+  ],
+  "report_comparison": {
+    "status": "passed",
+    "report_path": "reports/memory_boundary_v6/results",
+    "compared_values": 228,
+    "errors": []
+  }
+}

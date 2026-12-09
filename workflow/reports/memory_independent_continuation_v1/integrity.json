@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "record_count": 3956,
+  "attempt_count": 3956,
+  "unique_call_ids": 3956,
+  "missing_call_id_count": 0,
+  "by_run": {
+    "original": {
+      "records": 1986,
+      "attempts": 1986,
+      "by_stage": {
+        "core": 1372,
+        "writer_rewrite": 392,
+        "writer_m1": 196,
+        "technical": 16,
+        "positive": 10
+      }
+    },
+    "continuation": {
+      "records": 1970,
+      "attempts": 1970,
+      "by_stage": {
+        "core": 1372,
+        "layout": 392,
+        "positive_v2": 190,
+        "technical": 16
+      }
+    }
+  },
+  "duplicate_record_call_ids": {},
+  "duplicate_attempt_call_ids": {},
+  "duplicate_logical_cells": {},
+  "attempts_without_records": [],
+  "records_without_attempts": [],
+  "unknown_execution_call_ids": [],
+  "runner_physical_receipt_reconciled_count": 3956,
+  "without_runner_physical_reconciliation": [],
+  "receipt_audit_scope": "Runner reconciliation flags and saved records; this analyzer does not independently reread global physical server logs.",
+  "independent_reader_parser_checked": 3368,
+  "independent_reader_parser_issues": [],
+  "file_read_errors": [],
+  "original_freeze": {
+    "status": "PASS",
+    "checked": 41,
+    "manifest_sha256": "60a7b81ef749a7bcf5f9ad5b1fcaba3eb7f8075d9cb8ce2510552e622956f3fa",
+    "issues": []
+  },
+  "continuation_freeze": {
+    "status": "PASS",
+    "checked": 60,
+    "manifest_sha256": "1614e1a5094c0149bc55507b544915b9356b02a0e89985760873c9686cc02602",
+    "issues": []
+  },
+  "historical_original_global_log_reconciliation": "Not established by this continuation audit."
+}

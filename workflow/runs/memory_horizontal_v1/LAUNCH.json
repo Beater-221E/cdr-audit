@@ -1,0 +1,12 @@
+{
+  "pid": 3360978,
+  "started_utc": "2026-11-13T03:54:35.529431+00:00",
+  "command": [
+    "$PROJECT_HOME/.conda/envs/bias/bin/python",
+    "-u",
+    "-B",
+    "$PROJECT_HOME/agent4rec/scripts/launch_memory_horizontal_v1.py"
+  ],
+  "log": "$PROJECT_HOME/agent4rec/runs/memory_horizontal_v1/background.log",
+  "automatic_retries": 0
+}

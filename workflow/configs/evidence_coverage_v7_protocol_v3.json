@@ -1,0 +1,489 @@
+{
+  "version": "evidence-coverage-v7-design-3",
+  "status": "Format-only reader instruction revision before any fresh confirmation outcomes; final data/model unchanged; new development pilot and confirmation N pending.",
+  "planning_date": "2026-11-07 America/Los_Angeles",
+  "revision_basis": "Completed v2 development pilot had 61/576 invalid reader outputs. Output-title substitution was observed without examining LLM treatment quality means or directions. Clarify candidate-ID output only; preserve all scientific factors, parser, model, caps and failures policy. Rerun development and do not pool v2/v3 outcomes.",
+  "objective": "Test whether the same personal facts provide a larger and genuinely positive ranking increment when their vector contributions are missing from a fixed recommendation tool. Diagnose summarization separately.",
+  "scope": {
+    "domains": [
+      "Industrial_and_Scientific",
+      "Office_Products"
+    ],
+    "platform": "Amazon Reviews 2023; native shared-user identities",
+    "primary_history": "target-domain positive history only",
+    "unit": "one native user, one prediction request, one fixed mask; all six reader cells paired",
+    "not_tested_in_primary": [
+      "autonomous routing",
+      "cross-platform transfer",
+      "source-domain history addition",
+      "true new-user cold start",
+      "full-catalog LLM retrieval",
+      "longitudinal memory updates"
+    ],
+    "inherited_limitations": [
+      "full-period five-core filtering and shared-user membership",
+      "ratings >=4 only",
+      "untimed item metadata snapshot",
+      "next eligible warm target rather than guaranteed literal next event",
+      "one primary hosted model with version/fingerprint monitoring",
+      "one observed held-out positive does not label every other candidate irrelevant",
+      "including a behavior vector contribution is not equivalent to using all semantic information in that event"
+    ]
+  },
+  "inventory": {
+    "shared_users": 10901,
+    "original_training_excluded_bank": 4408,
+    "original_bank_rule": "existing hash mod 100 < 40",
+    "v5_v6_unique_used_shared_users": 1600,
+    "unused_original_bank_identities": 2808,
+    "old_target_rule_unused_eligible": 426,
+    "old_target_then_filter_two_warm": 351,
+    "first_target_with_two_warm_unused_eligible": 404,
+    "fresh_404_by_domain": {
+      "Industrial_and_Scientific": 181,
+      "Office_Products": 223
+    },
+    "fresh_404_shifted_targets": 53,
+    "additional_training_side_shared_identities": 6493,
+    "additional_identity_overlap_with_audited_previous_requests": 0,
+    "inventory_is_not_a_power_guarantee": true,
+    "expanded_catalog_eligible_count": 2563
+  },
+  "data_plan": {
+    "recommended_route": "Expand the excluded identity bank before the development pilot, then fit one new SVD32 checkpoint and freeze it for both development and confirmation. Do not consume scarce new users for development.",
+    "additional_bank_size": 5000,
+    "additional_bank_selection": "First 5000 of the 6493 training-side shared identities under SHA256('coverage-v7-bank-20261107|' + native_user_id), excluding every audited earlier evaluation identity. No target ranks, model quality, or LLM outcomes enter selection.",
+    "training_exclusions": "Union of the original 4408-user bank and the new 5000-user bank; verify every development and confirmation user is absent from all training events.",
+    "training_cutoff": "2021-01-01T00:00:00Z; timestamps strictly before cutoff",
+    "training_model": {
+      "implementation": "personal_rec.cf.fit_cf",
+      "dimensions": 32,
+      "seed": 2026,
+      "n_iter": 7,
+      "hyperparameter_search": false
+    },
+    "new_assets_required": [
+      "train_events",
+      "item embeddings",
+      "warm catalog",
+      "eligible targets",
+      "candidate pools",
+      "training/data/code hashes"
+    ],
+    "old_checkpoint_reuse_for_new_training_side_users": false,
+    "candidate_identity_pool": "unused identities in the expanded excluded bank, after unioning all historical experiment exclusion lists",
+    "target_rule": "First eligible post-cutoff positive singleton-timestamp interaction with an unseen warm item, preceded by at least two distinct warm target-domain history items; retain all earlier events in the strict history prefix.",
+    "domain_assignment": "Apply the existing native-user target-domain assignment rule from prepare_verification_v5 before outcome evaluation; one user cannot enter both domains. Save assignment and its code hash.",
+    "development_users": "96 previously evaluated v6 users, first 48 eligible users per domain under a separate fixed hash after rebuilding the catalog; never include them in confirmation",
+    "development_seed": "coverage-v7-dev-20261107",
+    "confirmation_pool": "Save the complete eligible fresh-user lists and their hash order before any v7 reader outcomes. All reserved identities stay excluded from training even if not ultimately sampled.",
+    "confirmation_seed": "coverage-v7-confirm-20261107",
+    "domain_allocation": "Proportional to the frozen eligible confirmation pool, deterministic largest-remainder rounding; report both domains and pooled user mean. Do not discard users merely to balance the old 181/223 pool.",
+    "if_expanded_pool_is_insufficient": "Do not silently retrain after observing confirmation outcomes or claim planned power. Use the variance-based requirement and actual available pool to label the study precision-limited; any further expansion requires a new pre-confirmation design version and a development pilot on its final checkpoint.",
+    "low_compute_alternative_not_default": "Keep the old checkpoint and use the audited 404 fresh users. This is an estimation study unless its independently estimated precision suffices; it is not an interchangeable replication of the expanded-checkpoint cohort."
+  },
+  "mask": {
+    "eligible_groups": "distinct warm target-domain item IDs in the strict history prefix",
+    "m_definition": "number of eligible warm item groups",
+    "number_of_b_groups": "min(3, floor(m/2))",
+    "selection": "Sort eligible item groups by SHA256('coverage-v7-mask-20261107|' + user_id + '|' + domain + '|' + item_id); take the first k groups. Select without candidate or held-out relevance access.",
+    "repeat_items": "All events for a selected item belong to B; an item cannot be split between A and B.",
+    "A_nonempty_warm": true,
+    "B_nonempty_warm": true,
+    "full_state": "sum_{e in H}(rating_e/5)*v_item / max(1,len(H)); OOV vector contribution zero",
+    "masked_state": "sum_{e in H and item_e not in B}(rating_e/5)*v_item / max(1,len(H))",
+    "fixed_denominator": true,
+    "identity_check": "state_full - state_masked equals summed B contributions divided by the full-history denominator; test both vector and candidate-score identities within recorded floating-point tolerance",
+    "no_target_based_mask_selection": true
+  },
+  "candidate_interface": {
+    "count": 50,
+    "construction": "held-out target plus 49 uniformly sampled warm unseen target-domain items; same candidate list for all cells; candidates created before the state mask",
+    "cf_shortlisting": false,
+    "history_used_to_exclude_seen_candidates": "complete available history, shared across all cells; hence the intervention removes B from CF state only, not from every aspect of the system",
+    "display_order": "fixed per-user hash permutation of candidate IDs, independent of both tool scores and target label",
+    "aliases": "same stable Cxx aliases in every cell",
+    "fields": [
+      "alias",
+      "fixed item metadata",
+      "normalized tool score"
+    ],
+    "score_transform": "Per-domain fixed affine transform (s - mu_d)/sigma_d, fit using only full-state raw candidate scores from the development users, without target relevance labels. Reuse the same mu_d and sigma_d for full, masked, and noise states; six decimal places; no joint full/masked or per-test-user min-max normalization. Record near-zero sigma handling and display-rounding ties.",
+    "direct_tool_rankings": "rank unrounded raw scores for full and masked states; tie by native item ID; zero LLM token baselines",
+    "reader_is_told_mask_condition": false,
+    "scope": "conditional ranking in target-injected sampled50, not end-to-end recall"
+  },
+  "memory": {
+    "facts": "Render every selected B event/group with date, domain, rating, title, brand/category using the existing event_text field ordering and deterministic per-item metadata clipping. Native item IDs remain backend provenance, not a claim of text-side ID preservation.",
+    "reference_event_budget": 96,
+    "event_selection_after_mask": "none; never drop a selected B event to satisfy a total text budget; record duplicate-event counts and any metadata clipping",
+    "summary_writer": "api-glm-5.3; same evidence-only compressed-facts instruction as v6, archived with exact prompt hash",
+    "writer_input": "exact B facts bytes only, plus frozen writer instructions; no candidate list, scores, mask label, held-out target, or future history",
+    "writer_max_output_tokens": 128,
+    "summary_reuse": "one summary generation per user; byte-identical summary in full and masked reader cells",
+    "compression_ratio_filtering": false,
+    "expanded_summaries": "Keep and report summaries longer than their source; do not select evaluation users by realized compression ratio.",
+    "cost_interpretation": "B is selected independently of current candidates, unlike the query-conditioned v6 retrieval summary. Report first-use build plus query. Cross-condition reuse is experimental sharing, not observed production amortization. Q-query scenarios require an unchanged memory version and are accounting only.",
+    "token_matching": "Reference tokenizer controls serialization only. Provider usage is authoritative. Primary same-B comparisons are not exact equal-token comparisons."
+  },
+  "cells": [
+    {
+      "method": "full_none",
+      "tool": "full",
+      "memory": "none"
+    },
+    {
+      "method": "full_facts",
+      "tool": "full",
+      "memory": "B facts"
+    },
+    {
+      "method": "full_summary",
+      "tool": "full",
+      "memory": "B summary"
+    },
+    {
+      "method": "masked_none",
+      "tool": "masked",
+      "memory": "none"
+    },
+    {
+      "method": "masked_facts",
+      "tool": "masked",
+      "memory": "B facts"
+    },
+    {
+      "method": "masked_summary",
+      "tool": "masked",
+      "memory": "B summary"
+    }
+  ],
+  "primary_tests": [
+    {
+      "id": "P1",
+      "metric": "ndcg_at_10",
+      "contrast": "(masked_facts - masked_none) - (full_facts - full_none)",
+      "claim_if_positive_and_adjusted_significant": "The same facts have a greater text increment when omitted from the CF state."
+    },
+    {
+      "id": "P2",
+      "metric": "ndcg_at_10",
+      "contrast": "masked_facts - masked_none",
+      "claim_if_positive_and_adjusted_significant": "The facts actually improve ranking in the masked state, rather than merely causing less harm."
+    }
+  ],
+  "secondary_tests": [
+    "(masked_facts - masked_summary) - (full_facts - full_summary)",
+    "facts minus summary separately in full and masked states",
+    "full_facts minus full_none",
+    "all reader cells versus their own direct tool; masked_facts versus direct full tool",
+    "Recall@10 versions of the contrasts",
+    "donor-fact and matched-noise diagnostics",
+    "domain, history-length, B-size, tool-ranking-change slices; no post-hoc threshold optimization"
+  ],
+  "statistics": {
+    "primary_tail": "two-sided; support requires a positive estimate and Holm-adjusted p < .05",
+    "primary_family_size": 2,
+    "primary_p_values": "100000-replicate studentized paired bootstrap, resampling users within domain and centering bootstrap statistics around the observed paired mean; archive implementation and seed before confirmation outcomes",
+    "confidence_intervals": "20000-replicate domain-stratified paired user bootstrap; displayed 95% intervals are marginal, not simultaneous",
+    "analysis_population": "all frozen confirmation users, including operational failures",
+    "sensitivity": "common-valid reader/writer requests needed for each contrast; report selection and sample counts; never replace the primary all-user analysis",
+    "independence": "one user is one sampling unit; multiple conditions, repeated API generations or alternative masks do not create additional independent users",
+    "secondary_multiplicity": "exploratory, clearly labeled; do not promote favorable secondary results to prespecified discoveries",
+    "equivalence_claims": false
+  },
+  "sample_size": {
+    "development_n": 96,
+    "planning_difference_ndcg": 0.02,
+    "meaning_of_difference": "scientific planning threshold, not estimated from the observed v6 effect and not an equivalence margin",
+    "target_power_per_primary_test": 0.8,
+    "joint_power_caveat": "80% is the planning target for each test, not a guarantee that both primary tests will reject together. The positive-complementarity claim requires both.",
+    "planning_two_sided_alpha_per_test": 0.025,
+    "target_marginal_ci_halfwidth": 0.015,
+    "sigma_estimation": "For P1 and P2 use a predeclared 10000-replicate domain-stratified bootstrap single-sided 90% upper bound on sigma_eff = sqrt(sum_d w_d * s_d^2), where s_d^2 is the within-domain paired-contrast variance and w_d is the frozen confirmation-pool domain weight. Recompute this weighted SD in every bootstrap replicate; do not use the unweighted pooled SD of the balanced development sample. This is a planning heuristic, not an exact power guarantee.",
+    "n_power": "ceil(((2.2414027276 + 0.8416212336) * sigma_upper / 0.02)^2)",
+    "n_precision": "ceil((1.9599639845 * sigma_upper / 0.015)^2)",
+    "n_rule": "maximum of the four requirements (power and precision for P1/P2), minimum 400, then deterministic domain allocation; cap at 2000 and actual eligible pool size, reporting any shortfall explicitly",
+    "confirmed_n": null,
+    "cap": 2000,
+    "pilot_reporting": "power report exposes variances/SD bounds, costs, parsing, usage, state-change diagnostics and development repeatability variance. Only replicate_id=0 enters the sample-size variance estimate; do not average the repeated subset or divide variance by three while confirmation remains one draw per cell. No LLM contrast means, signs, significance or promising user slices for deciding whether/how much to run.",
+    "stop_for_significance": false,
+    "pilot_users_in_confirmation": false,
+    "checkpoint_change_after_pilot": "requires a new pilot on the final checkpoint before freezing confirmation N"
+  },
+  "stage_audit": {
+    "additional_llm_calls": 0,
+    "execution_status": "Final SVD32 and all 2659 state controls passed. v2 exact reader payload controls passed for development96; v3 exact payload controls pending.",
+    "per_request_provenance": [
+      "request and history-prefix hashes",
+      "A/B item and event counts",
+      "warm/OOV counts",
+      "B factual-field availability and clipping",
+      "serialized fact/summary byte hashes",
+      "reference tokens and provider usage when available"
+    ],
+    "numerical_tolerance": {
+      "absolute": 1e-07,
+      "relative": 1e-05,
+      "rule": "abs(actual - expected) <= absolute + relative * abs(expected); freeze precision, summation order and implementation before inference"
+    },
+    "null_intervention_control": "Pass an empty B contribution through the same mask-and-score code path. Require unchanged full state and scores within the frozen tolerance, identical ranked aliases and byte-identical reader payload. This is a zero-intervention implementation control, not an extra reader cell.",
+    "restoration_positive_control": "Re-add the exact stored B contribution to the masked state; compare the restored state and all candidate scores with the full state under the frozen tolerance. Check ranking and displayed-payload equality, log rounding/tie boundaries, and resolve unexplained discrepancies before inference. Numerical restoration validates the manipulation, not a positive quality effect.",
+    "tool_change_metrics": [
+      "state L2 difference and relative L2 difference",
+      "candidate-score maximum absolute and RMS differences",
+      "full-versus-masked Kendall tau-b over all 50 candidates",
+      "top10 set Jaccard and exact ordered-top10 equality",
+      "target rank before and after masking",
+      "direct-tool NDCG@10 and Recall@10 changes"
+    ],
+    "analysis_population": "all frozen users, including unchanged rankings and masking improvements; never select only users whose tool was harmed by the mask",
+    "weak_intervention_rule": "Report the complete distribution of tool changes. Near-zero changes limit what a null reader result can establish; do not tune masks or discard unchanged users after confirmation outcomes.",
+    "summary_field_audit": "Measure source-supported dates, ratings, names and available metadata with frozen string/normalization checks; blind-audit a fixed hash sample for paraphrases and unsupported assertions. Report unmatched strings as unmatched, not proven semantic loss. No target-conditioned evidence selection and no mediation/causal claim from field-retention correlations.",
+    "legacy_cf20_audit": "Using archived v6 pools and rankings only, report target survival, elimination, and rank changes conditional on survival alongside all-user results. With one positive, the all-user oracle NDCG@10 ceiling after filtering is the target-survival proportion. This is a descriptive decomposition, not a causal CF50-versus-CF20 experiment; no new LLM calls.",
+    "arithmetic": "Freeze new intervention weighting, accumulation and candidate dot products in float64. Original embeddings and legacy cf.py are unchanged. Audit equivalence to legacy full-tool scores within declared tolerance and full ranking equality. Float32 restore display-rounding discrepancies were found in 15/96 development users and resolved to 0/96 before any new API call; archived diagnostics retained."
+  },
+  "transition_diagnostics": {
+    "additional_llm_calls": 0,
+    "contrasts": [
+      "full_none -> full_facts",
+      "masked_none -> masked_facts",
+      "direct_full -> each full reader cell",
+      "direct_masked -> each masked reader cell"
+    ],
+    "recall_cells": [
+      "hit -> hit",
+      "miss -> hit (rescued)",
+      "hit -> miss (broken)",
+      "miss -> miss"
+    ],
+    "recall_identity": "delta Recall@10 = (rescued - broken) / all frozen users",
+    "ndcg_decomposition": "Report counts and contributions for positive, negative and zero per-user NDCG changes; positive and negative contributions each use the full-user denominator and sum to the net paired mean.",
+    "failure_decomposition": "Separate the contributions of users jointly valid for the comparison from users with a fallback or unavailable response; retain all users in the main table and report each stratum size.",
+    "role": "descriptive accounting of the prespecified contrasts, not new confirmatory hypotheses or independent samples"
+  },
+  "development_repeatability": {
+    "status": "New v3 reader repetition pilot pending; previous version cached calls are not adopted as v3 reader results.",
+    "users": 32,
+    "selection": "First 16 of the 48 development users per domain under SHA256('coverage-v7-repeat-20261107|' + native_user_id), selected before any reader outcomes; all are excluded from confirmation.",
+    "cells": [
+      "full_none",
+      "full_facts",
+      "masked_none",
+      "masked_facts"
+    ],
+    "replicate_ids": [
+      0,
+      1,
+      2
+    ],
+    "first_replicate": "The exact-payload original development call is replicate_id=0 and is reused; no new summary is generated.",
+    "extra_reader_calls": 256,
+    "total_subset_reader_calls_including_reused": 384,
+    "unchanged_inputs": [
+      "history and B",
+      "candidate IDs and presentation order",
+      "tool scores and calibration",
+      "exact system/user messages",
+      "model and generation configuration"
+    ],
+    "cache_key": "SHA256(canonical JSON of protocol_hash, phase, request_hash, method, replicate_id, model, generation_config_hash and payload_sha256). Exclude timestamps and transport attempt number; store attempt records under the logical replicate. Different replicate_ids must issue distinct physical successful calls; identical payload alone must not collapse replicates.",
+    "schedule": "Seeded interleaving across users, methods and replicate IDs with model/fingerprint monitoring. Pair replicate indices for diagnostics only; no assumption of shared server random numbers across conditions.",
+    "metrics": [
+      "pairwise exact ordered-top10 agreement",
+      "pairwise top10 set Jaccard",
+      "pairwise Kendall tau-b with all omitted aliases tied at rank 11",
+      "per-user per-cell NDCG/Recall sample variance across three generations",
+      "per-user P1/P2 sample variance across aligned replicate indices",
+      "invalid-output and fallback disagreement across generations"
+    ],
+    "aggregation": "One user is one unit; average within-user diagnostics by domain and pool with frozen confirmation weights. Use user resampling for intervals, never generation-level resampling as independent observations. No best-of selection.",
+    "decision_use": "Technical reliability and variance audit only. Do not use contrast mean, sign or significance to decide sample expansion. Formal confirmation remains one generation per cell; any change to that policy requires a new design before confirmation outputs. Nonzero reasoning or model/configuration drift follows the existing quarantine-and-halt rule.",
+    "tool": "scripts/evidence_coverage_repeats.py: plan/report/self-test; old-checkpoint 32-user job manifest generated only. It is not an API runner; actual execution keys must expand the planning identity with protocol/config/payload hashes.",
+    "pilot_variance_sample": "Use replicate 0 only for the one-generation confirmation sample-size calculation. Never divide its variance by three because confirmation is not averaged across three generations."
+  },
+  "later_budget_study": {
+    "status": "separate follow-up protocol required; not launched and not part of the two primary hypotheses",
+    "question": "At a deployment-relevant total LLM token budget, do facts or summaries improve quality beyond a simpler allocation of the same computation?",
+    "fixed_elements": "same model, fixed candidate pool and tool state; choose budget points and feasible policies from development usage before independent confirmation outcomes",
+    "candidate_policies": [
+      "no-text reader and direct tool",
+      "original facts with a predeclared serialization/retrieval policy",
+      "summary with build plus query cost",
+      "if warranted, repeated no-text ranking with a frozen label-free Borda or equivalent aggregation rule"
+    ],
+    "cost_definition": "Report physical input/output/reasoning, writer, reader, tool-return context and failures separately. Equal call counts or max_tokens are not equal actual cost. Record actual budget deviations and do not claim per-request matching without enforcement.",
+    "forbidden": [
+      "oracle best-of using held-out relevance",
+      "choosing budget points by confirmation quality",
+      "treating experimental summary reuse as observed production amortization",
+      "calling same-source facts-versus-summary a pure information-loss or equal-token test"
+    ],
+    "repeated_query_accounting": "Any amortization curve must state the reuse horizon and unchanged memory-version assumption; without observed future queries it is a scenario calculation, not measured update efficiency."
+  },
+  "attribution_claim_gates": {
+    "operational_interaction": "Both prespecified tests must be positive with Holm-adjusted p < .05 for the beneficial coverage-dependent increment claim; retain full-user denominators.",
+    "mechanism_boundary": "The intervention controls whether B's vector contribution enters the CF state, not whether every semantic fact was understood or whether all system components lacked B. Summarization changes length and presentation as well as retained content.",
+    "implementation_gate": "Null-intervention and numerical-restoration checks pass; tool-change distributions are disclosed. Numerical correctness alone does not establish meaningful harm or a text-recovery effect.",
+    "failure_gate": "Common-valid contrasts must retain the positive direction and the overall result must not arise primarily from differential failure/fallback. Otherwise describe an operational pipeline difference, not an evidence-complementarity mechanism; the valid subset does not replace the primary population or need independent significance.",
+    "alternative_explanations": "Report donor and matched-noise results and their precision. Similar benefits with unrelated facts or generic degradation weaken specificity; a nonsignificant diagnostic does not establish absence of that alternative.",
+    "summary_gate": "Facts beating summaries without beating no text is representation-conversion evidence only. Field-retention counts are not semantic gold or causal mediation. Field-preservation interventions require fixed transformations, length/format controls and independent users.",
+    "deployment_gate": "Beating masked-none does not imply beating the complete direct tool. Natural missing-coverage users, independent method evaluation and total-cost comparison are required before a deployment or token-efficiency claim.",
+    "novelty_boundary": "Stage attribution, module interaction, summary loss and full-cost allocation have precedents. The candidate contribution is the conditional text increment of the same behavior facts under controlled vector-state coverage, not a first-ever memory/tool attribution claim."
+  },
+  "diagnostics": {
+    "auxiliary_n_max": 128,
+    "selection": "fixed hash subset of confirmation users, proportional by domain, chosen before reader outcomes",
+    "donor": "two additional reader calls: full_donor and masked_donor. Same-domain other-user true prefix before the recipient's prediction time, matching B group count and approximately its reference length; no candidate-item mentions. Match using metadata only. Flag unavailable donors; do not remove the user from primary cells.",
+    "noise": "two additional reader calls: noisy_full_none and noisy_full_facts. Deterministic zero-mean Gaussian score perturbation; scale chosen on development users only from grid [0,.05,.1,.2,.4,.8,1.6] times domain raw-score SD to approximate the masked direct-tool NDCG. Never tune noise using confirmation targets. Report actual matching error; average-quality matching cannot remove all strength/confidence confounds.",
+    "compression_mechanism_followup": "Conditional later stage: same-source extractive control, protected-field summary and matched-length irrelevant additions. Freeze transformations and use new held-out users; do not launch a broad prompt search on the confirmation set."
+  },
+  "api_and_failure_policy": {
+    "reader": "api-glm-5.3",
+    "endpoint": "$LLM_ENDPOINT",
+    "temperature": 0,
+    "reader_max_output_tokens": 256,
+    "thinking_request": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "thinking_verification": "Verify actual reasoning usage before formal inference; the old Flash request-control failure is not treated as a solved problem. No secondary reader in the primary budget.",
+    "preflight": "8 fixed development reader requests covering all six cells; verify allowed aliases, complete provider usage, zero reported reasoning, and exact evidence hashes. Reuse metered exact-payload calls in the development ledger when compatible.",
+    "schedule": "seeded interleaving of conditions across users to reduce time/deployment confounding; record returned model and fingerprint",
+    "concurrency": 6,
+    "requests_per_minute": 90,
+    "transport_retries_max": 3,
+    "rate_limit": "shared cooldown on 429; no independent unbounded retry loops",
+    "parser": "exact full-response array of 10 distinct supplied aliases; JSON strings or deterministic complete bare-alias-array normalization; no prose/fence extraction or quality-dependent repair",
+    "reader_invalid_fallback": "the corresponding full/masked/noisy tool's frozen raw-score top10, not the random presentation order; retain all users and report the fallback rate by cell",
+    "writer_failed_after_transport_retries": "record an unavailable-summary operational failure; each summary pipeline falls back to that tool state's cached no-text reader result, without pretending a summary was generated. Count all observed costs and unknown attempts; primary P1/P2 remain defined.",
+    "writer_response_policy": {
+      "http_200_empty_content": "Treat empty or whitespace-only content as an unavailable summary and apply the cached no-text fallback. Do not retry a completed response to obtain a more favorable summary; count its observed usage.",
+      "nonempty_finish_reason_length": "Retain the exact returned text as the budget-capped summary, flag truncation, and use the same bytes in both tool states. No semantic repair or quality-based retry. Report truncation rates and a separately labeled non-truncated sensitivity; do not replace the all-user summary comparison.",
+      "missing_usage_with_usable_content": "Retain the output for quality, mark the affected cost components unknown, and do not repeat a successful generation merely to recover usage. Missing usage fails preflight readiness; if it appears later, report the missingness and withhold complete-cost claims.",
+      "unexpected_nonempty_finish_reason": "Archive the full response as a provider/protocol anomaly and mark the summary unavailable unless its finish reason is the frozen allowed stop or length value. Apply no-text fallback without semantic retries."
+    },
+    "configuration_deviation": "For both writer and reader, nonzero reported reasoning or an unplanned model/generation-configuration change is a technical protocol deviation, not an ordinary semantic failure. Preserve and quarantine affected calls, halt further formal inference, diagnose, and freeze a new configuration/protocol version before any restart. Never silently mix incompatible batches or hide their physical costs behind fallback.",
+    "unknown_usage": "retain unknown-cost attempt count; never impute zero or call metered usage a complete invoice",
+    "secrets": "existing authorized environment/private temporary credential source; no credential in protocol, command arguments or repository"
+  },
+  "cost_plan": {
+    "per_user_core_calls": {
+      "reader": 6,
+      "writer": 1,
+      "total": 7
+    },
+    "cf20_v6_measured_proxy_tokens_per_user": 6899.83,
+    "sampled50_adjusted_proxy_tokens_per_user": 13679,
+    "proxy_limitations": "Not measured v7 cost. The 50-vs20 adjustment comes from old text-only candidate payloads and does not fully price 30 additional score fields, longer B facts, new prompts or server changes. Development actual usage replaces this proxy.",
+    "core_planning_range_tokens_per_user": [
+      14000,
+      18000
+    ],
+    "n96_plus_n404_proxy_calls": 3500,
+    "n96_plus_n404_proxy_tokens": 6839500,
+    "n96_plus_n2000_proxy_calls": 14672,
+    "n96_plus_n2000_proxy_tokens": 28671184,
+    "auxiliary_max_reader_calls": 512,
+    "repeatability_extra_reader_calls": 256,
+    "development_core_plus_repeats_calls": 928,
+    "n96_plus_n1000_core_plus_repeats_calls": 7928,
+    "n96_plus_n2000_core_plus_repeats_calls": 14928,
+    "n96_plus_n1000_with_max_auxiliary_and_repeats_calls": 8440,
+    "n96_plus_n2000_with_max_auxiliary_and_repeats_calls": 15440,
+    "repeatability_token_cost": "Not measured; 256 additional reader calls have no writer cost. Price using actual development input/output usage, retain the extra cost as a separate ledger component, and apply the existing running reserve to the combined projection. Do not present the old core-only token proxy as the revised all-in budget.",
+    "running_reserve_fraction": 0.2,
+    "monetary_price": null,
+    "meaning": "token counts, not dollars, latency, FLOPs or zero backend compute. Separate physical experiment expense from per-method deployment cost; shared writer counted once physically but charged to each relevant deployment pipeline.",
+    "refresh_cost": "no new chronological update experiment in v7; retain v6 maintenance results separately"
+  },
+  "gates_and_claims": [
+    "No formal reader run until source/train/user separation, mask identity, candidate identity, evidence byte hashes and model configuration audits pass.",
+    "Both P1 and P2 positive and Holm-significant support coverage-dependent beneficial text supplementation in this conditional-ranking experiment, not superiority over the complete direct tool or real deployment gains.",
+    "The all-user primary tests identify operational pipeline effects including fallback. A coverage-mechanism interpretation additionally requires both primary contrast directions to remain positive in the common-valid sensitivity and disclosure of each contrast's contribution from users with and without failures. If a direction reverses, the interaction exists only among differential-failure users, or its apparent gain is predominantly failure-driven, restrict the claim to an operational pipeline difference. The selected common-valid subset need not independently reach significance and cannot replace the primary analysis.",
+    "P1 positive without P2 positive may mean differential harm; do not call it repair.",
+    "P2 positive without P1 support does not establish the coverage explanation.",
+    "If noise control has comparable text gains, missing-specific-information is not isolated from generic weak-tool effects.",
+    "If masked and full tool outputs barely differ, report a weak intervention; do not increase mask strength on the confirmation set.",
+    "Facts beating summaries without beating no-text/direct-tool remains a representation diagnostic, not an Agent improvement.",
+    "Natural OOV/coverage-priority method evaluation requires separate untouched users and ordinary relevance retrieval, no-text and direct-tool baselines. Only primary mechanism success motivates that later phase; it does not validate the policy automatically.",
+    "If intervals remain wide at the cap, conclude uncertainty, not absence or equivalence."
+  ],
+  "implementation_plan_only": {
+    "reuse": [
+      "scripts/prepare_memory_boundary.py",
+      "personal_rec/cf.py",
+      "scripts/prepare_memory_boundary_text.py",
+      "scripts/run_memory_boundary_api.py",
+      "scripts/check_memory_boundary_dependencies.py"
+    ],
+    "new_modules_to_implement": [
+      "scripts/prepare_evidence_coverage.py",
+      "scripts/score_evidence_coverage.py",
+      "scripts/prepare_evidence_coverage_text.py",
+      "scripts/plan_evidence_coverage_power.py",
+      "scripts/report_evidence_coverage.py",
+      "scripts/audit_evidence_coverage.py"
+    ],
+    "modules_above_exist_yet": false,
+    "v6_artifact_mutation": false,
+    "outputs_planned": [
+      "frozen source/model/user manifests",
+      "per-event A/B provenance",
+      "six-cell per-user predictions and usage",
+      "two primary tests and descriptive compression contrasts",
+      "matched validity sensitivity",
+      "cost/quality figures",
+      "claim decision table",
+      "reproduction commands after implementation"
+    ],
+    "implemented_diagnostics": [
+      "personal_rec/evidence_coverage.py",
+      "scripts/audit_evidence_coverage_state.py",
+      "scripts/test_evidence_coverage_state.py",
+      "scripts/analyze_memory_boundary_transitions.py",
+      "scripts/evidence_coverage_repeats.py"
+    ],
+    "diagnostic_results": [
+      "reports/evidence_coverage_v7/cached_v6_attribution/results.html",
+      "reports/evidence_coverage_v7/state_development_audit/index.html",
+      "reports/evidence_coverage_v7/repetition_plan_development.json"
+    ],
+    "formal_v7_inference_ready": false
+  },
+  "revision_date": "2026-11-08 America/Los_Angeles",
+  "format_revision": {
+    "previous_protocol_sha256": "64c6fac68d16ed267cbfd8345bf8d3b787e60c872eccd1388cf48e646cd9b632",
+    "reason": "61 invalid outputs among 576 v2 development reader results: 33 length-truncated responses, 27 complete unknown-alias responses, one other complete parse failure; all persisted and retained.",
+    "system_suffix": " Each candidate line starts with its candidate ID (C01 through C50), followed by the tool score and product title. The product title is not the candidate ID.",
+    "user_suffix": "\nReturn only a JSON array of exactly 10 distinct candidate IDs from the first field (C01 through C50). Do not return product titles, scores, or explanations.",
+    "changed": [
+      "reader ID clarification in system message",
+      "constant output-format reminder after the candidate list",
+      "isolated cache/protocol version"
+    ],
+    "unchanged": [
+      "same frozen final checkpoint and development/fresh pools",
+      "same six cells and primary tests",
+      "same B selection and facts",
+      "same writer instructions and writer cap128",
+      "same reader model,temperature0,reasoning-off request,cap256",
+      "same strict parser and state-specific fallback",
+      "same ranking-score/candidate interface",
+      "same variance-only sample-size rule"
+    ],
+    "no_quality_based_prompt_search": true,
+    "fresh_confirmation_outcomes_observed": false,
+    "new_development_pilot_required": true,
+    "old_reader_and_writer_results_not_mixed_with_new_pilot": true,
+    "cost_policy": "Keep all v2 physical costs as development/debugging expenditure, distinct from v3 per-method deployment costs and v3 confirmation costs.",
+    "interpretation": "Output-format revision is based on technical validity, not NDCG/Recall improvement. Before/after format rates are descriptive; no causal quality comparison across prompt versions."
+  },
+  "frozen_final_assets": {
+    "runs/evidence_coverage_v7/prepared/DONE.json": "9b0316a03605aca2b62b04d19ef8d93f1696adb857165686d371a569d3a4cdc4",
+    "runs/evidence_coverage_v7/backend/cf.npz": "542c1cb263bb620956a15c9198133b9d373d9e40c4d1f40e55ff2191e8cd7350",
+    "runs/evidence_coverage_v7/scored/DONE.json": "ea72cb1fe43d6d93528bbd3e3942711b5d16580caced83b6269290ccc37bba2a",
+    "runs/evidence_coverage_v7/data_audit.json": "72059834f2ce7c9646c87fda3242176341df167e13e149b811e4707e8809319e"
+  }
+}

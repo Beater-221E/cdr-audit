@@ -1,0 +1,13 @@
+{
+  "status": "FIRST_STAGE_EXECUTED",
+  "completed": 376,
+  "technical": 16,
+  "formal": 360,
+  "new_writer_calls": 0,
+  "format_gate": "FAIL",
+  "completed_utc": "2026-11-15T23:36:39.649086+00:00",
+  "analysis_status": "STOP_FORMAT_FAILED",
+  "independent_analysis": "reports/memory_mechanism_v2/pilot_analysis.json",
+  "independent_execution_validation": "reports/memory_mechanism_v2/pilot_execution_validation.json",
+  "no_automatic_continuation": true
+}

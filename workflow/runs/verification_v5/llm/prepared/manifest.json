@@ -1,0 +1,27 @@
+{
+  "protocol": "verification-v5",
+  "scope": "Independent new Amazon23 cohort, sampled50 CFtop20 controlled candidate metadata intervention; no personal text memory",
+  "requests": 800,
+  "cases": 12800,
+  "conditions_per_reader": 16,
+  "permutation_seeds": [
+    1701,
+    1702,
+    1703
+  ],
+  "primary_tests": [
+    "AB aligned minus mean(permuted seeds), NDCG@10",
+    "[(AB+BA-AA-BB)/2] aligned minus mean(permuted seeds), NDCG@10"
+  ],
+  "cases_sha256": "c266c5e19e2b984e687e8d4831f351188e96c3dd6c5a94b5817e6bd08974b7f2",
+  "source_requests_sha256": "ffa4442c2245ecde3826a6c0c7ce02506af43835d04ddb5d58942180e2ed25cf",
+  "backend_manifest_sha256": "bbb0ca23967c67b57c55e688ca32a54f3084dfd969a03f08a4e547940d7b08bc",
+  "visible_targets": 469,
+  "token_delta_counts": {
+    "0": 9600
+  },
+  "changed_text_counts": {
+    "20": 2400
+  },
+  "code_sha256": "d505233c18a6d073647c09e40da37c8e4c81aa76dd8a955a4e5f6cd4a96a2ec2"
+}

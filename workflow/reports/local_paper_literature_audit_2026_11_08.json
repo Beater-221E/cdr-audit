@@ -1,0 +1,408 @@
+{
+  "schema": "local-paper-literature-audit-v1",
+  "audit_date": "2026-11-08",
+  "scope": "Independent primary-source novelty audit; no experiment code changes, model calls, or held-out quality inspection.",
+  "search_scope": "Targeted search, not an exhaustive systematic review. Original arXiv full texts, ACL papers, and author-hosted publication PDFs were opened. Search snippets and secondary explainers were not used as evidence for comparisons.",
+  "local_context": {
+    "directly_read": [
+      "reports/evidence_coverage_v7/agent_attribution_literature_2026_11_07.html",
+      "configs/evidence_coverage_v7_protocol_v3.json",
+      "configs/evidence_complement_v8_protocol.json",
+      "reports/memory_boundary_v6/literature.json",
+      "reports/literature_scope.json"
+    ],
+    "protocol_evidence": [
+      "configs/evidence_coverage_v7_protocol_v3.json",
+      "configs/evidence_coverage_v7_local_qwen7b_v1.json",
+      "configs/evidence_complement_v8_protocol.json"
+    ],
+    "protocol_read_status": "Initial shell reads timed out before execution; later reads succeeded. Direct v7 protocol review and compact v8 objective/primary-test/mechanism review agree with the root agent's frozen-protocol summary and the v8 implementation agent's control confirmation. Existing v6 and scope bibliographies were cross-checked; the local model overlay is additionally supported by the completed backend audit.",
+    "additional_bibliography_file_loaded_but_not_used_as_evidence": [
+      "reports/novelty_assessment_v4/literature.json"
+    ],
+    "v7": "Fixed user and sampled50; a hash-selected warm-history block B contributes to full CF but is removed from masked CF with the original denominator retained. Identical B facts or summaries are reused across full/masked by none/facts/summary. P1 is the difference in text gains across CF states; P2 is the masked-state text gain. Both must be positive with Holm-adjusted significance. Donor facts and matched noise are auxiliary controls.",
+    "v8": "Symmetric states TA=R+A and TB=R+B, crossed with none, MA, MB. C=0.5*((TA_MB-TA_MA)+(TB_MA-TB_MB)); G=0.5*((TA_MB-TA_none)+(TB_MA-TB_none)). The independent reserve contains 563 users; 127 CF-OOV users form a nonindependent contextual subset. Competitive baselines include recency, candidate relevance, MMR, coverage_relevance, same-source coverage_summary, content embedding, direct full CF, and development-frozen fusion.",
+    "semantic_control_limit": "No preregistered field removal or identity-mapping shuffle. Null intervention, numeric restoration, candidate identity, and byte-identical fact reuse verify implementation; they do not identify brand/category/time/entity-binding mechanisms."
+  },
+  "verdict": {
+    "broad_question_novelty": "The broad proposal that collaborative/vector memory can complement text and reduce LLM maintenance or context cost is already directly studied. Generic stage attribution, retrieval-versus-reranking decomposition, sparse-user gains, and repair/regression analyses also have quantitative precedents.",
+    "defensible_increment": "A controlled measurement of the marginal value of a textual record block conditional on whether that exact block contributes to an external CF scoring state, followed by a symmetric covered-versus-uncovered block crossover and a coverage-aware selection baseline.",
+    "evidence_status": "This is a protocol-level distinction inferred from the inspected papers, not a result claim and not proof of absence elsewhere. Final empirical claims await valid completed v7/v8 analyses.",
+    "intuitive_question": "Does text help because it repeats known preferences, or because it supplies records the scoring tool did not use?",
+    "proposed_title": "When Does Textual History Add Value to a Recommendation Tool?",
+    "proposed_claim_template": "Under fixed candidates and a fixed reader, we quantify how the value of a history block changes when its contribution to the recommendation state is included or removed."
+  },
+  "closest_papers": [
+    {
+      "key": "covemem2026",
+      "title": "When Memory Takes Gradients: Collaborative Vector Memory for Agentic Recommender Systems",
+      "authors": [
+        "Hanchong Chen",
+        "Xing Tang",
+        "Lingjie Li",
+        "Xiongfeng Shan",
+        "Xiuqiang He"
+      ],
+      "year": 2026,
+      "publication_status": "arXiv preprint v1, 27 August 2026",
+      "url": "https://arxiv.org/html/2608.26895v1",
+      "identifier": "arXiv:2608.26895",
+      "inspected_sections": [
+        "3.1",
+        "4.3, Table 3",
+        "4.4, Table 4",
+        "4.5"
+      ],
+      "already_quantified": "CoVeMem combines frozen CF states, candidate-aware history selection, a textual profile, and a trained soft-token reader. Text-only recency/target-aware variants and backbone replacements test vector contributions; maintenance and decision costs are separated.",
+      "closest_unresolved_point": "Its inspected ablations disable the vector channel or change the backbone. They do not cross the same text block with exact inclusion/removal of that block from a fixed external CF state.",
+      "implication": "Do not claim vector memory, mixed text/vector memory, candidate-aware selection, or reduced text-maintenance calls as new. The possible increment is record-specific conditional utility without training the reader."
+    },
+    {
+      "key": "memrec2026",
+      "title": "MemRec: Collaborative Memory-Augmented Agentic Recommender System",
+      "authors": [
+        "Weixin Chen",
+        "Yuhan Zhao",
+        "Jingyuan Huang",
+        "Zihe Ye",
+        "Clark Mingxuan Ju",
+        "Tong Zhao",
+        "Neil Shah",
+        "Li Chen",
+        "Yongfeng Zhang"
+      ],
+      "year": 2026,
+      "publication_status": "ACL 2026, long paper",
+      "url": "https://aclanthology.org/2026.acl-long.2061.pdf",
+      "identifier": "2026.acl-long.2061",
+      "inspected_sections": [
+        "3.4, Figure 7",
+        "3.5, Table 4",
+        "3.6"
+      ],
+      "already_quantified": "MemRec separates a memory manager from the recommendation LLM and synthesizes collaborative graph context. It ablates collaborative reading, curation and writing, reports cost/deployment variants, and studies sparse users and injected-history noise.",
+      "closest_unresolved_point": "These component and population comparisons do not measure the utility of a fixed personal fact block conditional on that same block's contribution to a scoring state.",
+      "implication": "Memory/reasoning separation, graph-memory complementarity, sparse-user benefits and cost comparisons are established motivations, not standalone novelty."
+    },
+    {
+      "key": "rrcm2026",
+      "title": "RRCM: Ranking-Driven Retrieval over Collaborative and Meta Memories for LLM Recommendation",
+      "authors": [
+        "Shijun Li",
+        "Pranav Belligundu",
+        "Tianxin Wei",
+        "Wooseong Yang",
+        "Yu Wang",
+        "Joydeep Ghosh"
+      ],
+      "year": 2026,
+      "publication_status": "arXiv preprint v2, 27 September 2026",
+      "url": "https://arxiv.org/html/2605.07129v2",
+      "identifier": "arXiv:2605.07129",
+      "inspected_sections": [
+        "4.3",
+        "C.1",
+        "C.3",
+        "F.6"
+      ],
+      "already_quantified": "RRCM learns access to textual collaborative and metadata memories. It removes memory sources/reasoning, removes or corrupts retrieved evidence, and compares adaptive retrieval with a controlled static evidence bundle, including tokens.",
+      "closest_unresolved_point": "Its retrieved memories are textual corpora. The inspected controls do not cross a byte-identical personal block with exact CF state contribution coverage.",
+      "implication": "Dual-memory complementarity, evidence relevance, adaptive evidence selection and lower inference tokens already have direct quantitative evidence."
+    },
+    {
+      "key": "harp2026",
+      "title": "HARP: Training-Free Dual-Profile Agentic Communication for LLM-Based Recommendation",
+      "authors": [
+        "Zhen Tao",
+        "Xun Zhou",
+        "Xuhui Chen",
+        "Ziyue Qiao",
+        "Qingqiang Sun"
+      ],
+      "year": 2026,
+      "publication_status": "arXiv preprint v1, 3 November 2026",
+      "url": "https://arxiv.org/html/2611.05319v1",
+      "identifier": "arXiv:2611.05319",
+      "inspected_sections": [
+        "4.3, Table 3",
+        "D.3",
+        "D.4",
+        "E.9"
+      ],
+      "already_quantified": "HARP compares profile injection into retrieval versus reranker prompts, with item profiles and reflective updates. It reports paired channel comparisons and decomposes repaired outcomes. Its per-channel split is explicitly observational.",
+      "closest_unresolved_point": "Changing the stage consuming a profile differs from including/removing the exact history records that a fixed CF scoring state aggregates while reusing their textual copy.",
+      "implication": "Do not advertise channel attribution, retrieval-versus-prompt comparisons, or repair tables alone as new. Cite this recent preprint explicitly."
+    },
+    {
+      "key": "retrievalbottleneck2026",
+      "title": "Diagnosing and Mitigating Retrieval Bottlenecks in LLM-Based Cold-Start Recommendation",
+      "authors": [
+        "Zhe Dong",
+        "Fang Qin",
+        "Manish Shah",
+        "Yicheng Wang"
+      ],
+      "year": 2026,
+      "publication_status": "arXiv preprint v1, 29 June 2026",
+      "url": "https://arxiv.org/html/2606.29947v1",
+      "identifier": "arXiv:2606.29947",
+      "inspected_sections": [
+        "3-4",
+        "5-7",
+        "8, Table 7",
+        "9"
+      ],
+      "already_quantified": "The paper separates positive-injected ranking, realistic retrieval coverage and end-to-end ranking. It compares CF/content/learned rankers with LLM reranking and separates graph prompt evidence from a tail prior.",
+      "closest_unresolved_point": "Its stage and side-signal diagnostics do not cross a fixed personal text block with its exact inclusion in an external CF state.",
+      "implication": "Candidate survival versus conditional reranking is required attribution hygiene, not a new claim. Our sampled50 results cannot establish full-catalogue retrieval gains."
+    },
+    {
+      "key": "longmemeval2025",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "authors": [
+        "Di Wu",
+        "Hongwei Wang",
+        "Wenhao Yu",
+        "Yuwei Zhang",
+        "Kai-Wei Chang",
+        "Dong Yu"
+      ],
+      "year": 2025,
+      "publication_status": "ICLR 2025; inspected arXiv v2, 4 March 2025",
+      "url": "https://arxiv.org/html/2410.10813v2",
+      "identifier": "arXiv:2410.10813",
+      "inspected_sections": [
+        "5.2",
+        "5.3",
+        "5.5, Figure 6"
+      ],
+      "already_quantified": "LongMemEval compares memory granularity and condensed values under budgets. With oracle evidence held fixed, it crosses natural-language/JSON rendering and direct/Chain-of-Note reading, separating retrieval from reader effects.",
+      "closest_unresolved_point": "The task is memory QA with annotated evidence, not recommendation with a CF state and an observed next interaction.",
+      "implication": "Summary information loss, representation effects and fixed-input reader controls are established. Facts outperforming summaries alone does not establish our intended complementarity mechanism."
+    },
+    {
+      "key": "whenloss2026",
+      "title": "WhenLoss: Diagnosing Write and Retrieval Bottlenecks in Long-Context Memory Systems",
+      "authors": [
+        "Jiangnan Yu",
+        "Kisson Songqi Lin",
+        "Jilong Wu"
+      ],
+      "year": 2026,
+      "publication_status": "arXiv preprint v1, 23 May 2026",
+      "url": "https://arxiv.org/html/2605.24579v1",
+      "identifier": "arXiv:2605.24579",
+      "inspected_sections": [
+        "3.2-3.3",
+        "6.3-6.7"
+      ],
+      "already_quantified": "WhenLoss compares truncated history, oracle evidence, complete stored memory and retrieved memory with a fixed reader, alongside controlled degradation and cost comparisons.",
+      "closest_unresolved_point": "It diagnoses where evidence is lost in a memory QA pipeline, not whether text duplicates or complements the exact records contributing to a CF score.",
+      "implication": "Follow its distinction between operational stage gaps and a uniquely identified semantic cause. A facts-summary gap can include formatting and contextual effects."
+    },
+    {
+      "key": "agentmemrec2026",
+      "title": "Agent Memory as Recommendation: Recommender-System Design for Long-Term Memory of LLM Agents",
+      "authors": [
+        "Xinyu Zhang",
+        "Weiwei Sun"
+      ],
+      "year": 2026,
+      "publication_status": "arXiv preprint v1, 26 October 2026",
+      "url": "https://arxiv.org/html/2610.34673v1",
+      "identifier": "arXiv:2610.34673",
+      "inspected_sections": [
+        "3",
+        "6.2",
+        "6.3",
+        "7"
+      ],
+      "already_quantified": "AgentMemRec models memory selection as budgeted slate recommendation, separates pool/ranking completeness, and compares cheap learned selection with LLM-built memories and LLM reranking under shared budgets.",
+      "closest_unresolved_point": "Its output is a QA evidence slate. It does not test personal text's incremental recommendation utility conditional on a CF state built from the same records.",
+      "implication": "Do not claim cost-aware memory selection or cascade completeness decomposition as new. Annotated QA evidence completeness cannot be assumed for implicit-feedback recommendation."
+    }
+  ],
+  "additional_verified_background": [
+    {
+      "title": "CoLLM: Integrating Collaborative Embeddings Into Large Language Models for Recommendation",
+      "authors": [
+        "Yang Zhang",
+        "Fuli Feng",
+        "Jizhi Zhang",
+        "Keqin Bao",
+        "Qifan Wang",
+        "Xiangnan He"
+      ],
+      "year": 2025,
+      "url": "https://hexiangnan.github.io/papers/tkde25-CoLLM.pdf",
+      "sections": [
+        "IV, collaborative-information-encoding ablation"
+      ],
+      "comparison": "External collaborative embeddings mapped into the LLM are established; the inspected ablation removes the encoding module or replaces it with user/item tokens."
+    },
+    {
+      "title": "Rethinking LLM-Based Recommendations: A Personalized Query-Driven Parallel Integration",
+      "authors": [
+        "Donghee Han",
+        "Hwanjun Song",
+        "Mun Yong Yi"
+      ],
+      "year": 2025,
+      "url": "https://aclanthology.org/2025.findings-emnlp.446.pdf",
+      "sections": [
+        "4.3.1, Table 3"
+      ],
+      "comparison": "QUEREC quantifies semantic/CF integration with component removal and avoids serialized candidate preselection. Hybrid semantic and collaborative gains are not a new general premise."
+    },
+    {
+      "title": "RecGPT-V3 Technical Report",
+      "authors": [
+        "Bowen Zheng",
+        "et al."
+      ],
+      "author_list_truncated": true,
+      "year": 2026,
+      "url": "https://arxiv.org/html/2607.15591v2",
+      "sections": [
+        "2",
+        "5.2",
+        "5.4",
+        "5.5.1"
+      ],
+      "comparison": "Structured evolving memory, text/SID complementarity and serving-cost improvements are already explicit industrial research directions. Their system-level claims do not validate our controlled record-level mechanism."
+    }
+  ],
+  "novelty_matrix": [
+    {
+      "candidate_claim": "Structured or vector memory reduces LLM memory overhead",
+      "assessment": "Already directly studied",
+      "nearest": [
+        "covemem2026",
+        "memrec2026"
+      ],
+      "action": "Use as motivation; do not use as headline contribution."
+    },
+    {
+      "candidate_claim": "Text and collaborative signals are complementary",
+      "assessment": "Already quantitatively studied",
+      "nearest": [
+        "rrcm2026",
+        "covemem2026",
+        "memrec2026"
+      ],
+      "action": "Replace with an explicit conditional, record-level estimand."
+    },
+    {
+      "candidate_claim": "Separate candidate compression, text and LLM reranking",
+      "assessment": "Stage decomposition has close quantitative precedents",
+      "nearest": [
+        "retrievalbottleneck2026",
+        "harp2026",
+        "agentmemrec2026",
+        "longmemeval2025"
+      ],
+      "action": "Use decomposition to prevent confounding, not as an exclusive novelty claim."
+    },
+    {
+      "candidate_claim": "The same text block helps more when its records are absent from the scoring state",
+      "assessment": "Narrow potential increment not found as an explicit crossed experiment in the inspected sections",
+      "nearest": [
+        "covemem2026",
+        "rrcm2026",
+        "harp2026"
+      ],
+      "action": "Test v7 P1 and P2 together; retain the generic-tool-weakness alternative until v8 crossover."
+    },
+    {
+      "candidate_claim": "Prefer a user's uncovered fact block over their covered block",
+      "assessment": "Concrete record-specific follow-up to representation-level ablations",
+      "nearest": [
+        "covemem2026",
+        "harp2026"
+      ],
+      "action": "Require v8 C and G, fixed block reuse, held-out users and paired uncertainty."
+    },
+    {
+      "candidate_claim": "Coverage-aware text selection is better than standard retrieval at a practical cost",
+      "assessment": "Possible deployable increment, currently conditional on results",
+      "nearest": [
+        "rrcm2026",
+        "agentmemrec2026",
+        "covemem2026"
+      ],
+      "action": "Compare against recency, candidate relevance, MMR, same-source summary, content scorer and fusion; report actual total costs."
+    }
+  ],
+  "claim_limits": [
+    "CF contribution coverage is an operational property of this scoring rule; it is not proof that the tool semantically understands or exhaustively retains the record.",
+    "A positive v7 interaction alone can reflect sensitivity to generally weaker scores; the symmetric v8 crossover is important but does not identify a specific semantic field.",
+    "Facts beating summaries can reflect length, format, truncation or writer quality. No brand/category/date/entity-binding mechanism is identified by current controls.",
+    "The OOV subset uses different records and overlaps the reserve cohort. It is contextual evidence, not an independent same-fact causal replication.",
+    "Sampled candidates with a guaranteed observed positive support conditional ranking claims only. Candidate compression requires separate survival accounting.",
+    "Actual input/output tokens include tool results. Matching max_tokens or call counts is not matching observed token budgets; model maintenance, query and GPU cost remain separate.",
+    "Statistical nonsignificance does not establish equivalence or redundancy. A null result requires confidence intervals and a declared practical margin for an equivalence claim.",
+    "Local Qwen findings and hosted-model findings must remain separate; a model switch is not a continuation under the same scientific model identity.",
+    "No first, unique or exhaustive-priority claim is supported by this targeted audit."
+  ],
+  "interpretation_rules": [
+    {
+      "condition": "v7 P1/P2 and v8 C/G are positive under frozen inference",
+      "conclusion": "Textual evidence has greater marginal value when its exact records are not included in the scoring state, within this fixed-candidate setting."
+    },
+    {
+      "condition": "Facts beat summaries but the crossed coverage contrast is unsupported",
+      "conclusion": "Report a representation/writer diagnostic; do not claim CF-state complementarity."
+    },
+    {
+      "condition": "Text improves masked CF but does not beat direct full CF or strong fusion",
+      "conclusion": "Report recovery from incomplete tool state, not improvement over a complete recommender."
+    },
+    {
+      "condition": "Coverage-aware selection beats relevance/MMR at comparable measured costs",
+      "conclusion": "Promote record-coverage-aware memory selection as a tested practical contribution."
+    },
+    {
+      "condition": "Crossed coverage effects are small or uncertain",
+      "conclusion": "Report estimates and bounds honestly; reconsider an efficacy headline rather than seeking a favorable subgroup."
+    }
+  ],
+  "data_and_model_sources": [
+    {
+      "key": "amazon2023",
+      "title": "Bridging Language and Items for Retrieval and Recommendation",
+      "authors": [
+        "Yupeng Hou",
+        "Jiacheng Li",
+        "Zhankui He",
+        "An Yan",
+        "Xiusi Chen",
+        "Julian McAuley"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2403.03952v1",
+      "official_dataset_url": "https://amazon-reviews-2023.github.io/",
+      "note": "The official dataset page cites this original version. Latest v2 has an expanded title and author list; do not mix v1 and v2 metadata."
+    },
+    {
+      "key": "qwen25",
+      "title": "Qwen2.5 Technical Report",
+      "authors": [
+        "Qwen Team"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2412.15115",
+      "official_model_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "note": "The official model card identifies Qwen2.5-7B-Instruct. Exact experimental checkpoint and tokenizer bytes are bound by the local model manifest, not by this general citation."
+    }
+  ],
+  "recommended_related_work_keys": [
+    "covemem2026",
+    "memrec2026",
+    "rrcm2026",
+    "harp2026",
+    "retrievalbottleneck2026",
+    "longmemeval2025",
+    "whenloss2026",
+    "agentmemrec2026"
+  ]
+}

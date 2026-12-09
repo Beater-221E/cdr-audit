@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-11-12T08:15:25.243260+00:00",
+  "reason": "Original encoder did not finish cache serialization, one partial vector; fusion file absent despite kubectl returning zero. Original development analysis halted.",
+  "original_execution_freeze_sha256": "345939ee2f60fcd14dc6229d1602468f1b55a793e6afa59bf78335f02dbc5b4b",
+  "source_sha256": {
+    "scripts/cross_domain_memory_use_recover.py": "8a3d92bd24ccaf46c8f38378174b7fc0e17c33ab12418368263bb8122e715b95",
+    "scripts/cross_domain_memory_use_remote_job.py": "665b387de5386236e5c8a5cdf0be728a2503312f07c1dbff2d24315559f8cc76"
+  },
+  "protocol_changed": false,
+  "reader_writer_code_changed": false,
+  "cohort_changed": false,
+  "outcome_direction_used": false,
+  "development_calls_repeated": 0
+}

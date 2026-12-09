@@ -1,0 +1,139 @@
+{
+  "cohort_manifest": {
+    "seed": 2026,
+    "domains": [
+      "Beauty",
+      "Toys_and_Games"
+    ],
+    "setting_scope": "same-platform cross-domain; Amazon reviews",
+    "train_quantile": 0.8,
+    "global_cutoff_timestamp": 1391212800,
+    "n_events": 188168,
+    "n_users": 25208,
+    "n_items": 14205,
+    "genuine_shared_users": 1349,
+    "n_train_events": 134325,
+    "n_train_users": 22614,
+    "n_train_items": 13854,
+    "n_evaluation_users": 658,
+    "n_users_excluded_from_training": 660,
+    "n_requests": 1564,
+    "requested_users_per_domain": 100000,
+    "eligible_users_per_domain": {
+      "Beauty": 493,
+      "Toys_and_Games": 294
+    },
+    "selected_users_per_domain": {
+      "Beauty": 493,
+      "Toys_and_Games": 289
+    },
+    "exclusion_reasons": {
+      "Beauty": {
+        "no_target_after_cutoff": 377,
+        "target_unseen_in_preliminary_training": 235,
+        "ambiguous_target_timestamp": 233,
+        "insufficient_target_history": 7,
+        "no_prior_source_history": 4
+      },
+      "Toys_and_Games": {
+        "no_target_after_cutoff": 701,
+        "target_unseen_in_preliminary_training": 217,
+        "ambiguous_target_timestamp": 126,
+        "insufficient_target_history": 6,
+        "no_prior_source_history": 5,
+        "target_lost_after_eval_user_exclusion": 5
+      }
+    },
+    "candidate_size": 50,
+    "candidate_sampling": "uniform sampled target-domain training-catalog negatives plus one target; prefix seen items excluded; no future-positive filtering",
+    "feedback_semantics": "rating preserved; target is next observed review, not necessarily positive preference",
+    "timestamp_ties": "skip users whose first post-cutoff target-domain timestamp contains multiple interactions; history uses strictly earlier timestamps",
+    "history_filtering": "input 5-core preprocessing used full period; not an unbiased cold-start population",
+    "metadata_caveat": "metadata snapshot has no publication timestamp; no dynamic popularity/rating aggregates used in prompts",
+    "checks": {
+      "train_strictly_before_global_cutoff": true,
+      "evaluation_users_excluded_from_cf_training": true,
+      "personal_history_strictly_before_query": true,
+      "targets_never_in_personal_history": true,
+      "candidate_items_observed_in_cf_training": true,
+      "unique_candidates_and_single_target": true,
+      "target_and_cross_domain_pairs_match": true
+    },
+    "training_sha256": "d1759ed732f0d2f9b513d4942533cae20c3d45abb6c3e967f43665aa1314251b",
+    "requests_sha256": "4dde5be814fb2a5a7a693ebea6d3fbf206125bf69d033fb8adbdf38e3f4adcf5",
+    "domain_statistics": {
+      "Beauty": {
+        "events": 116037,
+        "users": 15750,
+        "items": 7819,
+        "min_timestamp": 1024185600,
+        "max_timestamp": 1406073600
+      },
+      "Toys_and_Games": {
+        "events": 72131,
+        "users": 10807,
+        "items": 6386,
+        "min_timestamp": 975715200,
+        "max_timestamp": 1405987200
+      }
+    },
+    "cohort_protocol": {
+      "all_eligible_users_excluded_once": true,
+      "validation_fraction": 0.2,
+      "split_unit": "user; both target-domain requests stay together",
+      "stratification": "anchor target domain then observed target history length 1-4/5-19/20+",
+      "target_independent_split": true,
+      "seed": 2026,
+      "previous_pilot_users_forced_to_validation": [
+        "A167KPMW1NBZJW",
+        "A16EIVIBBXFAQ0",
+        "A17SZZO9LM3WYC",
+        "A1FJFLAAQD5WH2",
+        "A1QT3N5FUQ4I47",
+        "A2G3V7O4WP5F36",
+        "A2JAEZ0FMAMJVW",
+        "A36MP37DITBU6F",
+        "A37IRE9GZ0CZ7I",
+        "A3G5MOHY1U635N",
+        "A3J8NIFP46QWJ6",
+        "A5GPH59NDWJRB",
+        "A6VSWJVTWEOII",
+        "A91TB0WX94MHP",
+        "AO2DZ7WIPM74U",
+        "AY3EENC2BGTGK"
+      ],
+      "scope": "Natural sparse observed prefixes within full-period 5-core data, not population cold-start",
+      "explicit_cutoff_utc": "2014-02-01T00:00:00Z",
+      "requests_sha256_with_split": "dfbacdff72ac3575afc44c379c79966d7777e568c437aa6fe7d7b90bb3494f73"
+    }
+  },
+  "cohort_input_sha256": "dfbacdff72ac3575afc44c379c79966d7777e568c437aa6fe7d7b90bb3494f73",
+  "llm_requests_sha256": "8ae6ba1aa64743276fe2e03846493f093544184d50926d080a4a78a49a7a2d64",
+  "llm_selection_counts": {
+    "Toys_and_Games|short": 16,
+    "Beauty|short": 16,
+    "Toys_and_Games|long": 16,
+    "Beauty|long": 16
+  },
+  "llm_targets": 64,
+  "llm_distinct_users": 64,
+  "training": {
+    "users": 22614,
+    "items": 13854,
+    "events": 134325,
+    "dimensions": 32,
+    "explained_variance_ratio_sum": 0.06284379502400085,
+    "training_max_timestamp": 1391126400
+  },
+  "training_seconds": 42.8092400880123,
+  "source_weight_grid": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "selection_seed": 1105,
+  "frozen_models_seed": 2026
+}

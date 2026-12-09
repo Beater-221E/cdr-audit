@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "phase": "development",
+  "writer_calls": 2,
+  "reader_calls": 0,
+  "invalid_writers": 0,
+  "invalid_readers": 0,
+  "client_ledger_reconciled": true,
+  "server_ledger_independently_reconciled": false,
+  "quality_values_used": false,
+  "invalid_format_does_not_fail_gate": true,
+  "created_utc": "2026-11-12T05:26:52.638988+00:00"
+}

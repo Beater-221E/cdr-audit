@@ -1,0 +1,1173 @@
+{
+  "schema": "memory-position-analysis-v1",
+  "status": "COMPLETE",
+  "primary_name": "K_position_HR10",
+  "primary_metric": "HR@10",
+  "primary": {
+    "estimate": 0.010476190476190476,
+    "exact_estimate": {
+      "numerator": 11,
+      "denominator": 1050
+    },
+    "ci_low": -0.03403431197061423,
+    "ci_high": 0.05611501422770185,
+    "ci_level": 0.95,
+    "ci_status": "AVAILABLE",
+    "exact_arithmetic": "Integer twice-user-HR-interaction and component multiplicities; Fraction cell sums and linear quantiles",
+    "exact_ci_low": {
+      "numerator": -8447859691,
+      "denominator": 248215968000
+    },
+    "exact_ci_high": {
+      "numerator": 16360559759963,
+      "denominator": 291554051712000
+    },
+    "two_user_K_range": [
+      -4,
+      4
+    ],
+    "exact_bootstrap_range": {
+      "numerator": 5146220213,
+      "denominator": 31733301600
+    },
+    "degeneracy_reasons": [],
+    "bootstrap_range": 0.1621709672024798
+  },
+  "execution": {
+    "runner_status": {
+      "schema": "memory-position-v1-execution",
+      "status": "COMPLETED",
+      "terminal": true,
+      "terminal_reason": null,
+      "error": null,
+      "started_utc": "2026-11-16T03:27:34.649748+00:00",
+      "updated_utc": "2026-11-16T04:05:56.689537+00:00",
+      "actual_calls": 2576,
+      "reader_cap": 2576,
+      "attempted_by_stage": {
+        "technical": 16,
+        "formal": 2560
+      },
+      "completed_records": 2576,
+      "verified_executions": 2576,
+      "unknown_executions": 0,
+      "not_attempted": 0,
+      "new_writer_calls": 0,
+      "new_encoder_calls": 0,
+      "automatic_retries": 0,
+      "branches_authorized": false,
+      "execution_freeze_sha256": "f2589e724fcf19383b255553a132b48b6abecc2d1c59030eaba3233be179c71a",
+      "final_integrity": {
+        "status": "PASS",
+        "frozen_inputs_verified": true,
+        "execution_code_verified": true,
+        "physical_log_reconciliation_verified": true,
+        "no_unknown_executions": true,
+        "attempt_count_matches_records": true,
+        "final_server_identity_verified": true
+      },
+      "final_integrity_verified": true,
+      "physical_reconciliation_verified": true,
+      "stage_counts": {
+        "technical": {
+          "records": 16,
+          "valid": 16
+        },
+        "formal": {
+          "records": 2560,
+          "valid": 2552,
+          "invalid": 8
+        }
+      },
+      "formal_arm_counts": {
+        "F_after": {
+          "valid": 638,
+          "invalid": 2
+        },
+        "M_after": {
+          "valid": 640
+        },
+        "F_before": {
+          "valid": 640
+        },
+        "M_before": {
+          "valid": 634,
+          "invalid": 6
+        }
+      },
+      "exact_repeat_pairs": {
+        "technical": {
+          "M_before": 2,
+          "M_after": 2,
+          "F_before": 2,
+          "F_after": 2
+        },
+        "formal": {
+          "F_after": 319,
+          "M_before": 317,
+          "F_before": 320,
+          "M_after": 320
+        }
+      },
+      "failed_repeat_pairs": {
+        "technical": {},
+        "formal": {
+          "M_before": 3,
+          "F_after": 1
+        }
+      },
+      "technical_gate": "PASS",
+      "formal_gate": "PASS"
+    },
+    "stages": {
+      "technical": {
+        "expected": 16,
+        "records_present": 16,
+        "usable_generations": 16,
+        "valid": 16,
+        "verified_invalid_generations": 0,
+        "missing": 0,
+        "unverifiable": 0
+      },
+      "formal": {
+        "expected": 2560,
+        "records_present": 2560,
+        "usable_generations": 2560,
+        "valid": 2552,
+        "verified_invalid_generations": 8,
+        "missing": 0,
+        "unverifiable": 0
+      }
+    },
+    "technical_gate_pass": true,
+    "formal_gates": {
+      "F_after": {
+        "valid": 638,
+        "expected_requests": 640,
+        "valid_gate_pass": true,
+        "exact_repeat_pairs": 319,
+        "expected_pairs": 320,
+        "repeat_gate_pass": true
+      },
+      "M_after": {
+        "valid": 640,
+        "expected_requests": 640,
+        "valid_gate_pass": true,
+        "exact_repeat_pairs": 320,
+        "expected_pairs": 320,
+        "repeat_gate_pass": true
+      },
+      "F_before": {
+        "valid": 640,
+        "expected_requests": 640,
+        "valid_gate_pass": true,
+        "exact_repeat_pairs": 320,
+        "expected_pairs": 320,
+        "repeat_gate_pass": true
+      },
+      "M_before": {
+        "valid": 634,
+        "expected_requests": 640,
+        "valid_gate_pass": true,
+        "exact_repeat_pairs": 317,
+        "expected_pairs": 320,
+        "repeat_gate_pass": true
+      }
+    },
+    "formal_exact_repeat_pairs": 1276,
+    "all_quality_gates_pass": true,
+    "file_issues": [],
+    "record_issues": [],
+    "terminal_integrity_pass": true,
+    "terminal_integrity_issues": [],
+    "complete_verified_formal_required": true
+  },
+  "policies": {
+    "strict_zero": {
+      "status": "COMPLETE",
+      "users": 320,
+      "cells": [
+        {
+          "target_domain": "Industrial_and_Scientific",
+          "target_cf_bucket": "1-5",
+          "retained_users": 40,
+          "population_users": 85,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Industrial_and_Scientific",
+          "target_cf_bucket": "6-10",
+          "retained_users": 40,
+          "population_users": 46,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Industrial_and_Scientific",
+          "target_cf_bucket": "11-20",
+          "retained_users": 40,
+          "population_users": 62,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Industrial_and_Scientific",
+          "target_cf_bucket": "21-50",
+          "retained_users": 40,
+          "population_users": 175,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Office_Products",
+          "target_cf_bucket": "1-5",
+          "retained_users": 40,
+          "population_users": 153,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Office_Products",
+          "target_cf_bucket": "6-10",
+          "retained_users": 40,
+          "population_users": 42,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Office_Products",
+          "target_cf_bucket": "11-20",
+          "retained_users": 40,
+          "population_users": 59,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Office_Products",
+          "target_cf_bucket": "21-50",
+          "retained_users": 40,
+          "population_users": 218,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        }
+      ],
+      "bootstrap": {
+        "status": "PASS",
+        "rng": "numpy.random.default_rng/PCG64",
+        "seed": 20261111,
+        "attempts": 10000,
+        "valid_draws": 10000,
+        "empty_draws": 0,
+        "empty_draw_fraction": 0.0,
+        "requested_draws": 10000,
+        "components_by_domain": {
+          "Industrial_and_Scientific": 130,
+          "Office_Products": 135
+        },
+        "component_ids_lexically_sorted": true,
+        "domain_order": [
+          "Industrial_and_Scientific",
+          "Office_Products"
+        ],
+        "within_cell_normalization": true,
+        "fixed_population_total": 840
+      },
+      "primary": {
+        "estimate": 0.010476190476190476,
+        "exact_estimate": {
+          "numerator": 11,
+          "denominator": 1050
+        },
+        "ci_low": -0.03403431197061423,
+        "ci_high": 0.05611501422770185,
+        "ci_level": 0.95,
+        "ci_status": "AVAILABLE",
+        "exact_arithmetic": "Integer twice-user-HR-interaction and component multiplicities; Fraction cell sums and linear quantiles",
+        "exact_ci_low": {
+          "numerator": -8447859691,
+          "denominator": 248215968000
+        },
+        "exact_ci_high": {
+          "numerator": 16360559759963,
+          "denominator": 291554051712000
+        },
+        "two_user_K_range": [
+          -4,
+          4
+        ],
+        "exact_bootstrap_range": {
+          "numerator": 5146220213,
+          "denominator": 31733301600
+        },
+        "degeneracy_reasons": [],
+        "bootstrap_range": 0.1621709672024798
+      },
+      "means": {
+        "F_after:1:HR10": {
+          "estimate": 0.39592261904761916,
+          "ci_low": 0.37554098411382647,
+          "ci_high": 0.41616915348984984,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07952274303319606
+        },
+        "F_after:1:NDCG10": {
+          "estimate": 0.24237568034477874,
+          "ci_low": 0.22305209846088792,
+          "ci_high": 0.26101955758423884,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07647619664313876
+        },
+        "F_after:2:HR10": {
+          "estimate": 0.39592261904761916,
+          "ci_low": 0.37554098411382647,
+          "ci_high": 0.41616915348984984,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07952274303319606
+        },
+        "F_after:2:NDCG10": {
+          "estimate": 0.24237568034477874,
+          "ci_low": 0.22305209846088792,
+          "ci_high": 0.26101955758423884,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07647619664313876
+        },
+        "F_after:mean:HR10": {
+          "estimate": 0.39592261904761916,
+          "ci_low": 0.37554098411382647,
+          "ci_high": 0.41616915348984984,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07952274303319606
+        },
+        "F_after:mean:NDCG10": {
+          "estimate": 0.24237568034477874,
+          "ci_low": 0.22305209846088792,
+          "ci_high": 0.26101955758423884,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07647619664313876
+        },
+        "M_after:1:HR10": {
+          "estimate": 0.3823511904761906,
+          "ci_low": 0.3619744631667878,
+          "ci_high": 0.40252056489376875,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08718581528513619
+        },
+        "M_after:1:NDCG10": {
+          "estimate": 0.23281465631839987,
+          "ci_low": 0.2132932973817832,
+          "ci_high": 0.2519229584605734,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08217866348580125
+        },
+        "M_after:2:HR10": {
+          "estimate": 0.3823511904761906,
+          "ci_low": 0.3619744631667878,
+          "ci_high": 0.40252056489376875,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08718581528513619
+        },
+        "M_after:2:NDCG10": {
+          "estimate": 0.23281465631839987,
+          "ci_low": 0.2132932973817832,
+          "ci_high": 0.2519229584605734,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08217866348580125
+        },
+        "M_after:mean:HR10": {
+          "estimate": 0.3823511904761906,
+          "ci_low": 0.3619744631667878,
+          "ci_high": 0.40252056489376875,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08718581528513619
+        },
+        "M_after:mean:NDCG10": {
+          "estimate": 0.23281465631839987,
+          "ci_low": 0.2132932973817832,
+          "ci_high": 0.2519229584605734,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08217866348580125
+        },
+        "F_before:1:HR10": {
+          "estimate": 0.35038690476190487,
+          "ci_low": 0.3244480567140628,
+          "ci_high": 0.373720741852625,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09235164191707756
+        },
+        "F_before:1:NDCG10": {
+          "estimate": 0.2056605030429451,
+          "ci_low": 0.1833569475169933,
+          "ci_high": 0.22821429445651134,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08692711217345561
+        },
+        "F_before:2:HR10": {
+          "estimate": 0.35038690476190487,
+          "ci_low": 0.3244480567140628,
+          "ci_high": 0.373720741852625,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09235164191707756
+        },
+        "F_before:2:NDCG10": {
+          "estimate": 0.2056605030429451,
+          "ci_low": 0.1833569475169933,
+          "ci_high": 0.22821429445651134,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08692711217345561
+        },
+        "F_before:mean:HR10": {
+          "estimate": 0.35038690476190487,
+          "ci_low": 0.3244480567140628,
+          "ci_high": 0.373720741852625,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09235164191707756
+        },
+        "F_before:mean:NDCG10": {
+          "estimate": 0.2056605030429451,
+          "ci_low": 0.1833569475169933,
+          "ci_high": 0.22821429445651134,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08692711217345561
+        },
+        "M_before:1:HR10": {
+          "estimate": 0.3472916666666668,
+          "ci_low": 0.3173243256294873,
+          "ci_high": 0.37540319648730053,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.11709383631037062
+        },
+        "M_before:1:NDCG10": {
+          "estimate": 0.2023069896019562,
+          "ci_low": 0.17890557334270216,
+          "ci_high": 0.2251555122474779,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08224647742255153
+        },
+        "M_before:2:HR10": {
+          "estimate": 0.3472916666666668,
+          "ci_low": 0.3173243256294873,
+          "ci_high": 0.37540319648730053,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.11709383631037062
+        },
+        "M_before:2:NDCG10": {
+          "estimate": 0.2023069896019562,
+          "ci_low": 0.17890557334270216,
+          "ci_high": 0.2251555122474779,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08224647742255153
+        },
+        "M_before:mean:HR10": {
+          "estimate": 0.3472916666666668,
+          "ci_low": 0.3173243256294873,
+          "ci_high": 0.37540319648730053,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.11709383631037062
+        },
+        "M_before:mean:NDCG10": {
+          "estimate": 0.2023069896019562,
+          "ci_low": 0.17890557334270216,
+          "ci_high": 0.2251555122474779,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08224647742255153
+        }
+      },
+      "effects": {
+        "K_position_HR10": {
+          "estimate": 0.010476190476190476,
+          "exact_estimate": {
+            "numerator": 11,
+            "denominator": 1050
+          },
+          "ci_low": -0.03403431197061423,
+          "ci_high": 0.05611501422770185,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "exact_arithmetic": "Integer twice-user-HR-interaction and component multiplicities; Fraction cell sums and linear quantiles",
+          "exact_ci_low": {
+            "numerator": -8447859691,
+            "denominator": 248215968000
+          },
+          "exact_ci_high": {
+            "numerator": 16360559759963,
+            "denominator": 291554051712000
+          },
+          "two_user_K_range": [
+            -4,
+            4
+          ],
+          "exact_bootstrap_range": {
+            "numerator": 5146220213,
+            "denominator": 31733301600
+          },
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.1621709672024798
+        },
+        "K_position_NDCG10": {
+          "estimate": 0.0062075105853900674,
+          "ci_low": -0.029659106536085802,
+          "ci_high": 0.04263252715828196,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.155498628515354
+        },
+        "M_minus_F_after_HR10": {
+          "estimate": -0.013571428571428571,
+          "ci_low": -0.03211724899593737,
+          "ci_high": 0.005407121511583301,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07551236956201497
+        },
+        "M_minus_F_after_NDCG10": {
+          "estimate": -0.009561024026378923,
+          "ci_low": -0.022310595565053083,
+          "ci_high": 0.0006633302396432475,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.04342502406240836
+        },
+        "M_minus_F_before_HR10": {
+          "estimate": -0.0030952380952380945,
+          "ci_low": -0.041440965073901784,
+          "ci_high": 0.03503796033476468,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.14555028964966854
+        },
+        "M_minus_F_before_NDCG10": {
+          "estimate": -0.0033535134409888563,
+          "ci_low": -0.03460982762062952,
+          "ci_high": 0.027321289352603275,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.13652726827506123
+        },
+        "M_before_minus_after_HR10": {
+          "estimate": -0.03505952380952381,
+          "ci_low": -0.06762021391225231,
+          "ci_high": -0.003214600407514623,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.12253201293049232
+        },
+        "M_before_minus_after_NDCG10": {
+          "estimate": -0.030507666716443615,
+          "ci_low": -0.05803859541750088,
+          "ci_high": -0.003469179416361067,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.11043164140397788
+        },
+        "F_before_minus_after_HR10": {
+          "estimate": -0.04553571428571429,
+          "ci_low": -0.07490274992025453,
+          "ci_high": -0.01863110069963039,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.11102313759424592
+        },
+        "F_before_minus_after_NDCG10": {
+          "estimate": -0.036715177301833685,
+          "ci_low": -0.06240390202239045,
+          "ci_high": -0.011854081596985262,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09538148313634066
+        }
+      },
+      "balanced_unweighted_sample": {
+        "K_position_HR10": 0.028125,
+        "K_position_NDCG10": 0.0202054655801128,
+        "M_minus_F_after_HR10": -0.028125,
+        "M_minus_F_after_NDCG10": -0.014122975305502477,
+        "M_minus_F_before_HR10": 0.0,
+        "M_minus_F_before_NDCG10": 0.006082490274610324,
+        "M_before_minus_after_HR10": -0.028125,
+        "M_before_minus_after_NDCG10": -0.019525491572014848,
+        "F_before_minus_after_HR10": -0.05625,
+        "F_before_minus_after_NDCG10": -0.03973095715212765
+      },
+      "sensitivity_caveat": null,
+      "interpretation": {
+        "execution_clean": true,
+        "margin": 0.02,
+        "direction": "UNRESOLVED",
+        "excludes_zero_positive": false,
+        "excludes_zero_negative": false,
+        "lower_exceeds_positive_margin": false,
+        "upper_below_negative_margin": false,
+        "excludes_both_2pp_tails": false,
+        "mechanism_identified": false,
+        "automatic_branch": "STOP",
+        "boundary_arithmetic": "exact rational endpoints and margin",
+        "inference_eligible": true,
+        "allowed_claim": "The interval does not identify the direction and still permits a substantive interaction.",
+        "numerical_flags_are_not_claims_if_ineligible": true
+      }
+    },
+    "common_valid": {
+      "status": "COMPLETE",
+      "users": 317,
+      "cells": [
+        {
+          "target_domain": "Industrial_and_Scientific",
+          "target_cf_bucket": "1-5",
+          "retained_users": 40,
+          "population_users": 85,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Industrial_and_Scientific",
+          "target_cf_bucket": "6-10",
+          "retained_users": 40,
+          "population_users": 46,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Industrial_and_Scientific",
+          "target_cf_bucket": "11-20",
+          "retained_users": 40,
+          "population_users": 62,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Industrial_and_Scientific",
+          "target_cf_bucket": "21-50",
+          "retained_users": 39,
+          "population_users": 175,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.025000000000000022
+        },
+        {
+          "target_domain": "Office_Products",
+          "target_cf_bucket": "1-5",
+          "retained_users": 40,
+          "population_users": 153,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Office_Products",
+          "target_cf_bucket": "6-10",
+          "retained_users": 38,
+          "population_users": 42,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.050000000000000044
+        },
+        {
+          "target_domain": "Office_Products",
+          "target_cf_bucket": "11-20",
+          "retained_users": 40,
+          "population_users": 59,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        },
+        {
+          "target_domain": "Office_Products",
+          "target_cf_bucket": "21-50",
+          "retained_users": 40,
+          "population_users": 218,
+          "original_sample_users": 40,
+          "excluded_fraction": 0.0
+        }
+      ],
+      "bootstrap": {
+        "status": "PASS",
+        "rng": "numpy.random.default_rng/PCG64",
+        "seed": 20261111,
+        "attempts": 10000,
+        "valid_draws": 10000,
+        "empty_draws": 0,
+        "empty_draw_fraction": 0.0,
+        "requested_draws": 10000,
+        "components_by_domain": {
+          "Industrial_and_Scientific": 129,
+          "Office_Products": 134
+        },
+        "component_ids_lexically_sorted": true,
+        "domain_order": [
+          "Industrial_and_Scientific",
+          "Office_Products"
+        ],
+        "within_cell_normalization": true,
+        "fixed_population_total": 840
+      },
+      "primary": {
+        "estimate": 0.014359737484737485,
+        "exact_estimate": {
+          "numerator": 18817,
+          "denominator": 1310400
+        },
+        "ci_low": -0.0288600860232054,
+        "ci_high": 0.059946827205308584,
+        "ci_level": 0.95,
+        "ci_status": "AVAILABLE",
+        "exact_arithmetic": "Integer twice-user-HR-interaction and component multiplicities; Fraction cell sums and linear quantiles",
+        "exact_ci_low": {
+          "numerator": -5653982356177,
+          "denominator": 195910100601600
+        },
+        "exact_ci_high": {
+          "numerator": 2348465716757,
+          "denominator": 39175813404000
+        },
+        "two_user_K_range": [
+          -4,
+          4
+        ],
+        "exact_bootstrap_range": {
+          "numerator": 31744502389,
+          "denominator": 168639831360
+        },
+        "degeneracy_reasons": [],
+        "bootstrap_range": 0.1882384614180155
+      },
+      "means": {
+        "F_after:1:HR10": {
+          "estimate": 0.397240376582482,
+          "ci_low": 0.3768695098870146,
+          "ci_high": 0.41748679664529587,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08672876055589634
+        },
+        "F_after:1:NDCG10": {
+          "estimate": 0.2428043563953813,
+          "ci_low": 0.2237469372849076,
+          "ci_high": 0.2616731756861508,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07442498363779212
+        },
+        "F_after:2:HR10": {
+          "estimate": 0.397240376582482,
+          "ci_low": 0.3768695098870146,
+          "ci_high": 0.41748679664529587,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08672876055589634
+        },
+        "F_after:2:NDCG10": {
+          "estimate": 0.2428043563953813,
+          "ci_low": 0.2237469372849076,
+          "ci_high": 0.2616731756861508,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07442498363779212
+        },
+        "F_after:mean:HR10": {
+          "estimate": 0.397240376582482,
+          "ci_low": 0.3768695098870146,
+          "ci_high": 0.41748679664529587,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08672876055589634
+        },
+        "F_after:mean:NDCG10": {
+          "estimate": 0.2428043563953813,
+          "ci_low": 0.2237469372849076,
+          "ci_high": 0.2616731756861508,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07442498363779212
+        },
+        "M_after:1:HR10": {
+          "estimate": 0.382287369063685,
+          "ci_low": 0.3614646541392798,
+          "ci_high": 0.40238339396275447,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08380273441306357
+        },
+        "M_after:1:NDCG10": {
+          "estimate": 0.2327981841677625,
+          "ci_low": 0.213549184836511,
+          "ci_high": 0.2515888933548088,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07464379297838036
+        },
+        "M_after:2:HR10": {
+          "estimate": 0.382287369063685,
+          "ci_low": 0.3614646541392798,
+          "ci_high": 0.40238339396275447,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08380273441306357
+        },
+        "M_after:2:NDCG10": {
+          "estimate": 0.2327981841677625,
+          "ci_low": 0.213549184836511,
+          "ci_high": 0.2515888933548088,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07464379297838036
+        },
+        "M_after:mean:HR10": {
+          "estimate": 0.382287369063685,
+          "ci_low": 0.3614646541392798,
+          "ci_high": 0.40238339396275447,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08380273441306357
+        },
+        "M_after:mean:NDCG10": {
+          "estimate": 0.2327981841677625,
+          "ci_low": 0.213549184836511,
+          "ci_high": 0.2515888933548088,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.07464379297838036
+        },
+        "F_before:1:HR10": {
+          "estimate": 0.3503211152882207,
+          "ci_low": 0.3250858261113797,
+          "ci_high": 0.373720047940563,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09756356784830217
+        },
+        "F_before:1:NDCG10": {
+          "estimate": 0.2057876321519036,
+          "ci_low": 0.18347250620646133,
+          "ci_high": 0.22819698122061327,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08506127047084236
+        },
+        "F_before:2:HR10": {
+          "estimate": 0.3503211152882207,
+          "ci_low": 0.3250858261113797,
+          "ci_high": 0.373720047940563,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09756356784830217
+        },
+        "F_before:2:NDCG10": {
+          "estimate": 0.2057876321519036,
+          "ci_low": 0.18347250620646133,
+          "ci_high": 0.22819698122061327,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08506127047084236
+        },
+        "F_before:mean:HR10": {
+          "estimate": 0.3503211152882207,
+          "ci_low": 0.3250858261113797,
+          "ci_high": 0.373720047940563,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09756356784830217
+        },
+        "F_before:mean:NDCG10": {
+          "estimate": 0.2057876321519036,
+          "ci_low": 0.18347250620646133,
+          "ci_high": 0.22819698122061327,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08506127047084236
+        },
+        "M_before:1:HR10": {
+          "estimate": 0.34972784525416123,
+          "ci_low": 0.320055973951912,
+          "ci_high": 0.3774647620806652,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.1190648052473865
+        },
+        "M_before:1:NDCG10": {
+          "estimate": 0.20327035304455598,
+          "ci_low": 0.18025593950117363,
+          "ci_high": 0.226216963869108,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09883071188814002
+        },
+        "M_before:2:HR10": {
+          "estimate": 0.34972784525416123,
+          "ci_low": 0.320055973951912,
+          "ci_high": 0.3774647620806652,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.1190648052473865
+        },
+        "M_before:2:NDCG10": {
+          "estimate": 0.20327035304455598,
+          "ci_low": 0.18025593950117363,
+          "ci_high": 0.226216963869108,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09883071188814002
+        },
+        "M_before:mean:HR10": {
+          "estimate": 0.34972784525416123,
+          "ci_low": 0.320055973951912,
+          "ci_high": 0.3774647620806652,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.1190648052473865
+        },
+        "M_before:mean:NDCG10": {
+          "estimate": 0.20327035304455598,
+          "ci_low": 0.18025593950117363,
+          "ci_high": 0.226216963869108,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.09883071188814002
+        }
+      },
+      "effects": {
+        "K_position_HR10": {
+          "estimate": 0.014359737484737485,
+          "exact_estimate": {
+            "numerator": 18817,
+            "denominator": 1310400
+          },
+          "ci_low": -0.0288600860232054,
+          "ci_high": 0.059946827205308584,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "exact_arithmetic": "Integer twice-user-HR-interaction and component multiplicities; Fraction cell sums and linear quantiles",
+          "exact_ci_low": {
+            "numerator": -5653982356177,
+            "denominator": 195910100601600
+          },
+          "exact_ci_high": {
+            "numerator": 2348465716757,
+            "denominator": 39175813404000
+          },
+          "two_user_K_range": [
+            -4,
+            4
+          ],
+          "exact_bootstrap_range": {
+            "numerator": 31744502389,
+            "denominator": 168639831360
+          },
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.1882384614180155
+        },
+        "K_position_NDCG10": {
+          "estimate": 0.0074888931202712495,
+          "ci_low": -0.027727647236179962,
+          "ci_high": 0.04377933782148791,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.15584219584165093
+        },
+        "M_minus_F_after_HR10": {
+          "estimate": -0.014953007518796994,
+          "ci_low": -0.03335290844691305,
+          "ci_high": 0.0038704181243192624,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.08207719225618995
+        },
+        "M_minus_F_after_NDCG10": {
+          "estimate": -0.010006172227618829,
+          "ci_low": -0.022688926675294176,
+          "ci_high": 0.00010793146232892827,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.048319966652325616
+        },
+        "M_minus_F_before_HR10": {
+          "estimate": -0.0005932700340595064,
+          "ci_low": -0.03828376329165823,
+          "ci_high": 0.037644437181167036,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.1477174539928912
+        },
+        "M_minus_F_before_NDCG10": {
+          "estimate": -0.002517279107347581,
+          "ci_low": -0.03355849598740649,
+          "ci_high": 0.028482632003459872,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.12842388070204652
+        },
+        "M_before_minus_after_HR10": {
+          "estimate": -0.03255952380952381,
+          "ci_low": -0.06442699914470844,
+          "ci_high": -0.001077408234454993,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.14020984605866024
+        },
+        "M_before_minus_after_NDCG10": {
+          "estimate": -0.029527831123206474,
+          "ci_low": -0.05700546264297223,
+          "ci_high": -0.002548063661402538,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.11372667073547274
+        },
+        "F_before_minus_after_HR10": {
+          "estimate": -0.0469192612942613,
+          "ci_low": -0.07548088498617557,
+          "ci_high": -0.020409204734248572,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.11358171833097289
+        },
+        "F_before_minus_after_NDCG10": {
+          "estimate": -0.03701672424347771,
+          "ci_low": -0.06282791276448565,
+          "ci_high": -0.012438119932278427,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.10965181970090149
+        }
+      },
+      "balanced_unweighted_sample": {
+        "K_position_HR10": 0.03785488958990536,
+        "K_position_NDCG10": 0.02324554880955218,
+        "M_minus_F_after_HR10": -0.031545741324921134,
+        "M_minus_F_after_NDCG10": -0.015206252660645975,
+        "M_minus_F_before_HR10": 0.006309148264984227,
+        "M_minus_F_before_NDCG10": 0.008039296148906201,
+        "M_before_minus_after_HR10": -0.022082018927444796,
+        "M_before_minus_after_NDCG10": -0.017540298107716807,
+        "F_before_minus_after_HR10": -0.05993690851735016,
+        "F_before_minus_after_NDCG10": -0.040785846917268984
+      },
+      "sensitivity_caveat": "Standardized post-treatment complete-valid subset, not the original estimand.",
+      "interpretation": {
+        "execution_clean": true,
+        "margin": 0.02,
+        "direction": "UNRESOLVED",
+        "excludes_zero_positive": false,
+        "excludes_zero_negative": false,
+        "lower_exceeds_positive_margin": false,
+        "upper_below_negative_margin": false,
+        "excludes_both_2pp_tails": false,
+        "mechanism_identified": false,
+        "automatic_branch": "STOP",
+        "boundary_arithmetic": "exact rational endpoints and margin",
+        "inference_eligible": true,
+        "allowed_claim": "The interval does not identify the direction and still permits a substantive interaction.",
+        "numerical_flags_are_not_claims_if_ineligible": true
+      }
+    }
+  },
+  "post_analysis_action": "STOP; no B is authorized by this analysis",
+  "scope": "Exploratory position intervention in the existing IO cohort; positive-injected conditional ranking; no identified internal mediator.",
+  "source_code_sha256": "faa377a9df68792de9f5cd82871c98eba2dd5f8d5b77dec7d011f856de1dc464",
+  "inputs_sha256": {
+    "protocol.json": "94da2ad6ee14cadc2b340c3446eccdc626c66b1c5693655b12d5b65ae5fe1657",
+    "prepared_requests.json": "51b94138de6962bba19be3076d190da1923b2ed04fafd3f33e4083a4ae86273a",
+    "evaluation_labels.json": "d29180df81995082aafc0a71a75b2f87019db1a27fae13159098eefd1119ba32"
+  },
+  "interpretation": {
+    "execution_clean": true,
+    "margin": 0.02,
+    "direction": "UNRESOLVED",
+    "excludes_zero_positive": false,
+    "excludes_zero_negative": false,
+    "lower_exceeds_positive_margin": false,
+    "upper_below_negative_margin": false,
+    "excludes_both_2pp_tails": false,
+    "mechanism_identified": false,
+    "automatic_branch": "STOP",
+    "boundary_arithmetic": "exact rational endpoints and margin",
+    "inference_eligible": true,
+    "allowed_claim": "The interval does not identify the direction and still permits a substantive interaction.",
+    "numerical_flags_are_not_claims_if_ineligible": true
+  }
+}

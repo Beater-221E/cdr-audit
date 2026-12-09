@@ -1,0 +1,86 @@
+{
+  "schema": "cross-domain-transfer-v1",
+  "seed": "cross-domain-transfer-v1-20261111",
+  "cutoff": 1609459200,
+  "status": "selection_frozen_before_dev_calibration_and_confirm_outcomes",
+  "created_utc": "2026-11-11T10:47:02.488509+00:00",
+  "population": {
+    "Industrial_and_Scientific": {
+      "eligible": 263,
+      "dev": 64,
+      "confirm": 199,
+      "unused_reserve": 0
+    },
+    "Office_Products": {
+      "eligible": 328,
+      "dev": 64,
+      "confirm": 199,
+      "unused_reserve": 65
+    }
+  },
+  "domain_assignment": "SHA256([seed,domain,native_user]) parity BEFORE eligibility; no alternate-direction rescue.",
+  "eligibility": "Native shared identity; inherited bank; no prior prepared evaluation identity; first post-cutoff singleton unseen warm target with >=1 warm target prefix event and >=1 warm source prefix event; all prefix events strict-before target; at least 50 available target catalog items.",
+  "selection": "Per assigned domain, sort SHA256([seed,selection,native_user]); first64 dev, next199 confirm. No score/coverage filter. One native user per request. Remaining users stay reserved; no automatic expansion.",
+  "joint_cf": "Reuse audited single joint user-by-union-item SVD32, seed2026, n_iter7; 9408 bank users excluded.",
+  "profile": "Per-domain sum(rating/5 * known item embedding) divided by all prefix event count; absent embedding contributes zero.",
+  "cross_state": "target_profile + alpha*source_profile",
+  "alpha_grid": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "alpha_selection": "One global alpha maximizing equally weighted dev-user full-catalog NDCG@10; ties choose smallest alpha. Zero is permitted.",
+  "candidate_pool": "C0 natural full-catalog top50 unseen target-domain items, same for every arm; target never injected; users never filtered by coverage.",
+  "orders": "cf=C0 common candidate order; shuffled=fixed hash(seed,shuffle,user,item), identical across four reader conditions.",
+  "six_conditions": {
+    "C0": "direct target-only CF",
+    "C1": "direct source+target CF",
+    "A": "target CF + target facts",
+    "B": "target CF + target and source facts",
+    "C": "cross CF + target facts",
+    "D": "cross CF + target and source facts"
+  },
+  "text": {
+    "recent_event_count_each_domain": 6,
+    "metadata_caps_characters": {
+      "title": 160,
+      "categories": 100,
+      "brand": 60
+    },
+    "full_history_statistics": "event count and exact rating histogram",
+    "target_invariance": "combined = target + two newlines + source; target bytes never change",
+    "build_llm_calls": 0
+  },
+  "primary_contrasts": [
+    "D-C",
+    "D-C1_native"
+  ],
+  "primary_definitions": {
+    "D-C": "Source factual memory increment with source-aware CF; user-paired NDCG@10 averaged across two candidate orders",
+    "D-C1_native": "Net deployment quality against source-aware full-catalog native CF"
+  },
+  "primary_intervals": "Two two-sided97.5% user-bootstrap confidence intervals (Bonferroni family coverage95%).",
+  "supporting_contrasts": [
+    "C1_native-C0_native",
+    "B-A",
+    "(D-C)-(B-A)",
+    "D-C1_fixed_pool"
+  ],
+  "practical_margin_absolute_ndcg": 0.01,
+  "uncertainty": "Bootstrap native users; repeated orders are not independent users. Interval details fixed by analysis protocol; subgroup/multiple-comparison findings exploratory unless specified separately.",
+  "strata": "Natural target-prefix event length1-4 versus5+; no artificial history truncation for cohort selection.",
+  "scope": "Processed positive-rating full-period 5-core Amazon23; target-only refers to user state, not joint training data.",
+  "inputs": {
+    "checkpoint_sha256": "542c1cb263bb620956a15c9198133b9d373d9e40c4d1f40e55ff2191e8cd7350",
+    "backend_manifest_sha256": "388e4291f333dfcb4648d339644a2972046a9dd16af7f49ae920f706dc941ba9",
+    "backend_done_sha256": "ff2bd3bb9d9243818fb23486055f890634833892c4dc171da05789812731ced8",
+    "train_events_sha256": "daae1f70765055ab6ba72319f9a0d2d6b74de20544c7f83c4afa440b00e3baf3",
+    "prepared_manifest_sha256": "c56677915a04e6f445c98afbc117b3fc2ec43ee2ab1c51911a2bbcba91ab7c09"
+  },
+  "audit_code_sha256": "88eedfc37ca84d4c592e5870074f1cdf02e2296e0db151f3f5f24e30140d7a5f",
+  "builder_code_sha256": "44163a6130ecbc08080ca600c6dfa3a3dde0577dabf4839f89feb1797a0b3bc1",
+  "new_llm_calls": 0
+}

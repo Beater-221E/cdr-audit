@@ -1,0 +1,45 @@
+{
+  "complete": true,
+  "new_reader_rows": 896,
+  "new_reader_physical_calls": 852,
+  "new_writer_calls": 64,
+  "reused_baseline_rows": 256,
+  "users": 64,
+  "scope": "Previously inspected development users. Fixed sampled CF20; memory caps are not fixed total budgets. No noninferiority or confirmation claim.",
+  "files": [
+    {
+      "path": "runs/attribution_v1/qwen3b/shard_0/results.json",
+      "sha256": "ad0ffaba81cae963b5f00021916c3427ff4a80a2910de9f444bfeabbc5c75bdf"
+    },
+    {
+      "path": "runs/attribution_v1/qwen3b/shard_1/results.json",
+      "sha256": "21b6affd03495b65a9cc49dffecde0111b3c8786a43ea74cb543fb74c1542d5e"
+    },
+    {
+      "path": "runs/mechanism_v2/e3/qwen3b/shard_0/results.json",
+      "sha256": "7320d5b7a10a69589d7df45e5b98354ff9bf41443d178d1e63e897100c31783b"
+    },
+    {
+      "path": "runs/mechanism_v2/e3/qwen3b/shard_1/results.json",
+      "sha256": "8b89ea2bf69beadd122e87c51c585a058da864e3a066967043851813f334ba1d"
+    },
+    {
+      "path": "runs/attribution_v1/qwen7b/shard_0/results.json",
+      "sha256": "b7d535d110e7d6fe87cb71a42723a5cc2777eabe33775c1de8251986281b7cbd"
+    },
+    {
+      "path": "runs/attribution_v1/qwen7b/shard_1/results.json",
+      "sha256": "7bc946566bc8453e76ebcf52412f7f62af83f90b6f86ffa94da8690885be3ab2"
+    },
+    {
+      "path": "runs/mechanism_v2/e3/qwen7b/shard_0/results.json",
+      "sha256": "64e9ee9f1ff412e7f4b9f4941fb8709350ab968531b1c2749a0ae1d0c896eacd"
+    },
+    {
+      "path": "runs/mechanism_v2/e3/qwen7b/shard_1/results.json",
+      "sha256": "af10e5dcb559ece0d75968076540a477b8cfb0807e747b38c5d2eabf8480ccb2"
+    }
+  ],
+  "cases_sha256": "dc7bd916b487099aefcafac0a23cbb65866c46c0ecabe9833f8b662da2c7fc39",
+  "checks": "Recomputed ranking metrics, actual input/output tokens and grammar; frozen candidate IDs/order/scores/system; reader model identity equals baseline; exact complete call ledger."
+}

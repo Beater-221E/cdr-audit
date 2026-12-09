@@ -1,0 +1,111 @@
+{
+  "schema": "memory-revision-v1",
+  "created_utc": "2026-11-15T07:02:29.384072+00:00",
+  "plan": "paper/aaai_workshop_memory_audit_v1/revision_plan_20261114.md",
+  "plan_sha256": "cd9d1fd560939591ad4dd25fdcd9c7a1ef7f4ca4aa276c92df43f4da04f7c224",
+  "previous_confirmation_results_known": true,
+  "new_independent_cohort": false,
+  "conditions": {
+    "LF_hard5": 840,
+    "LM_hard5": 840,
+    "LDF": 840
+  },
+  "new_writer_calls": 0,
+  "reader_budget": 2520,
+  "technical_reader_budget": 6,
+  "reader_retry_budget": 0,
+  "formal_embedding_chunks": 33856,
+  "technical_embedding_chunk_budget": 256,
+  "primary_metric": "NDCG@10",
+  "practical_threshold": 0.01,
+  "primary_family": {
+    "E": "BM_end - BM_legacy at lambda=0.5",
+    "H": "(LM-LF)_hard5 - (LM-LF)_original",
+    "P": "LF - LDF"
+  },
+  "statistics": {
+    "bootstrap": "target-domain-stratified original donor components",
+    "replicates": 10000,
+    "seed": 20261111,
+    "primary_ci": 0.9833333333333333,
+    "quantiles": [
+      0.008333333333333333,
+      0.9916666666666667
+    ],
+    "secondary_ci": 0.95,
+    "shared_bootstrap_draws": true,
+    "historical_ci_unchanged": true
+  },
+  "sensitivity": {
+    "E": [
+      "exclude original own-summary fallback"
+    ],
+    "H": [
+      "strict-zero over four old/new LF/LM outputs",
+      "common-valid over those four outputs",
+      "exclude own-summary fallback"
+    ],
+    "P": [
+      "strict-zero for LF/LDF",
+      "common-valid for LF/LDF"
+    ],
+    "retain_component_ids_after_filtering": true
+  },
+  "hard5": {
+    "remove": "hash-selected five original negatives",
+    "add": "top-five eligible CF items outside original pool",
+    "keep_positive": true,
+    "preserve_remaining_45_aliases_and_scores": true,
+    "new_aliases": "hash order assigned to vacated aliases in lexical order",
+    "future_observed_exclusion": "unchanged from original; separately audited"
+  },
+  "donor_facts": "original matched donor source facts; recipient original candidates; no donor warning",
+  "encoder": {
+    "content_tokens_per_chunk": 384,
+    "native_ending_token_id": 151643,
+    "batch_size": 8,
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "gpu": 0,
+    "pooling": "last valid ending token",
+    "aggregation": "content-token-count weighted mean with L2",
+    "rrf_k": 60,
+    "fixed_lambda": 0.5,
+    "dev_grid": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "tie_break": "smaller lambda"
+  },
+  "reader": {
+    "model": "Qwen2.5-7B-Instruct",
+    "temperature": 0,
+    "max_tokens": 256,
+    "servers": [
+      {
+        "url": "http://127.0.0.1:18090",
+        "log": "runs/interecagent_reproduction/local_server/requests.jsonl",
+        "gpu": 1
+      },
+      {
+        "url": "http://127.0.0.1:18092",
+        "log": "runs/interecagent_reproduction/local_server_7b_gpu2_0_v2/requests.jsonl",
+        "gpu": 0
+      }
+    ],
+    "concurrency": 2,
+    "one_request_per_server": true,
+    "gate": "six development replays require exact output, ranking, usage and server identity",
+    "fallback": "the CF top10 for the actual candidate pool",
+    "no_auto_retry": true
+  },
+  "analysis_gate": "all three new stages complete and reconciled before confirmation effects",
+  "optional_experiments_excluded": [
+    "extractive summary",
+    "past-only candidate reader rerun"
+  ],
+  "unknown_inference_execution": "stop and require reconciliation; never blindly retry"
+}

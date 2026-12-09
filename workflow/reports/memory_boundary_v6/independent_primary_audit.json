@@ -1,0 +1,723 @@
+{
+  "status": "passed",
+  "reader": "glm53",
+  "reviewed_utc": "2026-11-07T07:51:51.015791+00:00",
+  "results_path": "runs/memory_boundary_v6/llm/glm53/shard_0/results.jsonl",
+  "results_sha256": "b3e995dcec344ccbfb8c521a6b3700673ce9c2680e8ab9953def099f7254f965",
+  "rows": 8608,
+  "methods": {
+    "cf_none": 800,
+    "cf_recent64": 256,
+    "cf_recent128": 800,
+    "cf_recent256": 256,
+    "cf_retrieved128": 800,
+    "cf_compressed128": 800,
+    "cf_summary64": 256,
+    "cf_summary128": 800,
+    "cf_summary256": 256,
+    "cf_cross_summary128": 256,
+    "cf_updated128": 256,
+    "sas_none": 256,
+    "sas_recent128": 256,
+    "sas_summary128": 256,
+    "text50_raw": 256,
+    "text50_summary128": 256,
+    "text50_retrieved128": 256,
+    "text20_summary128": 256,
+    "content_none": 256,
+    "content_summary128": 256,
+    "cf_source_none": 256,
+    "cf_source_summary128": 256,
+    "cf_source_cross128": 256
+  },
+  "format_counts": {
+    "json": 8056,
+    "bare_alias_array": 528,
+    "invalid": 24
+  },
+  "failed_rows": [
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "sas_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.31546487678572877,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "content_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "content_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "content_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_compressed128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "unknown_alias",
+      "ndcg_at_10": 0.6309297535714575,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_source_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_updated128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_cross_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_updated128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_source_cross128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.43067655807339306,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "content_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.3333333333333333,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "cf_none",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "content_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.43067655807339306,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "content_none",
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    },
+    {
+      "method": "cf_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 1.0,
+      "recall_at_10": 1.0
+    },
+    {
+      "method": "sas_summary128",
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "parse_error": "not_json_or_exact_bare_alias_array",
+      "ndcg_at_10": 0.0,
+      "recall_at_10": 0.0
+    }
+  ],
+  "every_ranking_and_metric_recomputed": true,
+  "fallback_rule_verified": true,
+  "invisible_targets_retained_at_zero": true,
+  "provider_api_calls": 0,
+  "model_inference_calls": 0,
+  "primary_point_estimates": [
+    {
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "ndcg_at_10",
+      "users": 800,
+      "mean": 0.014219199366266777
+    },
+    {
+      "contrast": "H2_summary_benefit_short_minus_long",
+      "metric": "ndcg_at_10",
+      "users": 800,
+      "short_users": 334,
+      "long_users": 466,
+      "short_mean": -0.009109023624462729,
+      "long_mean": 0.004058701737071931,
+      "mean": -0.01316772536153466
+    },
+    {
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "recall_at_10",
+      "users": 800,
+      "mean": 0.01625
+    },
+    {
+      "contrast": "H2_summary_benefit_short_minus_long",
+      "metric": "recall_at_10",
+      "users": 800,
+      "short_users": 334,
+      "long_users": 466,
+      "short_mean": -0.017964071856287425,
+      "long_mean": 0.015021459227467811,
+      "mean": -0.03298553108375524
+    }
+  ],
+  "valid_paired_point_estimates": [
+    {
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "ndcg_at_10",
+      "users": 798,
+      "mean": 0.014956016686887303
+    },
+    {
+      "contrast": "H2_summary_benefit_short_minus_long",
+      "metric": "ndcg_at_10",
+      "users": 791,
+      "short_users": 330,
+      "long_users": 461,
+      "short_mean": -0.009219436032031974,
+      "long_mean": 0.0034571769831613784,
+      "mean": -0.012676613015193352
+    },
+    {
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "recall_at_10",
+      "users": 798,
+      "mean": 0.017543859649122806
+    },
+    {
+      "contrast": "H2_summary_benefit_short_minus_long",
+      "metric": "recall_at_10",
+      "users": 791,
+      "short_users": 330,
+      "long_users": 461,
+      "short_mean": -0.01818181818181818,
+      "long_mean": 0.015184381778741865,
+      "mean": -0.03336619996056005
+    }
+  ],
+  "core_summary": [
+    {
+      "method": "cf_none",
+      "cohort": "all",
+      "users": 800,
+      "ndcg_at_10": 0.2603829717274764,
+      "recall_at_10": 0.42875,
+      "input_tokens": 1023.7975,
+      "output_tokens": 39.8725,
+      "total_tokens": 1063.67,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1063.67,
+      "valid_users": 792,
+      "fallback_users": 8,
+      "target_visible_users": 470
+    },
+    {
+      "method": "cf_none",
+      "cohort": "history:1-4",
+      "users": 334,
+      "ndcg_at_10": 0.2467319104418751,
+      "recall_at_10": 0.4101796407185629,
+      "input_tokens": 1026.9491017964071,
+      "output_tokens": 39.706586826347305,
+      "total_tokens": 1066.6556886227545,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1066.6556886227545,
+      "valid_users": 330,
+      "fallback_users": 4,
+      "target_visible_users": 191
+    },
+    {
+      "method": "cf_none",
+      "cohort": "history:5+",
+      "users": 466,
+      "ndcg_at_10": 0.270167208786255,
+      "recall_at_10": 0.44206008583690987,
+      "input_tokens": 1021.5386266094421,
+      "output_tokens": 39.99141630901288,
+      "total_tokens": 1061.530042918455,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1061.530042918455,
+      "valid_users": 462,
+      "fallback_users": 4,
+      "target_visible_users": 279
+    },
+    {
+      "method": "cf_recent128",
+      "cohort": "all",
+      "users": 800,
+      "ndcg_at_10": 0.2639823610294254,
+      "recall_at_10": 0.43375,
+      "input_tokens": 1116.82875,
+      "output_tokens": 40.54125,
+      "total_tokens": 1157.37,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1157.37,
+      "valid_users": 800,
+      "fallback_users": 0,
+      "target_visible_users": 470
+    },
+    {
+      "method": "cf_recent128",
+      "cohort": "history:1-4",
+      "users": 334,
+      "ndcg_at_10": 0.25165670607444224,
+      "recall_at_10": 0.4101796407185629,
+      "input_tokens": 1112.9461077844312,
+      "output_tokens": 40.65269461077844,
+      "total_tokens": 1153.5988023952095,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1153.5988023952095,
+      "valid_users": 334,
+      "fallback_users": 0,
+      "target_visible_users": 191
+    },
+    {
+      "method": "cf_recent128",
+      "cohort": "history:5+",
+      "users": 466,
+      "ndcg_at_10": 0.27281662874394125,
+      "recall_at_10": 0.45064377682403434,
+      "input_tokens": 1119.6115879828326,
+      "output_tokens": 40.46137339055794,
+      "total_tokens": 1160.0729613733906,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1160.0729613733906,
+      "valid_users": 466,
+      "fallback_users": 0,
+      "target_visible_users": 279
+    },
+    {
+      "method": "cf_summary128",
+      "cohort": "all",
+      "users": 800,
+      "ndcg_at_10": 0.2589441481261076,
+      "recall_at_10": 0.43,
+      "input_tokens": 1088.07375,
+      "output_tokens": 40.9375,
+      "total_tokens": 1129.01125,
+      "memory_build_input_tokens": 474.25625,
+      "memory_build_output_tokens": 68.27625,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1671.54375,
+      "valid_users": 799,
+      "fallback_users": 1,
+      "target_visible_users": 470
+    },
+    {
+      "method": "cf_summary128",
+      "cohort": "history:1-4",
+      "users": 334,
+      "ndcg_at_10": 0.23762288681741237,
+      "recall_at_10": 0.39221556886227543,
+      "input_tokens": 1081.9311377245508,
+      "output_tokens": 40.464071856287426,
+      "total_tokens": 1122.3952095808384,
+      "memory_build_input_tokens": 210.4760479041916,
+      "memory_build_output_tokens": 58.98203592814371,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1391.8532934131736,
+      "valid_users": 334,
+      "fallback_users": 0,
+      "target_visible_users": 191
+    },
+    {
+      "method": "cf_summary128",
+      "cohort": "history:5+",
+      "users": 466,
+      "ndcg_at_10": 0.2742259105233269,
+      "recall_at_10": 0.4570815450643777,
+      "input_tokens": 1092.4763948497855,
+      "output_tokens": 41.276824034334766,
+      "total_tokens": 1133.75321888412,
+      "memory_build_input_tokens": 663.3175965665237,
+      "memory_build_output_tokens": 74.93776824034335,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1872.008583690987,
+      "valid_users": 465,
+      "fallback_users": 1,
+      "target_visible_users": 279
+    },
+    {
+      "method": "cf_retrieved128",
+      "cohort": "all",
+      "users": 800,
+      "ndcg_at_10": 0.2719157074053899,
+      "recall_at_10": 0.435,
+      "input_tokens": 1117.54125,
+      "output_tokens": 40.51625,
+      "total_tokens": 1158.0575,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1158.0575,
+      "valid_users": 800,
+      "fallback_users": 0,
+      "target_visible_users": 470
+    },
+    {
+      "method": "cf_retrieved128",
+      "cohort": "history:1-4",
+      "users": 334,
+      "ndcg_at_10": 0.2578693874468313,
+      "recall_at_10": 0.4161676646706587,
+      "input_tokens": 1112.9191616766468,
+      "output_tokens": 40.532934131736525,
+      "total_tokens": 1153.4520958083833,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1153.4520958083833,
+      "valid_users": 334,
+      "fallback_users": 0,
+      "target_visible_users": 191
+    },
+    {
+      "method": "cf_retrieved128",
+      "cohort": "history:5+",
+      "users": 466,
+      "ndcg_at_10": 0.28198324145294046,
+      "recall_at_10": 0.44849785407725323,
+      "input_tokens": 1120.854077253219,
+      "output_tokens": 40.50429184549356,
+      "total_tokens": 1161.3583690987125,
+      "memory_build_input_tokens": 0,
+      "memory_build_output_tokens": 0,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1161.3583690987125,
+      "valid_users": 466,
+      "fallback_users": 0,
+      "target_visible_users": 279
+    },
+    {
+      "method": "cf_compressed128",
+      "cohort": "all",
+      "users": 800,
+      "ndcg_at_10": 0.2576965080391231,
+      "recall_at_10": 0.41875,
+      "input_tokens": 1074.49875,
+      "output_tokens": 40.965,
+      "total_tokens": 1115.46375,
+      "memory_build_input_tokens": 170.74375,
+      "memory_build_output_tokens": 54.70375,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1340.91125,
+      "valid_users": 798,
+      "fallback_users": 2,
+      "target_visible_users": 470
+    },
+    {
+      "method": "cf_compressed128",
+      "cohort": "history:1-4",
+      "users": 334,
+      "ndcg_at_10": 0.2438633516787214,
+      "recall_at_10": 0.39221556886227543,
+      "input_tokens": 1077.6497005988024,
+      "output_tokens": 40.98502994011976,
+      "total_tokens": 1118.6347305389222,
+      "memory_build_input_tokens": 162.97005988023952,
+      "memory_build_output_tokens": 54.70059880239521,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1336.3053892215569,
+      "valid_users": 333,
+      "fallback_users": 1,
+      "target_visible_users": 191
+    },
+    {
+      "method": "cf_compressed128",
+      "cohort": "history:5+",
+      "users": 466,
+      "ndcg_at_10": 0.2676112595935741,
+      "recall_at_10": 0.43776824034334766,
+      "input_tokens": 1072.2403433476395,
+      "output_tokens": 40.95064377682404,
+      "total_tokens": 1113.1909871244636,
+      "memory_build_input_tokens": 176.3154506437768,
+      "memory_build_output_tokens": 54.70600858369099,
+      "memory_update_input_tokens": 0,
+      "memory_update_output_tokens": 0,
+      "first_use_tokens": 1344.2124463519312,
+      "valid_users": 465,
+      "fallback_users": 1,
+      "target_visible_users": 279
+    }
+  ],
+  "domain_history_summary_increment": [
+    {
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "metric": "ndcg_at_10",
+      "users": 180,
+      "mean": -0.006664972703598732
+    },
+    {
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "metric": "ndcg_at_10",
+      "users": 220,
+      "mean": 0.004514380875284779
+    },
+    {
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "metric": "ndcg_at_10",
+      "users": 154,
+      "mean": -0.011965706518979087
+    },
+    {
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "metric": "ndcg_at_10",
+      "users": 246,
+      "mean": 0.003651183808588895
+    },
+    {
+      "domain": "Industrial_and_Scientific",
+      "history_group": "1-4",
+      "metric": "recall_at_10",
+      "users": 180,
+      "mean": -0.027777777777777776
+    },
+    {
+      "domain": "Industrial_and_Scientific",
+      "history_group": "5+",
+      "metric": "recall_at_10",
+      "users": 220,
+      "mean": 0.02727272727272727
+    },
+    {
+      "domain": "Office_Products",
+      "history_group": "1-4",
+      "metric": "recall_at_10",
+      "users": 154,
+      "mean": -0.006493506493506494
+    },
+    {
+      "domain": "Office_Products",
+      "history_group": "5+",
+      "metric": "recall_at_10",
+      "users": 246,
+      "mean": 0.0040650406504065045
+    }
+  ],
+  "core_increment_over_direct_cf": [
+    {
+      "method": "cf_none",
+      "metric": "ndcg_at_10",
+      "users": 800,
+      "agent_mean": 0.2603829717274764,
+      "tool_mean": 0.25972759975654086,
+      "increment": 0.0006553719709355177
+    },
+    {
+      "method": "cf_none",
+      "metric": "recall_at_10",
+      "users": 800,
+      "agent_mean": 0.42875,
+      "tool_mean": 0.4275,
+      "increment": 0.00125
+    },
+    {
+      "method": "cf_recent128",
+      "metric": "ndcg_at_10",
+      "users": 800,
+      "agent_mean": 0.2639823610294254,
+      "tool_mean": 0.25972759975654086,
+      "increment": 0.004254761272884522
+    },
+    {
+      "method": "cf_recent128",
+      "metric": "recall_at_10",
+      "users": 800,
+      "agent_mean": 0.43375,
+      "tool_mean": 0.4275,
+      "increment": 0.00625
+    },
+    {
+      "method": "cf_summary128",
+      "metric": "ndcg_at_10",
+      "users": 800,
+      "agent_mean": 0.2589441481261076,
+      "tool_mean": 0.25972759975654086,
+      "increment": -0.000783451630433272
+    },
+    {
+      "method": "cf_summary128",
+      "metric": "recall_at_10",
+      "users": 800,
+      "agent_mean": 0.43,
+      "tool_mean": 0.4275,
+      "increment": 0.0025
+    },
+    {
+      "method": "cf_retrieved128",
+      "metric": "ndcg_at_10",
+      "users": 800,
+      "agent_mean": 0.2719157074053899,
+      "tool_mean": 0.25972759975654086,
+      "increment": 0.012188107648849013
+    },
+    {
+      "method": "cf_retrieved128",
+      "metric": "recall_at_10",
+      "users": 800,
+      "agent_mean": 0.435,
+      "tool_mean": 0.4275,
+      "increment": 0.0075
+    },
+    {
+      "method": "cf_compressed128",
+      "metric": "ndcg_at_10",
+      "users": 800,
+      "agent_mean": 0.2576965080391231,
+      "tool_mean": 0.25972759975654086,
+      "increment": -0.002031091717417766
+    },
+    {
+      "method": "cf_compressed128",
+      "metric": "recall_at_10",
+      "users": 800,
+      "agent_mean": 0.41875,
+      "tool_mean": 0.4275,
+      "increment": -0.00875
+    }
+  ],
+  "report_comparison": {
+    "status": "passed",
+    "report_path": "reports/memory_boundary_v6/results",
+    "compared_values": 228,
+    "errors": []
+  }
+}

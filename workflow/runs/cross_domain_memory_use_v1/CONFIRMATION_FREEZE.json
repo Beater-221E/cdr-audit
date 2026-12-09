@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-11-12T08:16:13.139568+00:00",
+  "users": 840,
+  "sample_size_rule": "Original fixed 840 fresh users; no outcome-driven change",
+  "approximate_required_n_for_delta_001_power_80": 4670.986924187844,
+  "precision_limited": true,
+  "development_cluster_variance_J": 0.05950999083610699,
+  "competitive_freeze_sha256": "266171dc95c7d45c92a5df0c8b1a220c7a5bb855008a6d53ff5f06c1e919436b",
+  "prepared_sha256": "e5b44327c500e682b03ef95660a3b45b5f50267b8040f0c882838a2424a85f8e",
+  "execution_freeze_sha256": "345939ee2f60fcd14dc6229d1602468f1b55a793e6afa59bf78335f02dbc5b4b",
+  "quality_direction_used_to_gate": false,
+  "recovery_freeze_sha256": "3aad0486075eb178ac9541410c93d52c9c137ed9851654265dffcb86a862d76f"
+}

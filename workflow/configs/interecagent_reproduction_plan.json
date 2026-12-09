@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "interecagent_reproduction",
+  "status": "implementation_reproduction_started_not_metric_reproduced",
+  "document_type": "plan_not_executable_configuration",
+  "architecture": "InteRecAgent",
+  "metrics_reproduced": false,
+  "new_memory_experiment_enabled": false,
+  "implementation_authorization": "用户已授权继续实现；当前各阶段按科学与技术验收推进，不新增人工批准流程。",
+  "created_date": "2026-11-09",
+  "selection": {
+    "primary": "InteRecAgent",
+    "publication": {
+      "title": "Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations",
+      "venue": "ACM Transactions on Information Systems",
+      "venue_type": "journal_not_conference",
+      "year": 2025,
+      "doi": "10.1145/3731446",
+      "url": "https://doi.org/10.1145/3731446"
+    },
+    "official_repository": "https://github.com/microsoft/RecAI",
+    "subdirectory": "InteRecAgent",
+    "checkout_path": "third_party/RecAI",
+    "commit": "0959ecb05b0794748426e73e6efc1b6b35ec433d",
+    "checkout_state": "detached_commit_reported_by_parent_task",
+    "license": {
+      "name": "MIT",
+      "file": "third_party/RecAI/LICENSE.txt",
+      "source": "https://github.com/microsoft/RecAI/blob/main/LICENSE.txt"
+    },
+    "rationale": [
+      "官方实现包含 LLM 规划、实际工具执行、结果观察与回复，适合保留完整闭环。",
+      "查询、检索、排序工具及候选缓存有清晰接口，可复用冻结的推荐后端。",
+      "README 明确提供 FastChat 本地模型接入路径；不是仅靠推测可替换 API。",
+      "MIT 许可已核实；官方 README 链接的工具资源已下载，Beauty 资源已解压并校验。原论文评测输入与完整闭环仍需单独验证。"
+    ]
+  },
+  "alternatives": [
+    {
+      "name": "ToolRec",
+      "publication": "SIGIR 2024 full conference paper",
+      "primary_paper": "https://wujcan.github.io/papers/sigir24-toolrec.pdf",
+      "official_repository": "https://github.com/Go0day/ToolRec-Code",
+      "decision": "secondary_architecture_candidate_not_primary",
+      "verified_workflow": "ReAct 多轮 retrieve/rerank/finish；memory 主要是候选合法性及工具来源记录。",
+      "reasons": [
+        "官方 README 明示长期未维护，需训练基础及属性推荐器并配置 checkpoint。",
+        "rank 工具本身还调用 LLM，改变 memory 会同时影响控制器与工具内部推理，成本和归因更复杂。",
+        "论文报告本地 Vicuna 工具遵循不稳定；当前代码默认 API 与论文模型也不一致。",
+        "本轮未核实到明确覆盖新增代码的根 LICENSE；不能仅凭沿用 RecBole setup.py 的 MIT 分类声称许可已完整确认。"
+      ],
+      "code_sources": [
+        "https://github.com/Go0day/ToolRec-Code/blob/main/chat_RecAct.py",
+        "https://github.com/Go0day/ToolRec-Code/blob/main/chat_recEnv.py"
+      ]
+    },
+    {
+      "name": "MGFRec",
+      "publication": "KDD 2026",
+      "primary_paper": "https://doi.org/10.1145/3770854.3780206",
+      "accessible_full_text": "https://arxiv.org/html/2510.22888v1",
+      "decision": "not_selected",
+      "reason": "正式发表状态已核实，但本轮未找到已核实的官方源码及许可，不能作为可立即复跑的开源基座。",
+      "method_boundary": "论文包含训练过的 Qwen 推理策略、多轮 grounding 和模拟用户反馈；不能当作冻结推荐工具上的简单 memory 开关。",
+      "code_availability": "not_verified_not_a_claim_of_nonexistence"
+    }
+  ],
+  "resource_status": {
+    "original_resource_package": "downloaded_beauty_extracted_and_hashed",
+    "download_probe_owner": "root_task",
+    "do_not_infer": "工具资源包下载不等于原论文评测数据齐备；三个领域共15个文件，包含目录、相似度和checkpoint，但不含测试请求或留出标签。",
+    "download_manifest": "third_party/artifacts/interecagent/download_manifest.json",
+    "extraction_manifest": "reports/interecagent_reproduction/resources_beauty_product.json",
+    "archive_sha256": "3b640d44458674bbde19c51949cf8141d9ec3bcd223410bcd29eecef22f45863",
+    "expected_from_official_readme": "game、movie、beauty_product 三个领域资源；实际文件、checkpoint、ID 映射和测试协议需逐一核对。",
+    "readme_source": "https://github.com/microsoft/RecAI/tree/main/InteRecAgent",
+    "required_manifest": [
+      "resource_urls",
+      "download_time",
+      "file_paths",
+      "sha256",
+      "domain",
+      "item_id_mapping",
+      "backend_checkpoint",
+      "evaluation_split",
+      "prompt_and_demonstration_versions"
+    ],
+    "native_paper_resource_complete": false
+  },
+  "environment": {
+    "original_target": {
+      "python": "3.9",
+      "torch": "1.13.1",
+      "isolation_required": true
+    },
+    "environment_status": "isolated_cpu_backend_and_six_tool_imports_passed_local_qwen_api_preflight_passed_native_closed_loop_not_accepted",
+    "contract_report": "reports/interecagent_reproduction/upstream_contracts.json",
+    "environment_scope": "Python 3.9.25 / Torch 1.13.1+cpu / UniRec 0.0.1a4; official SASRec actual prediction and six-tool imports passed. Current native extras total 119 packages. This is not an exact original full environment claim.",
+    "source_checkout_policy": "官方源码提交保持可审计；适配与补丁独立记录，不修改旧 v12 配置来冒充原生复现。",
+    "compatibility_environment": "如果使用其他 Python、Torch、依赖版本，应命名为兼容实现；不得称 exact 原环境复现。",
+    "model_status": {
+      "original_paper_llm": "原论文使用的 OpenAI 模型及具体设置待按论文、脚本核定并记录，不用当前同名 API 自动视为原版本。",
+      "proposed_local_llm": "Qwen2.5-7B-Instruct",
+      "local_model_status": "local_qwen_api_preflight_passed_and_32_adapter_cases_completed_native_six_tool_smoke_failed",
+      "checkpoint_tokenizer_and_generation_fingerprint": "runs/interecagent_reproduction/local_server/manifest.json and reports/interecagent_reproduction/local_service_preflight.json; reference runs/local_qwen25_7b_v1/model_manifest_v4.json. Launch checks recorded sizes against previously verified hashes; does not claim fresh weight rehash.",
+      "difference_policy": "模型替换是单独的复现变体；原架构保留不等于原模型结果已复现。"
+    },
+    "backend_report": "reports/interecagent_reproduction/backend_smoke.json",
+    "native_import_report": "reports/interecagent_reproduction/native_import_smoke.json",
+    "embedding_report": "reports/interecagent_reproduction/gte_download.json",
+    "llm_server_environment": "Separate existing GPU environment: Torch 2.11.0+cu128, Transformers 5.16.1; not the Python 3.9 CPU agent environment."
+  },
+  "baseline_first": {
+    "rule": "先复现不改 memory 的官方基线，再加入记忆改动。",
+    "original_paper_long_term_memory_default": "disabled_for_one_turn_evaluation_not_all_paper_scenarios",
+    "inspected_code_default": "CRSAgentPlanFirstOpenAI.user_profile_update = -1；只有 >0 才初始化并周期更新 UserProfileMemory。",
+    "distinction": "源码默认及单轮评测关闭长期画像；TOIS 正式版另有 long-context/lifelong 长期记忆评测，不能概括为原论文未研究长期记忆。对话上下文与长期画像也需区分。",
+    "new_memory_setting": "向单轮基线启用长期画像或加入我们的离线行为与摘要策略属于改变该基线；长期记忆概念本身已被原论文研究，不能作为我们的新贡献。",
+    "preserve_until_baseline_accepted": [
+      "tool_catalog",
+      "planner_prompt",
+      "demonstration_selection",
+      "candidate_buffer_semantics",
+      "reflection_setting",
+      "response_generation_setting",
+      "profile_update_setting",
+      "dialogue_shortening_setting",
+      "backend_checkpoint_and_state"
+    ],
+    "baseline_failure_policy": "先报告并修复接口、资源或解析问题；不通过选择有利用户或先调新 memory 掩盖基线失败。"
+  },
+  "three_distinct_tracks": [
+    {
+      "id": "native_closed_loop",
+      "label": "原生闭环复现",
+      "objective": "核对并保留官方规划→工具执行→观察/回复流程，按原论文资源和 metric 口径建立基线。",
+      "allowed_claim": "只有相应资源、模型、配置与指标都验收后，才声称对应范围的论文结果复现。",
+      "not_equivalent_to": [
+        "只发送预计算分数给 LLM 的单次重排",
+        "静态脚本替 LLM 选择工具",
+        "本地 Qwen 已替换原模型后仍称原模型复现"
+      ],
+      "current_status": "native_smoke_v3_completed_six_of_six_failed_smoke_criteria_metrics_not_reproduced"
+    },
+    {
+      "id": "local_qwen_adaptation",
+      "label": "本地 Qwen 适配",
+      "objective": "在保留原生闭环的前提下替换 LLM 服务，并显式处理其接口与生成行为差异。",
+      "allowed_claim": "InteRecAgent 架构的本地模型适配结果。",
+      "requires": "同请求记录原生工具轨迹、参数有效值、模型差异、失败率与实际 token。",
+      "not_allowed_claim": "exact 原环境或原 OpenAI 模型指标已复现。",
+      "current_status": "live_api_preflight_passed_two_tool_adapter_completed_full_native_closed_loop_not_accepted"
+    },
+    {
+      "id": "fixed_tool_trajectory_attribution",
+      "label": "固定工具轨迹归因",
+      "objective": "使用冻结的行为状态、工具动作/参数与返回结果，控制文字进入 planner 或 reader 的位置以测条件增量。",
+      "allowed_claim": "原架构中的受控消融或轨迹重放；用于归因。",
+      "not_allowed_claim": "该固定轨迹设置本身是自主 agent 规划，或等同原生端到端性能。",
+      "prerequisite": "先有通过验收的基线轨迹和冻结的候选/后端状态。",
+      "current_status": "not_started"
+    }
+  ],
+  "two_research_layers": {
+    "end_to_end_memory_layer": "在原生 agent 闭环中改变 memory，测整体推荐/任务表现、工具调用、失败和成本；允许工具计划随 memory 改变，因此效应包含 planning 与 backend 输入变化。",
+    "controlled_increment_layer": "保持同后端状态和合法候选，重放预定工具轨迹与返回；只改 reader 可见文字，或在独立对照中只改 planner 文字；不把两种位置混成单一机制结论。",
+    "inference_boundary": "端到端增益与固定结果上的 reader 增益是不同 estimand，分别报告；已有曝光变化也不能替代任务或推荐质量证据。"
+  },
+  "memory_paths_and_confounding": {
+    "existing_code_behavior": "ToolBox.run 将 UserProfileMemory.history 与 like 合并到 prefer，并将 unwanted 加入 ranking 输入；RecModelTool 再把标题映射为 item ID 构建推荐状态。",
+    "backend_path": {
+      "role": "个人行为/偏好改变 ranker 实际输入，可能直接改变 CF 排名。",
+      "required_control": "比较 reader 文字增量时固定传给推荐工具的行为状态、ID、反馈与时间；直接 CF 参照使用同一后端状态。"
+    },
+    "planning_path": {
+      "role": "文字影响 LLM 选择哪些工具、参数、过滤条件和调用顺序。",
+      "required_control": "原生闭环记录真实计划；在固定轨迹消融中不得让工具动作悄悄随 memory 改变。"
+    },
+    "reader_path": {
+      "role": "在相同工具结果后，文字影响最终回复/选择的解释和展示。",
+      "required_control": "仅在该阶段改变文本时固定所有上游结果；若原生最终阶段只生成解释而不重排，不擅自称其为独立 reranker。"
+    },
+    "source_code": [
+      "third_party/RecAI/InteRecAgent/llm4crs/agent_plan_first_openai.py",
+      "third_party/RecAI/InteRecAgent/llm4crs/ranking/reco_model_tool.py"
+    ],
+    "research_setting_label": "我们的文字/行为记忆消融必须单列与 one-turn 默认基线及论文长期场景的差异；长期记忆概念本身不是新贡献。"
+  },
+  "local_service_adapter": {
+    "known_issue": "The old frozen service was incompatible with official stop/temperature. A separate service now implements these explicitly; the old service was not modified.",
+    "policy": "不静默删除参数，不把服务忽略参数当作等价执行。",
+    "required_request_log": [
+      "call_id",
+      "stage",
+      "requested_model",
+      "effective_model",
+      "requested_stop",
+      "effective_stop_behavior",
+      "requested_temperature",
+      "effective_temperature",
+      "max_output_tokens",
+      "adapter_version",
+      "raw_output",
+      "parsed_output",
+      "usage_source"
+    ],
+    "stop_handling": "Decode and check requested stop after each generated token; remove matched stop from returned text, but count all generated token IDs including stop/EOS in usage.",
+    "temperature_handling": "temperature=0 uses greedy decoding; positive temperature uses requested sampling temperature/top_p. Same nominal temperature is not a claim of equivalence to the original OpenAI model.",
+    "test_scope": "先做无推荐结论的接口/解析预飞；通过后才对基线指标作比较。",
+    "current_status": "passed_three_live_preflight_requests",
+    "implementation": "integrations/interecagent/serve_local.py",
+    "preflight_report": "reports/interecagent_reproduction/local_service_preflight.json",
+    "audit_record_types": "Exactly one physical_completion row per physical HTTP model call; delivery failures use separate delivery records and must not add duplicate unknown usage. Client run/call headers correlate the server ledger.",
+    "concurrency": "Per-process generation and seed reset are protected by one lock; independent replicas provide parallelism."
+  },
+  "acceptance_criteria": [
+    {
+      "id": "source_and_environment",
+      "pass_when": "官方提交、许可、依赖与补丁清单可追踪；Py3.9/Torch1.13.1 原环境或偏离项明确记录。",
+      "current": "source_pinned_cpu_backend_and_imports_passed_compatibility_differences_recorded"
+    },
+    {
+      "id": "resources_and_metric_protocol",
+      "pass_when": "原资源包状态已解析，数据/ID/checkpoint/测试切分完整性通过；论文 metric 定义、候选构造和任务范围与脚本对应。",
+      "current": "tool_assets_downloaded_checkpoint_loaded_original_frozen_eval_and_mapping_still_missing",
+      "caveat": "不能用我们的 NDCG 表冒充原论文任务/对话/工具评估已复现；具体原 metric 必须先核对。"
+    },
+    {
+      "id": "native_tool_trajectories",
+      "pass_when": "保存模型实际生成计划、实际工具调用与输入、候选缓存变化、输出和错误；区分真实执行与静态预设/回放。",
+      "current": "native_v3_all_six_failed_smoke_criteria_raw_plans_retained_not_accepted"
+    },
+    {
+      "id": "unchanged_memory_baseline",
+      "pass_when": "原配置的长期画像默认关闭，对话上下文、反思与摘要开关保持对应基线；先建立不改 memory 的有效基线。",
+      "current": "two_user_no_text_adapter_smoke_passed_native_six_tool_baseline_not_accepted"
+    },
+    {
+      "id": "model_adapter_fidelity",
+      "pass_when": "原模型与本地 Qwen 差异完整披露；stop/temperature 的请求与生效行为显式验证，无静默忽略。",
+      "current": "three_live_stop_temperature_preflights_passed_local_model_difference_disclosed"
+    },
+    {
+      "id": "actual_token_accounting",
+      "pass_when": "规划、工具结果进入上下文、回复、反思、记忆构建/更新、失败重试逐调用记录真实输入输出 token；未知保持 unknown 而非记零。",
+      "current": "client_usage_present_for_32_adapter_cases_physical_ledger_crosscheck_in_progress"
+    },
+    {
+      "id": "cf_direct_fairness",
+      "pass_when": "CF direct 使用与 agent 相同 checkpoint、预测前行为状态、eligible catalog 和评估目标。固定轨迹 reader 对照还应共享最终可见候选窗；原生检索导致的候选差异另外报告。",
+      "current": "fixed_candidate_adapter_shares_frozen_svd_scores_state_and_pool_native_paper_quality_unavailable"
+    },
+    {
+      "id": "metric_reproduction_claim",
+      "pass_when": "在已核定原 metric 口径上报告实际结果、有效样本分母与失败；足够对应的结果得到后才能更新 metrics_reproduced。",
+      "current": "false"
+    }
+  ],
+  "cost_and_evaluation_rules": {
+    "accounting_unit": "unique_model_call_id",
+    "record_actual_stages": [
+      "planning",
+      "tool_internal_llm_if_any",
+      "final_response",
+      "reflection",
+      "dialogue_shortening",
+      "profile_build_or_update",
+      "failed_calls_and_retries"
+    ],
+    "deduplication": "工具 payload 若已计入请求输入，不再次相加；失败与重试 token 是逐调用账本子集，不重复计账。",
+    "hidden_tool_state": "仅后台储存且未进入 LLM 上下文的候选 ID 或 embedding 不计为 LLM token，单独报告工具成本。",
+    "source_priority": "真实服务 usage 或可核实的实际 tokenizer 计数，并记录来源；估算与未知不可冒充实测。",
+    "protocol_order": "先使用原论文原始 metric 验收；之后的 next-item NDCG/Recall、同候选文本增量与预算实验属于单独定义的新研究。",
+    "failures": "不静默丢弃失败；保存原生失败行为，新增统一 fallback 若实施需单列为兼容改动。",
+    "label_boundary": "离线命中只表示对留出观测行为的预测，未观测物品不等于确定负偏好。"
+  },
+  "next_steps_in_order": [
+    "Audit native_v3 failed plans and distinguish local-model instruction following from interface or prompt-name errors; do not claim full native baseline success.",
+    "Finish semantic output and physical-token audit of the 16-user exploratory two-tool adapter; retain raw, strict-invalid-as-zero and explicitly post-hoc parsing views separately.",
+    "Before new memory quality claims, decide whether the estimand is original conversational response, an explicitly added reranker, planner effects, or backend-state changes; report architecture changes.",
+    "Obtain original frozen paper requests/targets and consistent ID maps for paper metric reproduction, or explicitly continue with a separately defined real-data protocol.",
+    "Freeze fresh-cohort confirmation, budgets and failure handling only after a technically valid baseline and low-cost development diagnosis."
+  ],
+  "scope_limits": [
+    "本计划未宣称已复现论文指标。",
+    "没有在此阶段更改旧 v12 设计或启动新的大规模记忆实验。",
+    "资源未知不等于不可用。",
+    "采用已发表架构不自动证明新 memory 机制或新颖性。",
+    "The 32-case pilot is reused-user exploration with title histories, not a summary-memory confirmation experiment.",
+    "Native six-tool smoke uses synthetic requests with real resources and no quality labels; its six failures are reported rather than treated as accepted reproduction."
+  ],
+  "updated_date_utc": "2026-11-10",
+  "current_progress_report": "reports/interecagent_reproduction/progress.json",
+  "new_confirmatory_memory_experiment_enabled": false,
+  "new_memory_experiment_flag_scope": "Future confirmatory/new-policy phase; a 16-user exploratory recent-history adapter pilot has completed and is reported separately.",
+  "current_fixed_candidate_adapter_pilot": {
+    "status": "completed_analysis_in_progress",
+    "report": "reports/interecagent_reproduction/fixed_candidate_pilot_v1/result.json",
+    "users": 16,
+    "cases": 32,
+    "confirmation": false,
+    "description": "Real upstream autonomous Agent planning with a two-tool menu; frozen SVD state plus actual Map. This is neither original six-tool SASRec reproduction nor fixed-trajectory replay.",
+    "text": "Up to 10 target-domain recent history titles, not an LLM summary; visible to both planning and final response.",
+    "candidate_boundary": "All 50 candidates are in the backend diagnostic pool; protocol-valid Map reveals CF top-n, n<=10. Direct CF uses the identical backend/state. Strict-list validity and raw outputs are both retained.",
+    "reader_boundary": "Upstream _summarize_recommendation asks for explanation/flexible response; no separate reranker was implemented. JSON-format invalidity cannot establish loss of preference information."
+  },
+  "current_gpu_scaling": {
+    "status": "three_3b_replicas_ready",
+    "report": "reports/interecagent_reproduction/local_pool_3b_v1.json",
+    "role": "Reuse existing free GPUs for parallel small-model development; not paper metric reproduction or fresh-cohort confirmation."
+  }
+}

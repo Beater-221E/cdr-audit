@@ -1,0 +1,10 @@
+{
+  "v2_repeat_users": 32,
+  "v2_repeat_rows": 384,
+  "physical_attempts_total": 930,
+  "unknown_usage_attempts": 3,
+  "known_input_tokens": 2053980,
+  "known_output_tokens": 57186,
+  "runtime_incident": "First repeat process exited139; reran unchanged cached inputs with faulthandler enabled; completed responses were reused and unfinished attempt costs remain unknown.",
+  "used_for_v3_sample_size": false
+}

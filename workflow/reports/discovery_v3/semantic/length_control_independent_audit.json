@@ -1,0 +1,341 @@
+{
+  "status": "passed",
+  "random_seed": 2026110608,
+  "sampled_cases": 20,
+  "total_prepared_cases": 256,
+  "assertions": 2640,
+  "sample_pair_counts": {
+    "d2_BB_padded": 7,
+    "d2_BA_padded": 6,
+    "d2_AA_padded": 4,
+    "d2_AB_padded": 3
+  },
+  "tokenizers": [
+    "Qwen2.5-3B-Instruct",
+    "Qwen2.5-7B-Instruct"
+  ],
+  "records": [
+    {
+      "request_id": "f984befc7c558506:target_only",
+      "method": "d2_BB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 965,
+          "padded_input": 965,
+          "candidate_payload": 874
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 965,
+          "padded_input": 965,
+          "candidate_payload": 874
+        }
+      }
+    },
+    {
+      "request_id": "7a9e7ba383cca505:target_only",
+      "method": "d2_BB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 1007,
+          "padded_input": 1007,
+          "candidate_payload": 916
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 1007,
+          "padded_input": 1007,
+          "candidate_payload": 916
+        }
+      }
+    },
+    {
+      "request_id": "e672bdb1800b98c2:target_only",
+      "method": "d2_BB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 852,
+          "padded_input": 852,
+          "candidate_payload": 759
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 852,
+          "padded_input": 852,
+          "candidate_payload": 759
+        }
+      }
+    },
+    {
+      "request_id": "130c1408d814ddc7:target_only",
+      "method": "d2_BB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 974,
+          "padded_input": 974,
+          "candidate_payload": 883
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 974,
+          "padded_input": 974,
+          "candidate_payload": 883
+        }
+      }
+    },
+    {
+      "request_id": "9b61940a5dd13081:target_only",
+      "method": "d2_BB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 987,
+          "padded_input": 987,
+          "candidate_payload": 896
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 987,
+          "padded_input": 987,
+          "candidate_payload": 896
+        }
+      }
+    },
+    {
+      "request_id": "d9adc8533972fe2e:target_only",
+      "method": "d2_BA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 906,
+          "padded_input": 906,
+          "candidate_payload": 813
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 906,
+          "padded_input": 906,
+          "candidate_payload": 813
+        }
+      }
+    },
+    {
+      "request_id": "d3f171616d8ec988:target_only",
+      "method": "d2_BA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 861,
+          "padded_input": 861,
+          "candidate_payload": 768
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 861,
+          "padded_input": 861,
+          "candidate_payload": 768
+        }
+      }
+    },
+    {
+      "request_id": "42518cd28cdfee00:target_only",
+      "method": "d2_BB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 881,
+          "padded_input": 881,
+          "candidate_payload": 788
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 881,
+          "padded_input": 881,
+          "candidate_payload": 788
+        }
+      }
+    },
+    {
+      "request_id": "52d944cacd9aa9e1:target_only",
+      "method": "d2_BA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 1012,
+          "padded_input": 1012,
+          "candidate_payload": 921
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 1012,
+          "padded_input": 1012,
+          "candidate_payload": 921
+        }
+      }
+    },
+    {
+      "request_id": "74ea0ca036552d38:target_only",
+      "method": "d2_AA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 919,
+          "padded_input": 919,
+          "candidate_payload": 826
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 919,
+          "padded_input": 919,
+          "candidate_payload": 826
+        }
+      }
+    },
+    {
+      "request_id": "59b198eeaeaff14d:target_only",
+      "method": "d2_AB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 1002,
+          "padded_input": 1002,
+          "candidate_payload": 911
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 1002,
+          "padded_input": 1002,
+          "candidate_payload": 911
+        }
+      }
+    },
+    {
+      "request_id": "eb03db0c14f6d384:target_only",
+      "method": "d2_AB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 912,
+          "padded_input": 912,
+          "candidate_payload": 819
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 912,
+          "padded_input": 912,
+          "candidate_payload": 819
+        }
+      }
+    },
+    {
+      "request_id": "d9adc8533972fe2e:target_only",
+      "method": "d2_AA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 906,
+          "padded_input": 906,
+          "candidate_payload": 813
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 906,
+          "padded_input": 906,
+          "candidate_payload": 813
+        }
+      }
+    },
+    {
+      "request_id": "221571fc0a9bb40c:target_only",
+      "method": "d2_BA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 1036,
+          "padded_input": 1036,
+          "candidate_payload": 945
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 1036,
+          "padded_input": 1036,
+          "candidate_payload": 945
+        }
+      }
+    },
+    {
+      "request_id": "89c4a9ae0cb5d947:target_only",
+      "method": "d2_BA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 966,
+          "padded_input": 966,
+          "candidate_payload": 875
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 966,
+          "padded_input": 966,
+          "candidate_payload": 875
+        }
+      }
+    },
+    {
+      "request_id": "d9d91138b4608759:target_only",
+      "method": "d2_BA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 852,
+          "padded_input": 852,
+          "candidate_payload": 759
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 852,
+          "padded_input": 852,
+          "candidate_payload": 759
+        }
+      }
+    },
+    {
+      "request_id": "a440f205b55ca7a9:target_only",
+      "method": "d2_AA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 997,
+          "padded_input": 997,
+          "candidate_payload": 906
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 997,
+          "padded_input": 997,
+          "candidate_payload": 906
+        }
+      }
+    },
+    {
+      "request_id": "d32285dfae00c0ab:target_only",
+      "method": "d2_BB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 992,
+          "padded_input": 992,
+          "candidate_payload": 901
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 992,
+          "padded_input": 992,
+          "candidate_payload": 901
+        }
+      }
+    },
+    {
+      "request_id": "7aef5f100e0dca80:target_only",
+      "method": "d2_AB_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 865,
+          "padded_input": 865,
+          "candidate_payload": 772
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 865,
+          "padded_input": 865,
+          "candidate_payload": 772
+        }
+      }
+    },
+    {
+      "request_id": "f6ab810e89aca17f:target_only",
+      "method": "d2_AA_padded",
+      "input_tokens": {
+        "Qwen2.5-3B-Instruct": {
+          "aligned_input": 1009,
+          "padded_input": 1009,
+          "candidate_payload": 918
+        },
+        "Qwen2.5-7B-Instruct": {
+          "aligned_input": 1009,
+          "padded_input": 1009,
+          "candidate_payload": 918
+        }
+      }
+    }
+  ],
+  "manifest_sha256": "773175d559c6e50e91e1d8e65eb817fb57a91147394a5c92db3b7995db0d7cc4",
+  "scope": "No outcome files or model inference used. Padding consists exclusively of repetitions of unknown; aliases/scores/order remain unchanged. Repetition count preserves original per-item token length, which can itself act as a metadata-related cue. This is a token-length control, not a guarantee of semantically neutral or information-free text."
+}

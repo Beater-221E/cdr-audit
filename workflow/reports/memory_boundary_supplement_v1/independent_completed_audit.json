@@ -1,0 +1,207 @@
+{
+  "schema": "independent-completed-memory-supplement-audit-v1",
+  "checked_utc": "2026-11-13T01:47:57.135168+00:00",
+  "audit_script_sha256": "47a14d13e2e927d61e0008b1304f2e409f72e3d4c0c97cc3dcba3d12c51890bc",
+  "model_calls": 0,
+  "scope": "all_completed_experiments",
+  "readiness": {
+    "p2": {
+      "ready": true,
+      "records": 2520,
+      "reasons": []
+    },
+    "p1": {
+      "ready": true,
+      "records": 2520,
+      "reasons": []
+    },
+    "ai": {
+      "ready": true,
+      "records": {
+        "A": 95,
+        "B": 95
+      },
+      "reasons": []
+    }
+  },
+  "original_frozen_inputs": {
+    "sha256": "cefda155e5d824dbe726d363dbd0804db71f997daf590d67778407bc6a527d20",
+    "checked_files": 4217
+  },
+  "p2": {
+    "passed": true,
+    "records": 2520,
+    "users": 840,
+    "per_user_metric_values_checked": 15120,
+    "per_user_metric_mismatches": 0,
+    "means": {
+      "current_L0": {
+        "ndcg10": 0.16032610063482144,
+        "hr10": 0.31785714285714284
+      },
+      "original_L0": {
+        "ndcg10": 0.23365580991220153,
+        "hr10": 0.38095238095238093
+      },
+      "C": {
+        "ndcg10": 0.2367200923649705,
+        "hr10": 0.3880952380952381
+      },
+      "current_LF": {
+        "ndcg10": 0.17156689664174354,
+        "hr10": 0.3119047619047619
+      },
+      "original_LF": {
+        "ndcg10": 0.23656092746034935,
+        "hr10": 0.3952380952380952
+      },
+      "current_LM": {
+        "ndcg10": 0.1643667018223511,
+        "hr10": 0.30833333333333335
+      },
+      "original_LM": {
+        "ndcg10": 0.22739815704223665,
+        "hr10": 0.3761904761904762
+      }
+    },
+    "invalid_counts": {
+      "L0": 3,
+      "LF": 1,
+      "LM": 5
+    },
+    "raw_response_validity_independently_checked": true,
+    "frozen_payload_byte_content_matched": true,
+    "unique_start_done_physical_calls": true,
+    "ledger_result_hashes_and_usage_matched": true,
+    "server": {
+      "passed": true,
+      "physical_completions": 2520,
+      "reconciliation_sha256": "1f07ed5a1af08379e3154e30df61f844ef80a10947b388d666bee0a6e8f202b0",
+      "server_log": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server/requests.jsonl",
+      "filtered_production_rows_sha256": "2efe50063b85cb622d8e38156c09157ff741b0648e1a30b29e3d650e75e46b79"
+    },
+    "server_identity": {
+      "model": "Qwen2.5-7B-Instruct",
+      "reference_manifest_sha256": "53b2fa5379af860328d113faf6c77fada613317f641456c3c5da689c9e58340a",
+      "server_source_sha256": "fa70c280e265d998aeb0f3dfee12eb0b33cfd12cb7348ca38336ff6b0fb8797e",
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+    },
+    "health_snapshot_hashes": {
+      "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p2_cf_fields/health_snapshots/7d69f94bfe3bdad866435b80c36d154ab0f9fdd06ce79ee76970ebde21148364.json": "22c4c131458707e44e9c7f13cc1095a3bcfe6883ff332e906f0288b06defc682"
+    },
+    "analysis_sha256": "bbc70b4b90e51d9fe813a3f10b477e2e09f62d39cd5e653b5c860bad5dfc8664",
+    "run_config_sha256": "0e75c631061499a2ad0b805a7f7346768b22c85e9d31e3cf06fc4f01c05c6626"
+  },
+  "qwen_device_placement": {
+    "passed": true,
+    "source": "$PROJECT_HOME/agent4rec/integrations/interecagent/serve_local.py",
+    "source_sha256": "fa70c280e265d998aeb0f3dfee12eb0b33cfd12cb7348ca38336ff6b0fb8797e",
+    "snapshots": [
+      {
+        "snapshot": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/reader/confirmation/health_snapshots/7d69f94bfe3bdad866435b80c36d154ab0f9fdd06ce79ee76970ebde21148364.json",
+        "sha256": "22c4c131458707e44e9c7f13cc1095a3bcfe6883ff332e906f0288b06defc682",
+        "gpu": 1,
+        "port": 18090
+      },
+      {
+        "snapshot": "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p2_cf_fields/health_snapshots/7d69f94bfe3bdad866435b80c36d154ab0f9fdd06ce79ee76970ebde21148364.json",
+        "sha256": "22c4c131458707e44e9c7f13cc1095a3bcfe6883ff332e906f0288b06defc682",
+        "gpu": 1,
+        "port": 18090
+      }
+    ],
+    "model_placement": "Whole model on one CUDA device per saved Qwen service snapshot",
+    "cross_gpu_1_to_2_model_sharding_path": false,
+    "limit": "Source and saved runtime metadata establish placement; not an independent hardware execution trace."
+  },
+  "recovery": {
+    "passed": true,
+    "sha256": "06e56cdf9ce4ffa23e9fbe68f9f3e2a28d0a3696cdf3a38f609b7647691b5dc6",
+    "checked_files": 22,
+    "previous_client_records_preserved_and_excluded": 5,
+    "previous_physical_completions_excluded": 1,
+    "previous_aborted_transport_requests_excluded": 4,
+    "original_protocol_and_freeze_copies_byte_identical": true
+  },
+  "p1": {
+    "passed": true,
+    "records": 2520,
+    "users": 840,
+    "per_user_metric_values_checked": 15120,
+    "per_user_metric_mismatches": 0,
+    "means": {
+      "current_L0": {
+        "ndcg10": 0.22560686529480106,
+        "hr10": 0.37857142857142856
+      },
+      "original_L0": {
+        "ndcg10": 0.23365580991220153,
+        "hr10": 0.38095238095238093
+      },
+      "C": {
+        "ndcg10": 0.2367200923649705,
+        "hr10": 0.3880952380952381
+      },
+      "current_LF": {
+        "ndcg10": 0.21468768077854725,
+        "hr10": 0.36547619047619045
+      },
+      "original_LF": {
+        "ndcg10": 0.23656092746034935,
+        "hr10": 0.3952380952380952
+      },
+      "current_LM": {
+        "ndcg10": 0.20969014217699394,
+        "hr10": 0.35595238095238096
+      },
+      "original_LM": {
+        "ndcg10": 0.22739815704223665,
+        "hr10": 0.3761904761904762
+      }
+    },
+    "invalid_counts": {
+      "L0": 6,
+      "LF": 2,
+      "LM": 4
+    },
+    "raw_response_validity_independently_checked": true,
+    "frozen_payload_byte_content_matched": true,
+    "unique_start_done_physical_calls": true,
+    "ledger_result_hashes_and_usage_matched": true,
+    "server": {
+      "passed": true,
+      "physical_completions": 2520,
+      "reconciliation_sha256": "a1c6a4006d06eb54e6718edc665a04aef05cec9819c4941aff10cf9547316e46",
+      "server_log": "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/execution/p1_reader_replication/server/requests.jsonl",
+      "filtered_production_rows_sha256": "fa0fb8ba25d45cc2840124a4199d0bf9383492ab0dc6189f4f7a60b636c7a53f",
+      "canary_physical_completions_excluded": 1,
+      "canary_result_sha256": "805a6305bafd744751c9115558bfc0e0ca297c59e1defb1137062d1666788b3f"
+    },
+    "server_identity": {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "reference_manifest_sha256": "0b7a6b71710cf978501658872a8ea107f9ee191d900008d06a3dd53e0ddc68ad",
+      "server_source_sha256": "fcbb2e3c53d43630faaca25a823533f35bde8bf38c9a0d0e72e5d6a40f839e79",
+      "chat_template_sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826"
+    },
+    "health_snapshot_hashes": {
+      "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/execution/p1_reader_replication/health_snapshots/4b279a6e25397154aa071399f5da28fc2fa2f48c5d7ebda08c126de85666ea2a.json": "b5b739a4f0a1866bac76e0ad26aa64d32dd029f93b44bbfbcdc8aa79400a20a5"
+    },
+    "analysis_sha256": "d361b5e0b36db5f76c328baa09c95f2ecf9e72077013dbb49da8ce2980d26a85",
+    "run_config_sha256": "64e288bc3af443c3d510124d1a488047bd7fa9e8d73b239fc8c639f24988e67c"
+  },
+  "ai": {
+    "passed": true,
+    "cases": 95,
+    "reviews": 2,
+    "exact_evidence_findings_checked": 643,
+    "disagreement_cases_preserved": 10,
+    "summary_sha256": "33377b947f4c5512c9eba6256e5f13c14fef4b5a519dbc865e2f3c457e44e130",
+    "human_annotation": false,
+    "human_factuality_verified": false,
+    "limitation": "Checks coverage, provenance, quotes and aggregates; not truth of AI judgments."
+  },
+  "status": "passed",
+  "passed": true,
+  "effects_computed": true,
+  "statistical_note": "Independent metric/identity audit; bootstrap confidence intervals are not independently re-estimated here."
+}

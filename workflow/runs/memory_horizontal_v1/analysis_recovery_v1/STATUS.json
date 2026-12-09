@@ -1,0 +1,35 @@
+{
+  "stage": "all_experiments_and_analysis_complete",
+  "passed": true,
+  "updated_utc": "2026-11-13T10:33:29.143340+00:00",
+  "formal_model_calls": 3168,
+  "technical_canary_calls": 1,
+  "new_model_calls_during_analysis_recovery": 0,
+  "stages": {
+    "new_domain/writer": {
+      "completed": 372,
+      "model_calls": 372,
+      "physical_completions": 372
+    },
+    "new_domain/reader": {
+      "completed": 1116,
+      "model_calls": 1116,
+      "physical_completions": 1116
+    },
+    "alt_writer/writer": {
+      "completed": 840,
+      "model_calls": 840,
+      "physical_completions": 840
+    },
+    "alt_writer/reader": {
+      "completed": 840,
+      "model_calls": 840,
+      "physical_completions": 840
+    }
+  },
+  "independent_metric_values_checked": 11376,
+  "metric_mismatches": 0,
+  "analysis_report": "reports/memory_horizontal_v1/analysis.json",
+  "analysis_recovery_receipt": "runs/memory_horizontal_v1/analysis_recovery_v1/FINISHED.json",
+  "historical_execution_errors_preserved": true
+}

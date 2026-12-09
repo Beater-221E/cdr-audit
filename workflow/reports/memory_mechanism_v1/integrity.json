@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "model_calls": 0,
+  "users": {
+    "IO": 840,
+    "CV": 372
+  },
+  "candidate_rows": 452400,
+  "cache_text_status": {
+    "verified": 30883,
+    "text_not_in_retained_manifest": 16683
+  },
+  "similarity_vs_retained_fusion_max_error": 0.0,
+  "reference_metric_checks": 5880,
+  "reference_metric_max_error": 5.551115123125783e-17,
+  "case_groups": {
+    "CV": {
+      "unchanged": 355,
+      "gained": 9,
+      "lost": 8
+    },
+    "IO": {
+      "unchanged": 808,
+      "lost": 24,
+      "gained": 8
+    }
+  },
+  "AI_joined": 95,
+  "CV_embedding_missing": "not regenerated; NA where absent",
+  "lost_CF_ranks_IO": [
+    12,
+    6,
+    4,
+    10,
+    1,
+    9,
+    1,
+    12,
+    8,
+    12,
+    2,
+    12,
+    2,
+    13,
+    6,
+    5,
+    12,
+    5,
+    15,
+    1,
+    11,
+    4,
+    9,
+    12
+  ],
+  "fusion_hit_transitions": {
+    "False->False": 496,
+    "False->True": 41,
+    "True->False": 44,
+    "True->True": 259
+  },
+  "limits": [
+    "Reader outputs retain only top10; unselected target exact rank unobserved.",
+    "Semantic cache is a separate encoder proxy, not reader internal state.",
+    "Source selection before retained facts and exact historical field truncation cannot be reconstructed from prepared alone.",
+    "AI labels are outcome-selected imperfect proxies, not human labels.",
+    "No mediator identified by this table construction."
+  ],
+  "input_files_read": 9919
+}

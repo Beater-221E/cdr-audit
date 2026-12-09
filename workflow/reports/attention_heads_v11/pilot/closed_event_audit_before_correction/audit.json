@@ -1,0 +1,9 @@
+{
+  "reason": "Analyzer originally reused raw prefix distributions for the closed-event sensitivity instead of closed_raw and closed_processed. Main q, listwise and target-quality results are unaffected.",
+  "hashes": {
+    "results.json": "143291cffb11ee700ba7fbd45b662769fc30fc9d35526662af3492f6696b8bf8",
+    "index.html": "feef46e23b1eaab1da02bf181c32debfa42d53a1ea03dc96a131eb5ea857fefe",
+    "per_user_contrasts.csv": "01cd2a6196c6a1ec2a5c51bb46ca1177712e2ddeda098c1712df9e90f85de792",
+    "analyze_attention_heads_v11.py": "07477304b790cc428e67e8af195a63ba9de487d53ac5286aa4aab401ceed6980"
+  }
+}

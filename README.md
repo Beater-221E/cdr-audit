@@ -3,14 +3,15 @@
 Anonymous artifact for the submission **"User Specificity and Rewrite
 Sensitivity of Source Summaries in Cross-Domain Reranking."**
 
-The repository has two parts: the project data and reproduction code, and the
-manuscript source in `paper/`.
+The repository has three parts: the project data and reproduction code, the
+manuscript source in `paper/`, and the research workflow in `workflow/`.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
 | `paper/` | Manuscript source: `main.tex`, `supplementary.tex`, bibliography, AAAI style files, figures, docs, provenance, and build/check scripts |
+| `workflow/` | Research pipeline code and frozen run protocols; context only, not required for reproduction (see `workflow/EXCLUSIONS.md`) |
 | `artifact/fresh196/` | Frozen outcomes-only package for the 196 held-out users |
 | `artifact/descriptive/` | Descriptive checks: input lengths, donor lexical overlap, invalid-output counts, and CF-list overlap |
 | `artifact/` | Historical 840-user package: per-user metrics, matched-donor components, revision contrasts, and the candidate-order module |
@@ -30,6 +31,18 @@ The main text is 7 pages, 8 pages including references; the supplement is 5
 pages. Target: Second Workshop on New Frontiers in Information Retrieval
 (FrontierIR), AAAI 2027, which allows 4–7 main-text pages excluding references
 and appendices. See `paper/docs/SUBMISSION.md` for the pagination check.
+
+## Research workflow
+
+`workflow/` publishes the execution and analysis code, frozen run protocols,
+and aggregate audit records behind the frozen outcomes. It is built on the
+InteRecAgent baseline from `microsoft/RecAI` (MIT); the upstream checkout is not
+vendored. Artifact reproduction does not depend on this directory.
+
+Raw interactions and reviews, user and item identifiers, candidate and ranking
+tables, prompts, responses, service logs, embeddings, and model weights are
+withheld. Local paths, institutional endpoints, internal addresses, and item
+IDs are redacted; see `workflow/EXCLUSIONS.md` and `workflow/README.md`.
 
 ## Project data and reproduction
 

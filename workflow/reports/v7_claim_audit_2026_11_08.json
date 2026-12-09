@@ -1,0 +1,2068 @@
+{
+  "created_utc": "2026-11-09T03:52:33.225968+00:00",
+  "scope": "Independent audit of completed, hash-verified v7 confirmation and preserved development snapshots.",
+  "active_namespace": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2",
+  "execution_status": {
+    "status": "halted",
+    "stage": "report",
+    "pid": 16081,
+    "child_pid": null,
+    "updated_utc": "2026-11-09T02:42:52.882500+00:00",
+    "model": "Qwen2.5-7B-Instruct",
+    "technical_overlay_sha256": "fac1817fd6491613663dda7e45926b01d9a8a2c5738ed23b35b87c2096c398a5",
+    "reason": "report failed; see /home/user/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/logs/report.log",
+    "error_type": "RuntimeError"
+  },
+  "health": {
+    "status": "healthy",
+    "reason": null,
+    "updated_utc": "2026-11-09T02:41:22.933528+00:00",
+    "updated_unix": 1794192082.9335542,
+    "elapsed_seconds": 115.68848943710327,
+    "counts": {
+      "new_calls": 512,
+      "new_valid": 501,
+      "new_transport_errors": 0
+    },
+    "by_stage": {
+      "reader": {
+        "calls": 512,
+        "valid": 501,
+        "usage_complete": 512,
+        "transport_errors": 0
+      }
+    },
+    "rolling_window": 200,
+    "rolling_minimum_valid_fraction": 0.95,
+    "rolling200_size": 200,
+    "rolling200_valid": 196,
+    "consecutive_transport_failures": 0,
+    "last_call_id": "80fddcc6fefb793d4e8ff9055de719c978d76267a9eb3aba947d11dbda6f062a",
+    "last_stage": "reader",
+    "cached_responses_enter_rolling_window": false,
+    "quality_effect_values_observed": false,
+    "technical_revision": "local_execution_epoch2"
+  },
+  "formal_complete": true,
+  "confirmation_validity_complete": true,
+  "auxiliary_validity_complete": true,
+  "development": {
+    "users": 96,
+    "all_rows": 832,
+    "core_rows": 576,
+    "additional_repeat_rows": 256,
+    "core_invalid": 8,
+    "all_invalid": 9,
+    "all_invalid_retained_with_own_tool_fallback": true,
+    "all_rows_metrics_recomputed": true,
+    "usage_complete": 832,
+    "method_summary": {
+      "full_facts": {
+        "ndcg_at_10": 0.20422842927422483,
+        "recall_at_10": 0.3854166666666667,
+        "input_tokens": 2871.90625,
+        "output_tokens": 51.177083333333336,
+        "n": 96,
+        "invalid": 2,
+        "writer_input_tokens": 0.0,
+        "writer_output_tokens": 0.0
+      },
+      "full_none": {
+        "ndcg_at_10": 0.18078533915889952,
+        "recall_at_10": 0.3229166666666667,
+        "input_tokens": 2758.3645833333335,
+        "output_tokens": 50.916666666666664,
+        "n": 96,
+        "invalid": 1,
+        "writer_input_tokens": 0.0,
+        "writer_output_tokens": 0.0
+      },
+      "full_summary": {
+        "ndcg_at_10": 0.2719289966176947,
+        "recall_at_10": 0.4791666666666667,
+        "input_tokens": 2781.1770833333335,
+        "output_tokens": 50.979166666666664,
+        "n": 96,
+        "invalid": 1,
+        "writer_input_tokens": 190.54166666666666,
+        "writer_output_tokens": 26.8125
+      },
+      "masked_facts": {
+        "ndcg_at_10": 0.19509555305507098,
+        "recall_at_10": 0.3645833333333333,
+        "input_tokens": 2871.8958333333335,
+        "output_tokens": 51.0,
+        "n": 96,
+        "invalid": 2,
+        "writer_input_tokens": 0.0,
+        "writer_output_tokens": 0.0
+      },
+      "masked_none": {
+        "ndcg_at_10": 0.18951459570308435,
+        "recall_at_10": 0.3333333333333333,
+        "input_tokens": 2758.3541666666665,
+        "output_tokens": 50.9375,
+        "n": 96,
+        "invalid": 0,
+        "writer_input_tokens": 0.0,
+        "writer_output_tokens": 0.0
+      },
+      "masked_summary": {
+        "ndcg_at_10": 0.25483997259250823,
+        "recall_at_10": 0.4166666666666667,
+        "input_tokens": 2781.1666666666665,
+        "output_tokens": 50.96875,
+        "n": 96,
+        "invalid": 2,
+        "writer_input_tokens": 190.54166666666666,
+        "writer_output_tokens": 26.8125
+      },
+      "direct_full": {
+        "n": 96,
+        "ndcg_at_10": 0.2966284271951524,
+        "recall_at_10": 0.4895833333333333
+      },
+      "direct_masked": {
+        "n": 96,
+        "ndcg_at_10": 0.27462111014735174,
+        "recall_at_10": 0.4583333333333333
+      }
+    },
+    "descriptive_contrasts": {
+      "P1": {
+        "mean": -0.01786213276333866,
+        "common_valid_n": 91,
+        "common_valid_mean": -0.021447097913478368,
+        "fallback_contribution": 0.0024679288004793767,
+        "positive": 15,
+        "negative": 21,
+        "zero": 60
+      },
+      "P2": {
+        "mean": 0.005580957351986632,
+        "common_valid_n": 94,
+        "common_valid_mean": 0.0023436917979254017,
+        "fallback_contribution": 0.003286092466518008,
+        "positive": 18,
+        "negative": 17,
+        "zero": 61
+      },
+      "full_text_gain": {
+        "mean": 0.02344309011532529,
+        "common_valid_n": 93,
+        "common_valid_mean": 0.02219287139069624,
+        "fallback_contribution": 0.0019437459555883038,
+        "positive": 19,
+        "negative": 11,
+        "zero": 66
+      },
+      "masked_facts_minus_summary": {
+        "mean": -0.059744419537437234,
+        "common_valid_n": 92,
+        "common_valid_mean": -0.05180554234478799,
+        "fallback_contribution": -0.010097441457015422,
+        "positive": 16,
+        "negative": 24,
+        "zero": 56
+      },
+      "full_facts_minus_summary": {
+        "mean": -0.06770056734346984,
+        "common_valid_n": 93,
+        "common_valid_mean": -0.05896183330051298,
+        "fallback_contribution": -0.0105812913335979,
+        "positive": 14,
+        "negative": 27,
+        "zero": 55
+      }
+    },
+    "interpretation": "Descriptive development effects; no design adaptation."
+  },
+  "primary_tests": [
+    {
+      "id": "P1",
+      "metric": "ndcg_at_10",
+      "contrast": "(masked_facts - masked_none) - (full_facts - full_none)",
+      "claim_if_positive_and_adjusted_significant": "The same facts have a greater text increment when omitted from the CF state."
+    },
+    {
+      "id": "P2",
+      "metric": "ndcg_at_10",
+      "contrast": "masked_facts - masked_none",
+      "claim_if_positive_and_adjusted_significant": "The facts actually improve ranking in the masked state, rather than merely causing less harm."
+    }
+  ],
+  "frozen_claim_gates": [
+    "No formal reader run until source/train/user separation, mask identity, candidate identity, evidence byte hashes and model configuration audits pass.",
+    "Both P1 and P2 positive and Holm-significant support coverage-dependent beneficial text supplementation in this conditional-ranking experiment, not superiority over the complete direct tool or real deployment gains.",
+    "The all-user primary tests identify operational pipeline effects including fallback. A coverage-mechanism interpretation additionally requires both primary contrast directions to remain positive in the common-valid sensitivity and disclosure of each contrast's contribution from users with and without failures. If a direction reverses, the interaction exists only among differential-failure users, or its apparent gain is predominantly failure-driven, restrict the claim to an operational pipeline difference. The selected common-valid subset need not independently reach significance and cannot replace the primary analysis.",
+    "P1 positive without P2 positive may mean differential harm; do not call it repair.",
+    "P2 positive without P1 support does not establish the coverage explanation.",
+    "If noise control has comparable text gains, missing-specific-information is not isolated from generic weak-tool effects.",
+    "If masked and full tool outputs barely differ, report a weak intervention; do not increase mask strength on the confirmation set.",
+    "Facts beating summaries without beating no-text/direct-tool remains a representation diagnostic, not an Agent improvement.",
+    "Natural OOV/coverage-priority method evaluation requires separate untouched users and ordinary relevance retrieval, no-text and direct-tool baselines. Only primary mechanism success motivates that later phase; it does not validate the policy automatically.",
+    "If intervals remain wide at the cap, conclude uncertainty, not absence or equivalence."
+  ],
+  "scope_limits": {
+    "domains": [
+      "Industrial_and_Scientific",
+      "Office_Products"
+    ],
+    "platform": "Amazon Reviews 2023; native shared-user identities",
+    "primary_history": "target-domain positive history only",
+    "unit": "one native user, one prediction request, one fixed mask; all six reader cells paired",
+    "not_tested_in_primary": [
+      "autonomous routing",
+      "cross-platform transfer",
+      "source-domain history addition",
+      "true new-user cold start",
+      "full-catalog LLM retrieval",
+      "longitudinal memory updates"
+    ],
+    "inherited_limitations": [
+      "full-period five-core filtering and shared-user membership",
+      "ratings >=4 only",
+      "untimed item metadata snapshot",
+      "next eligible warm target rather than guaranteed literal next event",
+      "one locally hosted Qwen checkpoint with immutable weight/tokenizer/template/runtime fingerprints",
+      "one observed held-out positive does not label every other candidate irrelevant",
+      "including a behavior vector contribution is not equivalent to using all semantic information in that event"
+    ]
+  },
+  "technical_disclosure": "Window20 to200 after technical halt;95% and all hard gates unchanged;672originalcalls including8invalid preserved by physical origin.",
+  "evidence_paths": [
+    "$PROJECT_HOME/agent4rec/configs/evidence_coverage_v7_local_qwen7b_v1.json",
+    "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/api/development/predictions.jsonl",
+    "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/api/development/pilot_VALIDITY.json",
+    "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/api/development/repeats_VALIDITY.json",
+    "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/CACHE_PILOT_VERIFIED.json",
+    "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/technical_overlay.json"
+  ],
+  "final_confirmation": {
+    "audited_utc": "2026-11-09T04:38:49.744303+00:00",
+    "status": "complete_and_hash_verified",
+    "results_sha256": "6e6b4827fd4aded977ba1dbc431b361dcc30440a489d6bc2d2e5b6bf238c4020",
+    "users": 2000,
+    "domain_counts": {
+      "Industrial_and_Scientific": 943,
+      "Office_Products": 1057
+    },
+    "core_rows": 12000,
+    "core_invalid": 133,
+    "auxiliary_rows": 512,
+    "all_core_metrics_recomputed": true,
+    "all_core_invalid_retained_with_own_state_tool_fallback": true,
+    "all_core_usage_complete": true,
+    "primary_tests": [
+      {
+        "id": "P1",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "masked_none": -1,
+          "full_facts": -1,
+          "full_none": 1
+        },
+        "estimate": -0.0005533219539818871,
+        "ci95_marginal": [
+          -0.009853704034705665,
+          0.008742668723138058
+        ],
+        "users": 2000,
+        "confirmatory": true,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 365,
+          "negative_users": 363,
+          "zero_users": 1272,
+          "mean_delta": -0.0005533219539818871,
+          "positive_contribution_full_denominator": 0.05335575226463962,
+          "negative_contribution_full_denominator": -0.0539090742186215,
+          "common_valid": {
+            "users": 1924,
+            "mean_delta_within_subset": -0.0005333099984226316,
+            "contribution_full_denominator": -0.0005130442184825716
+          },
+          "failure_or_fallback": {
+            "users": 76,
+            "mean_delta_within_subset": -0.0010599404078766935,
+            "contribution_full_denominator": -4.0277735499314347e-05
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1924,
+          "estimate": -0.0005333099984226316,
+          "ci95_marginal": [
+            -0.009882464899971263,
+            0.008971288843213849
+          ],
+          "selected_subset_not_replacement": true
+        },
+        "p_two_sided": 0.9072409275907241,
+        "p_replicates": 100000,
+        "standard_error": 0.004763077871350438,
+        "observed_zero_se": false,
+        "zero_bootstrap_se_count": 0,
+        "p_holm": 0.9072409275907241,
+        "positive_and_holm_significant": false
+      },
+      {
+        "id": "P2",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "masked_none": -1
+        },
+        "estimate": 0.014537230089085466,
+        "ci95_marginal": [
+          0.004508575575018607,
+          0.0246950403939039
+        ],
+        "users": 2000,
+        "confirmatory": true,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 335,
+          "negative_users": 270,
+          "zero_users": 1395,
+          "mean_delta": 0.014537230089085466,
+          "positive_contribution_full_denominator": 0.06066895418720138,
+          "negative_contribution_full_denominator": -0.04613172409811591,
+          "common_valid": {
+            "users": 1961,
+            "mean_delta_within_subset": 0.0150832708607503,
+            "contribution_full_denominator": 0.01478914707896567
+          },
+          "failure_or_fallback": {
+            "users": 39,
+            "mean_delta_within_subset": -0.01291881999385652,
+            "contribution_full_denominator": -0.0002519169898802021
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1961,
+          "estimate": 0.0150832708607503,
+          "ci95_marginal": [
+            0.0047853368681252065,
+            0.025349561895138293
+          ],
+          "selected_subset_not_replacement": true
+        },
+        "p_two_sided": 0.005019949800501995,
+        "p_replicates": 100000,
+        "standard_error": 0.005171163463788663,
+        "observed_zero_se": false,
+        "zero_bootstrap_se_count": 0,
+        "p_holm": 0.01003989960100399,
+        "positive_and_holm_significant": true
+      }
+    ],
+    "method_summary": [
+      {
+        "method": "direct_full",
+        "users": 2000,
+        "ndcg_at_10": 0.22199339190337217,
+        "recall_at_10": 0.376,
+        "invalid_reader_outputs": 0,
+        "unavailable_writers": 0,
+        "first_use_build_plus_query_tokens": 0.0,
+        "input_tokens_known_total": 0.0,
+        "input_tokens_unknown_rows": 0,
+        "input_tokens_mean_when_known": 0.0,
+        "input_tokens_mean_all_requests": 0.0,
+        "output_tokens_known_total": 0.0,
+        "output_tokens_unknown_rows": 0,
+        "output_tokens_mean_when_known": 0.0,
+        "output_tokens_mean_all_requests": 0.0,
+        "writer_input_tokens_known_total": 0.0,
+        "writer_input_tokens_unknown_rows": 0,
+        "writer_input_tokens_mean_when_known": 0.0,
+        "writer_input_tokens_mean_all_requests": 0.0,
+        "writer_output_tokens_known_total": 0.0,
+        "writer_output_tokens_unknown_rows": 0,
+        "writer_output_tokens_mean_when_known": 0.0,
+        "writer_output_tokens_mean_all_requests": 0.0,
+        "cost_scope": "Adopted-response query usage plus once-per-request writer usage; physical retry ledger separate. Tool return is inside reader input."
+      },
+      {
+        "method": "direct_masked",
+        "users": 2000,
+        "ndcg_at_10": 0.21423599115477002,
+        "recall_at_10": 0.369,
+        "invalid_reader_outputs": 0,
+        "unavailable_writers": 0,
+        "first_use_build_plus_query_tokens": 0.0,
+        "input_tokens_known_total": 0.0,
+        "input_tokens_unknown_rows": 0,
+        "input_tokens_mean_when_known": 0.0,
+        "input_tokens_mean_all_requests": 0.0,
+        "output_tokens_known_total": 0.0,
+        "output_tokens_unknown_rows": 0,
+        "output_tokens_mean_when_known": 0.0,
+        "output_tokens_mean_all_requests": 0.0,
+        "writer_input_tokens_known_total": 0.0,
+        "writer_input_tokens_unknown_rows": 0,
+        "writer_input_tokens_mean_when_known": 0.0,
+        "writer_input_tokens_mean_all_requests": 0.0,
+        "writer_output_tokens_known_total": 0.0,
+        "writer_output_tokens_unknown_rows": 0,
+        "writer_output_tokens_mean_when_known": 0.0,
+        "writer_output_tokens_mean_all_requests": 0.0,
+        "cost_scope": "Adopted-response query usage plus once-per-request writer usage; physical retry ledger separate. Tool return is inside reader input."
+      },
+      {
+        "method": "full_none",
+        "users": 2000,
+        "ndcg_at_10": 0.17454512209864917,
+        "recall_at_10": 0.304,
+        "invalid_reader_outputs": 16,
+        "unavailable_writers": 0,
+        "first_use_build_plus_query_tokens": 2807.9105,
+        "input_tokens_known_total": 5514000.0,
+        "input_tokens_unknown_rows": 0,
+        "input_tokens_mean_when_known": 2757.0,
+        "input_tokens_mean_all_requests": 2757.0,
+        "output_tokens_known_total": 101821.0,
+        "output_tokens_unknown_rows": 0,
+        "output_tokens_mean_when_known": 50.9105,
+        "output_tokens_mean_all_requests": 50.9105,
+        "writer_input_tokens_known_total": 0.0,
+        "writer_input_tokens_unknown_rows": 0,
+        "writer_input_tokens_mean_when_known": 0.0,
+        "writer_input_tokens_mean_all_requests": 0.0,
+        "writer_output_tokens_known_total": 0.0,
+        "writer_output_tokens_unknown_rows": 0,
+        "writer_output_tokens_mean_when_known": 0.0,
+        "writer_output_tokens_mean_all_requests": 0.0,
+        "cost_scope": "Adopted-response query usage plus once-per-request writer usage; physical retry ledger separate. Tool return is inside reader input."
+      },
+      {
+        "method": "full_facts",
+        "users": 2000,
+        "ndcg_at_10": 0.18963567414171653,
+        "recall_at_10": 0.337,
+        "invalid_reader_outputs": 32,
+        "unavailable_writers": 0,
+        "first_use_build_plus_query_tokens": 2927.9465,
+        "input_tokens_known_total": 5753680.0,
+        "input_tokens_unknown_rows": 0,
+        "input_tokens_mean_when_known": 2876.84,
+        "input_tokens_mean_all_requests": 2876.84,
+        "output_tokens_known_total": 102213.0,
+        "output_tokens_unknown_rows": 0,
+        "output_tokens_mean_when_known": 51.1065,
+        "output_tokens_mean_all_requests": 51.1065,
+        "writer_input_tokens_known_total": 0.0,
+        "writer_input_tokens_unknown_rows": 0,
+        "writer_input_tokens_mean_when_known": 0.0,
+        "writer_input_tokens_mean_all_requests": 0.0,
+        "writer_output_tokens_known_total": 0.0,
+        "writer_output_tokens_unknown_rows": 0,
+        "writer_output_tokens_mean_when_known": 0.0,
+        "writer_output_tokens_mean_all_requests": 0.0,
+        "cost_scope": "Adopted-response query usage plus once-per-request writer usage; physical retry ledger separate. Tool return is inside reader input."
+      },
+      {
+        "method": "full_summary",
+        "users": 2000,
+        "ndcg_at_10": 0.1952774965763595,
+        "recall_at_10": 0.3455,
+        "invalid_reader_outputs": 20,
+        "unavailable_writers": 0,
+        "first_use_build_plus_query_tokens": 3055.886,
+        "input_tokens_known_total": 5561091.0,
+        "input_tokens_unknown_rows": 0,
+        "input_tokens_mean_when_known": 2780.5455,
+        "input_tokens_mean_all_requests": 2780.5455,
+        "output_tokens_known_total": 101913.0,
+        "output_tokens_unknown_rows": 0,
+        "output_tokens_mean_when_known": 50.9565,
+        "output_tokens_mean_all_requests": 50.9565,
+        "writer_input_tokens_known_total": 393680.0,
+        "writer_input_tokens_unknown_rows": 0,
+        "writer_input_tokens_mean_when_known": 196.84,
+        "writer_input_tokens_mean_all_requests": 196.84,
+        "writer_output_tokens_known_total": 55088.0,
+        "writer_output_tokens_unknown_rows": 0,
+        "writer_output_tokens_mean_when_known": 27.544,
+        "writer_output_tokens_mean_all_requests": 27.544,
+        "cost_scope": "Adopted-response query usage plus once-per-request writer usage; physical retry ledger separate. Tool return is inside reader input."
+      },
+      {
+        "method": "masked_none",
+        "users": 2000,
+        "ndcg_at_10": 0.16280419396034787,
+        "recall_at_10": 0.2815,
+        "invalid_reader_outputs": 15,
+        "unavailable_writers": 0,
+        "first_use_build_plus_query_tokens": 2807.9235,
+        "input_tokens_known_total": 5513950.0,
+        "input_tokens_unknown_rows": 0,
+        "input_tokens_mean_when_known": 2756.975,
+        "input_tokens_mean_all_requests": 2756.975,
+        "output_tokens_known_total": 101897.0,
+        "output_tokens_unknown_rows": 0,
+        "output_tokens_mean_when_known": 50.9485,
+        "output_tokens_mean_all_requests": 50.9485,
+        "writer_input_tokens_known_total": 0.0,
+        "writer_input_tokens_unknown_rows": 0,
+        "writer_input_tokens_mean_when_known": 0.0,
+        "writer_input_tokens_mean_all_requests": 0.0,
+        "writer_output_tokens_known_total": 0.0,
+        "writer_output_tokens_unknown_rows": 0,
+        "writer_output_tokens_mean_when_known": 0.0,
+        "writer_output_tokens_mean_all_requests": 0.0,
+        "cost_scope": "Adopted-response query usage plus once-per-request writer usage; physical retry ledger separate. Tool return is inside reader input."
+      },
+      {
+        "method": "masked_facts",
+        "users": 2000,
+        "ndcg_at_10": 0.17734142404943332,
+        "recall_at_10": 0.313,
+        "invalid_reader_outputs": 26,
+        "unavailable_writers": 0,
+        "first_use_build_plus_query_tokens": 2927.9230000000002,
+        "input_tokens_known_total": 5753630.0,
+        "input_tokens_unknown_rows": 0,
+        "input_tokens_mean_when_known": 2876.815,
+        "input_tokens_mean_all_requests": 2876.815,
+        "output_tokens_known_total": 102216.0,
+        "output_tokens_unknown_rows": 0,
+        "output_tokens_mean_when_known": 51.108,
+        "output_tokens_mean_all_requests": 51.108,
+        "writer_input_tokens_known_total": 0.0,
+        "writer_input_tokens_unknown_rows": 0,
+        "writer_input_tokens_mean_when_known": 0.0,
+        "writer_input_tokens_mean_all_requests": 0.0,
+        "writer_output_tokens_known_total": 0.0,
+        "writer_output_tokens_unknown_rows": 0,
+        "writer_output_tokens_mean_when_known": 0.0,
+        "writer_output_tokens_mean_all_requests": 0.0,
+        "cost_scope": "Adopted-response query usage plus once-per-request writer usage; physical retry ledger separate. Tool return is inside reader input."
+      },
+      {
+        "method": "masked_summary",
+        "users": 2000,
+        "ndcg_at_10": 0.1892061211462091,
+        "recall_at_10": 0.333,
+        "invalid_reader_outputs": 24,
+        "unavailable_writers": 0,
+        "first_use_build_plus_query_tokens": 3055.8720000000003,
+        "input_tokens_known_total": 5561041.0,
+        "input_tokens_unknown_rows": 0,
+        "input_tokens_mean_when_known": 2780.5205,
+        "input_tokens_mean_all_requests": 2780.5205,
+        "output_tokens_known_total": 101935.0,
+        "output_tokens_unknown_rows": 0,
+        "output_tokens_mean_when_known": 50.9675,
+        "output_tokens_mean_all_requests": 50.9675,
+        "writer_input_tokens_known_total": 393680.0,
+        "writer_input_tokens_unknown_rows": 0,
+        "writer_input_tokens_mean_when_known": 196.84,
+        "writer_input_tokens_mean_all_requests": 196.84,
+        "writer_output_tokens_known_total": 55088.0,
+        "writer_output_tokens_unknown_rows": 0,
+        "writer_output_tokens_mean_when_known": 27.544,
+        "writer_output_tokens_mean_all_requests": 27.544,
+        "cost_scope": "Adopted-response query usage plus once-per-request writer usage; physical retry ledger separate. Tool return is inside reader input."
+      }
+    ],
+    "exploratory_contrasts": [
+      {
+        "id": "full_facts_minus_full_none",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "full_facts": 1,
+          "full_none": -1
+        },
+        "estimate": 0.015090552043067355,
+        "ci95_marginal": [
+          0.005180070048136758,
+          0.02491251082362308
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 343,
+          "negative_users": 292,
+          "zero_users": 1365,
+          "mean_delta": 0.015090552043067355,
+          "positive_contribution_full_denominator": 0.060875339573831115,
+          "negative_contribution_full_denominator": -0.04578478753076377,
+          "common_valid": {
+            "users": 1955,
+            "mean_delta_within_subset": 0.015921830097828195,
+            "contribution_full_denominator": 0.015563588920627062
+          },
+          "failure_or_fallback": {
+            "users": 45,
+            "mean_delta_within_subset": -0.021023861224875963,
+            "contribution_full_denominator": -0.0004730368775597091
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1955,
+          "estimate": 0.015921830097828195,
+          "ci95_marginal": [
+            0.005942745873726535,
+            0.025802675115507056
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "masked_facts_minus_masked_none",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "masked_none": -1
+        },
+        "estimate": 0.014537230089085466,
+        "ci95_marginal": [
+          0.004287081068317081,
+          0.024692235540764506
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 335,
+          "negative_users": 270,
+          "zero_users": 1395,
+          "mean_delta": 0.014537230089085466,
+          "positive_contribution_full_denominator": 0.06066895418720138,
+          "negative_contribution_full_denominator": -0.04613172409811591,
+          "common_valid": {
+            "users": 1961,
+            "mean_delta_within_subset": 0.0150832708607503,
+            "contribution_full_denominator": 0.01478914707896567
+          },
+          "failure_or_fallback": {
+            "users": 39,
+            "mean_delta_within_subset": -0.01291881999385652,
+            "contribution_full_denominator": -0.0002519169898802021
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1961,
+          "estimate": 0.0150832708607503,
+          "ci95_marginal": [
+            0.004753989623913839,
+            0.025188660948573402
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "full_facts_minus_full_summary",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "full_facts": 1,
+          "full_summary": -1
+        },
+        "estimate": -0.005641822434642996,
+        "ci95_marginal": [
+          -0.015866256676421477,
+          0.004936899834242794
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 325,
+          "negative_users": 349,
+          "zero_users": 1326,
+          "mean_delta": -0.005641822434642996,
+          "positive_contribution_full_denominator": 0.054586478472211646,
+          "negative_contribution_full_denominator": -0.06022830090685465,
+          "common_valid": {
+            "users": 1949,
+            "mean_delta_within_subset": -0.005391270591173537,
+            "contribution_full_denominator": -0.005253793191098612
+          },
+          "failure_or_fallback": {
+            "users": 51,
+            "mean_delta_within_subset": -0.015216833080171898,
+            "contribution_full_denominator": -0.0003880292435443834
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1949,
+          "estimate": -0.005391270591173537,
+          "ci95_marginal": [
+            -0.015682387210838804,
+            0.005154946677718817
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "masked_facts_minus_masked_summary",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "masked_summary": -1
+        },
+        "estimate": -0.011864697096775774,
+        "ci95_marginal": [
+          -0.02235958108431214,
+          -0.0013894006173078587
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 301,
+          "negative_users": 358,
+          "zero_users": 1341,
+          "mean_delta": -0.011864697096775774,
+          "positive_contribution_full_denominator": 0.05116474990826472,
+          "negative_contribution_full_denominator": -0.0630294470050405,
+          "common_valid": {
+            "users": 1952,
+            "mean_delta_within_subset": -0.012329889614349172,
+            "contribution_full_denominator": -0.012033972263604791
+          },
+          "failure_or_fallback": {
+            "users": 48,
+            "mean_delta_within_subset": 0.007053131951209097,
+            "contribution_full_denominator": 0.00016927516682901833
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1952,
+          "estimate": -0.012329889614349172,
+          "ci95_marginal": [
+            -0.022748015390732033,
+            -0.00180643317273264
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "full_none_minus_direct_full",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "full_none": 1,
+          "direct_full": -1
+        },
+        "estimate": -0.047448269804723,
+        "ci95_marginal": [
+          -0.058429582705602716,
+          -0.03657047231645452
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 249,
+          "negative_users": 478,
+          "zero_users": 1273,
+          "mean_delta": -0.047448269804723,
+          "positive_contribution_full_denominator": 0.04224491232619857,
+          "negative_contribution_full_denominator": -0.08969318213092158,
+          "common_valid": {
+            "users": 1984,
+            "mean_delta_within_subset": -0.04783091714185786,
+            "contribution_full_denominator": -0.047448269804723
+          },
+          "failure_or_fallback": {
+            "users": 16,
+            "mean_delta_within_subset": 0.0,
+            "contribution_full_denominator": 0.0
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1984,
+          "estimate": -0.04783091714185786,
+          "ci95_marginal": [
+            -0.058811115100195065,
+            -0.03693373517515564
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "full_facts_minus_direct_full",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "full_facts": 1,
+          "direct_full": -1
+        },
+        "estimate": -0.03235771776165565,
+        "ci95_marginal": [
+          -0.04456153077542033,
+          -0.019774717537384336
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 324,
+          "negative_users": 491,
+          "zero_users": 1185,
+          "mean_delta": -0.03235771776165565,
+          "positive_contribution_full_denominator": 0.06243694936690501,
+          "negative_contribution_full_denominator": -0.09479466712856066,
+          "common_valid": {
+            "users": 1968,
+            "mean_delta_within_subset": -0.03288385951387769,
+            "contribution_full_denominator": -0.03235771776165565
+          },
+          "failure_or_fallback": {
+            "users": 32,
+            "mean_delta_within_subset": 0.0,
+            "contribution_full_denominator": 0.0
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1968,
+          "estimate": -0.03288385951387769,
+          "ci95_marginal": [
+            -0.04536242774154633,
+            -0.020443965641666145
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "full_summary_minus_direct_full",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "full_summary": 1,
+          "direct_full": -1
+        },
+        "estimate": -0.026715895327012646,
+        "ci95_marginal": [
+          -0.03994519269564232,
+          -0.013382813307721873
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 356,
+          "negative_users": 513,
+          "zero_users": 1131,
+          "mean_delta": -0.026715895327012646,
+          "positive_contribution_full_denominator": 0.0741646665893653,
+          "negative_contribution_full_denominator": -0.10088056191637794,
+          "common_valid": {
+            "users": 1980,
+            "mean_delta_within_subset": -0.02698575285556833,
+            "contribution_full_denominator": -0.026715895327012646
+          },
+          "failure_or_fallback": {
+            "users": 20,
+            "mean_delta_within_subset": 0.0,
+            "contribution_full_denominator": 0.0
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1980,
+          "estimate": -0.02698575285556833,
+          "ci95_marginal": [
+            -0.040090625641494654,
+            -0.013792522512634537
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "masked_none_minus_direct_masked",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_none": 1,
+          "direct_masked": -1
+        },
+        "estimate": -0.05143179719442213,
+        "ci95_marginal": [
+          -0.06290832687637533,
+          -0.03994717728483159
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 245,
+          "negative_users": 491,
+          "zero_users": 1264,
+          "mean_delta": -0.05143179719442213,
+          "positive_contribution_full_denominator": 0.04587685090086869,
+          "negative_contribution_full_denominator": -0.09730864809529083,
+          "common_valid": {
+            "users": 1985,
+            "mean_delta_within_subset": -0.05182045057372507,
+            "contribution_full_denominator": -0.05143179719442213
+          },
+          "failure_or_fallback": {
+            "users": 15,
+            "mean_delta_within_subset": 0.0,
+            "contribution_full_denominator": 0.0
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1985,
+          "estimate": -0.05182045057372507,
+          "ci95_marginal": [
+            -0.06383959002586306,
+            -0.040301574443487066
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "masked_facts_minus_direct_masked",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "direct_masked": -1
+        },
+        "estimate": -0.036894567105336666,
+        "ci95_marginal": [
+          -0.04957338334970073,
+          -0.024206578369564653
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 319,
+          "negative_users": 502,
+          "zero_users": 1179,
+          "mean_delta": -0.036894567105336666,
+          "positive_contribution_full_denominator": 0.06372521075717733,
+          "negative_contribution_full_denominator": -0.100619777862514,
+          "common_valid": {
+            "users": 1974,
+            "mean_delta_within_subset": -0.037380513784535635,
+            "contribution_full_denominator": -0.036894567105336666
+          },
+          "failure_or_fallback": {
+            "users": 26,
+            "mean_delta_within_subset": 0.0,
+            "contribution_full_denominator": 0.0
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1974,
+          "estimate": -0.037380513784535635,
+          "ci95_marginal": [
+            -0.05014525380564275,
+            -0.024472593866782
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "masked_summary_minus_direct_masked",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_summary": 1,
+          "direct_masked": -1
+        },
+        "estimate": -0.025029870008560898,
+        "ci95_marginal": [
+          -0.03863059688167045,
+          -0.011325284424811453
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 363,
+          "negative_users": 499,
+          "zero_users": 1138,
+          "mean_delta": -0.025029870008560898,
+          "positive_contribution_full_denominator": 0.07769365760052699,
+          "negative_contribution_full_denominator": -0.1027235276090879,
+          "common_valid": {
+            "users": 1976,
+            "mean_delta_within_subset": -0.0253338765268835,
+            "contribution_full_denominator": -0.025029870008560898
+          },
+          "failure_or_fallback": {
+            "users": 24,
+            "mean_delta_within_subset": 0.0,
+            "contribution_full_denominator": 0.0
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1976,
+          "estimate": -0.0253338765268835,
+          "ci95_marginal": [
+            -0.0391565061643029,
+            -0.011514149196248618
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "masked_facts_minus_direct_full",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "direct_full": -1
+        },
+        "estimate": -0.04465196785393884,
+        "ci95_marginal": [
+          -0.057730212562880065,
+          -0.03134347793733187
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 322,
+          "negative_users": 522,
+          "zero_users": 1156,
+          "mean_delta": -0.04465196785393884,
+          "positive_contribution_full_denominator": 0.0649105719210485,
+          "negative_contribution_full_denominator": -0.10956253977498734,
+          "common_valid": {
+            "users": 1974,
+            "mean_delta_within_subset": -0.044872717411389415,
+            "contribution_full_denominator": -0.04428937208504135
+          },
+          "failure_or_fallback": {
+            "users": 26,
+            "mean_delta_within_subset": -0.027891982222883048,
+            "contribution_full_denominator": -0.00036259576889747966
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1974,
+          "estimate": -0.044872717411389415,
+          "ci95_marginal": [
+            -0.058186345866916414,
+            -0.03147606491358346
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "facts_minus_summary_interaction",
+        "metric": "ndcg_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "masked_summary": -1,
+          "full_facts": -1,
+          "full_summary": 1
+        },
+        "estimate": -0.006222874662132779,
+        "ci95_marginal": [
+          -0.015951476345434597,
+          0.0035502231597144634
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 348,
+          "negative_users": 388,
+          "zero_users": 1264,
+          "mean_delta": -0.006222874662132779,
+          "positive_contribution_full_denominator": 0.05254828387795415,
+          "negative_contribution_full_denominator": -0.05877115854008694,
+          "common_valid": {
+            "users": 1912,
+            "mean_delta_within_subset": -0.006845677017624357,
+            "contribution_full_denominator": -0.006544467228848886
+          },
+          "failure_or_fallback": {
+            "users": 88,
+            "mean_delta_within_subset": 0.007308921970820637,
+            "contribution_full_denominator": 0.000321592566716108
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1912,
+          "estimate": -0.006845677017624357,
+          "ci95_marginal": [
+            -0.016704140704832348,
+            0.002960620579045292
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "P1_Recall",
+        "metric": "recall_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "masked_none": -1,
+          "full_facts": -1,
+          "full_none": 1
+        },
+        "estimate": -0.0015,
+        "ci95_marginal": [
+          -0.0225,
+          0.019999999999999997
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 217,
+          "negative_users": 218,
+          "zero_users": 1565,
+          "mean_delta": -0.0015,
+          "positive_contribution_full_denominator": 0.1105,
+          "negative_contribution_full_denominator": -0.112,
+          "common_valid": {
+            "users": 1924,
+            "mean_delta_within_subset": -0.0005197505197505198,
+            "contribution_full_denominator": -0.0005
+          },
+          "failure_or_fallback": {
+            "users": 76,
+            "mean_delta_within_subset": -0.02631578947368421,
+            "contribution_full_denominator": -0.001
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1924,
+          "estimate": -0.0005197505197505198,
+          "ci95_marginal": [
+            -0.021829521829521827,
+            0.02079002079002079
+          ],
+          "selected_subset_not_replacement": true
+        }
+      },
+      {
+        "id": "P2_Recall",
+        "metric": "recall_at_10",
+        "coefficients": {
+          "masked_facts": 1,
+          "masked_none": -1
+        },
+        "estimate": 0.0315,
+        "ci95_marginal": [
+          0.0125,
+          0.0505
+        ],
+        "users": 2000,
+        "confirmatory": false,
+        "decomposition": {
+          "users": 2000,
+          "positive_users": 221,
+          "negative_users": 158,
+          "zero_users": 1621,
+          "mean_delta": 0.0315,
+          "positive_contribution_full_denominator": 0.1105,
+          "negative_contribution_full_denominator": -0.079,
+          "common_valid": {
+            "users": 1961,
+            "mean_delta_within_subset": 0.03212646608873024,
+            "contribution_full_denominator": 0.0315
+          },
+          "failure_or_fallback": {
+            "users": 39,
+            "mean_delta_within_subset": 0.0,
+            "contribution_full_denominator": 0.0
+          }
+        },
+        "common_valid_sensitivity": {
+          "users": 1961,
+          "estimate": 0.03212646608873024,
+          "ci95_marginal": [
+            0.01274859765425803,
+            0.05150433452320245
+          ],
+          "selected_subset_not_replacement": true
+        }
+      }
+    ],
+    "auxiliary": {
+      "status": "executed_exploratory",
+      "confirmatory": false,
+      "users": 128,
+      "donor_available": 128,
+      "donor_unavailable": 0,
+      "expected_reader_cells": 512,
+      "donor_missingness_does_not_remove_primary_or_noise_cases": true,
+      "full_direct_ndcg": 0.20682649417547824,
+      "masked_direct_ndcg": 0.2169461096036508,
+      "noisy_direct_ndcg": 0.18681693356177392,
+      "contrasts": [
+        {
+          "id": "full_donor_increment",
+          "metric": "ndcg_at_10",
+          "coefficients": {
+            "full_donor": 1,
+            "full_none": -1
+          },
+          "estimate": -0.0094452732832608,
+          "ci95_marginal": [
+            -0.03646002550765283,
+            0.01774227427102489
+          ],
+          "users": 128,
+          "confirmatory": false,
+          "decomposition": {
+            "users": 128,
+            "positive_users": 13,
+            "negative_users": 19,
+            "zero_users": 96,
+            "mean_delta": -0.0094452732832608,
+            "positive_contribution_full_denominator": 0.02774319758767448,
+            "negative_contribution_full_denominator": -0.037188470870935283,
+            "common_valid": {
+              "users": 123,
+              "mean_delta_within_subset": -0.014958737673405203,
+              "contribution_full_denominator": -0.014374411983037813
+            },
+            "failure_or_fallback": {
+              "users": 5,
+              "mean_delta_within_subset": 0.1261859507142915,
+              "contribution_full_denominator": 0.004929138699777012
+            }
+          },
+          "common_valid_sensitivity": {
+            "users": 123,
+            "estimate": -0.014958737673405203,
+            "ci95_marginal": [
+              -0.041579576509750554,
+              0.011659352726482301
+            ],
+            "selected_subset_not_replacement": true
+          },
+          "cohort": "donor_available_subset"
+        },
+        {
+          "id": "masked_donor_increment",
+          "metric": "ndcg_at_10",
+          "coefficients": {
+            "masked_donor": 1,
+            "masked_none": -1
+          },
+          "estimate": -0.000222619030177406,
+          "ci95_marginal": [
+            -0.03496653311039587,
+            0.03492157106739035
+          ],
+          "users": 128,
+          "confirmatory": false,
+          "decomposition": {
+            "users": 128,
+            "positive_users": 14,
+            "negative_users": 21,
+            "zero_users": 93,
+            "mean_delta": -0.000222619030177406,
+            "positive_contribution_full_denominator": 0.04372437462152004,
+            "negative_contribution_full_denominator": -0.04394699365169744,
+            "common_valid": {
+              "users": 127,
+              "mean_delta_within_subset": -0.00022437193592683176,
+              "contribution_full_denominator": -0.0002226190301774034
+            },
+            "failure_or_fallback": {
+              "users": 1,
+              "mean_delta_within_subset": 0.0,
+              "contribution_full_denominator": 0.0
+            }
+          },
+          "common_valid_sensitivity": {
+            "users": 127,
+            "estimate": -0.00022437193592683176,
+            "ci95_marginal": [
+              -0.03481290616180604,
+              0.03583248241246552
+            ],
+            "selected_subset_not_replacement": true
+          },
+          "cohort": "donor_available_subset"
+        },
+        {
+          "id": "noisy_facts_increment",
+          "metric": "ndcg_at_10",
+          "coefficients": {
+            "noisy_full_facts": 1,
+            "noisy_full_none": -1
+          },
+          "estimate": 0.011875053163589512,
+          "ci95_marginal": [
+            -0.01782194883786904,
+            0.043112095661026695
+          ],
+          "users": 128,
+          "confirmatory": false,
+          "decomposition": {
+            "users": 128,
+            "positive_users": 23,
+            "negative_users": 16,
+            "zero_users": 89,
+            "mean_delta": 0.011875053163589512,
+            "positive_contribution_full_denominator": 0.04700421323123064,
+            "negative_contribution_full_denominator": -0.03512916006764112,
+            "common_valid": {
+              "users": 123,
+              "mean_delta_within_subset": 0.008292738251540307,
+              "contribution_full_denominator": 0.007968803163589513
+            },
+            "failure_or_fallback": {
+              "users": 5,
+              "mean_delta_within_subset": 0.1,
+              "contribution_full_denominator": 0.00390625
+            }
+          },
+          "common_valid_sensitivity": {
+            "users": 123,
+            "estimate": 0.008292738251540307,
+            "ci95_marginal": [
+              -0.021859944939710173,
+              0.0395399237874872
+            ],
+            "selected_subset_not_replacement": true
+          },
+          "cohort": "all_auxiliary_users"
+        },
+        {
+          "id": "masked_facts_minus_donor",
+          "metric": "ndcg_at_10",
+          "coefficients": {
+            "masked_facts": 1,
+            "masked_donor": -1
+          },
+          "estimate": 0.04705456224535133,
+          "ci95_marginal": [
+            0.010624869795365352,
+            0.08723833815518622
+          ],
+          "users": 128,
+          "confirmatory": false,
+          "decomposition": {
+            "users": 128,
+            "positive_users": 23,
+            "negative_users": 14,
+            "zero_users": 91,
+            "mean_delta": 0.04705456224535133,
+            "positive_contribution_full_denominator": 0.07243729445079432,
+            "negative_contribution_full_denominator": -0.025382732205443008,
+            "common_valid": {
+              "users": 124,
+              "mean_delta_within_subset": 0.04857245135004008,
+              "contribution_full_denominator": 0.04705456224535133
+            },
+            "failure_or_fallback": {
+              "users": 4,
+              "mean_delta_within_subset": 0.0,
+              "contribution_full_denominator": 0.0
+            }
+          },
+          "common_valid_sensitivity": {
+            "users": 124,
+            "estimate": 0.04857245135004008,
+            "ci95_marginal": [
+              0.010501257800505308,
+              0.08973305139592859
+            ],
+            "selected_subset_not_replacement": true
+          },
+          "cohort": "donor_available_subset"
+        },
+        {
+          "id": "masked_minus_noisy_facts_increment",
+          "metric": "ndcg_at_10",
+          "coefficients": {
+            "masked_facts": 1,
+            "masked_none": -1,
+            "noisy_full_facts": -1,
+            "noisy_full_none": 1
+          },
+          "estimate": 0.034956890051584415,
+          "ci95_marginal": [
+            -0.005819072852939334,
+            0.07853439298216848
+          ],
+          "users": 128,
+          "confirmatory": false,
+          "decomposition": {
+            "users": 128,
+            "positive_users": 28,
+            "negative_users": 24,
+            "zero_users": 76,
+            "mean_delta": 0.034956890051584415,
+            "positive_contribution_full_denominator": 0.08044893268805285,
+            "negative_contribution_full_denominator": -0.045492042636468444,
+            "common_valid": {
+              "users": 121,
+              "mean_delta_within_subset": 0.029431645197524146,
+              "contribution_full_denominator": 0.027822102100784545
+            },
+            "failure_or_fallback": {
+              "users": 7,
+              "mean_delta_within_subset": 0.13046469395748322,
+              "contribution_full_denominator": 0.007134787950799863
+            }
+          },
+          "common_valid_sensitivity": {
+            "users": 121,
+            "estimate": 0.029431645197524146,
+            "ci95_marginal": [
+              -0.013332664329865362,
+              0.07462055899777069
+            ],
+            "selected_subset_not_replacement": true
+          },
+          "cohort": "all_auxiliary_users"
+        }
+      ],
+      "source": {
+        "path": "/home/user/agent4rec/runs/evidence_coverage_v7/auxiliary_v3/provenance.json",
+        "sha256": "a4885b5883e07d8b4e503fa9d232c41b6af6a97e622437ccf49d662820299d87"
+      },
+      "limitation": "Matched average direct-tool quality does not remove all strength/confidence confounds; nonsignificance is not equivalence."
+    },
+    "claim_gates": {
+      "both_primary_positive_and_holm_significant": false,
+      "both_common_valid_directions_positive": false,
+      "failure_contributions_require_inspection": true,
+      "mechanism_automatically_established": false,
+      "interpretation": "Prespecified beneficial coverage-dependent text-increment claim is not established; nonsignificance is not equivalence.",
+      "deployment_superiority_established_by_primary_tests": false
+    },
+    "slices": [
+      {
+        "slice": "Industrial_and_Scientific",
+        "users": 943,
+        "exploratory": true,
+        "methods": [
+          {
+            "method": "direct_full",
+            "users": 943,
+            "ndcg_at_10": 0.16382585970935185,
+            "recall_at_10": 0.3149522799575822
+          },
+          {
+            "method": "direct_masked",
+            "users": 943,
+            "ndcg_at_10": 0.1606271624309255,
+            "recall_at_10": 0.3107104984093319
+          },
+          {
+            "method": "full_none",
+            "users": 943,
+            "ndcg_at_10": 0.12175173688399046,
+            "recall_at_10": 0.22799575821845175
+          },
+          {
+            "method": "full_facts",
+            "users": 943,
+            "ndcg_at_10": 0.14372337431492738,
+            "recall_at_10": 0.2735949098621421
+          },
+          {
+            "method": "full_summary",
+            "users": 943,
+            "ndcg_at_10": 0.15292565693485352,
+            "recall_at_10": 0.2841993637327678
+          },
+          {
+            "method": "masked_none",
+            "users": 943,
+            "ndcg_at_10": 0.11173217207726775,
+            "recall_at_10": 0.20890774125132555
+          },
+          {
+            "method": "masked_facts",
+            "users": 943,
+            "ndcg_at_10": 0.1301801537572303,
+            "recall_at_10": 0.24814422057264052
+          },
+          {
+            "method": "masked_summary",
+            "users": 943,
+            "ndcg_at_10": 0.15204354692135827,
+            "recall_at_10": 0.28101802757158006
+          }
+        ],
+        "contrasts": {
+          "P1": -0.00352365575097432,
+          "P2": 0.018447981679962568
+        }
+      },
+      {
+        "slice": "Office_Products",
+        "users": 1057,
+        "exploratory": true,
+        "methods": [
+          {
+            "method": "direct_full",
+            "users": 1057,
+            "ndcg_at_10": 0.27388741542178385,
+            "recall_at_10": 0.4304635761589404
+          },
+          {
+            "method": "direct_masked",
+            "users": 1057,
+            "ndcg_at_10": 0.2620629783700825,
+            "recall_at_10": 0.4210028382213813
+          },
+          {
+            "method": "full_none",
+            "users": 1057,
+            "ndcg_at_10": 0.22164461335448943,
+            "recall_at_10": 0.3718070009460738
+          },
+          {
+            "method": "full_facts",
+            "users": 1057,
+            "ndcg_at_10": 0.2305962216693061,
+            "recall_at_10": 0.3935666982024598
+          },
+          {
+            "method": "full_summary",
+            "users": 1057,
+            "ndcg_at_10": 0.2330615881392168,
+            "recall_at_10": 0.4001892147587512
+          },
+          {
+            "method": "masked_none",
+            "users": 1057,
+            "ndcg_at_10": 0.20836797507268898,
+            "recall_at_10": 0.34626300851466413
+          },
+          {
+            "method": "masked_facts",
+            "users": 1057,
+            "ndcg_at_10": 0.2194162375646154,
+            "recall_at_10": 0.3708609271523179
+          },
+          {
+            "method": "masked_summary",
+            "users": 1057,
+            "ndcg_at_10": 0.22236062208663893,
+            "recall_at_10": 0.3793755912961211
+          }
+        ],
+        "contrasts": {
+          "P1": 0.0020966541771097534,
+          "P2": 0.011048262491926425
+        }
+      },
+      {
+        "slice": "history_events_2_to_4",
+        "users": 785,
+        "exploratory": true,
+        "methods": [
+          {
+            "method": "direct_full",
+            "users": 785,
+            "ndcg_at_10": 0.2197984530553738,
+            "recall_at_10": 0.3732484076433121
+          },
+          {
+            "method": "direct_masked",
+            "users": 785,
+            "ndcg_at_10": 0.20880930651334598,
+            "recall_at_10": 0.3643312101910828
+          },
+          {
+            "method": "full_none",
+            "users": 785,
+            "ndcg_at_10": 0.16978633181376795,
+            "recall_at_10": 0.29936305732484075
+          },
+          {
+            "method": "full_facts",
+            "users": 785,
+            "ndcg_at_10": 0.18919166073203553,
+            "recall_at_10": 0.3401273885350318
+          },
+          {
+            "method": "full_summary",
+            "users": 785,
+            "ndcg_at_10": 0.19103465123198138,
+            "recall_at_10": 0.34267515923566877
+          },
+          {
+            "method": "masked_none",
+            "users": 785,
+            "ndcg_at_10": 0.1501481933829845,
+            "recall_at_10": 0.26369426751592356
+          },
+          {
+            "method": "masked_facts",
+            "users": 785,
+            "ndcg_at_10": 0.17254751365788876,
+            "recall_at_10": 0.3146496815286624
+          },
+          {
+            "method": "masked_summary",
+            "users": 785,
+            "ndcg_at_10": 0.18287483063238547,
+            "recall_at_10": 0.32993630573248406
+          }
+        ],
+        "contrasts": {
+          "P1": 0.0029939913566366804,
+          "P2": 0.02239932027490427
+        }
+      },
+      {
+        "slice": "history_events_5_to_9",
+        "users": 702,
+        "exploratory": true,
+        "methods": [
+          {
+            "method": "direct_full",
+            "users": 702,
+            "ndcg_at_10": 0.23251345134072565,
+            "recall_at_10": 0.39886039886039887
+          },
+          {
+            "method": "direct_masked",
+            "users": 702,
+            "ndcg_at_10": 0.2275272101581586,
+            "recall_at_10": 0.3974358974358974
+          },
+          {
+            "method": "full_none",
+            "users": 702,
+            "ndcg_at_10": 0.17224793356184168,
+            "recall_at_10": 0.2962962962962963
+          },
+          {
+            "method": "full_facts",
+            "users": 702,
+            "ndcg_at_10": 0.18433593584971877,
+            "recall_at_10": 0.32051282051282054
+          },
+          {
+            "method": "full_summary",
+            "users": 702,
+            "ndcg_at_10": 0.19640731202472983,
+            "recall_at_10": 0.34472934472934474
+          },
+          {
+            "method": "masked_none",
+            "users": 702,
+            "ndcg_at_10": 0.167429624876186,
+            "recall_at_10": 0.292022792022792
+          },
+          {
+            "method": "masked_facts",
+            "users": 702,
+            "ndcg_at_10": 0.17761696189291812,
+            "recall_at_10": 0.31054131054131057
+          },
+          {
+            "method": "masked_summary",
+            "users": 702,
+            "ndcg_at_10": 0.19427488825907177,
+            "recall_at_10": 0.3418803418803419
+          }
+        ],
+        "contrasts": {
+          "P1": -0.0019006652711449801,
+          "P2": 0.010187337016732089
+        }
+      },
+      {
+        "slice": "history_events_10_to_19",
+        "users": 341,
+        "exploratory": true,
+        "methods": [
+          {
+            "method": "direct_full",
+            "users": 341,
+            "ndcg_at_10": 0.22630313975730604,
+            "recall_at_10": 0.36363636363636365
+          },
+          {
+            "method": "direct_masked",
+            "users": 341,
+            "ndcg_at_10": 0.22161219269069293,
+            "recall_at_10": 0.35777126099706746
+          },
+          {
+            "method": "full_none",
+            "users": 341,
+            "ndcg_at_10": 0.19896027854741005,
+            "recall_at_10": 0.3284457478005865
+          },
+          {
+            "method": "full_facts",
+            "users": 341,
+            "ndcg_at_10": 0.2124476452704197,
+            "recall_at_10": 0.3724340175953079
+          },
+          {
+            "method": "full_summary",
+            "users": 341,
+            "ndcg_at_10": 0.21109993772579239,
+            "recall_at_10": 0.36363636363636365
+          },
+          {
+            "method": "masked_none",
+            "users": 341,
+            "ndcg_at_10": 0.18949792205959923,
+            "recall_at_10": 0.2961876832844575
+          },
+          {
+            "method": "masked_facts",
+            "users": 341,
+            "ndcg_at_10": 0.20157871152278253,
+            "recall_at_10": 0.3284457478005865
+          },
+          {
+            "method": "masked_summary",
+            "users": 341,
+            "ndcg_at_10": 0.19783283674801183,
+            "recall_at_10": 0.3225806451612903
+          }
+        ],
+        "contrasts": {
+          "P1": -0.001406577259826316,
+          "P2": 0.012080789463183297
+        }
+      },
+      {
+        "slice": "history_events_20_plus",
+        "users": 172,
+        "exploratory": true,
+        "methods": [
+          {
+            "method": "direct_full",
+            "users": 172,
+            "ndcg_at_10": 0.18053014337119264,
+            "recall_at_10": 0.31976744186046513
+          },
+          {
+            "method": "direct_masked",
+            "users": 172,
+            "ndcg_at_10": 0.1701326596395916,
+            "recall_at_10": 0.29651162790697677
+          },
+          {
+            "method": "full_none",
+            "users": 172,
+            "ndcg_at_10": 0.15723528708378373,
+            "recall_at_10": 0.3081395348837209
+          },
+          {
+            "method": "full_facts",
+            "users": 172,
+            "ndcg_at_10": 0.16806639886668298,
+            "recall_at_10": 0.31976744186046513
+          },
+          {
+            "method": "full_summary",
+            "users": 172,
+            "ndcg_at_10": 0.17866151238231454,
+            "recall_at_10": 0.32558139534883723
+          },
+          {
+            "method": "masked_none",
+            "users": 172,
+            "ndcg_at_10": 0.1487655118002731,
+            "recall_at_10": 0.29069767441860467
+          },
+          {
+            "method": "masked_facts",
+            "users": 172,
+            "ndcg_at_10": 0.15004419767050364,
+            "recall_at_10": 0.28488372093023256
+          },
+          {
+            "method": "masked_summary",
+            "users": 172,
+            "ndcg_at_10": 0.1803112288200885,
+            "recall_at_10": 0.3313953488372093
+          }
+        ],
+        "contrasts": {
+          "P1": -0.009552425912668696,
+          "P2": 0.0012786858702305405
+        }
+      }
+    ],
+    "physical_cost": {
+      "available": true,
+      "physical_attempts": 14512,
+      "complete_invoice_claim": false,
+      "unknown_usage_attempts": 0,
+      "input_tokens_known_total": 35504063.0,
+      "input_tokens_unknown_rows": 0,
+      "input_tokens_mean_when_known": 2446.531353362734,
+      "input_tokens_mean_all_requests": 2446.531353362734,
+      "output_tokens_known_total": 693211.0,
+      "output_tokens_unknown_rows": 0,
+      "output_tokens_mean_when_known": 47.768122932745314,
+      "output_tokens_mean_all_requests": 47.768122932745314,
+      "reasoning_tokens_known_total": 0.0,
+      "reasoning_tokens_unknown_rows": 0,
+      "reasoning_tokens_mean_when_known": 0.0,
+      "reasoning_tokens_mean_all_requests": 0.0,
+      "by_stage": {
+        "reader": {
+          "attempts": 12512,
+          "input_tokens_known_total": 35110383.0,
+          "input_tokens_unknown_rows": 0,
+          "input_tokens_mean_when_known": 2806.136748721228,
+          "input_tokens_mean_all_requests": 2806.136748721228,
+          "output_tokens_known_total": 638123.0,
+          "output_tokens_unknown_rows": 0,
+          "output_tokens_mean_when_known": 51.00087915601023,
+          "output_tokens_mean_all_requests": 51.00087915601023,
+          "reasoning_tokens_known_total": 0.0,
+          "reasoning_tokens_unknown_rows": 0,
+          "reasoning_tokens_mean_when_known": 0.0,
+          "reasoning_tokens_mean_all_requests": 0.0
+        },
+        "writer": {
+          "attempts": 2000,
+          "input_tokens_known_total": 393680.0,
+          "input_tokens_unknown_rows": 0,
+          "input_tokens_mean_when_known": 196.84,
+          "input_tokens_mean_all_requests": 196.84,
+          "output_tokens_known_total": 55088.0,
+          "output_tokens_unknown_rows": 0,
+          "output_tokens_mean_when_known": 27.544,
+          "output_tokens_mean_all_requests": 27.544,
+          "reasoning_tokens_known_total": 0.0,
+          "reasoning_tokens_unknown_rows": 0,
+          "reasoning_tokens_mean_when_known": 0.0,
+          "reasoning_tokens_mean_all_requests": 0.0
+        }
+      },
+      "by_experiment": {
+        "six_cell_core": {
+          "attempts": 14000,
+          "input_tokens_known_total": 34051072.0,
+          "input_tokens_unknown_rows": 0,
+          "input_tokens_mean_when_known": 2432.2194285714286,
+          "input_tokens_mean_all_requests": 2432.2194285714286,
+          "output_tokens_known_total": 667083.0,
+          "output_tokens_unknown_rows": 0,
+          "output_tokens_mean_when_known": 47.648785714285715,
+          "output_tokens_mean_all_requests": 47.648785714285715,
+          "reasoning_tokens_known_total": 0.0,
+          "reasoning_tokens_unknown_rows": 0,
+          "reasoning_tokens_mean_when_known": 0.0,
+          "reasoning_tokens_mean_all_requests": 0.0
+        },
+        "auxiliary": {
+          "attempts": 512,
+          "input_tokens_known_total": 1452991.0,
+          "input_tokens_unknown_rows": 0,
+          "input_tokens_mean_when_known": 2837.873046875,
+          "input_tokens_mean_all_requests": 2837.873046875,
+          "output_tokens_known_total": 26128.0,
+          "output_tokens_unknown_rows": 0,
+          "output_tokens_mean_when_known": 51.03125,
+          "output_tokens_mean_all_requests": 51.03125,
+          "reasoning_tokens_known_total": 0.0,
+          "reasoning_tokens_unknown_rows": 0,
+          "reasoning_tokens_mean_when_known": 0.0,
+          "reasoning_tokens_mean_all_requests": 0.0
+        }
+      },
+      "note": "Writer charged once physically; shared/cached logical deployment results must not be summed as experimental spending."
+    },
+    "unique_cross_epoch_cost": {
+      "namespace": "/home/user/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2",
+      "origin_namespace": "/home/user/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1",
+      "imported_original": {
+        "physical_attempts": 672,
+        "input_tokens_known": 1633287,
+        "output_tokens_known": 31948,
+        "unknown_usage_attempts": 0
+      },
+      "newly_executed": {
+        "physical_attempts": 14768,
+        "input_tokens_known": 36225531,
+        "output_tokens_known": 706266,
+        "unknown_usage_attempts": 0
+      },
+      "all_unique_physical": {
+        "physical_attempts": 15440,
+        "input_tokens_known": 37858818,
+        "output_tokens_known": 738214,
+        "unknown_usage_attempts": 0
+      },
+      "cross_epoch_cost_rule": "Count each physical origin once; never sum both namespace ledgers.",
+      "gpu_compute_is_not_zero_cost": true,
+      "hosted_generations_imported": 0
+    },
+    "report_recovery_provenance": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/report_recovery_v1/provenance.json",
+    "completion_marker": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/local_qwen7b_v1_epoch2/SCIENTIFIC_DONE.json",
+    "selected_preplanned_transitions": [
+      {
+        "id": "full_facts_minus_full_none",
+        "treatment": "full_facts",
+        "baseline": "full_none",
+        "joint_hit": 449,
+        "rescue": 225,
+        "harm": 159,
+        "joint_miss": 1167,
+        "recall_delta": 0.033,
+        "identical_ordered_top10": 5,
+        "identical_top10_set": 7,
+        "users": 2000,
+        "positive_users": 343,
+        "negative_users": 292,
+        "zero_users": 1365,
+        "mean_delta": 0.015090552043067355,
+        "positive_contribution_full_denominator": 0.060875339573831115,
+        "negative_contribution_full_denominator": -0.04578478753076377,
+        "common_valid": {
+          "users": 1955,
+          "mean_delta_within_subset": 0.015921830097828195,
+          "contribution_full_denominator": 0.015563588920627062
+        },
+        "failure_or_fallback": {
+          "users": 45,
+          "mean_delta_within_subset": -0.021023861224875963,
+          "contribution_full_denominator": -0.0004730368775597091
+        }
+      },
+      {
+        "id": "masked_facts_minus_masked_none",
+        "treatment": "masked_facts",
+        "baseline": "masked_none",
+        "joint_hit": 405,
+        "rescue": 221,
+        "harm": 158,
+        "joint_miss": 1216,
+        "recall_delta": 0.0315,
+        "identical_ordered_top10": 6,
+        "identical_top10_set": 10,
+        "users": 2000,
+        "positive_users": 335,
+        "negative_users": 270,
+        "zero_users": 1395,
+        "mean_delta": 0.014537230089085466,
+        "positive_contribution_full_denominator": 0.06066895418720138,
+        "negative_contribution_full_denominator": -0.04613172409811591,
+        "common_valid": {
+          "users": 1961,
+          "mean_delta_within_subset": 0.0150832708607503,
+          "contribution_full_denominator": 0.01478914707896567
+        },
+        "failure_or_fallback": {
+          "users": 39,
+          "mean_delta_within_subset": -0.01291881999385652,
+          "contribution_full_denominator": -0.0002519169898802021
+        }
+      },
+      {
+        "id": "full_none_minus_direct_full",
+        "treatment": "full_none",
+        "baseline": "direct_full",
+        "joint_hit": 457,
+        "rescue": 151,
+        "harm": 295,
+        "joint_miss": 1097,
+        "recall_delta": -0.072,
+        "identical_ordered_top10": 16,
+        "identical_top10_set": 18,
+        "users": 2000,
+        "positive_users": 249,
+        "negative_users": 478,
+        "zero_users": 1273,
+        "mean_delta": -0.047448269804723,
+        "positive_contribution_full_denominator": 0.04224491232619857,
+        "negative_contribution_full_denominator": -0.08969318213092158,
+        "common_valid": {
+          "users": 1984,
+          "mean_delta_within_subset": -0.04783091714185786,
+          "contribution_full_denominator": -0.047448269804723
+        },
+        "failure_or_fallback": {
+          "users": 16,
+          "mean_delta_within_subset": 0.0,
+          "contribution_full_denominator": 0.0
+        }
+      },
+      {
+        "id": "full_facts_minus_direct_full",
+        "treatment": "full_facts",
+        "baseline": "direct_full",
+        "joint_hit": 451,
+        "rescue": 223,
+        "harm": 301,
+        "joint_miss": 1025,
+        "recall_delta": -0.039,
+        "identical_ordered_top10": 32,
+        "identical_top10_set": 35,
+        "users": 2000,
+        "positive_users": 324,
+        "negative_users": 491,
+        "zero_users": 1185,
+        "mean_delta": -0.03235771776165565,
+        "positive_contribution_full_denominator": 0.06243694936690501,
+        "negative_contribution_full_denominator": -0.09479466712856066,
+        "common_valid": {
+          "users": 1968,
+          "mean_delta_within_subset": -0.03288385951387769,
+          "contribution_full_denominator": -0.03235771776165565
+        },
+        "failure_or_fallback": {
+          "users": 32,
+          "mean_delta_within_subset": 0.0,
+          "contribution_full_denominator": 0.0
+        }
+      },
+      {
+        "id": "full_summary_minus_direct_full",
+        "treatment": "full_summary",
+        "baseline": "direct_full",
+        "joint_hit": 445,
+        "rescue": 246,
+        "harm": 307,
+        "joint_miss": 1002,
+        "recall_delta": -0.0305,
+        "identical_ordered_top10": 20,
+        "identical_top10_set": 20,
+        "users": 2000,
+        "positive_users": 356,
+        "negative_users": 513,
+        "zero_users": 1131,
+        "mean_delta": -0.026715895327012646,
+        "positive_contribution_full_denominator": 0.0741646665893653,
+        "negative_contribution_full_denominator": -0.10088056191637794,
+        "common_valid": {
+          "users": 1980,
+          "mean_delta_within_subset": -0.02698575285556833,
+          "contribution_full_denominator": -0.026715895327012646
+        },
+        "failure_or_fallback": {
+          "users": 20,
+          "mean_delta_within_subset": 0.0,
+          "contribution_full_denominator": 0.0
+        }
+      }
+    ]
+  },
+  "final_claim_judgment": {
+    "main_coverage_specific_repair": "Not established: P1=-0.0005533 with95%CI[-0.0098537,0.0087427],Holm p=.90724; nonsignificance is not equivalence.",
+    "text_can_help_reader": "Supported in masked state:P2=0.0145372,CI[0.0045086,0.0246950],Holm p=.01004; common-valid direction positive, failures contribute slightly negatively.",
+    "dependence_on_missing_behavior": "Not established: full-state increment0.0150906 is descriptively similar to masked0.0145372; primary interaction null.",
+    "personalization_specificity": "Exploratory evidence:true masked facts exceed donor facts by0.0470546,CI[0.0106249,0.0872383]; not a confirmed semantic mediation result.",
+    "generic_weak_tool_explanation": "Not excluded: masked-minus-noisy gain CI crosses0 and observed auxiliary direct-tool levels are not well matched.",
+    "summary_information_loss": "No supporting quality evidence: masked summary exceeds facts by0.0118647 with marginal exploratory95%CI[0.0013894,0.0223596]; full difference uncertain.",
+    "agent_superiority_over_cf": "Not supported: every reader is lower than its own direct tool with marginal95%CI wholly negative; best full_summary-direct_full=-0.0267159.",
+    "cost": "Summary reduces recurring query tokens by96.44 versus facts but adds224.384 build tokens; first use is127.94tokens more costly, third reuse breaks even under unchanged memory. This is accounting, not a measured update or amortization study.",
+    "short_history": "For2-4events,n785,masked text increment0.02240 is descriptive; direct_full0.21980 still exceeds full_summary0.19103. No true cold-start or subgroup superiority claim.",
+    "recommended_scope": "Separate three questions: does text help the reader, is the gain explained by missing structured evidence, and does the resulting reader beat the tool? This local study answers yes, not established, and no respectively."
+  },
+  "final_evidence_supersedes_incomplete_status_snapshot": true,
+  "initial_development_scope": "Completed development only; no incomplete confirmation quality accessed.",
+  "initial_not_supported_now": [
+    "Formal mechanism effects await complete2000-user confirmation plus auxiliary validity.",
+    "Positive P1 alone can reflect differential harm; P2 alone cannot identify coverage.",
+    "No autonomous routing, cross-domain history addition, true cold start, full-catalog retrieval, equal-token superiority, updates or semantic mediation.",
+    "GLM power cannot establish local model power."
+  ],
+  "not_supported_now": [
+    "Coverage-dependent beneficial repair is not established by P1/P2 jointly.",
+    "Generic weak-tool response is not excluded by the exploratory noise control.",
+    "The Agent reader does not outperform the direct CF tool in this fixed local-model setting.",
+    "Cross-domain history transfer, true cold-start, exact equal-token superiority, autonomous routing, update costs and semantic mediation were not tested."
+  ],
+  "scope_note": "The retained execution_status snapshot is the original report-only halt, repaired with independent report_recovery_v1 provenance; SCIENTIFIC_DONE and all result hashes have now been verified."
+}

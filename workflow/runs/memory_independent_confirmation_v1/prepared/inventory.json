@@ -1,0 +1,1485 @@
+{
+  "created_utc": "2026-11-16T13:55:55.908640+00:00",
+  "selection_seed": 20261117,
+  "candidate_seed": "cross-domain-memory-use-v1-20261111",
+  "shared_users": 10901,
+  "previously_prepared_shared_users": 10064,
+  "unused_shared_users": 837,
+  "unused_assigned": {
+    "Office_Products": 436,
+    "Industrial_and_Scientific": 401
+  },
+  "eligible_per_domain": {
+    "Industrial_and_Scientific": 30,
+    "Office_Products": 57
+  },
+  "time_compatible_pairs_per_domain": {
+    "Industrial_and_Scientific": 14,
+    "Office_Products": 28
+  },
+  "required_per_domain": 200,
+  "enough_for_requested_cohort": false,
+  "eligible_identity_sha256": {
+    "Industrial_and_Scientific": "881cb19aca026aece04d1b14a4985e13f53070640bdb9f7bbbf79aa1db3f8bdf",
+    "Office_Products": "46a09a50a26ce829840b5ab13da25bc5608eb485a786a3164d42fb4bbff64817"
+  },
+  "historical_identity_union_sha256": "ba1f191e5b2ac0efa4fb5a9042fc6c3d9ed95b8e009b66e0d4915262fb6ba6a7",
+  "raw_counts": {
+    "Industrial_and_Scientific": 298755,
+    "Office_Products": 1340686
+  },
+  "input_sha256": {
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23/Industrial_and_Scientific/interactions.jsonl": "a57fbb873083c28898d2e7e27dcb5cd78f36be1d218b4be7359477e6684a7b8e",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23/Office_Products/interactions.jsonl": "85b289e401f67d4f85f4ea3a3b7475524906f47046530610a509a76b66fcddce",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23/Industrial_and_Scientific/item_meta.json": "e8338bc939055464404f19c468e5b27b9804265240872c6bc6aa46c6a4b471ee",
+    "$PROJECT_HOME/llm4rec-bias-Integrated/data/processed/amazon23/Office_Products/item_meta.json": "0a8119496f68162ba90fcb88cb533c7de1f9786686fab6e7472f3314bd8e5440"
+  },
+  "frozen_checkpoints": {
+    "Industrial_and_Scientific": {
+      "checkpoint": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/backend/Industrial_and_Scientific/cf.npz",
+      "sha256": "fd94a58a680f352c4bee603fabf9d8c77a9b2761a389ed4b7481391fecebf30b",
+      "manifest_sha256": "ffedf671a6087f18aa852eff64216467f59bbc8e1d4a94fee452142470e221ca",
+      "training": {
+        "users": 22575,
+        "items": 14774,
+        "events": 126343,
+        "dimensions": 32,
+        "explained_variance_ratio_sum": 0.1235497169092549,
+        "training_max_timestamp": 1609459189
+      }
+    },
+    "Office_Products": {
+      "checkpoint": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/backend/Office_Products/cf.npz",
+      "sha256": "dfb5e8f1fd69ff83177bdbee3d60b92e75300016320f8ea7a5dd0067c1f2696c",
+      "manifest_sha256": "fc2e52f02ce6a3a1dc2a4e405c181ca9cab3bc624233af990b59c60b67d6a00c",
+      "training": {
+        "users": 140468,
+        "items": 49551,
+        "events": 864646,
+        "dimensions": 32,
+        "explained_variance_ratio_sum": 0.03774673012078518,
+        "training_max_timestamp": 1609459046
+      }
+    }
+  },
+  "exclusion_sources": [
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/cohort_patterns/frozen/requests.json",
+      "sha256": "998f3c71e5def167734e1a12249666c86d0c7046c223e6bc0be743a368b21661",
+      "native_users": 658,
+      "identity_set_sha256": "fd485da8d47ad982ab5107b0464a0e30f46fa86083898c503de4b9f86aac17ce",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/pilot_v1/screen_blocks_selection.json",
+      "sha256": "2ea9eef4656f3e2ac93d26cb533ea65ccb4a888a93fd83cf44eb8adcce1a6b8e",
+      "native_users": 16,
+      "identity_set_sha256": "84de49eb1e192cea43a0b1240c77be676b5fb32ef8f4ccf77231e043b2f2dc08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/pilot_v1/screen_heads_selection.json",
+      "sha256": "c75680e8a6855b1e0ab87049cab4fbacbaaf1b400757cfafd3a9dcb87e309955",
+      "native_users": 16,
+      "identity_set_sha256": "84de49eb1e192cea43a0b1240c77be676b5fb32ef8f4ccf77231e043b2f2dc08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/pilot_v1/screen_layers_selection.json",
+      "sha256": "17b9c364c542dba70d7311a64b8c03853c3dc3428d10430333272402bda79ed8",
+      "native_users": 16,
+      "identity_set_sha256": "84de49eb1e192cea43a0b1240c77be676b5fb32ef8f4ccf77231e043b2f2dc08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/case_labels.json",
+      "sha256": "65b7166e12b23ed2c5a4af71f72aea6a282c2727599cdb1d5387fb4b7e0a15c2",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/census.json",
+      "sha256": "14f823934d4a5aa3f859998f8114976c35ec1378c6e8d7e82b3e06eb27974ec3",
+      "native_users": 565,
+      "identity_set_sha256": "07daff2f0e17c1479c80005d0cdea55f0a6fdebfb2f44ac44b9bfb01b9d1bba4",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/development_requests.json",
+      "sha256": "7d1ea0be199866cffda5a184fc4d7a0633ee9bd8644ed6b130837d53ca00e474",
+      "native_users": 16,
+      "identity_set_sha256": "84de49eb1e192cea43a0b1240c77be676b5fb32ef8f4ccf77231e043b2f2dc08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/development_views.json",
+      "sha256": "d2e460b4f90dc917202fc9a86dbe2b7e41c5b883b50b89b3c65f30246c40317d",
+      "native_users": 16,
+      "identity_set_sha256": "84de49eb1e192cea43a0b1240c77be676b5fb32ef8f4ccf77231e043b2f2dc08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/manifest.json",
+      "sha256": "716f95b9572c6f10218fbe32db55e073e7ea611a870d390c756008aadbfc0b79",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/protocol.json",
+      "sha256": "191d2faefe06071fcd39345877f3ec1c8575738e27fede1e59aaecf09476eeec",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/validation_requests.json",
+      "sha256": "6f1c74605c056b6432937dea40a5664dae056183a9fb32cf97c59cf856844130",
+      "native_users": 66,
+      "identity_set_sha256": "cabd6d2b3a95b2b365432af73a1591e73a042a462786b240ee4191c1e662c605",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attention_heads_v11/prepared/validation_views.json",
+      "sha256": "c7d7cb037920a10e7f2ac722e7c0c5da4f57e44d6a971e28a4e050a2a69fbf62",
+      "native_users": 66,
+      "identity_set_sha256": "cabd6d2b3a95b2b365432af73a1591e73a042a462786b240ee4191c1e662c605",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attribution_v1/prepared/cases.json",
+      "sha256": "a1f2f8f23a264ad56040c5a6580034550a53e8e92057ca3faff353809465ce1f",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attribution_v1/prepared/controls.json",
+      "sha256": "0a34d11d4d97b3b6433916fad1e3cde9433536b961871ed004725606a2fcc932",
+      "native_users": 41,
+      "identity_set_sha256": "824d28a3bd28d10f5d5a360cd77f4e46a3edd175eb71f43f4e97f7478af89d10",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attribution_v1/prepared/direct_results.json",
+      "sha256": "0c3123baa68840a713f013b491e35eb35a6a60df9806a41021d80ab3ea072bcc",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attribution_v1/prepared/manifest.json",
+      "sha256": "d63d177419763b90fc9ea021cc20847cf4a78be81c33a0800caaef81655a75f6",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/attribution_v1/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/prepared/DONE.json",
+      "sha256": "e0d7b362e3b963f281fd45de323445b9b8960fb8e5d352af1bc7b31a9bbf1c1d",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/prepared/confirmation.json",
+      "sha256": "e5b44327c500e682b03ef95660a3b45b5f50267b8040f0c882838a2424a85f8e",
+      "native_users": 851,
+      "identity_set_sha256": "97c6eefc0e4db6d5403841b66a8e1f09d274c69ed1febd40fa01ea60b3dba6c1",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/prepared/development.json",
+      "sha256": "bef9cb9082e4baac31d48a64dc1b40654bbfe0a9112ab3d72c27047bdded8f9b",
+      "native_users": 97,
+      "identity_set_sha256": "f52d3ad1925b6831dfa9895864d2f89788a54c23abc9bb2b2d4e1f8079f31db6",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/prepared/selection.json",
+      "sha256": "64e4cb4af4c97f76545b066a5d0099f309ee4a3cee44f4e800c099b5a1d35b0c",
+      "native_users": 942,
+      "identity_set_sha256": "1fc6f808c102f2d82854a71796169878c725e3b433e441b6ba92a0e01b2e7b7e",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/DONE.json",
+      "sha256": "dec4f7ffb258e139a2dc1c9fd287deba1bfb1983558dcae61e7c5f5fd4c24443",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/PRE_SCORE_FREEZE.json",
+      "sha256": "32eb4ba3bfa9680c679fd2c95166b051ccf320923977705daf92ddbe3a5036e6",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/backend_native.jsonl",
+      "sha256": "44be0f1936e9cc7cd06b03c92aaba9a663c97d90dceae2665424ea21a5f84cbf",
+      "native_users": 400,
+      "identity_set_sha256": "e1a971eda64f763aed0bfcff751564b5dd13a4d70d07b14fe70a33363e0c7fbf",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/dev_alpha_calibration.json",
+      "sha256": "52d76485d0ac959d66c8268953c68a11a883eb1a97daf09185a66956ad1cc95a",
+      "native_users": 128,
+      "identity_set_sha256": "1d399c2a4693fc4129278357c0f81263b466c7412e59891ad749e30113f9f7dc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/manifest.json",
+      "sha256": "2378b6db5d937cdf9f778afa0076ca7805def2ea44b306cba65f471bec353bad",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/protocol.json",
+      "sha256": "2a3ec6f6f26cec402506c0cfc01912833971d859444251e473b4523296b6fd6c",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/requests.jsonl",
+      "sha256": "8c28324010e0a6f0c546702531fed35ab0ea6447a50966538014485253e9f7c4",
+      "native_users": 403,
+      "identity_set_sha256": "cc524dc8bd52535a71420bbf9bf078b7bb7081f95ed3817d8f4c23a74e56516d",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/selection.json",
+      "sha256": "c6a82a68b97ab86d736b3213b7441fbef6f30acda6cccfdfeb0836478af52243",
+      "native_users": 528,
+      "identity_set_sha256": "5dc3eebeecaccaea8d4ad20da569ba5bbbad7aa615c2a31cf598ab641b9e13d7",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/user_availability_audit.json",
+      "sha256": "986da6b3f360bec3221aed5ec04bac069642a0e49fb9d16c20a277816befa40a",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/length_control/prepared/cases.json",
+      "sha256": "7b5a35a1895aa33e245642a71fa00bd00a9046b1a521dcf38a09eda0a4eb6802",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/length_control/prepared/manifest.json",
+      "sha256": "773175d559c6e50e91e1d8e65eb817fb57a91147394a5c92db3b7995db0d7cc4",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/length_control/prepared/matching_audit.json",
+      "sha256": "9ada083e3303a7889d09c7572c2910f52f9706ce44847b990c7cefe59bc642dc",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/length_control/prepared/protocol.json",
+      "sha256": "ce80a9d8474fa2b4363c0603bbafd5bb34878a6f569ad3d7b938eeb996833aba",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/llm/prepared/cases.json",
+      "sha256": "9dc2281cc37fa75b2d0e0822aa6988096638136c7a88c1b5ebfc95174a915bed",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/llm/prepared/direct_results.json",
+      "sha256": "357641f93cf73b41a6c2545bb7e2a2d93b117d428e718376b5622f1662c4045a",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/llm/prepared/manifest.json",
+      "sha256": "98b17e25241d7a7ebaef2684e909d174efbc54af54c4293fe81548dc0cf4d47f",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/llm/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/discovery_v3/llm/prepared/reused_cases.json",
+      "sha256": "ad943a3b20831f060143af89ce11001e7934baae99a4876f1bca2af4192a40db",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/matched_dense/input_manifest.json",
+      "sha256": "21e8141a949a0b51f264d17ca985872490d5cfd1beaa6488db1f9295a2355c27",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/DONE.json",
+      "sha256": "ec8d5f75ede261426d4ee50884c1c8e606403f942a402d4a0e432c23648730ea",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/cell_grid.json",
+      "sha256": "7947280f33f2136ffc3039fda9c73ca4256df5aea8b9aaa8bb9adfcddff0d624",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/confirmation_reserve.json",
+      "sha256": "aff7492cae7c7b1dc0541f7b3ba808818e05c842cfe9edf5ac7a3e553e8c660f",
+      "native_users": 570,
+      "identity_set_sha256": "f88de13c03ef7c8f2dcaeaa935c886f4f4e43c1f8936aee8322adbb74770397e",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/development.json",
+      "sha256": "2cf4e9e6e10bf62a225d8d290a3b855b67ad26bb0bdee33fb721c4ef25008bb6",
+      "native_users": 97,
+      "identity_set_sha256": "29083e7a520b9bfcbb7457829dbd222a224071e39f19bf5d796f2807865a6262",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/manifest.json",
+      "sha256": "936ec1fe5c1c7391b4cfe667c57cdfd8ed1b79067d42738ff83a12ba89c52d51",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/protocol_snapshot.json",
+      "sha256": "6de79e3ad7537989ce759b05be4ecbd306de585a503dc31fcbbd463dcbd9645f",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/score_calibration.json",
+      "sha256": "95a4ee8d9f9d84b456e220d45a6eae978a1ca79f47752a20835547e7cc5deb92",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_complement_v8/prepared/validation.json",
+      "sha256": "966398d878e6a752047fb97a8f370987945a7a6f4156fa11d08c593704b63002",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/api/development/input_manifest.json",
+      "sha256": "d4503ca61b0fc9aedff4e5428cedb11a90179fdf3df37a0c0eed752bbce1b853",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/api_v3/confirmation/input_manifest.json",
+      "sha256": "c0fc22ea44bab358919f71f03e9872f4720432282cdbea0a4f09ae057f06f15f",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/api_v3/development/input_manifest.json",
+      "sha256": "7b273358365cb9f7163d8498f9058aed6e8f0bb2ba4ec575dd6b0ec38121ae5f",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/dry_run_api/development/input_manifest.json",
+      "sha256": "d4503ca61b0fc9aedff4e5428cedb11a90179fdf3df37a0c0eed752bbce1b853",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/execution_stages_v3/power_and_selection.json",
+      "sha256": "f39295552eacf5beeaae3a346345632b27d241d31526e4539c0b44f3f0c1e7e2",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/DONE.json",
+      "sha256": "9b0316a03605aca2b62b04d19ef8d93f1696adb857165686d371a569d3a4cdc4",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/additional_heldout_users.json",
+      "sha256": "6a13032e3f0d3b7147e8ad9da71e210e571f3276a4b41ee299a7b950abcf612f",
+      "native_users": 4994,
+      "identity_set_sha256": "d83fb2901379b479b5580674e6efffc43fe67b252b5e9d7fed7acd75b668732f",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/catalog_by_domain.json",
+      "sha256": "86dad41465514b6ed4d05bea9d75ddb284eabed8de1b89fce1aa397afd51507d",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/catalog_first_seen.json",
+      "sha256": "5840b3e345541b7434ce0f7dc5750f7e8bbbdc00f0521ec6dc7acf30ae699280",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/confirmation_pool/domain_weights.json",
+      "sha256": "38b3057788818681c567533b4279c495f06acab19e3ccfe248f1340f197e66f3",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/confirmation_pool/requests.json",
+      "sha256": "91f81b863e9b988c9c8b99a6fc3268c92b19994c427398f1ad60017918705809",
+      "native_users": 2575,
+      "identity_set_sha256": "cdd5d5ae87ac3db488f922d3a56d6efe6d924ccc5a498d32e59fc6992dc9ce64",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/confirmation_v3/requests.json",
+      "sha256": "7e4a2c7a302a2d59954ac0171fc4d1e4ab2e408b3cb3daf0ff71bb6efb815db4",
+      "native_users": 2010,
+      "identity_set_sha256": "2c39984b931bf01881a1095293083ab11399b8d1bc676f7a8c6c0c46a0f28dc9",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/development/requests.json",
+      "sha256": "65760b213688c9dfee59cc43ca417da54a282ca88e8ca17c4a079d01a294d9d2",
+      "native_users": 96,
+      "identity_set_sha256": "375337563d79445f200476eac5e61748a176fd6aa640fce8452c191ca19e05ad",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/domain_assignments.json",
+      "sha256": "8b9300012cfd8bfa4d2bcb30f2335ebd683d21c7675cfc2946a9c1d5afaa387c",
+      "native_users": 8597,
+      "identity_set_sha256": "94b927b206a5bed16827ccea1f9a3c65fc14088c09cc9bf3a773adeab2cf2d42",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/manifest.json",
+      "sha256": "c56677915a04e6f445c98afbc117b3fc2ec43ee2ab1c51911a2bbcba91ab7c09",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/prior_evaluated_users.json",
+      "sha256": "c97ab203c16bab7067781c5c65ebc5d5c530c9e9396d70599e0e1719ed2bb7e8",
+      "native_users": 1680,
+      "identity_set_sha256": "7cd16dce086c18d56c122a22b2abaab63c64cf3b220f99eb514d1768f0b0f244",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/evidence_coverage_v7/prepared/protocol_snapshot.json",
+      "sha256": "64c6fac68d16ed267cbfd8345bf8d3b787e60c872eccd1388cf48e646cd9b632",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/census.json",
+      "sha256": "afe538eb3f334a9b79b46e9a059fd7fa49f0d6ab47d1cb9a0952ffd246cdf1d8",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/eligible_requests.json",
+      "sha256": "4086cf924e1639c3fe1d900ea4937a06cb65d0455c7c08be7787ad2d317a3bb3",
+      "native_users": 42,
+      "identity_set_sha256": "7dd001c5a1b67934f497fa1d9703235f0de60255e7426029ab9241f564e28ae1",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/initial_rendering_audit/census.json",
+      "sha256": "11b8ce7ef2f7a8d0ff1721f81ca328ef20dffd01f3bb671c07323b18c5f1da97",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/initial_rendering_audit/eligible_requests.json",
+      "sha256": "a30bdb89cef48b3aa51990c343be1c9e29e158a1209b4d1a346ba2f0e24dd897",
+      "native_users": 48,
+      "identity_set_sha256": "35d9044c65b5904a07ffbdfdb5e5ce92a829888ac60d0d581e42d7c6bd3a4d30",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/initial_rendering_audit/manifest.json",
+      "sha256": "ac217d42db2c3df6d30ac57324358c4155bf7494339022c5ed1026faf58d6287",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/initial_rendering_audit/protocol.json",
+      "sha256": "9463c2ee9abb5c4c8b3fb980d3d542150a4e35d98523bde1d94048d48d4d4cff",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/initial_rendering_audit/requests.json",
+      "sha256": "5f57c926f27e3e1b64dc1f62d4cfaf07afa05f9753ec96b532e7b0e0b64016f1",
+      "native_users": 16,
+      "identity_set_sha256": "6b92ecde4571ddc898a92a8879423653ae5f98072782f7f0d8dff4cb46b78656",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/manifest.json",
+      "sha256": "e8f28792dbd4dff47bd4fb73254b85c64a1bab1882b7cec0dfa92ba3636ef619",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/pre_inference_validation.json",
+      "sha256": "f2b54b3e2af03d0e389a4dc00d67319a37a7ba907eca3d46bbb0fabd6f0e054c",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/protocol.json",
+      "sha256": "74e01011c0d92c79344d6afa7014e119564b02058f1784615778aa88ef4ea822",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/feature_salience_v10/prepared/requests.json",
+      "sha256": "0d8f0f937d92247095bbde279a8f5bfe08235674494621a311931386d4c97cb9",
+      "native_users": 16,
+      "identity_set_sha256": "84de49eb1e192cea43a0b1240c77be676b5fb32ef8f4ccf77231e043b2f2dc08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/history_budget_v1/feasibility/selection.json",
+      "sha256": "53b98c9c00b04c95172db14d5864ce099b6a6d9c527ae1570a806ecbebcb279b",
+      "native_users": 763,
+      "identity_set_sha256": "de4e223ffc0188ad91eb25f09ae3cbc331795effc37c40d0c498a4b9990d1156",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/fixed_candidate_3b_seed0/requests.json",
+      "sha256": "5eb0d379aab7f755e6f4a15342bd3f4e6c1b381007b63e6220d21883af7ab8a2",
+      "native_users": 16,
+      "identity_set_sha256": "3a8216ee515e13e2b41ecdb268f2c0d99157db2c39cecbcf62aadd47f1546e08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/fixed_candidate_3b_seed1/requests.json",
+      "sha256": "601434838488487774cda3b47b00d4e539bb7ce8865d83672a8b8ce367059413",
+      "native_users": 16,
+      "identity_set_sha256": "3a8216ee515e13e2b41ecdb268f2c0d99157db2c39cecbcf62aadd47f1546e08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/fixed_candidate_3b_seed2/requests.json",
+      "sha256": "c738df5a579d98d8553c9ad9d52578f943bddbf2dca9c0182648e5951b9d5e55",
+      "native_users": 16,
+      "identity_set_sha256": "3a8216ee515e13e2b41ecdb268f2c0d99157db2c39cecbcf62aadd47f1546e08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server/requests.jsonl",
+      "sha256": "efef047b880d780ef60621eb9faedacabd0664ec6155787ea0897ebd1f4bdb27",
+      "native_users": 7,
+      "identity_set_sha256": "88d403123842d0122f23019c26b9c2554df9cc531de223f94e0c58ca52480abb",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server_3b_gpu2_0/requests.jsonl",
+      "sha256": "7b77bd4aff53158a436ad9ba8db3a1f2259df5e796b795d56bdbddf8851fe3cd",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server_3b_gpu4_0/requests.jsonl",
+      "sha256": "489eca3062a73f2e1313731b010d838c9dcbe33837ae40fb38b9bf08da9218e9",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server_3b_gpu4_3/requests.jsonl",
+      "sha256": "0218cfff2c211ea0867e4c6732ece70959a9b2479806e25354007193463bb14d",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server_7b_gpu2_0_v2/requests.jsonl",
+      "sha256": "d6a26985bde4d248db80b57cd47cc4945d5433736550cfdcc6c3182fdd6e82da",
+      "native_users": 8,
+      "identity_set_sha256": "51a6aa3c1494c85da14347b907cb97b5394ee9bf2cbe322b56549ad3faf240d4",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server_7b_gpu4_0_v2/requests.jsonl",
+      "sha256": "d7d645a87d99ea3ba7ed4006989a475ec16152661995ef360d75111cb0ea5a76",
+      "native_users": 4,
+      "identity_set_sha256": "1d4a3c8e333781c84743790288c5e48fa2f95185ac5aefd1e5c4e56df5112d94",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/native_six_tool_guarded_v1/requests.json",
+      "sha256": "e7e8ce148fdc72c3b9b6a15b29332581566423aa4af00c5837b3f1328a0a498d",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/native_six_tool_rawarray_v1/requests.json",
+      "sha256": "0269b77058dc50fbca1c4e441a0fa7b4ec6ef0e16178da4850c9e25655f50d81",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/native_smoke_v3/requests.json",
+      "sha256": "aec137970a6cbd2915acdae7eec3dd688ab4612a1ad7d08b0484df1c664e6b81",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/native_smoke_v4_zero_demo/requests.json",
+      "sha256": "da86a7702fcb7f1d9aeec824798c7ee913e311067256f975b7f9c1f8b50f4d6e",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/real_pilot_v1/requests.json",
+      "sha256": "faa8473c1acc2afeda7297761dd6769b2495dea34e549dbf906ed0430c0fb0ae",
+      "native_users": 16,
+      "identity_set_sha256": "3a8216ee515e13e2b41ecdb268f2c0d99157db2c39cecbcf62aadd47f1546e08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/real_pilot_v1/source_requests.json",
+      "sha256": "ed1ad2c4f83bc5a2da4f5f0782417e6285a3975739148112888067bf0631b174",
+      "native_users": 16,
+      "identity_set_sha256": "3a8216ee515e13e2b41ecdb268f2c0d99157db2c39cecbcf62aadd47f1546e08",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/local_qwen25_7b_v1/server_v7_v4/requests.jsonl",
+      "sha256": "1e1fedd3897276ffe29e961d84b8188e4456a0e3039b6716ee946e4977184427",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/local_qwen25_7b_v1/server_v8/requests.jsonl",
+      "sha256": "b76234f29b4cad843a26d6e1b27bd15fd38b585e036c4e8f54b14c9df5234f59",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/local_qwen25_7b_v1/server_v8_v4/requests.jsonl",
+      "sha256": "ec64d2801cba68189243ac37daff20d9ee7d5d0ba7f30ddff0a79c1bd15e8da8",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_followup/prepared/cases.json",
+      "sha256": "66974d7389ea9115ad03e99e4fed3f1abe63931a4e9f11ea18ea93929612006e",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_followup/prepared/direct_results.json",
+      "sha256": "848012dbee71e8671488f6197b4ee8f0d49ec2e8ed2b731d17468a55543e4fb6",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_followup/prepared/manifest.json",
+      "sha256": "2ad50c5ff9d7a0fa49d25436a11cafc1b8bf479bc4a61b15ef8ff65920dfc553",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_followup/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_followup/prepared/verification.json",
+      "sha256": "5372fb78af6c012afe25ed9281778f2a9dd6f1b18f60a72877ab1fca698e5299",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_interface/prepared/cases.json",
+      "sha256": "7172bfbdb5f9fb8f039bd6711ff17b0ff7665612cb4c9674bb0f9332a298fe63",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_interface/prepared/direct_results.json",
+      "sha256": "848012dbee71e8671488f6197b4ee8f0d49ec2e8ed2b731d17468a55543e4fb6",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_interface/prepared/manifest.json",
+      "sha256": "79b89fcebbd3c1a2bcf020f4fa33778bdc9001950380d6746f07b73a0d8999e5",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/backend_interface/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared/selection.json",
+      "sha256": "f132d219c96ac3f0ab14882212248c2b89fe45ba7bc0fa6f6ddebcccaedea9bd",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared/selection_manifest.json",
+      "sha256": "16c2b584c574a30820eace06c91f24386942ae96d0be0ed6964a5038a8dc0d62",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared_e3/cases.json",
+      "sha256": "8b91e0492f1e2df7053184bd2e20a39037150f477c5041c4a16698bfb48546a8",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared_e3/manifest.json",
+      "sha256": "7202b43b4ffe86ce7e121bc324f9a0b5ed9d4588cc58646c47feb07f1dbfd525",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared_e3/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared_e3/selection.json",
+      "sha256": "19d808607f51af80d512a1d79f5b827e958f483a8cb6673048beb1194af1ffa6",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/prepared_e3/selection_manifest.json",
+      "sha256": "fa2e91b491f8a79e0a05d73907ebf888203d76a50eb351d0a272f6930f8c6539",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/provenance_cross/prepared/cases.json",
+      "sha256": "f0bcd9a3fe8a7b8751209a0f637c991e46a0f4f30fbeaa4787ed0b40c7e6a31e",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/provenance_cross/prepared/direct_results.json",
+      "sha256": "0c3123baa68840a713f013b491e35eb35a6a60df9806a41021d80ab3ea072bcc",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/provenance_cross/prepared/manifest.json",
+      "sha256": "abd5a1b069df961d360d7c826280a3b850c2db6ff42fb8cb064d9deda20b2d92",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/provenance_cross/prepared/requests.json",
+      "sha256": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/mechanism_v2/provenance_cross/prepared/verification.json",
+      "sha256": "456853f9e6793f80642630e162511587d390a2e9ae874cde74e7e90209e40a26",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p2_cf_fields/LAUNCH_REQUEST.json",
+      "sha256": "ebbd43e4985f6d5509c58fe3b1c30a77d336770cea8f49cc38e640179559080d",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_supplement_v1/p2_cf_fields/requests.jsonl",
+      "sha256": "980017fdc08efec64fe1fc0796325a4d476b0ab3c2e3137000a0dc696ea959ac",
+      "native_users": 846,
+      "identity_set_sha256": "ae2ff9ec78e7f1e160abadbe7344929d6a49412bd94f0691dcb2b55a89da09e9",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/DONE.json",
+      "sha256": "5c68c6fc36703926757f64afa270aabc7b3089dcfefeb06a2080bbdfc083699f",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/api_reader_preflight_amendment.json",
+      "sha256": "51b09831b237e6da99b2301da17613845d2c227939e354da33a1e4025e735d56",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/audit.json",
+      "sha256": "43300d3764e4ee1139971d24950ae0253ec37022f3b19a876b16b2db4aaf93b3",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/cases.json",
+      "sha256": "bba2dffd5502871d25acef1901741b1737b1c556d8416a4302796e086338b740",
+      "native_users": 804,
+      "identity_set_sha256": "90cc808bf7d97ac5b61bbf50aa51ebe073bba21318acd0481c381d5239dc35fd",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/direct_results.json",
+      "sha256": "1448e3bce69db6ad9e9fd2bcc44ae02b25dbd2b7ec01a27755c3d3aa9b51236a",
+      "native_users": 802,
+      "identity_set_sha256": "8136a96530cc8eac2e2a2d775d387629018a5402c2ed5f1db244ef52e403543e",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/manifest.json",
+      "sha256": "9aaafcc80047c62f1906288a2a4cf3a7d328d5de61ebc2956be18243b8e3b0af",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/memories.json",
+      "sha256": "9b84adaea46f4319ec2e74361736a165f054c723176e5408293163662c703be8",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/protocol.json",
+      "sha256": "c90b84f81a7182b42039e653c0b46d2a8b024734b9ad0619286fa730b8c0a6fa",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/requests.json",
+      "sha256": "621fe6456e570149c618394831db5990c7cc734d3b6120e1c3078c64f6fb67b5",
+      "native_users": 1372,
+      "identity_set_sha256": "c733ddecb75b8e291e82e1faee81ae2536f44341e5b9f90c85f857fbd0d6267b",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/selection.json",
+      "sha256": "340880c4314967802b58d9271f09264bc5c77c306de390cca7f8188176221efd",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/selection_manifest.json",
+      "sha256": "2389247aa4c82428ca244734fb3655751baddedcaca8ffcdb5eef18f23dcaa42",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/llm/prepared/writer_jobs.json",
+      "sha256": "96ce5fa737026c2641a94b6e7e4d1af5c2fa7234efa1c49e7b620faa07a831cc",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/prepared/DONE.json",
+      "sha256": "ac01e56a28de074a95ca6c1535122930fe8ed9527281cd89f63b7c8f88d316a7",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/prepared/catalog_first_seen.json",
+      "sha256": "4f132661d2713ef405a3c5bbfac8cf4932921d0a251f2d4759cef56dc286fdda",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/prepared/manifest.json",
+      "sha256": "d7630eefe21f91abaa4f4d632f89eebc53d4e632e613fa759b23612bcf574138",
+      "native_users": 4405,
+      "identity_set_sha256": "69ff0e6b75293a51be4bc4b3145e1bd552f3bb7d1e1f12ba241719e859870263",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/prepared/protocol.json",
+      "sha256": "ee95df831706285cf4fc1af2f545696cd7c99206579320571fe03ff1e8d3c92a",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/prepared/requests.json",
+      "sha256": "621fe6456e570149c618394831db5990c7cc734d3b6120e1c3078c64f6fb67b5",
+      "native_users": 1372,
+      "identity_set_sha256": "c733ddecb75b8e291e82e1faee81ae2536f44341e5b9f90c85f857fbd0d6267b",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/DONE.json",
+      "sha256": "f0a4d86cca19dacd340c8b10be5e462bff082c6a13eaf6a6d64680d80c1e9419",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/audit.json",
+      "sha256": "19c4f2d187abbcef6bf0869b5153f093fd2dfdd4a92b4c0a5fc2643742e4e54b",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/cases.json",
+      "sha256": "cd9e52db23aa2e4b1599d5c847b1a1cce4dab3e46464eedac81bcdbdfa5cfb4d",
+      "native_users": 1,
+      "identity_set_sha256": "8d493b68296320ffb06190423e74f0307755501060240b7706c9a24b1eb36d2d",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/direct_results.json",
+      "sha256": "05b2a28b3873bd043340357cfb7dcf3959b3698243f6696b01a25ea5a17f8b42",
+      "native_users": 1,
+      "identity_set_sha256": "8d493b68296320ffb06190423e74f0307755501060240b7706c9a24b1eb36d2d",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/manifest.json",
+      "sha256": "819bfb7efa56f7ae65c3452ee337466b8d62bd60e035d619357d3df923b4e812",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/memories.json",
+      "sha256": "fa4575f942fdf90f91f49730d622a247211a3c5c10891d77277e4ca3388695fe",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/protocol.json",
+      "sha256": "c90b84f81a7182b42039e653c0b46d2a8b024734b9ad0619286fa730b8c0a6fa",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/requests.json",
+      "sha256": "d748edc98f2dc4fdbdf821fcbcb23103f5cace32de9359cabb4f55aca538927b",
+      "native_users": 2,
+      "identity_set_sha256": "457e1e651187cc3e65eeb965236eed933c87900aedeec7f4ea3da8c019f612bd",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/selection.json",
+      "sha256": "650ec2dd77ec5b3117066b9f8cd39f9544092497cafa872a24af31847e8e6301",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_boundary_v6/smoke/llm/prepared/writer_jobs.json",
+      "sha256": "69db21dddb5171a9138aeeaf690bfb6799f8b4f038427361a613f103cc5c71e2",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_horizontal_v1/execution_recovery_v1/OWNED_SERVER_STOP_REQUEST.json",
+      "sha256": "915f6d26de6a574ebe1429957a2b1b270b40f0f517f83f76c8d4293ddb19cd76",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_horizontal_v1/new_domain/DATA_SELECTION_PLAN.json",
+      "sha256": "7185b2beaaf4d22f6ee3c09117d5970cd61b18108e2d2ebf61d05faafcccc3d3",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_horizontal_v1/new_domain/prepared/DONE.json",
+      "sha256": "ea609521bf95b45f2cd03e886c06e1d6c9f009151d0fca2bd3a43022443bf3b4",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_horizontal_v1/new_domain/prepared/INTEGRITY.json",
+      "sha256": "85b52782025aca7b96d2c6c7f754dde7697e7356856bad0384b78563732f95f0",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_horizontal_v1/new_domain/prepared/confirmation.json",
+      "sha256": "d260cbc308e8b3070c290f965080c1395530474ce112de680bc7f9f63d747d3d",
+      "native_users": 373,
+      "identity_set_sha256": "bf18638723109da373f6e6670d2a89e4379ab809b8f602480e66a4c383ecb1d2",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_horizontal_v1/new_domain/prepared/donors.json",
+      "sha256": "b5c76925c4ab1d9fc3e1e3a6cb981147c401217d40c013274db9711b84d7f20f",
+      "native_users": 372,
+      "identity_set_sha256": "5a3ec7ced2d02491847e5ba73e30e85c00ad5ddd5d06645a0236a9b8814dec6a",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_horizontal_v1/new_domain/prepared/selection.json",
+      "sha256": "7d41ca24fda8b2100280af6c19cef7d439dd66945279abdcb53f6071f522605c",
+      "native_users": 372,
+      "identity_set_sha256": "5a3ec7ced2d02491847e5ba73e30e85c00ad5ddd5d06645a0236a9b8814dec6a",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_mechanism_full_v1/construction_attempt1/input_manifest.json",
+      "sha256": "ca07f1ba5de38146e61f452ba595c9cea0a268b1bc929485b422e1575cbe628c",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_mechanism_full_v1/evaluation_labels.json",
+      "sha256": "2326bb50fc5320370b26ce0baead2cefce1703bab1789b6d1aedc66dd1fac10e",
+      "native_users": 1218,
+      "identity_set_sha256": "8289c0d375432c48cb5594e4efa3bf367ff5b87f35ef852d198f320fc9d6a683",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_mechanism_full_v1/input_manifest.json",
+      "sha256": "3fe8bb32825168502b468d686b7472321175fdfecb650e34452fd698c33cdcfe",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_mechanism_full_v1/prepared_requests.json",
+      "sha256": "f39820bcc49a6e50c59f4223199367ca78f45870dde468f9fe39635d7cbc2940",
+      "native_users": 1224,
+      "identity_set_sha256": "a8b6687411426444663f15c11a1dff0c51fc24bdd4b302fc80e79d099c93c145",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_mechanism_full_v1/sample_manifest.csv",
+      "sha256": "6c3de45cafa02f6aed8f2d76a46e8c22d81c17c68a385b5e14f1a0df078de106",
+      "native_users": 1212,
+      "identity_set_sha256": "ce0d03e6612bfa74d1e7b8897e6e370148dc8bde0916c7f1e422c7601b7c4318",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_mechanism_v2/pilot_prepared/input_manifest.json",
+      "sha256": "b14936d5ed5c072f1dbbeeb4332d7458d0525835b97e868d5aa6acf8fa2f5caf",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_mechanism_v2/pilot_prepared/requests.jsonl",
+      "sha256": "42dcc38b48b7c961a03862ed132dfe1bd47d776ae52ba80805525cc852b1e95d",
+      "native_users": 64,
+      "identity_set_sha256": "1b30a173167bc7b5b4848b56c7659bb1d0a55be15f90915aafccdff58e3706f3",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_order_mechanism_v1/prepared/episodes.json",
+      "sha256": "e4cdb7f6aade6a2a331b4a4113f3e61bba2751cc169da9fec7ca7a7236803e01",
+      "native_users": 1224,
+      "identity_set_sha256": "a8b6687411426444663f15c11a1dff0c51fc24bdd4b302fc80e79d099c93c145",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_order_mechanism_v1/prepared/preflight.json",
+      "sha256": "5490431f18ce6de44309206aff7a13e53dbc4fbc5ac3a1435596a2351ae95cc3",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_order_mechanism_v1/prepared/requests.json",
+      "sha256": "237e6753a9f6c26555a344893063ffab563468f711c00b636d44d20e8a3fec37",
+      "native_users": 1224,
+      "identity_set_sha256": "a8b6687411426444663f15c11a1dff0c51fc24bdd4b302fc80e79d099c93c145",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_order_mechanism_v1/technical/requests.json",
+      "sha256": "f48127d387c37d01798e0f3c56b77c7c23bb92bec3d78148799e5cc447841fbf",
+      "native_users": 4,
+      "identity_set_sha256": "7d1f64a18480e47de5e3c8bbecabc3daed1a24291d11fcbb5f02cf062c5004e5",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_position_v1/input_manifest.json",
+      "sha256": "2b3135cc16388025a21e4a3c0c598b8bbd97198ade14eeaa587aa22434e18124",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_position_v1/prepared_requests.json",
+      "sha256": "51b94138de6962bba19be3076d190da1923b2ed04fafd3f33e4083a4ae86273a",
+      "native_users": 334,
+      "identity_set_sha256": "b68d07b3f338bb0569aa67a3c0f7133312a23d8e8334b16ee4887eeba916f217",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/INPUT_MANIFEST.json",
+      "sha256": "66c63791b0119f3720504350a50e5ea276f075546dcec20975c82591f3a3e978",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/DONE.json",
+      "sha256": "23d756526acc0730595fbdee99abfda88a42f880b07711128ff1beec52cb0ec9",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/cf_context.json",
+      "sha256": "734efd1d69ad56ce21cb2faa06353fcdbe9ad3756425c3d1d447faa89a8d82f0",
+      "native_users": 846,
+      "identity_set_sha256": "ae2ff9ec78e7f1e160abadbe7344929d6a49412bd94f0691dcb2b55a89da09e9",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/donor_facts.json",
+      "sha256": "f7909f017745bb5c24d9e54eebd9cf37e79c84d6244fb90b032973c85bd6d3b3",
+      "native_users": 851,
+      "identity_set_sha256": "97c6eefc0e4db6d5403841b66a8e1f09d274c69ed1febd40fa01ea60b3dba6c1",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/hard5.json",
+      "sha256": "da7e0aa8717b6a7fa96f3ce288e2e944322014238d4fa95f2486b8b194a3b6eb",
+      "native_users": 850,
+      "identity_set_sha256": "4e881378689630ae7946948ff7803c355721dc52472488f84a3a413ac9bb53b1",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/input_manifest.json",
+      "sha256": "5ba39cb65c73749603a2874ec74c51a64c894d40e0c61cea83e27162f13c2198",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/preflight.json",
+      "sha256": "1fc084577228c976d92757a021827600549afddbedbd6348e424073f9f1d65f3",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/preflight_users.json",
+      "sha256": "64c93bba2d441c211d525dd816202616d2189acaee92e2bee0232a415646b8ac",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/requests.json",
+      "sha256": "762998ae7ebbd00aa16b24da2fc8f691e62ed1a1c7c3ee193f4d8000106db0e1",
+      "native_users": 851,
+      "identity_set_sha256": "97c6eefc0e4db6d5403841b66a8e1f09d274c69ed1febd40fa01ea60b3dba6c1",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/prepared/temporal_candidate_audit.json",
+      "sha256": "d2c9be9d3c6ddd109a854f0198487be15cf9c6cdfde4a3a20210123d6a342357",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/technical_checks/reader_requests.json",
+      "sha256": "895e7b651183ab7ff59b1538dc1ef9664e4de8aff9b45d5365f8511b50ad6b29",
+      "native_users": 2,
+      "identity_set_sha256": "fa36104823ba60a63f39727c7adf66920c7b8151b7f11c4863c4de3d4ba931ad",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_summary_replication_v1/reader_requests.json",
+      "sha256": "dc2242d37f94348c054d05b9d4f4acc05cfffc7bcfeae812f58158017e47810c",
+      "native_users": 851,
+      "identity_set_sha256": "97c6eefc0e4db6d5403841b66a8e1f09d274c69ed1febd40fa01ea60b3dba6c1",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_summary_replication_v1/reader_requests_exec.json",
+      "sha256": "7957e5e353f9a0df6927ad500a44c023573f14a284cfb34584842b21feb12dd4",
+      "native_users": 851,
+      "identity_set_sha256": "97c6eefc0e4db6d5403841b66a8e1f09d274c69ed1febd40fa01ea60b3dba6c1",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_summary_replication_v1/users.json",
+      "sha256": "7b3e15a9eef37d3e1250a07892b50221941cfb41a112f64c6005197597a93731",
+      "native_users": 840,
+      "identity_set_sha256": "998ee4e3cf80f1f421b2c09f8a14507ad592d44b9e8fb30125c26d14bb163e9e",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_summary_replication_v1/writer_requests.json",
+      "sha256": "4bd123f71fc1c72de78c04b398d586528b0b560d97156aeacd801be814c1a0ae",
+      "native_users": 846,
+      "identity_set_sha256": "ae2ff9ec78e7f1e160abadbe7344929d6a49412bd94f0691dcb2b55a89da09e9",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/prepared/manifest.json",
+      "sha256": "4f1dce349fa9da4740c53f34fd44549e6e0a50d88a175ac625cdef42b3c29ebe",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/prepared/requests.json",
+      "sha256": "2c3d05931a0fcc11b1d97dc51334cc1aae5bc8a2b2f36c70ea59cd96d09b11d9",
+      "native_users": 16,
+      "identity_set_sha256": "d48f07112192454feaddbfd9a8e4626fc0b493f2bdc4c4025a4ea8dc7fbef382",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/manifest.json",
+      "sha256": "0454fb2a091c2278f7fd4ba3bdc738c5915fa2a04f79d9f9b64c7447a9e2d268",
+      "native_users": 16,
+      "identity_set_sha256": "d48f07112192454feaddbfd9a8e4626fc0b493f2bdc4c4025a4ea8dc7fbef382",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/offline_by_domain.json",
+      "sha256": "b6f114ba2cb09f3d56c959034ee2573d4368deff6951d1f2cdd9173837f6c293",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/offline_by_history.json",
+      "sha256": "8b18859291f97cf828e8d794bbbf3c32baaa883c4b5ef6f1a5eacdcfcd3d83cb",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/offline_results.json",
+      "sha256": "20fa6aa44ec2a8472017bdb5f89c9396c9ae72d086fa4fb14350565c2435f690",
+      "native_users": 658,
+      "identity_set_sha256": "fd485da8d47ad982ab5107b0464a0e30f46fa86083898c503de4b9f86aac17ce",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/offline_summary.json",
+      "sha256": "488ac7cfd81f83cd7f6e420a2ffabf6e05234abc2a6e48d9085824dfa08d8c60",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/requests_all.json",
+      "sha256": "9207f6db599d1ad2ec8014c7476c0015886fed4db4d67b1b33e7b45f5ead6d39",
+      "native_users": 658,
+      "identity_set_sha256": "fd485da8d47ad982ab5107b0464a0e30f46fa86083898c503de4b9f86aac17ce",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/requests_llm.json",
+      "sha256": "f20be732d1694a158270106173bd8e1c83de647dc280915d0c23e14cdbdad8ef",
+      "native_users": 64,
+      "identity_set_sha256": "11d522407c4024423b20190d5a31cf7ccca62a2b0d819d73cb37f73147a188fc",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/study/prepared/validation_selected_weights.json",
+      "sha256": "5485c58e9fa86afc0dc74178d3930e7e4b6e9262ca321a6917c5bf1a2a269ece",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/llm/prepared/DONE.json",
+      "sha256": "75b3ffe5a56ea2708246b9c5757a0f2ac476cef1c2e8ae15b1df644a290d5010",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/llm/prepared/audit.json",
+      "sha256": "c5d55ea999f008431fd4ae0bf6ee7b3d4160ad25511c42902e53eb1de93bc12b",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/llm/prepared/cases.json",
+      "sha256": "274b496392e453d993f7e025cbae037ec812d4777aafdcfe82fd32cee121aee8",
+      "native_users": 807,
+      "identity_set_sha256": "8cb4aa61a3bfe22efde1993a54f3cd4f5e5b4918c91c411ee21a40db3411dd2d",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/llm/prepared/direct_results.json",
+      "sha256": "3a15d89291d827f29e6d12a6bcaab53e15833a4bfe4677de9fcac9cfbb1ffb30",
+      "native_users": 804,
+      "identity_set_sha256": "4a3f955438cad962d3f9d57defd2bf3f7bff258c086e541ffa8649f03a7ca879",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/llm/prepared/manifest.json",
+      "sha256": "2aae9383907d1e87911a655a975f2b71fa5a74b37ebf94211d4c32cad35babd4",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/llm/prepared/requests.json",
+      "sha256": "cd4cb057d0a48736e83482ebce59b2e1120fdaf40d991a1bdae0fd64fb67cb3f",
+      "native_users": 804,
+      "identity_set_sha256": "4a3f955438cad962d3f9d57defd2bf3f7bff258c086e541ffa8649f03a7ca879",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/prepared/DONE.json",
+      "sha256": "19e364af13ae3483eaea3f6b1732b319a1eeb1cd96f99982d32205956350a671",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/prepared/catalog_first_seen.json",
+      "sha256": "4f132661d2713ef405a3c5bbfac8cf4932921d0a251f2d4759cef56dc286fdda",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/prepared/manifest.json",
+      "sha256": "a340002d9dd3db3171b293d19296660a4eb855af90a8e90218ae5dea426f857f",
+      "native_users": 4405,
+      "identity_set_sha256": "69ff0e6b75293a51be4bc4b3145e1bd552f3bb7d1e1f12ba241719e859870263",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/prepared/protocol.json",
+      "sha256": "c0eeaded8de1f34a8e0acad58346c293c073677edab09ed0f4788cd623a056ff",
+      "native_users": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/verification_v5/prepared/requests.json",
+      "sha256": "cd4cb057d0a48736e83482ebce59b2e1120fdaf40d991a1bdae0fd64fb67cb3f",
+      "native_users": 804,
+      "identity_set_sha256": "4a3f955438cad962d3f9d57defd2bf3f7bff258c086e541ffa8649f03a7ca879",
+      "identity_extraction": "streamed explicit user-id fields plus conservative native-Amazon-id tokens"
+    }
+  ],
+  "code_sha256": "4742557ecdd0000a43fa08ba2f36c61348caaf0669216e2b971e6ba65bdb9888",
+  "selection_uses_cf_scores_or_outcomes": false,
+  "llm_calls": 0,
+  "rule": "New fixed domain assignment before eligibility; mutually time-compatible pair formation before pair-hash sampling; no alternate-domain rescue, seed search, outcome-based selection, or previous-user reuse."
+}

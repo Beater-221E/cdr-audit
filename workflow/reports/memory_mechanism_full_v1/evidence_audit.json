@@ -1,0 +1,1232 @@
+{
+  "schema": "memory-mechanism-full-v1-evidence-audit",
+  "status": "DESIGN_ONLY_OFFLINE_EVIDENCE_REVIEW",
+  "new_model_calls": {
+    "reader": 0,
+    "writer": 0,
+    "encoder": 0
+  },
+  "old_files_modified": false,
+  "scope": {
+    "actually_read": "Attached design request; thirteen explicitly required report/table/paper files; four historical run protocol.json files. All are fully read as bytes and hashed; CSV/JSON parsed and relevant report text reviewed.",
+    "output_visibility": "The first combined dump was truncated by the tool. Critical v3 values and taxonomy/competition counts were reread in focused summaries. This is not a claim that all raw CSV rows were individually reviewed by a human.",
+    "not_audited": [
+      "Whole historical run directories",
+      "Raw historical server records",
+      "All individual reader responses",
+      "Independent regeneration of historical bootstrap CIs",
+      "Any new model response"
+    ],
+    "directory_listing_only": [
+      "runs/cross_domain_memory_use_v1",
+      "runs/memory_revision_v1",
+      "runs/memory_order_mechanism_v1",
+      "runs/memory_position_v1"
+    ],
+    "directory_listing_note": "Only direct children were listed. An initial broad rg file enumeration was interrupted before output and is not counted as an audit.",
+    "stage2_candidate_readiness": "hard5 is currently a candidate-pool definition only. The new Stage 2 has not completed offline checks of the warm universe, original negative-sampling unobserved-item exclusions, CF scoring, or alias consistency. Do not label Stage 2 execution-ready.",
+    "verification_level": "Cross-file fact verification and deterministic required-table summaries; not a complete execution or provenance re-audit."
+  },
+  "read_inventory": [
+    {
+      "path": "$PROJECT_HOME/.codex/attachments/18823e2b-a721-42d9-8fad-6e5d574c5180/已粘贴的文本.txt",
+      "sha256": "f7a9543a9ccf98a8a8296a50694336ffd687090eb79e4534b3b8b7a4ef8289b8",
+      "bytes": 13414,
+      "lines": 276,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_mechanism_v1/mechanism_report.md",
+      "sha256": "77aa4e74651d24f46f9f18262415ba7b32b75b853c7c40ecd376eee78ccf6b78",
+      "bytes": 12639,
+      "lines": 129,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_mechanism_v1/pre_analysis_plan.md",
+      "sha256": "88a860c4441db585af17defcb1a5bf5631ff8c435d47a7fd43c39bd46be504c2",
+      "bytes": 11022,
+      "lines": 101,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_mechanism_v2/mechanism_report_v2.md",
+      "sha256": "9a71be2752fb6f6da77503e02748c92c5b795462812af38ecf6bb1309cdba1d1",
+      "bytes": 13596,
+      "lines": 133,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_mechanism_v2/pre_analysis_plan_v2.md",
+      "sha256": "a09af99584e8ff39c36946e9d9819bc2d8b1e98bddbd0eb997585c3c18ecfde6",
+      "bytes": 6500,
+      "lines": 54,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_mechanism_v2/pilot_format_control.md",
+      "sha256": "6b3bd72fdb639b34fab1fb9458867e56e4dac555c89afa9bd06759d48ff5e775",
+      "bytes": 4818,
+      "lines": 49,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_mechanism_v2/loss_path_taxonomy.csv",
+      "sha256": "e9577db23fe2972b91244d34a2f35dfa8b797462097e1a333ae7a8f6b92b257b",
+      "bytes": 91697,
+      "lines": 57,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_mechanism_v2/target_competition_pairs.csv",
+      "sha256": "fb97e4544b55046254fc7deb459b6092188dc2d317dc31208ebb5a17898c0837",
+      "bytes": 85909,
+      "lines": 165,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_position_v1/mechanism_report_v3.md",
+      "sha256": "57f4912e4cfad8484e2dd7c7f4dd4471dca5bf4b4bcfd34cc5958e30e3f5b565",
+      "bytes": 13961,
+      "lines": 144,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_position_v1/decision.md",
+      "sha256": "3f7a543e64db0e7315a225b74328c8efa6f7eabf3257cc9c0520fb35c476108a",
+      "bytes": 1818,
+      "lines": 17,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_position_v1/analysis.json",
+      "sha256": "751eb764728fbfefd7f24e8c1dbd0053420267408c6844cbdb6cf4a4ba3a1322",
+      "bytes": 39365,
+      "lines": 1173,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_position_v1/means.csv",
+      "sha256": "9705d5b7592bf611b3310715fce7783fb6abd348c208d1536fd212a3c038b5bc",
+      "bytes": 5247,
+      "lines": 49,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/reports/memory_position_v1/effects.csv",
+      "sha256": "ce749e87fcb5f9d96644baaa82da6b253b08a30ae47cbb562ab6e788c10be1b2",
+      "bytes": 2600,
+      "lines": 21,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/paper/aaai_workshop_memory_audit_v3/main.tex",
+      "sha256": "aaae7fc18fa3688778abda0cee2afc92d1992d7412ef45efb2f87001bb6dbb99",
+      "bytes": 34716,
+      "lines": 246,
+      "status": "read",
+      "read_mode": "full_bytes_read_and_hashed; report_text_reviewed_via_full_or_focused_output; CSV/JSON_machine_parsed; initial_combined_output_partly_truncated"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/cross_domain_memory_use_v1/protocol.json",
+      "sha256": "956d0d112eda0cc1eaae6d62ed3a92adfe84e234de19be8636d2e82d20b312a4",
+      "bytes": 4405,
+      "lines": 88,
+      "status": "read",
+      "read_mode": "full_bytes_read_hashed_and_JSON_parsed; focused_metadata_summary"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_revision_v1/protocol.json",
+      "sha256": "062dcab4d956dc75d14f804f8c7952987d1f0dfa19c4145dcec7d6e66f17e45b",
+      "bytes": 3420,
+      "lines": 111,
+      "status": "read",
+      "read_mode": "full_bytes_read_hashed_and_JSON_parsed; focused_metadata_summary"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_order_mechanism_v1/protocol.json",
+      "sha256": "530af61afc527927e50927e38ee915caf5380d2f40974979ef2fe798d73f5dd4",
+      "bytes": 4105,
+      "lines": 117,
+      "status": "read",
+      "read_mode": "full_bytes_read_hashed_and_JSON_parsed; focused_metadata_summary"
+    },
+    {
+      "path": "$PROJECT_HOME/agent4rec/runs/memory_position_v1/protocol.json",
+      "sha256": "94da2ad6ee14cadc2b340c3446eccdc626c66b1c5693655b12d5b65ae5fe1657",
+      "bytes": 3488,
+      "lines": 95,
+      "status": "read",
+      "read_mode": "full_bytes_read_hashed_and_JSON_parsed; focused_metadata_summary"
+    }
+  ],
+  "unreadable_items": [],
+  "protocol_summaries": {
+    "runs/cross_domain_memory_use_v1/protocol.json": {
+      "top_level_keys": [
+        "schema",
+        "created_utc",
+        "question",
+        "domains",
+        "cutoff",
+        "seed",
+        "population",
+        "eligibility",
+        "sample",
+        "source",
+        "target_information",
+        "candidate_protocol",
+        "candidate_display",
+        "methods",
+        "summary",
+        "reader",
+        "encoder",
+        "fusion",
+        "donor",
+        "statistics",
+        "limitations",
+        "code_sha256"
+      ],
+      "selected_metadata": {
+        "seed": "cross-domain-memory-use-v1-20261111",
+        "statistics.primary": "J=(LM-L0)-(BM-C)",
+        "statistics.bootstrap": 10000,
+        "statistics.bootstrap_seed": 20261111
+      }
+    },
+    "runs/memory_revision_v1/protocol.json": {
+      "top_level_keys": [
+        "schema",
+        "created_utc",
+        "plan",
+        "plan_sha256",
+        "previous_confirmation_results_known",
+        "new_independent_cohort",
+        "conditions",
+        "new_writer_calls",
+        "reader_budget",
+        "technical_reader_budget",
+        "reader_retry_budget",
+        "formal_embedding_chunks",
+        "technical_embedding_chunk_budget",
+        "primary_metric",
+        "practical_threshold",
+        "primary_family",
+        "statistics",
+        "sensitivity",
+        "hard5",
+        "donor_facts",
+        "encoder",
+        "reader",
+        "analysis_gate",
+        "optional_experiments_excluded",
+        "unknown_inference_execution"
+      ],
+      "selected_metadata": {
+        "new_independent_cohort": false,
+        "primary_metric": "NDCG@10",
+        "primary_family": {
+          "E": "BM_end - BM_legacy at lambda=0.5",
+          "H": "(LM-LF)_hard5 - (LM-LF)_original",
+          "P": "LF - LDF"
+        },
+        "statistics.bootstrap": "target-domain-stratified original donor components",
+        "statistics.seed": 20261111,
+        "statistics.primary_ci": 0.9833333333333333,
+        "statistics.shared_bootstrap_draws": true
+      }
+    },
+    "runs/memory_order_mechanism_v1/protocol.json": {
+      "top_level_keys": [
+        "bootstrap",
+        "calls",
+        "candidate_order",
+        "cohorts",
+        "conditions",
+        "decision_rules",
+        "dispatch_order",
+        "execution_gates",
+        "experiment_id",
+        "explanatory",
+        "failure_policy",
+        "intervention",
+        "model_calls_authorized_by_user",
+        "primary",
+        "question",
+        "schema_version",
+        "scope",
+        "status",
+        "freeze_record"
+      ],
+      "selected_metadata": {
+        "bootstrap": {
+          "CI": "Two-sided percentile",
+          "CV": "Paired resampling of users within target-domain strata",
+          "IO": "Paired resampling of original donor components within target-domain strata",
+          "cross_cohort_user_overlap": 0,
+          "draws": 10000,
+          "rng": "numpy.random.SeedSequence(20261111).spawn(2), children assigned IO then CV",
+          "root_seed": 20261111
+        },
+        "bootstrap.cross_cohort_user_overlap": 0,
+        "bootstrap.root_seed": 20261111,
+        "candidate_order.seed": "memory-order-v1-20261115",
+        "cohorts": {
+          "CV": {
+            "invalid_baseline_outputs": {
+              "LF": 3,
+              "LM": 0
+            },
+            "n_users": 372,
+            "target_domain_counts": {
+              "CDs_and_Vinyl": 187,
+              "Video_Games": 185
+            },
+            "writer_files_hashed": 372
+          },
+          "IO": {
+            "invalid_baseline_outputs": {
+              "LF": 3,
+              "LM": 3
+            },
+            "n_users": 840,
+            "target_domain_counts": {
+              "Industrial_and_Scientific": 368,
+              "Office_Products": 472
+            },
+            "writer_files_hashed": 840
+          }
+        },
+        "cohorts.CV.n_users": 372,
+        "cohorts.IO.n_users": 840,
+        "failure_policy.primary": "Invalid reader ranking uses ORIGINAL CF top10, never hash-list prefix",
+        "primary": {
+          "cohort": "IO",
+          "confidence_level": 0.95,
+          "estimand": "K=(LM_hash-LF_hash)-(LM-LF)",
+          "family_size": 1,
+          "metric": "hr10",
+          "minimum_meaningful_interaction": 0.01
+        },
+        "primary.cohort": "IO",
+        "status": "prespecified"
+      }
+    },
+    "runs/memory_position_v1/protocol.json": {
+      "top_level_keys": [
+        "schema",
+        "status",
+        "new_model_calls",
+        "reader_calls_authorized",
+        "formal_users",
+        "formal_domain_bucket_cells",
+        "formal_users_per_cell",
+        "formal_arms",
+        "repeats",
+        "formal_reader_cap",
+        "technical_users",
+        "technical_reader_cap",
+        "total_reader_cap",
+        "new_writer_cap",
+        "new_encoder_cap",
+        "automatic_retries",
+        "requested_k",
+        "model",
+        "temperature",
+        "max_tokens",
+        "source_payload",
+        "after_top_level_key_order",
+        "before_top_level_key_order",
+        "only_intervention",
+        "technical_selection",
+        "technical_bucket_arm_map",
+        "technical_gate",
+        "formal_gate",
+        "primary",
+        "primary_metric",
+        "effect_margin",
+        "ci",
+        "weights",
+        "bootstrap",
+        "invalid_policy",
+        "missing_policy",
+        "common_valid",
+        "schedule_salt",
+        "stage_order",
+        "all_requests_fresh",
+        "branches_authorized",
+        "branch_requests_prepared",
+        "post_A_action",
+        "resource_preflight",
+        "execution_code_freeze",
+        "interpretation",
+        "comparison_precision"
+      ],
+      "selected_metadata": {
+        "status": "PREPARED_NOT_AUTHORIZED_NOT_RUN",
+        "primary": "K_position_HR10=(M_before-F_before)-(M_after-F_after)",
+        "primary_metric": "HR@10",
+        "bootstrap": {
+          "unit": "full-840 donor components retained after subset selection",
+          "stratification": "target_domain",
+          "replicates": 10000,
+          "seed": 20261111,
+          "quantile_method": "linear",
+          "replicate_normalization": "within each of eight domain x CF bucket strata, then fixed N_h/840",
+          "cross_domain_component_policy": "stop before execution",
+          "max_attempts": 100000,
+          "max_empty_draw_fraction": 0.01,
+          "degenerate_range_tolerance": 1e-12,
+          "degenerate_ci_width_tolerance": 1e-12,
+          "degenerate_policy": "report numeric CI but no equivalence/mechanism inference"
+        },
+        "bootstrap.seed": 20261111
+      }
+    }
+  },
+  "verified_facts": [
+    {
+      "id": "F01",
+      "status": "VERIFIED_REPORT_CROSSCHECK",
+      "claim": "Existing cohort sizes",
+      "observed": {
+        "IO": 840,
+        "CV": 372,
+        "total": 1212
+      },
+      "sources": [
+        "reports/memory_mechanism_v1/mechanism_report.md",
+        "reports/memory_mechanism_v2/mechanism_report_v2.md",
+        "paper/aaai_workshop_memory_audit_v3/main.tex"
+      ]
+    },
+    {
+      "id": "F02",
+      "status": "VERIFIED_REPORT_CROSSCHECK",
+      "claim": "Original IO summary-minus-facts effects",
+      "observed": {
+        "NDCG10": {
+          "estimate": -0.009163,
+          "ci95": [
+            -0.015887,
+            -0.002898
+          ]
+        },
+        "HR10": {
+          "estimate": -0.019048,
+          "ci95": [
+            -0.033333,
+            -0.005952
+          ]
+        },
+        "n": 840
+      },
+      "sources": [
+        "reports/memory_mechanism_v1/mechanism_report.md",
+        "reports/memory_mechanism_v2/mechanism_report_v2.md",
+        "paper/aaai_workshop_memory_audit_v3/main.tex"
+      ],
+      "interpretation_limit": "The NDCG interval excludes zero but includes -0.01. This is a local explanatory contrast, not the original primary J."
+    },
+    {
+      "id": "F03",
+      "status": "VERIFIED_REPORT_CROSSCHECK",
+      "claim": "Different IO denominators and partitions",
+      "observed": {
+        "hit_transition_partition": {
+          "both_hit": 308,
+          "gained": 8,
+          "lost": 24,
+          "both_miss": 500
+        },
+        "both_hit_rank_partition": {
+          "unchanged": 250,
+          "improved": 30,
+          "worsened": 28
+        },
+        "NDCG_partition": {
+          "unchanged": 750,
+          "improved": 38,
+          "worsened": 52
+        },
+        "target_hit_state": {
+          "unchanged": 808,
+          "discordant": 32
+        },
+        "whole_top10_membership": {
+          "unchanged": 373,
+          "changed": 467
+        }
+      },
+      "sources": [
+        "reports/memory_mechanism_v1/mechanism_report.md",
+        "reports/memory_mechanism_v1/pre_analysis_plan.md",
+        "reports/memory_mechanism_v2/mechanism_report_v2.md"
+      ],
+      "interpretation_limit": "24 lost, 8 gained and 750 NDCG unchanged do not form a partition: another 58 common-hit users change rank. 750=500+250; 808=500+308; 373 is a different list-level outcome."
+    },
+    {
+      "id": "F04",
+      "status": "RECOMPUTED_FROM_REQUIRED_CSV",
+      "claim": "Lost-hit path counts",
+      "observed": {
+        "unique_lost": 24,
+        "LF_rank_1_to_5": 7,
+        "LF_rank_6_to_10": 17,
+        "CF_rank_1_to_5": 9,
+        "CF_rank_6_to_10": 6,
+        "CF_rank_11_to_15": 9,
+        "strong_hit": 7,
+        "boundary": 17,
+        "rescue": 9
+      },
+      "sources": [
+        "reports/memory_mechanism_v2/loss_path_taxonomy.csv"
+      ],
+      "interpretation_limit": "Rescue is a subset of boundary, not a disjoint third stratum. Lost users are outcome-selected; risk denominators are CF-hit LF-hits 314 and CF-miss LF-hits 18, not all CF-hit/CF-miss users."
+    },
+    {
+      "id": "F05",
+      "status": "RECOMPUTED_FROM_REQUIRED_CSV",
+      "claim": "Taxonomy and competition units",
+      "observed": {
+        "taxonomy_rows": 56,
+        "taxonomy_unique_users": 56,
+        "taxonomy_groups": {
+          "lost": 24,
+          "gained": 8,
+          "unchanged": 24
+        },
+        "pair_rows": 164,
+        "pair_unique_users": 43,
+        "human_review_status": [
+          "NOT_REVIEWED"
+        ]
+      },
+      "sources": [
+        "reports/memory_mechanism_v2/loss_path_taxonomy.csv",
+        "reports/memory_mechanism_v2/target_competition_pairs.csv"
+      ],
+      "interpretation_limit": "164 candidate swap rows are not 164 independent users; all 56 taxonomy users remain NOT_REVIEWED."
+    },
+    {
+      "id": "F06",
+      "status": "VERIFIED_REPORT_CROSSCHECK",
+      "claim": "v1 mechanism decision",
+      "observed": {
+        "new_calls_in_v1_audit": 0,
+        "selected_mediator": null,
+        "decision": "STOP mechanism selection"
+      },
+      "sources": [
+        "reports/memory_mechanism_v1/mechanism_report.md",
+        "reports/memory_mechanism_v1/pre_analysis_plan.md"
+      ],
+      "interpretation_limit": "No stable manipulable mediator was selected; this does not prove absence of a content or reader mechanism."
+    },
+    {
+      "id": "F07",
+      "status": "VERIFIED_PAPER_CONTRASTS",
+      "claim": "Own-versus-donor evidence differs by route and representation",
+      "observed": {
+        "revised_fusion_own_summary_minus_donor_summary": {
+          "contrast": "BM^e-BD^e",
+          "estimate": 0.01472,
+          "ci95": [
+            0.00055,
+            0.02865
+          ],
+          "role": "explanatory"
+        },
+        "reader_own_summary_minus_donor_summary": {
+          "contrast": "LM-LD",
+          "estimate": -0.00042,
+          "ci95": [
+            -0.00639,
+            0.00534
+          ]
+        },
+        "reader_own_facts_minus_donor_facts": {
+          "contrast": "LF-LDF",
+          "estimate": 0.00016,
+          "ci98_333": [
+            -0.00552,
+            0.00531
+          ],
+          "role": "revision primary"
+        },
+        "revised_summary_fusion_minus_CF": {
+          "estimate": -0.05094,
+          "ci95": [
+            -0.07093,
+            -0.03174
+          ]
+        }
+      },
+      "sources": [
+        "paper/aaai_workshop_memory_audit_v3/main.tex"
+      ],
+      "interpretation_limit": "+0.01472 is summary matching under the revised fusion adapter, not facts matching. It does not establish >=0.01 benefit, pure personalization, or superiority over CF."
+    },
+    {
+      "id": "F08",
+      "status": "VERIFIED_REPORT_AND_FROZEN_SPEC",
+      "claim": "v2 format gate",
+      "observed": {
+        "technical_calls": 16,
+        "formal_calls": 360,
+        "total_calls": 376,
+        "top10_repeat_ordered_equal_pairs": [
+          120,
+          120
+        ],
+        "top20_prefix_ordered_equal_pairs": [
+          49,
+          120
+        ],
+        "prefix_required_pairs": [
+          114,
+          120
+        ],
+        "top20_valid": [
+          119,
+          120
+        ],
+        "state": "STOP_FORMAT_FAILED"
+      },
+      "sources": [
+        "reports/memory_mechanism_v2/mechanism_report_v2.md",
+        "reports/memory_mechanism_v2/pre_analysis_plan_v2.md",
+        "reports/memory_mechanism_v2/pilot_format_control.md"
+      ],
+      "interpretation_limit": "120 pairs are 60 users x F/M. Frozen NOT_RUN language is a historical pre-execution snapshot; later execution report is the current state. No top20/full50 reopening."
+    },
+    {
+      "id": "F09",
+      "status": "RECOMPUTED_EXACT_VALUES_FROM_ANALYSIS",
+      "claim": "v3 position interaction and execution state",
+      "observed": {
+        "primary": {
+          "estimate": 0.010476190476190476,
+          "exact_estimate": {
+            "numerator": 11,
+            "denominator": 1050
+          },
+          "ci_low": -0.03403431197061423,
+          "ci_high": 0.05611501422770185,
+          "ci_level": 0.95,
+          "ci_status": "AVAILABLE",
+          "exact_arithmetic": "Integer twice-user-HR-interaction and component multiplicities; Fraction cell sums and linear quantiles",
+          "exact_ci_low": {
+            "numerator": -8447859691,
+            "denominator": 248215968000
+          },
+          "exact_ci_high": {
+            "numerator": 16360559759963,
+            "denominator": 291554051712000
+          },
+          "two_user_K_range": [
+            -4,
+            4
+          ],
+          "exact_bootstrap_range": {
+            "numerator": 5146220213,
+            "denominator": 31733301600
+          },
+          "degeneracy_reasons": [],
+          "bootstrap_range": 0.1621709672024798
+        },
+        "execution": {
+          "runner_status": {
+            "schema": "memory-position-v1-execution",
+            "status": "COMPLETED",
+            "terminal": true,
+            "terminal_reason": null,
+            "error": null,
+            "started_utc": "2026-11-16T03:27:34.649748+00:00",
+            "updated_utc": "2026-11-16T04:05:56.689537+00:00",
+            "actual_calls": 2576,
+            "reader_cap": 2576,
+            "attempted_by_stage": {
+              "technical": 16,
+              "formal": 2560
+            },
+            "completed_records": 2576,
+            "verified_executions": 2576,
+            "unknown_executions": 0,
+            "not_attempted": 0,
+            "new_writer_calls": 0,
+            "new_encoder_calls": 0,
+            "automatic_retries": 0,
+            "branches_authorized": false,
+            "execution_freeze_sha256": "f2589e724fcf19383b255553a132b48b6abecc2d1c59030eaba3233be179c71a",
+            "final_integrity": {
+              "status": "PASS",
+              "frozen_inputs_verified": true,
+              "execution_code_verified": true,
+              "physical_log_reconciliation_verified": true,
+              "no_unknown_executions": true,
+              "attempt_count_matches_records": true,
+              "final_server_identity_verified": true
+            },
+            "final_integrity_verified": true,
+            "physical_reconciliation_verified": true,
+            "stage_counts": {
+              "technical": {
+                "records": 16,
+                "valid": 16
+              },
+              "formal": {
+                "records": 2560,
+                "valid": 2552,
+                "invalid": 8
+              }
+            },
+            "formal_arm_counts": {
+              "F_after": {
+                "valid": 638,
+                "invalid": 2
+              },
+              "M_after": {
+                "valid": 640
+              },
+              "F_before": {
+                "valid": 640
+              },
+              "M_before": {
+                "valid": 634,
+                "invalid": 6
+              }
+            },
+            "exact_repeat_pairs": {
+              "technical": {
+                "M_before": 2,
+                "M_after": 2,
+                "F_before": 2,
+                "F_after": 2
+              },
+              "formal": {
+                "F_after": 319,
+                "M_before": 317,
+                "F_before": 320,
+                "M_after": 320
+              }
+            },
+            "failed_repeat_pairs": {
+              "technical": {},
+              "formal": {
+                "M_before": 3,
+                "F_after": 1
+              }
+            },
+            "technical_gate": "PASS",
+            "formal_gate": "PASS"
+          },
+          "stages": {
+            "technical": {
+              "expected": 16,
+              "records_present": 16,
+              "usable_generations": 16,
+              "valid": 16,
+              "verified_invalid_generations": 0,
+              "missing": 0,
+              "unverifiable": 0
+            },
+            "formal": {
+              "expected": 2560,
+              "records_present": 2560,
+              "usable_generations": 2560,
+              "valid": 2552,
+              "verified_invalid_generations": 8,
+              "missing": 0,
+              "unverifiable": 0
+            }
+          },
+          "technical_gate_pass": true,
+          "formal_gates": {
+            "F_after": {
+              "valid": 638,
+              "expected_requests": 640,
+              "valid_gate_pass": true,
+              "exact_repeat_pairs": 319,
+              "expected_pairs": 320,
+              "repeat_gate_pass": true
+            },
+            "M_after": {
+              "valid": 640,
+              "expected_requests": 640,
+              "valid_gate_pass": true,
+              "exact_repeat_pairs": 320,
+              "expected_pairs": 320,
+              "repeat_gate_pass": true
+            },
+            "F_before": {
+              "valid": 640,
+              "expected_requests": 640,
+              "valid_gate_pass": true,
+              "exact_repeat_pairs": 320,
+              "expected_pairs": 320,
+              "repeat_gate_pass": true
+            },
+            "M_before": {
+              "valid": 634,
+              "expected_requests": 640,
+              "valid_gate_pass": true,
+              "exact_repeat_pairs": 317,
+              "expected_pairs": 320,
+              "repeat_gate_pass": true
+            }
+          },
+          "formal_exact_repeat_pairs": 1276,
+          "all_quality_gates_pass": true,
+          "file_issues": [],
+          "record_issues": [],
+          "terminal_integrity_pass": true,
+          "terminal_integrity_issues": [],
+          "complete_verified_formal_required": true
+        },
+        "interpretation": {
+          "execution_clean": true,
+          "margin": 0.02,
+          "direction": "UNRESOLVED",
+          "excludes_zero_positive": false,
+          "excludes_zero_negative": false,
+          "lower_exceeds_positive_margin": false,
+          "upper_below_negative_margin": false,
+          "excludes_both_2pp_tails": false,
+          "mechanism_identified": false,
+          "automatic_branch": "STOP",
+          "boundary_arithmetic": "exact rational endpoints and margin",
+          "inference_eligible": true,
+          "allowed_claim": "The interval does not identify the direction and still permits a substantive interaction.",
+          "numerical_flags_are_not_claims_if_ineligible": true
+        },
+        "post_analysis_action": "STOP; no B is authorized by this analysis",
+        "n_users": 320,
+        "formal_calls": 2560,
+        "technical_calls": 16,
+        "total_calls": 2576,
+        "effect_rows": [
+          {
+            "policy": "strict_zero",
+            "contrast": "K_position",
+            "metric": "HR10",
+            "primary": "True",
+            "users": "320",
+            "estimate": "0.010476190476190476",
+            "ci_low": "-0.03403431197061423",
+            "ci_high": "0.05611501422770185",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "K_position",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "0.0062075105853900674",
+            "ci_low": "-0.029659106536085802",
+            "ci_high": "0.04263252715828196",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "M_minus_F_after",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "-0.013571428571428571",
+            "ci_low": "-0.03211724899593737",
+            "ci_high": "0.005407121511583301",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "M_minus_F_after",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "-0.009561024026378923",
+            "ci_low": "-0.022310595565053083",
+            "ci_high": "0.0006633302396432475",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "M_minus_F_before",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "-0.0030952380952380945",
+            "ci_low": "-0.041440965073901784",
+            "ci_high": "0.03503796033476468",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "M_minus_F_before",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "-0.0033535134409888563",
+            "ci_low": "-0.03460982762062952",
+            "ci_high": "0.027321289352603275",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "M_before_minus_after",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "-0.03505952380952381",
+            "ci_low": "-0.06762021391225231",
+            "ci_high": "-0.003214600407514623",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "M_before_minus_after",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "-0.030507666716443615",
+            "ci_low": "-0.05803859541750088",
+            "ci_high": "-0.003469179416361067",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "F_before_minus_after",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "-0.04553571428571429",
+            "ci_low": "-0.07490274992025453",
+            "ci_high": "-0.01863110069963039",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "strict_zero",
+            "contrast": "F_before_minus_after",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "320",
+            "estimate": "-0.036715177301833685",
+            "ci_low": "-0.06240390202239045",
+            "ci_high": "-0.011854081596985262",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "K_position",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "0.014359737484737485",
+            "ci_low": "-0.0288600860232054",
+            "ci_high": "0.059946827205308584",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "K_position",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "0.0074888931202712495",
+            "ci_low": "-0.027727647236179962",
+            "ci_high": "0.04377933782148791",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "M_minus_F_after",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "-0.014953007518796994",
+            "ci_low": "-0.03335290844691305",
+            "ci_high": "0.0038704181243192624",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "M_minus_F_after",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "-0.010006172227618829",
+            "ci_low": "-0.022688926675294176",
+            "ci_high": "0.00010793146232892827",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "M_minus_F_before",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "-0.0005932700340595064",
+            "ci_low": "-0.03828376329165823",
+            "ci_high": "0.037644437181167036",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "M_minus_F_before",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "-0.002517279107347581",
+            "ci_low": "-0.03355849598740649",
+            "ci_high": "0.028482632003459872",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "M_before_minus_after",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "-0.03255952380952381",
+            "ci_low": "-0.06442699914470844",
+            "ci_high": "-0.001077408234454993",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "M_before_minus_after",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "-0.029527831123206474",
+            "ci_low": "-0.05700546264297223",
+            "ci_high": "-0.002548063661402538",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "F_before_minus_after",
+            "metric": "HR10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "-0.0469192612942613",
+            "ci_low": "-0.07548088498617557",
+            "ci_high": "-0.020409204734248572",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          },
+          {
+            "policy": "common_valid",
+            "contrast": "F_before_minus_after",
+            "metric": "NDCG10",
+            "primary": "False",
+            "users": "317",
+            "estimate": "-0.03701672424347771",
+            "ci_low": "-0.06282791276448565",
+            "ci_high": "-0.012438119932278427",
+            "ci_level": "0.95",
+            "ci_status": "AVAILABLE"
+          }
+        ],
+        "mean_rows_count": 48
+      },
+      "sources": [
+        "reports/memory_position_v1/analysis.json",
+        "reports/memory_position_v1/effects.csv",
+        "reports/memory_position_v1/means.csv",
+        "reports/memory_position_v1/mechanism_report_v3.md",
+        "reports/memory_position_v1/decision.md"
+      ],
+      "interpretation_limit": "All quality gates pass. Positive K comes from a greater facts decline; both facts and summaries decline when evidence moves before candidates. Direction and +/-2pp substantive modulation remain unresolved. Same 320 known users; no B execution."
+    },
+    {
+      "id": "F10",
+      "status": "VERIFIED_PAPER_SCOPE",
+      "claim": "Metric-specific source increment and cross-domain limit",
+      "observed": {
+        "CV_M_minus_F_NDCG": {
+          "estimate": 0.00194,
+          "ci97_5": [
+            -0.00831,
+            0.01209
+          ]
+        },
+        "IO_F_minus_L0_NDCG": {
+          "estimate": 0.00291,
+          "ci95": [
+            -0.00263,
+            0.00827
+          ]
+        },
+        "IO_F_minus_L0_HR": {
+          "estimate": 0.01429,
+          "ci95": [
+            0.00238,
+            0.02619
+          ],
+          "gained": 19,
+          "lost": 7
+        }
+      },
+      "sources": [
+        "paper/aaai_workshop_memory_audit_v3/main.tex"
+      ],
+      "interpretation_limit": "Facts are not uniformly unhelpful across metrics; CV does not confirm a universal original-CF-order deficit."
+    },
+    {
+      "id": "F11",
+      "status": "PLANNED_ARITHMETIC_NOT_EXECUTION",
+      "claim": "Proposed Stage 1 requested call arithmetic",
+      "observed": {
+        "IO": {
+          "users": 840,
+          "arms": 8,
+          "reader_calls": 6720
+        },
+        "CV": {
+          "users": 372,
+          "arms": 7,
+          "reader_calls": 2604
+        },
+        "formal_reader_calls": 9324,
+        "technical_reader_calls_proposed": 16,
+        "current_new_reader_calls": 0,
+        "current_new_writer_calls": 0,
+        "current_new_encoder_calls": 0
+      },
+      "sources": [
+        "$PROJECT_HOME/.codex/attachments/18823e2b-a721-42d9-8fad-6e5d574c5180/已粘贴的文本.txt"
+      ],
+      "interpretation_limit": "This is the attachment proposal, not authority to run. CV M2 is absent; do not fabricate an eighth CV arm."
+    }
+  ],
+  "discrepancies_and_required_interpretation_corrections": [
+    {
+      "id": "D01",
+      "category": "FACTUAL_OVERGENERALIZATION",
+      "attachment_claim": "own/donor facts/summary 均无稳定差异",
+      "correction": "Reader comparisons are unresolved/bounded, but revised fusion own-summary minus donor-summary is +.01472 [.00055,.02865] at explanatory 95%. Do not erase this positive evidence or label it a facts contrast.",
+      "evidence_ids": [
+        "F07"
+      ]
+    },
+    {
+      "id": "D02",
+      "category": "NONEXCLUSIVE_COUNTS",
+      "attachment_claim": "24 lost / 8 gained / 750 NDCG unchanged",
+      "correction": "The individual counts are correct, but mix hit transitions with NDCG. Use a consistent four-cell hit partition or 38/52/750 NDCG partition; 58 common-hit users change rank.",
+      "evidence_ids": [
+        "F03"
+      ]
+    },
+    {
+      "id": "D03",
+      "category": "UNSUPPORTED_DESIGN_DIAGNOSIS",
+      "attachment_claim": "v3说明单因素position不够；不重复v3的单因素错误",
+      "correction": "v3 executed a valid frozen intervention and all quality gates passed. Its interaction remains imprecise. It does not show that single-factor design is erroneous, position is absent, or a factorial design necessarily identifies a mechanism.",
+      "evidence_ids": [
+        "F09"
+      ]
+    },
+    {
+      "id": "D04",
+      "category": "UNSUPPORTED_PRECISION_PROMISE",
+      "attachment_claim": "需要更大样本+多文本对照；1212人CI约缩小一半",
+      "correction": "Additional users and sharper controls may improve precision or identification but do not guarantee either. Stage 1 IO primary has n=840, while CV372 is separate replication; K versus simple contrasts, component dependence, weighting, discordance and family adjustment differ. Do not apply sqrt(320/1212) as an empirical guarantee.",
+      "evidence_ids": [
+        "F01",
+        "F09"
+      ]
+    },
+    {
+      "id": "D05",
+      "category": "TEMPORAL_STATE_NOT_A_CONTRADICTION",
+      "attachment_claim": "Some v2/v3 frozen plans retain NOT_RUN",
+      "correction": "Keep frozen plans unchanged. Current result reports/decision/analysis record later execution and STOP. This is an intentional historical snapshot difference, not evidence of missing execution.",
+      "evidence_ids": [
+        "F08",
+        "F09"
+      ]
+    },
+    {
+      "id": "D06",
+      "category": "CONSTRUCT_NONIDENTIFICATION",
+      "attachment_claim": "M≈N rules out content; E>M proves specificity; S<M proves coherence; G<M proves user-specific content; M2 isolates paraphrase",
+      "correction": "Each implemented contrast changes multiple properties. Null CIs do not establish equivalence; a passing manipulation identifies only that treatment version. See construct_review.md.",
+      "evidence_ids": [
+        "F06",
+        "F08",
+        "F09"
+      ]
+    },
+    {
+      "id": "D07",
+      "category": "HUMAN_SAMPLE_CAPACITY_AND_SELECTION",
+      "attachment_claim": "120 random +120 stratified strong-hit/boundary/rescue",
+      "correction": "Only 24 unique old lost users exist: strong7 + boundary17, with rescue9 nested in boundary. The full taxonomy has56 users. A 240-user review needs an explicit wider frame, mutually exclusive sampling strata, fixed capacities, deduplication and sampling weights. Outcome blinding does not remove outcome-selected sampling.",
+      "evidence_ids": [
+        "F04",
+        "F05"
+      ]
+    },
+    {
+      "id": "D08",
+      "category": "REUSE_IS_NOT_INDEPENDENCE",
+      "attachment_claim": "All1212 Stage1 then Stage4 confirmation on840/1212",
+      "correction": "Fresh calls on reused users are not independent new-cohort confirmation. Preregister selection and describe any later result as within-frame/new-output replication unless an independent inferential design is actually available; no new cohort is authorized.",
+      "evidence_ids": [
+        "F01",
+        "F09"
+      ]
+    },
+    {
+      "id": "D09",
+      "category": "DEPENDENCE_UNIT",
+      "attachment_claim": "All analyses use donor-component bootstrap in both domains",
+      "correction": "The paper records IO donor-component resampling and CV user resampling. Retain verified dependence units separately; do not invent CV donor components or silently pool absolute domain values.",
+      "evidence_ids": [
+        "F01"
+      ]
+    }
+  ],
+  "construct_review_file": "construct_review.md",
+  "human_audit": {
+    "status": "NOT_PERFORMED",
+    "human_truth_in_reviewed_evidence": false,
+    "required_design": "Disjoint strata with capacities and fixed sampling/deficit rules; separate probability sample from outcome-selected diagnostics; two outcome-blind annotators; retain uncertain/not-assessable/disagreement labels."
+  },
+  "allowed_closure": "No stable identifiable summary-degradation mechanism under the tested, validly manipulated contrasts and achieved precision. Distinguish bounded effects, imprecision, and failed manipulations; do not infer absence of the original degradation or guarantee that more data will resolve it."
+}

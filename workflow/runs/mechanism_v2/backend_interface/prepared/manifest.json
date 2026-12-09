@@ -1,0 +1,32 @@
+{
+  "protocol": "mechanism-v2-backend-score-interface",
+  "status": "prepared_development",
+  "scope": "64 old development users, fixed original SVD20 candidates/order/aliases; only displayed scores changed to SASRec. No backend-specific shortlist.",
+  "requests": 64,
+  "cases": 192,
+  "methods": [
+    "cf_sasrec_minmax_correct",
+    "cf_sasrec_minmax_none",
+    "cf_sasrec_minmax_retrieved_facts128"
+  ],
+  "source_original": "runs/attribution_v1/prepared",
+  "source_backend": "runs/mechanism_v2/backend",
+  "source_facts": "runs/mechanism_v2/prepared_e3/selection.json",
+  "cases_sha256": "c963de3c7317147576d9001b9c784267be4e71927f446c6ab4fa2a2c8476f5bd",
+  "original_cases_sha256": "04fb86a1f502f14f0decbc265912d803b96aba5690f47748b9c6e921b91a825b",
+  "source_sha256": {
+    "runs/mechanism_v2/prepared_e3/selection.json": "19d808607f51af80d512a1d79f5b827e958f483a8cb6673048beb1194af1ffa6",
+    "runs/mechanism_v2/backend/scores_llm64.json": "c4feea8e9b40dcd754600175f34cc627111b007c65f6b58a30ad7c8737549734",
+    "runs/mechanism_v2/backend/checkpoint.pt": "3adfc4b195a9144698e6a8ef2822daec6f10ca500ef7143bbd044eb6fbfa8929",
+    "runs/attribution_v1/prepared/cases.json": "a1f2f8f23a264ad56040c5a6580034550a53e8e92057ca3faff353809465ce1f"
+  },
+  "score_transform": "minmax only over unchanged20; six decimals; constant scores => zero",
+  "memory_cost_policy": "Original summary costs retained; existing summary reused; factual retrieval has zero LLM write/update calls, CPU retrieval cost separately recorded.",
+  "limitations": [
+    "SASRec was stronger on613 development targets, not established stronger on this64-user subset.",
+    "Order still conveys SVD preference and can conflict with SASRec score, deliberately isolating the score channel.",
+    "Sampled candidate pools inject target; results are not end-to-end catalog retrieval.",
+    "Original summary is shorter than128-token fact cap; this is not equal memory-length attribution."
+  ],
+  "code_sha256": "131b4ee12041aef0fef10234e94b902e4c5b8f0986022c4a7f4519e3ff533449"
+}

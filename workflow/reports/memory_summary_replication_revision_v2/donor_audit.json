@@ -1,0 +1,46 @@
+{
+  "users": 840,
+  "self_donors": 0,
+  "same_target_domain": 840,
+  "donor_unique_count": 840,
+  "component_sizes": [
+    368,
+    472
+  ],
+  "component_count": 2,
+  "recipient_time_check": {
+    "source": "runs/cross_domain_memory_use_v1/prepared/confirmation.json",
+    "recipients_with_nonprior_donor_facts": 157,
+    "nonprior_donor_facts": 422,
+    "time_eligible_users": 683,
+    "meaning": "Chronology of facts underlying donor M1, not proof each late fact is expressed in the generated summary."
+  },
+  "bootstrap_limitation": "The prescribed user bootstrap ignores shared-text dependence. One donor component per domain supplies no within-domain cluster replication; component bootstrap cannot solve this by producing a degenerate interval.",
+  "time_eligible_exploratory_M1_minus_D": {
+    "n": 680,
+    "estimate": 0.0,
+    "ci": [
+      -0.013235294117647059,
+      0.01323529411764706
+    ],
+    "confidence": 0.95,
+    "draws": 10000,
+    "seed": 20261111,
+    "rng": "numpy.default_rng.PCG64",
+    "quantile": "linear",
+    "domain_counts": {
+      "Industrial_and_Scientific": 296,
+      "Office_Products": 384
+    },
+    "domain_weights": {
+      "Industrial_and_Scientific": 0.43529411764705883,
+      "Office_Products": 0.5647058823529412
+    },
+    "unit": "user within target domain",
+    "donor_dependency_adjusted": false
+  },
+  "actual_donor_payload_checks": {
+    "checked": 840,
+    "mismatches": 0
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "date_local": "2026-11-06",
+  "status": "post_E3_exploratory_claim_review_pending_backend_interface_results",
+  "scope": "独立审查；未运行GPU实验。本文所有候选主张均为假设，不预判新结果。",
+  "evidence_policy": "已有覆盖以原始摘要/正文为依据；未发现不是证明不存在。旧64用户及782目标均为已查看开发数据。",
+  "inputs": [
+    "reports/research_plan/prior_art_audit.json",
+    "reports/research_plan/plan.html",
+    "reports/attribution_v1/results.html",
+    "reports/attribution_v1/contrasts.json",
+    "reports/attribution_v1/backend_next_step.json",
+    "reports/mechanism_v2/e3/summary.csv",
+    "reports/mechanism_v2/e3/contrasts.json",
+    "reports/mechanism_v2/e3/results.html",
+    "reports/mechanism_v2/covariates/summary.json",
+    "reports/mechanism_v2/covariates/e3_evidence_verification.json"
+  ],
+  "facts": [
+    {
+      "status": "observed_exploratory",
+      "claim": "固定CF top20/顺序/minmax分数时，正确summary相对none的NDCG增量未建立。",
+      "reader": "qwen3b",
+      "delta": -0.0282066821,
+      "ci95": [
+        -0.0988740598,
+        0.037043132
+      ],
+      "n": 64
+    },
+    {
+      "status": "observed_exploratory",
+      "claim": "同一条件，7B也未建立摘要增量。",
+      "reader": "qwen7b",
+      "delta": -0.0274236103,
+      "ci95": [
+        -0.0911702022,
+        0.0375028796
+      ],
+      "n": 64
+    },
+    {
+      "status": "observed_exploratory",
+      "claim": "E2正确summary相对wrong/generic的NDCG均未在当前三比较Holm校正范围内建立优势。"
+    },
+    {
+      "status": "observed_exploratory",
+      "claim": "3B展示分数的NDCG主效应为+0.10150，CI[0.05666,0.15607]；它不证明模型仅复制工具。"
+    },
+    {
+      "status": "local_inventory",
+      "claim": "当前SVD不能代表所有成熟工具；旧SASRec checkpoint切分不符，需重训。"
+    }
+  ],
+  "unsupported_inferences": [
+    "摘要无显著收益，不等于摘要无信息，也不等于CF已编码全部个人信息。",
+    "事实列表胜摘要不必是写入损失：可能是长度、选取或格式变化。",
+    "正确记忆只胜错用户不够；须同时与none/generic比较。",
+    "OOV用户组更好不证明OOV机制：时间、活动、漂移都可混杂。",
+    "高评分子集更好不证明真实用户满意度提升。",
+    "不同reader方向不同不隔离模型规模效应。",
+    "无显著差异不等于非劣；宽区间不等于无效。",
+    "结果上找到好分组不证明可部署路由；路由只能用预测前特征并独立确认。"
+  ],
+  "prior_art_updates": [
+    {
+      "key": "production_profiles",
+      "title": "When LLM-Based User Profiling Adds Value in Production Streaming Recommendation",
+      "urls": [
+        "https://arxiv.org/abs/2609.27183",
+        "https://arxiv.org/html/2609.27183"
+      ],
+      "status": "2026-09-23预印本",
+      "inspected": "正文3.1–3.2、4.1–4.2",
+      "evidence": "在相同SBERT/MLP基础上把数值聚合与LLM文本profile、时间分解做四格比较，报告行为分组、准确率和覆盖/新颖性权衡。",
+      "inference": "何时摘要有用、总体负效应但特定群体获益已有直接近邻。我们的潜在差别是固定工具输出后的个人信息增量。",
+      "missing_not_absent": "所读部分未见matched identity swaps或固定CF数值输出的事实删后恢复。"
+    },
+    {
+      "key": "recpo",
+      "title": "What Makes LLMs Effective Sequential Recommenders? A Study on Preference Intensity and Temporal Context",
+      "urls": [
+        "https://aclanthology.org/2026.acl-long.656/",
+        "https://aclanthology.org/2026.acl-long.656.pdf"
+      ],
+      "status": "ACL2026",
+      "inspected": "正文2–3、附录E.1",
+      "evidence": "完整/过滤历史×有/无评分四格；训练偏好强度与时间敏感RecPO。明确以4–5星下一目标评估，并保留所有历史评分。",
+      "inference": "负反馈、结构强度、next-favorable目标已有覆盖。next-review与推荐指令错位应优先作为有效性审计。"
+    },
+    {
+      "key": "harp",
+      "title": "HARP: Training-Free Dual-Profile Agentic Communication for LLM-Based Recommendation",
+      "urls": [
+        "https://arxiv.org/abs/2611.05319",
+        "https://arxiv.org/html/2611.05319"
+      ],
+      "status": "2026-11-03预印本；作者称NeurIPS2026接收，本审查未独立核验会议名录",
+      "inspected": "3.3、4.3、C.3、D.4、E.5、E.9",
+      "evidence": "对照profile用于检索与进入reranker；讨论有限预算内profile挤占协同记忆，并做逐用户gain/regret及组件归因。",
+      "inference": "检索/提示位置、预算机会成本、局部互补都不能单独当新贡献。所读部分未见matched memory identity swaps加固定数值CF scores/order；其部分错误原因属结果分桶而非随机干预。"
+    },
+    {
+      "key": "lupe",
+      "title": "LUPE: Long-History User Profile Evolution for LLM-based Recommendation",
+      "urls": [
+        "https://aclanthology.org/2026.findings-emnlp.338/"
+      ],
+      "status": "Findings EMNLP2026",
+      "inspected": "原始摘要",
+      "evidence": "按时间块维护profile，以冻结下游推荐器反馈训练更新，研究长期异质历史。",
+      "inference": "早期偏好过压缩与profile演化不是新问题。"
+    },
+    {
+      "key": "bandit_evaluation",
+      "title": "On the Value of Bandit Feedback for Offline Recommender System Evaluation",
+      "urls": [
+        "https://arxiv.org/abs/1907.12384"
+      ],
+      "status": "2019预印本",
+      "inspected": "原始摘要",
+      "evidence": "区别自然下一交互预测与推荐干预效果，模拟比较next-item与bandit评估。",
+      "inference": "next-review不能冒充在线满意度，且这项局限已知。"
+    },
+    {
+      "key": "near_cold",
+      "title": "Large Language Models are Competitive Near Cold-start Recommenders for Language- and Item-based Preferences",
+      "urls": [
+        "https://arxiv.org/abs/2307.14225"
+      ],
+      "status": "RecSys2023（作者元数据）",
+      "inspected": "原始摘要",
+      "evidence": "比较语言/item偏好，采集含随机商品评分的数据，研究近冷启动。",
+      "inference": "语义补充稀疏协同并非新结论。"
+    },
+    {
+      "key": "ceillm",
+      "title": "CEILLM: Confidence-Aware Dynamic Fusion of Collaborative Embedding-Infused Large Language Models for Conversational Recommendation",
+      "urls": [
+        "https://doi.org/10.1145/3821536"
+      ],
+      "status": "TOIS2026出版社搜索结果",
+      "inspected": "出版社搜索可见摘要/正文；直接页面403",
+      "evidence": "按会话、置信度与历史深度动态融合协同和语言，覆盖冷暖用户。",
+      "inference": "按稀疏性/置信度门控已有先例。"
+    },
+    {
+      "key": "pacerec",
+      "title": "PACERec: Progressive Adaptation of LLM Item Embeddings with Collaborative Evidence for Recommendation",
+      "urls": [
+        "https://arxiv.org/abs/2611.03068"
+      ],
+      "status": "2026-11-02预印本",
+      "inspected": "原始摘要",
+      "evidence": "将高频item前序行为迁移到语义表示，服务长尾历史建模与候选评分。",
+      "inference": "未知ID与语义补位不是普遍首次发现。"
+    },
+    {
+      "key": "apeb",
+      "title": "APeB: Benchmarking Personalization Ability of Large Language Model Agents",
+      "urls": [
+        "https://arxiv.org/abs/2607.03162",
+        "https://arxiv.org/html/2607.03162"
+      ],
+      "status": "v3 revised 2026-10-16; author metadata says Findings EMNLP2026",
+      "inspected": "正文5.2.2、附录B.4.3–B.4.4",
+      "evidence": "固定query和candidates，对照无历史、长度匹配的其他用户历史、正确历史；另比较真实/打乱历史、长短上下文、raw history与显式偏好提取。",
+      "inference": "身份交换和删除控制已经存在；不能宣称其为新评估思想。我们可能剩余的区别是固定CF数值工具输出后的条件增量与边界，但需要更强证据。"
+    },
+    {
+      "key": "upr_reproduction",
+      "title": "Reproducing Transparent and Scrutable Recommendations: Exploring Open-Weight Models via Natural-Language User Profiles",
+      "urls": [
+        "https://arxiv.org/abs/2609.19831"
+      ],
+      "status": "2026-09-17预印本；作者称BlackBoxNLP@EMNLP2026接收",
+      "inspected": "原始摘要",
+      "evidence": "复现自然语言profile推荐并做上下文消融与反事实扰动；作者发现profile扰动改变预测评分，却没有可测的类别选择效应和排序变化，归因于rating-regression目标。",
+      "inference": "模型对profile敏感不等于有用推荐个性化，已经有相邻机制研究；不得将这一口号视为独占创新。"
+    }
+  ],
+  "inherited_coverage": [
+    {
+      "title": "Recall Ceiling",
+      "url": "https://arxiv.org/abs/2609.27953",
+      "coverage": "真实召回/强制正例、候选预算、score/rank exposure、模型规模与CF优势；应当复现基线。"
+    },
+    {
+      "title": "CoVeMem",
+      "url": "https://arxiv.org/abs/2608.26895",
+      "coverage": "协同向量记忆、候选条件历史、文本/向量和成本；接口不同不自动新颖。"
+    },
+    {
+      "title": "MemRec",
+      "url": "https://aclanthology.org/2026.acl-long.2061/",
+      "coverage": "协同文本记忆、读写筛选、成本权衡。"
+    },
+    {
+      "title": "UR4Rec",
+      "url": "https://aclanthology.org/2025.coling-main.45/",
+      "coverage": "候选相关偏好检索；只检索相关历史不新。"
+    },
+    {
+      "title": "PURE",
+      "url": "https://arxiv.org/abs/2502.14541",
+      "coverage": "增量profile、token/质量与历史分组。"
+    },
+    {
+      "title": "WhenLoss",
+      "url": "https://arxiv.org/abs/2605.24579",
+      "coverage": "固定reader分解写入/检索损失。"
+    }
+  ],
+  "candidate_claims": [
+    {
+      "id": "C1",
+      "priority": 1,
+      "status": "hypothesis_not_result",
+      "claim": "固定推荐工具输出后，具体item/反馈证据提供抽象摘要丢失的个人信息，其价值取决于同预算表示。",
+      "minimum_experiment": [
+        "固定候选、分数、顺序、别名、reader与合法输出，比较correct summary/facts/retrieval、matched wrong facts、generic、none。",
+        "同一预先选择事实集合写成prose和结构化事件；删除实体或反馈方向再恢复。事实选取不得看目标。",
+        "盲审摘要支持度、实体/反馈保留。恢复遗漏事实改善同一请求，才支持写入损失。",
+        "固定总预算，让更短记忆/none空出的token用于真实候选信息；保留零LLM成本CF直接排序。",
+        "新用户、第二reader/后端确认核心比较。"
+      ],
+      "support_requires": "正确facts同时胜none/generic/wrong，删后恢复支持机制，同预算仍有实用增量。仅有facts>summary不足。",
+      "falsifiers": [
+        "只胜更短summary：writer/payload配置差异。",
+        "只胜wrong：错误上下文有害。",
+        "facts和summary都无增量但CI宽：不确定，不能推出CF信息充分。",
+        "有信息但输给同预算候选描述：调整为机会成本边界。"
+      ],
+      "nearest": [
+        "UR4Rec",
+        "PURE",
+        "CoVeMem",
+        "WhenLoss",
+        "lupe",
+        "harp"
+      ],
+      "potential_difference": "固定数值工具先验后的用户身份敏感信息，加同事实删后恢复与预算对照的联合证据；仅为潜在增量。",
+      "downgrade": "只复现检索/raw历史优于单个粗糙摘要，则降为复现。"
+    },
+    {
+      "id": "C2",
+      "priority": 2,
+      "status": "hypothesis_not_result",
+      "claim": "文本价值来自工具不能访问的历史证据；补齐工具访问能力后，文本边际收益收缩。",
+      "definition": "OOV指训练CF item-vector vocabulary之外的历史item，不是LLM tokenizer的OOV。",
+      "minimum_experiment": [
+        "盘点自然CF-known/OOV历史、时间、元数据与样本量；不足则不强行做主张。",
+        "固定工具输出，比较OOV-only facts、匹配known facts、all facts、none，记录长度/时间/反馈混杂。",
+        "同一用户做tool visibility×text access交互；人工遮蔽只作明确标注的机制正控制。",
+        "用可编码OOV元数据的内容/混合工具补齐通路，在共同候选/顺序上检验文字增量收缩。",
+        "仅用预测前覆盖/分数特征选择读取，在新用户比较最佳固定策略与同调用率随机路由。"
+      ],
+      "support_requires": "用户内可见性×记忆交互，工具补齐后相应证据增量下降，自然OOV复核且同预算有用。",
+      "falsifiers": [
+        "组效应由近期性/活跃度解释：仅描述分组。",
+        "内容工具直接吸收所有收益且更便宜：主张应是修工具，不能说LLM必要。",
+        "补齐工具后仍同样有效：访问缺口假设不成立，需考虑表示/读取互补。",
+        "只在人工削弱工具时正向：仅正控制。"
+      ],
+      "nearest": [
+        "near_cold",
+        "CoVeMem",
+        "UR4Rec",
+        "ceillm",
+        "pacerec"
+      ],
+      "potential_difference": "从历史长度转向具体工具可见信息差，并通过通路修复检验增量消失。",
+      "downgrade": "仅称冷用户/长尾用户LLM更好，或历史长度门控，则已有大量先例。"
+    },
+    {
+      "id": "C3",
+      "priority": 3,
+      "status": "validity_hypothesis_not_result",
+      "claim": "文字记忆和工具的相对结论随next-review与next-favorable目标改变。",
+      "recommendation": "默认作为协议审计；若有稳定独立确认的接口×目标交互，再考虑新短文。",
+      "minimum_experiment": [
+        "先统计目标评分、负反馈历史和writer/reader指令。低评分分组只作描述。",
+        "预先并列next observed review和next favorable interaction；后者从同一截止时间取下一4–5星目标，中间未来历史不可进入prompt。",
+        "独立记录两个endpoint候选/目录、预测距离与资格差异，不把不同群体均值当因果。",
+        "增加目标匹配的rating-aware/positive-only CF；完整评分facts与无评分facts对照，reader指令对齐。",
+        "真实满意度需独立偏好标注或曝光日志，不能用同个LLM自评当真值。"
+      ],
+      "support_requires": "可复核的目标×方法交互或结论翻转，公平给评分后仍有残余且新用户复核。",
+      "falsifiers": [
+        "低分目标稀少/两endpoint近似：不能解释旧摘要负增量。",
+        "rating-aware CF解释全部变化：协议/基线校准问题。",
+        "仅删低评分难例提高均值：选择效应。"
+      ],
+      "nearest": [
+        "recpo",
+        "bandit_evaluation",
+        "near_cold"
+      ],
+      "potential_difference": "固定记忆接口下结论对任务目标的敏感性；已有基础很强，默认非主创新。",
+      "downgrade": "只证明ratings/negative feedback有用或next-item不等于满意度。"
+    }
+  ],
+  "decision_rules": [
+    {
+      "if": "仅score/order主导、LLM<CF",
+      "then": "已知现象复现，不临时改成新强论点。"
+    },
+    {
+      "if": "facts胜summary但未胜none或预算不匹配",
+      "then": "开发诊断，补身份/预算控制。"
+    },
+    {
+      "if": "正确facts胜none/generic/wrong且删后恢复成立",
+      "then": "优先C1，限定writer/reader/工具条件。"
+    },
+    {
+      "if": "收益来自工具不可见历史且补齐后消失",
+      "then": "优先C2；可能建议修复工具而非增加LLM。"
+    },
+    {
+      "if": "任务目标翻转但rating-aware CF解释",
+      "then": "协议审计，引用RecPO，不称LLM机制创新。"
+    },
+    {
+      "if": "强工具/多reader/新用户的增量上界低于实用阈值",
+      "then": "可考虑有功效的负结果短文，不能泛化所有个人记忆。"
+    },
+    {
+      "if": "CI仍宽",
+      "then": "补有功效核心确认或报告不确定，不靠改标题造发现。"
+    }
+  ],
+  "pending": "Await completed new-backend LLM results; E3 and covariate verdicts now included without changing historical attribution results.",
+  "post_E3_review": {
+    "date_local": "2026-11-06",
+    "status": "independent_exploratory_verdict_after_E3_before_new_backend_LLM_results",
+    "execution": {
+      "users": 64,
+      "new_logical_reader_results": 896,
+      "physical_reader_generations": 852,
+      "physical_writer_generations": 64,
+      "all_users_previously_inspected": true
+    },
+    "decisive_contrasts": [
+      {
+        "reader": "qwen3b",
+        "history_group": "all",
+        "a": "retrieved_facts128",
+        "b": "cf_minmax_none",
+        "metric": "ndcg_at_10",
+        "mean": -0.016466231272078923,
+        "ci_low": -0.0717531432944925,
+        "ci_high": 0.035337881029335085,
+        "users": 64,
+        "p_signflip_two_sided": 0.5784710764461777,
+        "signflip_replicates": 20000,
+        "p_holm": 1.0
+      },
+      {
+        "reader": "qwen3b",
+        "history_group": "all",
+        "a": "retrieved_facts128",
+        "b": "wrong_retrieved_facts128",
+        "metric": "ndcg_at_10",
+        "mean": 0.0339111238340585,
+        "ci_low": -0.037374970841768995,
+        "ci_high": 0.10119426877346524,
+        "users": 64,
+        "p_signflip_two_sided": 0.3606819659017049,
+        "signflip_replicates": 20000,
+        "p_holm": 1.0
+      },
+      {
+        "reader": "qwen3b",
+        "history_group": "all",
+        "a": "retrieved_summary128",
+        "b": "retrieved_facts128",
+        "metric": "ndcg_at_10",
+        "mean": 0.01735247529640436,
+        "ci_low": -0.03184731067438345,
+        "ci_high": 0.06994130357403004,
+        "users": 64,
+        "p_signflip_two_sided": 0.520473976301185,
+        "signflip_replicates": 20000,
+        "p_holm": 1.0
+      },
+      {
+        "reader": "qwen7b",
+        "history_group": "all",
+        "a": "retrieved_facts128",
+        "b": "cf_minmax_none",
+        "metric": "ndcg_at_10",
+        "mean": 0.0010094793021672537,
+        "ci_low": -0.029709620996459855,
+        "ci_high": 0.02950820402408378,
+        "users": 64,
+        "p_signflip_two_sided": 0.9372531373431329,
+        "signflip_replicates": 20000,
+        "p_holm": 1.0
+      },
+      {
+        "reader": "qwen7b",
+        "history_group": "all",
+        "a": "retrieved_facts128",
+        "b": "wrong_retrieved_facts128",
+        "metric": "ndcg_at_10",
+        "mean": 0.03856963265467271,
+        "ci_low": 0.013309977711816369,
+        "ci_high": 0.07027312776049224,
+        "users": 64,
+        "p_signflip_two_sided": 0.006549672516374182,
+        "signflip_replicates": 20000,
+        "p_holm": 0.05894705264736763
+      },
+      {
+        "reader": "qwen7b",
+        "history_group": "all",
+        "a": "retrieved_summary128",
+        "b": "retrieved_facts128",
+        "metric": "ndcg_at_10",
+        "mean": 0.016799269189677113,
+        "ci_low": -0.041573002719674707,
+        "ci_high": 0.075348917568656,
+        "users": 64,
+        "p_signflip_two_sided": 0.5813709314534273,
+        "signflip_replicates": 20000,
+        "p_holm": 1.0
+      }
+    ],
+    "protocol_limits": [
+      "64/128是memory payload上限，实际总input不相等，因此尚不是固定总token预算证明。",
+      "facts/prose含相同事件；retrieved summary由相同输入事实生成，但不等于摘要保留所有相同事实。",
+      "wrong donor与真实facts平均token数接近，不保证逐用户长度、事件数完全相等；donor在结果前冻结。",
+      "每reader/metric/stratum的九比较Holm，不是所有探索分析全局校正；新用户确认尚未做。"
+    ],
+    "covariate_evidence": {
+      "users_with_any_oov": 1,
+      "mean_cf_history_coverage": 0.998046875,
+      "total_oov_events": 1,
+      "target_rating_counts": {
+        "1.0": 2,
+        "2.0": 4,
+        "3.0": 10,
+        "4.0": 17,
+        "5.0": 31
+      },
+      "target_semantics": "The label is the next observed review, including neutral/negative reviews. Target rating is unknown at query time. Positive-target subsets change the evaluation population and cannot be used to select memories, candidates or routing.",
+      "cf_semantics": "Both training matrix and user state weight each observed event by rating/5; 1-2 star feedback has positive coefficients, not signed dislike. OOV events add no embedding and still enter the averaging denominator. This is an implicit interaction projection, not an explicit preference/dislike model.",
+      "lexical_fidelity_caution": "Exact normalized brand/full-title retention and negative lexeme/rating syntax are proxies only. Missing exact matches may be paraphrases; a negative word may describe an unsupported claim. No semantic fidelity or hallucination rate is estimated."
+    },
+    "claim_verdicts": [
+      {
+        "id": "C1",
+        "verdict": "not_supported_by_this_batch_not_proven_false",
+        "reason": "retrieved facts相对none在3B为负、7B近零；其CI均跨0。相同输入事实生成的summary相对facts两reader点估计反而约+0.017、CI跨0。不能把现有摘要负增量归因为已经证实的写入损失。",
+        "scope_action": "从当前主贡献撤下“抽象摘要丢失有用个人信息”的结论；保留为未证实机制。不要再无限扩充writer提示以挑正结果。"
+      },
+      {
+        "id": "C2",
+        "verdict": "not_identifiable_in_current_cohort",
+        "reason": "64人只有1人1条CF-vocabulary外历史，用户平均覆盖99.8047%；缺乏访问盲区变化。",
+        "scope_action": "本批不能支持OOV机制。若未来特意研究OOV，应换适合的自然新item样本，并独立声明新问题；不能人工削弱工具后冒充当前数据发现。"
+      },
+      {
+        "id": "C3",
+        "verdict": "validity_caveat_not_established_new_explanation",
+        "reason": "48个目标4–5星、16个1–3星；CF rating/5并非signed dislike模型。目标评分切片为结果后敏感性，不是新的next-favorable实验，也不证明满意度。",
+        "scope_action": "明确next-review scope；正目标上仍无稳定增益，不能用删除低分目标挽救原主张。交互CI与目标匹配基线仍需完整报告。"
+      }
+    ],
+    "new_candidate": {
+      "id": "C4",
+      "label": "Identity sensitivity is not incremental recommendation utility",
+      "status": "exploratory_boundary_hypothesis_not_established_novel_contribution",
+      "observation": "Qwen7B correct facts - wrong facts = 0.03856963，可恒等分解为 correct facts - none = 0.00100948 与 none - wrong facts = 0.03756015。点估计上的差主要是wrong下降。",
+      "statistics_caution": "correct-wrong的未校正CI为[0.01331,0.07027]，但九比较Holm p=0.058947；不能省略校正后结果称显著。none-wrong的上述差值是算术均值，不在此冒充独立检验。",
+      "novelty_caution": "恒等分解不新；APeB已有正确/错用户/无历史控制，UPR复现已有扰动敏感性不等于有用排序的近邻。可能的增量仅是推荐工具条件下的稳健经验边界。",
+      "minimum_confirmation": [
+        "冻结一个主reader、一个强且时间合法backend、一个事实选取规则；在未见用户上比较none/correct/wrong/generic。",
+        "每用户多个预先匹配随机donor，先在用户内平均，再做用户级配对分析；不把donor次数当独立用户。",
+        "主检验分别为correct-none的实用增益/非劣和none-wrong的干扰损失；不可只报告correct-wrong。",
+        "以开发差值估计功效并冻结实用阈值，不能事后选0.03因为7B CI恰好落在其内。",
+        "复核强backend输出和另一reader后，才写是否为工具条件下的稳定边界。"
+      ],
+      "stop_condition": "若新用户上correct增量足够大，则不坚持干扰解释；若所有CI宽，则不把无显著写成无效。"
+    },
+    "what_can_be_written_now": [
+      "在这些已观察开发用户、固定CF shortlist和两个Qwen reader下，增加抽象摘要或检索具体事实尚未建立相对无记忆重排的可靠增量。",
+      "将摘要换成具体事实未支持我们提出的写入损失解释；用相同事实生成的更短摘要也没有观察到一致劣势。",
+      "7B对匹配/错用户事实的差异提示上下文干扰值得审查，但它不能作为正确记忆有用的证据。",
+      "当前候选条件化实验不能代表真实检索或在线用户满意度，用户样本及元数据限制继续有效。"
+    ],
+    "what_must_not_be_written": [
+      "个人记忆无用，CF已包含全部用户信息，或摘要必然有害。",
+      "facts/recent/summary某一行最高即证明该方法优越；这些最佳点没有预先设为主比较。",
+      "相同记忆上限等于相同总成本；非显著等于质量相近。",
+      "OOV残余信号解释本批结果。",
+      "correct-vs-wrong证明了个人记忆质量增益，或Holm 0.0589可以略去。",
+      "SASRec在613个旧目标的更好均值自动证明文字记忆边际价值随工具增强降低。"
+    ],
+    "recommended_paper_scope_now": {
+      "type": "controlled exploratory audit; no positive method claim yet",
+      "working_title": "Does Personal Memory Add Value Beyond Ranking Scores? A Controlled Pilot",
+      "central_question": "将个人上下文敏感性、正确信息的边际推荐效用、以及上下文干扰分开测量。",
+      "publication_readiness": "尚不足以宣称已经找到独立且充分的新论点。当前可形成透明的workshop pilot/复现审计；若要更强研究贡献，需新用户确认稳定的工具条件边界或另一个可识别机制。",
+      "pending_backend": "384个新backend接口调用仍在进行；必须等其结果决定是否存在memory×backend交互。"
+    },
+    "next_priority": "先完成正在运行的强backend接口对照；然后仅选择2–3个核心比较做未见用户确认。暂停扩大摘要/检索技巧网格和OOV主线。"
+  }
+}

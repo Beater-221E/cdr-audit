@@ -1,0 +1,10 @@
+{
+  "status": "Synthetic diagnostic specified after observing D1/D2 main and metadata-interaction results; not independent confirmation.",
+  "filler": " unknown",
+  "filler_token_id": 9788,
+  "fixed": "Same candidates, aliases, numeric scores, display order, system prompt, request and no personal memory.",
+  "matching": "Each candidate row including its original newline terminator has exactly the original token count. Complete serialized chat input is exactly matched for both readers.",
+  "boundary_caveat": "Bare description token counts can differ by one because the original closing bracket merges with a newline whereas unknown does not. The recorded per-row adjustment corrects this BPE boundary effect; bare descriptions are not falsely described as exactly matched.",
+  "remaining_confound": "The filler itself is new synthetic text, and per-item token lengths are preserved. This controls total length, not every effect of placeholder meaning, position or language.",
+  "tests": "For each reader/metric: four padded-minus-aligned, four padded-minus-omitted, padded crossed-minus-matched, and its difference from aligned and omitted. One post-scan Holm family of 44 across both readers and both metrics."
+}

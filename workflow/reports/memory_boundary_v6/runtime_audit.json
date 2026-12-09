@@ -1,0 +1,198 @@
+{
+  "audit": "outcome-blind runtime and provider-usage audit",
+  "network_calls": 0,
+  "model_inference_calls": 0,
+  "recommendation_outcomes_read": false,
+  "reader_done_files_read": false,
+  "prepared_cases_read": false,
+  "exclusions": [
+    "smoke",
+    "api_initial_attempt",
+    "all results.jsonl",
+    "reader DONE.json"
+  ],
+  "accounting_note": "Totals sum known reported provider usage; unknown-cost attempts cannot establish a complete bill. Reasoning is included in completion, and cached input is not subtracted.",
+  "live_reader_note": "Each shard uses a fixed completed-call snapshot. Later calls and in-flight attempts are excluded. Format validity is checked against supplied aliases without relevance labels.",
+  "shards": [
+    {
+      "path": "runs/memory_boundary_v6/llm/writer/shard_0",
+      "stage": "writer",
+      "snapshot_started_utc": "2026-11-07T06:16:40.604779+00:00",
+      "snapshot_finished_utc": "2026-11-07T06:17:30.217887+00:00",
+      "config_sha256": "a91d69e3749e7402cd701e10828601a1877842b5e9d3d9ae87de19f89bffbf1d",
+      "selected_jobs": 2851,
+      "completed_cache_records": 2851,
+      "pending_cache_folders_at_snapshot": 0,
+      "formal_config": {
+        "model": "api-glm-5.3",
+        "concurrency": 6,
+        "requests_per_minute": 90.0,
+        "http_retries": 3,
+        "code_sha256": "03dd5ad6deee4626bf5b675980ef4479a1a9cf8066a734989f6b48c7458fd9f9"
+      },
+      "provider_usage_totals": {
+        "input_tokens": 1125926,
+        "output_tokens": 195908,
+        "total_tokens": 1321834,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 57344,
+        "unknown_cost_attempts": 5128,
+        "hit_output_cap": 0
+      },
+      "distributions": {
+        "status": {
+          "ok": 2851
+        },
+        "requested_model": {
+          "api-glm-5.3": 2851
+        },
+        "returned_model": {
+          "api-glm-5.3": 2851
+        },
+        "system_fingerprint": {
+          "vllm-0.32.1rc1.dev555+geca54bd1d-tp8-ep-21775510": 2851
+        },
+        "finish_reason": {
+          "stop": 2851
+        },
+        "attempt_count": {
+          "3": 2542,
+          "1": 265,
+          "2": 44
+        },
+        "ranking_format": {},
+        "format_error": {},
+        "http_status": {
+          "429": 5128,
+          "200": 2851
+        },
+        "attempt_status": {
+          "retryable_error": 5128,
+          "response_saved": 2851
+        },
+        "unknown_cost_cause": {
+          "429": 5128
+        },
+        "unknown_cost_era": {
+          "legacy_before_rate_gate": 5128
+        },
+        "rate_header_names": {
+          "x-litellm-key-rpm-limit": 2757,
+          "x-ratelimit-remaining-requests": 2757,
+          "x-ratelimit-limit-requests": 2757
+        },
+        "reasoning_tokens": {
+          "0": 2851
+        },
+        "attempt_era": {
+          "legacy_before_rate_gate": 5222,
+          "rate_governed": 2757
+        },
+        "usage_missing_field": {},
+        "visible_alias_count": {}
+      },
+      "preserved_prior_terminal_records": 2542,
+      "attempt_records": 7979,
+      "writer_export_ledger_checked": true,
+      "rate_gate_observation": {
+        "governed_attempts": 2757,
+        "minimum_start_gap_seconds": 0.6666765213012695,
+        "expected_gap_seconds": 0.6666666666666666,
+        "start_gaps_below_expected_minus_10ms": 0,
+        "max_observed_starts_in_60_seconds": 90,
+        "note": "Wall-clock diagnostics on completed-call attempts only; legacy starts excluded. In-flight attempts are not counted."
+      },
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "path": "runs/memory_boundary_v6/llm/glm53/shard_0",
+      "stage": "reader",
+      "snapshot_started_utc": "2026-11-07T06:17:30.505854+00:00",
+      "snapshot_finished_utc": "2026-11-07T06:17:48.605445+00:00",
+      "config_sha256": "b9c9906cc86da00c232ae1f2d27640a1ebae6dba33cbbfb96f61349943deeb9b",
+      "selected_jobs": 8608,
+      "completed_cache_records": 1017,
+      "pending_cache_folders_at_snapshot": 5,
+      "formal_config": {
+        "model": "api-glm-5.3",
+        "concurrency": 6,
+        "requests_per_minute": 90.0,
+        "http_retries": 1,
+        "code_sha256": "21dadaff6775be6f9965637e79bb23be431aedbc636bb2201f51224b13a291c0"
+      },
+      "provider_usage_totals": {
+        "input_tokens": 1195487,
+        "output_tokens": 40882,
+        "total_tokens": 1236369,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 65024,
+        "unknown_cost_attempts": 0,
+        "hit_output_cap": 0
+      },
+      "distributions": {
+        "status": {
+          "ok": 1017
+        },
+        "requested_model": {
+          "api-glm-5.3": 1017
+        },
+        "returned_model": {
+          "api-glm-5.3": 1017
+        },
+        "system_fingerprint": {
+          "vllm-0.32.1rc1.dev555+geca54bd1d-tp8-ep-21775510": 1017
+        },
+        "finish_reason": {
+          "stop": 1017
+        },
+        "attempt_count": {
+          "1": 1017
+        },
+        "ranking_format": {
+          "json": 967,
+          "bare_alias_array": 50
+        },
+        "format_error": {},
+        "http_status": {
+          "200": 1017
+        },
+        "attempt_status": {
+          "response_saved": 1017
+        },
+        "unknown_cost_cause": {},
+        "unknown_cost_era": {},
+        "rate_header_names": {
+          "x-litellm-key-rpm-limit": 1017,
+          "x-ratelimit-remaining-requests": 1017,
+          "x-ratelimit-limit-requests": 1017
+        },
+        "reasoning_tokens": {
+          "0": 1017
+        },
+        "attempt_era": {
+          "rate_governed": 1017
+        },
+        "usage_missing_field": {},
+        "visible_alias_count": {
+          "20": 930,
+          "50": 87
+        }
+      },
+      "preserved_prior_terminal_records": 0,
+      "attempt_records": 1017,
+      "writer_export_ledger_checked": false,
+      "rate_gate_observation": {
+        "governed_attempts": 1017,
+        "minimum_start_gap_seconds": 0.6667089462280273,
+        "expected_gap_seconds": 0.6666666666666666,
+        "start_gaps_below_expected_minus_10ms": 0,
+        "max_observed_starts_in_60_seconds": 90,
+        "note": "Wall-clock diagnostics on completed-call attempts only; legacy starts excluded. In-flight attempts are not counted."
+      },
+      "errors": [],
+      "status": "passed"
+    }
+  ],
+  "status": "passed"
+}

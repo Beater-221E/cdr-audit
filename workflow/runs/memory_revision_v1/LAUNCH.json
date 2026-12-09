@@ -1,0 +1,12 @@
+{
+  "pid": 200942,
+  "started_utc": "2026-11-15T07:02:32.418903+00:00",
+  "host": "user-1928703",
+  "freeze_sha256": "d1f1658c92bc704a257d07f37fa785e81ccd50d26ed76333f3846772e5936bb7",
+  "background_log": "/home/user/agent4rec/runs/memory_revision_v1/background.log",
+  "formal_reader_budget": 2520,
+  "technical_reader_budget": 6,
+  "writer_budget": 0,
+  "automatic_analysis": true,
+  "automatic_retry": false
+}

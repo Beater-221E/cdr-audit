@@ -1,0 +1,74 @@
+{
+  "version": "evidence-coverage-v7-final-preparation-1",
+  "protocol_version": "evidence-coverage-v7-design-2",
+  "status": "frozen_before_training_and_reader_outcomes",
+  "cutoff": 1609459200,
+  "shared_users": 10901,
+  "original_bank_users": 4408,
+  "additional_bank_users": 5000,
+  "heldout_bank_users": 9408,
+  "prior_evaluated_users": 1680,
+  "prior_evaluated_shared_users": 1600,
+  "training_events": 1012042,
+  "training_users": 164354,
+  "warm_items": 64725,
+  "warm_items_by_domain": {
+    "Industrial_and_Scientific": 15114,
+    "Office_Products": 49611
+  },
+  "max_train_timestamp": 1609459189,
+  "development_users": 96,
+  "eligible_old_v6_by_domain": {
+    "Industrial_and_Scientific": 375,
+    "Office_Products": 373
+  },
+  "fresh_eligible_users": 2563,
+  "fresh_eligible_by_domain": {
+    "Industrial_and_Scientific": 1209,
+    "Office_Products": 1354
+  },
+  "confirmation_domain_weights": {
+    "Industrial_and_Scientific": 0.47171283651970347,
+    "Office_Products": 0.5282871634802965
+  },
+  "training_query_user_overlap": 0,
+  "confirmation_prior_user_overlap": 0,
+  "original_v6_target_changed_development_users": 11,
+  "duplicate_interactions_removed": {
+    "Industrial_and_Scientific": 6898,
+    "Office_Products": 24411
+  },
+  "skipped_candidate_events": {
+    "cold_target": 22369,
+    "fewer_than_two_warm_prefix_items": 1279,
+    "repeat_target": 25
+  },
+  "candidate_seed": "coverage-v7-negative-pool-20261107|user_id",
+  "candidate_count": 50,
+  "target_rule": "First eligible post-cutoff positive singleton-timestamp interaction with an unseen warm item, preceded by at least two distinct warm target-domain history items; retain all earlier events in the strict history prefix.",
+  "input_sha256": {
+    "configs/evidence_coverage_v7_protocol.json": "64c6fac68d16ed267cbfd8345bf8d3b787e60c872eccd1388cf48e646cd9b632",
+    "runs/prepared/requests.json": "2c3d05931a0fcc11b1d97dc51334cc1aae5bc8a2b2f36c70ea59cd96d09b11d9",
+    "runs/mechanism_v2/prepared/requests.json": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+    "runs/mechanism_v2/prepared_e3/requests.json": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+    "runs/mechanism_v2/backend_followup/prepared/requests.json": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+    "runs/mechanism_v2/provenance_cross/prepared/requests.json": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+    "runs/attribution_v1/prepared/requests.json": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+    "runs/discovery_v3/llm/prepared/requests.json": "0f543f25c765fd145cdfff6d5aabf8d41a978139c4060ad6fa72698e9eacd976",
+    "runs/verification_v5/prepared/requests.json": "cd4cb057d0a48736e83482ebce59b2e1120fdaf40d991a1bdae0fd64fb67cb3f",
+    "runs/memory_boundary_v6/prepared/requests.json": "621fe6456e570149c618394831db5990c7cc734d3b6120e1c3078c64f6fb67b5",
+    "../llm4rec-bias-Integrated/data/processed/amazon23/Industrial_and_Scientific/interactions.jsonl": "a57fbb873083c28898d2e7e27dcb5cd78f36be1d218b4be7359477e6684a7b8e",
+    "../llm4rec-bias-Integrated/data/processed/amazon23/Office_Products/interactions.jsonl": "85b289e401f67d4f85f4ea3a3b7475524906f47046530610a509a76b66fcddce",
+    "runs/verification_v5/prepared/heldout_users.json": "da2d3d34bbbbb2334468e723811a8c5a895c6dea144350d470cb58e142b0ba9e",
+    "../llm4rec-bias-Integrated/data/processed/amazon23/Industrial_and_Scientific/item_meta.json": "e8338bc939055464404f19c468e5b27b9804265240872c6bc6aa46c6a4b471ee",
+    "../llm4rec-bias-Integrated/data/processed/amazon23/Office_Products/item_meta.json": "0a8119496f68162ba90fcb88cb533c7de1f9786686fab6e7472f3314bd8e5440"
+  },
+  "code_sha256": {
+    "/home/user/agent4rec/scripts/prepare_evidence_coverage.py": "5b6dd646d0810f986baf868070506a5fe53d2b4b718208bf0076d7b2008fbc2d",
+    "scripts/prepare_verification_v5.py": "189710e9841f890e34b22a79bf9a3d6460bbcfe7069646bbc0161c7a6282a753",
+    "personal_rec/evidence_coverage.py": "0ccfcf23ed54f09cac5bfb7dbe5e9f41a08e7367a9d0da42131e9a9024c4701a"
+  },
+  "training_performed": false,
+  "new_api_calls": 0,
+  "elapsed_seconds": 27.0496445056051
+}

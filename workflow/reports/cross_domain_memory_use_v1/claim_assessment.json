@@ -1,0 +1,935 @@
+{
+  "state": "complete",
+  "updated_utc": "2026-11-12T10:28:48.150420+00:00",
+  "analysis_phase": "confirmation",
+  "users": 840,
+  "assessment": {
+    "verdict": "证据未定，不能认定原论点成立",
+    "statements": [
+      "唯一主比较 J 的区间高于零：同一份源域摘要在两条冻结管线中的增量不同，且 LLM 一侧的增量更大。",
+      "LM−L0 尚不确定，不能预先保留“记忆帮助 LLM”的表述。",
+      "LM−C 为负：摘要 reader 仍低于直接 CF，reader 内部的改善不能当成对 CF 的净收益。",
+      "BM−C 的上界低于 +0.01：在固定 0.5 RRF 下，未出现达到预定幅度的正增益；范围仅限该融合方式。",
+      "开发集选出的摘要融合权重为零，竞争性结果按构造等同于 CF。这反映该开发集选择程序退回 CF，不能证明编码器或记忆普遍无效。"
+    ],
+    "inference_warning": "J 是唯一预先指定的主比较，其余 95% 区间为解释性或敏感性证据；不是多个独立确证检验。"
+  },
+  "integrity": {
+    "passed": true,
+    "errors": [],
+    "confirmed_users": 840,
+    "client_calls": 4200,
+    "source_target_same_item_users": 0,
+    "all_actual_reader_payloads_checked": true,
+    "writer_source_and_encoder_text_equality_checked": true,
+    "token_chunk_coverage_checked": true,
+    "independent_server_log_reconciliation": false,
+    "summary_factuality_manually_verified": false
+  },
+  "effects": {
+    "J": {
+      "estimate": 0.08275405295086768,
+      "ci95": [
+        0.062437524362390875,
+        0.10377285174005543
+      ],
+      "user_equivalent_variance": 0.09391920738620042,
+      "role": "sole_primary",
+      "description": "正增益；仍需结合幅度与比较对象",
+      "meaningful_positive_gain_excluded": false,
+      "interval_within_plusminus_margin": false
+    },
+    "I": {
+      "estimate": 0.009421640938610412,
+      "ci95": [
+        -0.007258280183103673,
+        0.02583066905424587
+      ],
+      "user_equivalent_variance": 0.06085345644645841,
+      "role": "explanatory",
+      "description": "区间包含零，方向未确定",
+      "meaningful_positive_gain_excluded": false,
+      "interval_within_plusminus_margin": false
+    },
+    "LM-L0": {
+      "estimate": -0.006257652869964793,
+      "ci95": [
+        -0.013803250628717062,
+        0.0007875267469776823
+      ],
+      "user_equivalent_variance": 0.011824140117520542,
+      "role": "explanatory",
+      "description": "区间包含零，方向未确定",
+      "meaningful_positive_gain_excluded": true,
+      "interval_within_plusminus_margin": false
+    },
+    "LM-C": {
+      "estimate": -0.00932193532273378,
+      "ci95": [
+        -0.017954716398909814,
+        -0.001206037373373537
+      ],
+      "user_equivalent_variance": 0.015405106497602157,
+      "role": "explanatory",
+      "description": "负增益",
+      "meaningful_positive_gain_excluded": true,
+      "interval_within_plusminus_margin": false
+    },
+    "BM-C": {
+      "estimate": -0.08901170582083241,
+      "ci95": [
+        -0.10988984486839883,
+        -0.06879256886001886
+      ],
+      "user_equivalent_variance": 0.09203317650913134,
+      "role": "explanatory",
+      "description": "负增益",
+      "meaningful_positive_gain_excluded": true,
+      "interval_within_plusminus_margin": false
+    },
+    "LF-L0": {
+      "estimate": 0.002905117548147801,
+      "ci95": [
+        -0.0026326465951634014,
+        0.008274756905139673
+      ],
+      "user_equivalent_variance": 0.006675074961429335,
+      "role": "explanatory",
+      "description": "区间包含零，方向未确定",
+      "meaningful_positive_gain_excluded": true,
+      "interval_within_plusminus_margin": true
+    },
+    "BF-C": {
+      "estimate": -0.07042729446410946,
+      "ci95": [
+        -0.09122890961122868,
+        -0.04964702579691918
+      ],
+      "user_equivalent_variance": 0.09508283378910792,
+      "role": "explanatory",
+      "description": "负增益",
+      "meaningful_positive_gain_excluded": true,
+      "interval_within_plusminus_margin": false
+    },
+    "LM-LF": {
+      "estimate": -0.009162770418112592,
+      "ci95": [
+        -0.015886613801594403,
+        -0.00289806944726056
+      ],
+      "user_equivalent_variance": 0.00910564771872118,
+      "role": "explanatory",
+      "description": "负增益",
+      "meaningful_positive_gain_excluded": true,
+      "interval_within_plusminus_margin": false
+    },
+    "BM-BF": {
+      "estimate": -0.01858441135672301,
+      "ci95": [
+        -0.034452096006595705,
+        -0.0028440955574733436
+      ],
+      "user_equivalent_variance": 0.05425951574802754,
+      "role": "explanatory",
+      "description": "负增益",
+      "meaningful_positive_gain_excluded": true,
+      "interval_within_plusminus_margin": false
+    },
+    "LM-LD": {
+      "estimate": -0.0004189233206480303,
+      "ci95": [
+        -0.006387384555582061,
+        0.0053447366438629075
+      ],
+      "user_equivalent_variance": 0.007376910429867262,
+      "role": "explanatory",
+      "description": "区间包含零，方向未确定",
+      "meaningful_positive_gain_excluded": true,
+      "interval_within_plusminus_margin": true
+    },
+    "BM-BD": {
+      "estimate": -0.003400247724201767,
+      "ci95": [
+        -0.0171754684465065,
+        0.010842250411777533
+      ],
+      "user_equivalent_variance": 0.042949413931087144,
+      "role": "explanatory",
+      "description": "区间包含零，方向未确定",
+      "meaningful_positive_gain_excluded": false,
+      "interval_within_plusminus_margin": false
+    }
+  },
+  "method_means": {
+    "C": {
+      "ndcg10": 0.23672009236497063,
+      "hr10": 0.3880952380952381
+    },
+    "L0": {
+      "ndcg10": 0.23365580991220164,
+      "hr10": 0.38095238095238093
+    },
+    "LF": {
+      "ndcg10": 0.23656092746034946,
+      "hr10": 0.3952380952380952
+    },
+    "LM": {
+      "ndcg10": 0.22739815704223684,
+      "hr10": 0.3761904761904762
+    },
+    "BF": {
+      "ndcg10": 0.16629279790086118,
+      "hr10": 0.319047619047619
+    },
+    "BM": {
+      "ndcg10": 0.14770838654413815,
+      "hr10": 0.2857142857142857
+    },
+    "LD": {
+      "ndcg10": 0.22781708036288487,
+      "hr10": 0.3761904761904762
+    },
+    "BD": {
+      "ndcg10": 0.15110863426833993,
+      "hr10": 0.3047619047619048
+    }
+  },
+  "competitive": {
+    "dev_chosen_lambda": {
+      "F": 0,
+      "M": 0
+    },
+    "effects": {
+      "BM_competitive-C": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "user_equivalent_variance": 0.0,
+        "role": "additional_competitive_explanatory"
+      },
+      "BF_competitive-C": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "user_equivalent_variance": 0.0,
+        "role": "additional_competitive_explanatory"
+      },
+      "J_competitive": {
+        "estimate": -0.006257652869964793,
+        "ci95": [
+          -0.013803250628717062,
+          0.0007875267469776809
+        ],
+        "user_equivalent_variance": 0.011824140117520542,
+        "role": "additional_competitive_explanatory"
+      }
+    },
+    "zero_weight_is_structural_identity_not_memory_test": true
+  },
+  "interpretation_notes": [
+    "I 的区间包含零，尚不能把使用方式差异归因于摘要处理本身；原文也可能产生类似模式。",
+    "真实/错配记忆不足以单独证明个人偏好迁移；错配可能只是造成损害，必须同时看无源基线。",
+    "6 名确认用户受本人或 donor 摘要回退影响；主结果保留，另外报告无回退子集。",
+    "服务响应中的实际 token 与客户端账本已核对；尚未独立核对服务端全局物理日志。摘要格式合格不等于事实忠实性已验证。",
+    "所有分解、调优融合、分域和有效子集区间用于解释；不取代唯一主比较 J，也不通过筛选子集挑选有利结果。"
+  ],
+  "by_domain": {
+    "Industrial_and_Scientific": {
+      "users": 368,
+      "methods": {
+        "C": {
+          "ndcg10": 0.19733673042562633,
+          "hr10": 0.35597826086956524
+        },
+        "L0": {
+          "ndcg10": 0.20032613838745722,
+          "hr10": 0.3532608695652174
+        },
+        "LF": {
+          "ndcg10": 0.1995875113661331,
+          "hr10": 0.35597826086956524
+        },
+        "LM": {
+          "ndcg10": 0.1899188178601161,
+          "hr10": 0.3451086956521739
+        },
+        "BF": {
+          "ndcg10": 0.14759093213333732,
+          "hr10": 0.28532608695652173
+        },
+        "BM": {
+          "ndcg10": 0.12028091416236938,
+          "hr10": 0.25271739130434784
+        },
+        "LD": {
+          "ndcg10": 0.18655672979835358,
+          "hr10": 0.33695652173913043
+        },
+        "BD": {
+          "ndcg10": 0.12963606529832544,
+          "hr10": 0.27717391304347827
+        }
+      },
+      "effects": {
+        "J": {
+          "estimate": 0.06664849573591582,
+          "ci95": [
+            0.03868139148877362,
+            0.09613137833295717
+          ],
+          "user_equivalent_variance": 0.0784546734336072,
+          "role": "sole_primary"
+        },
+        "I": {
+          "estimate": 0.017641324464950953,
+          "ci95": [
+            -0.00549307584623751,
+            0.0406289831742575
+          ],
+          "user_equivalent_variance": 0.05100232951169023,
+          "role": "explanatory"
+        },
+        "LM-L0": {
+          "estimate": -0.010407320527341087,
+          "ci95": [
+            -0.02377070038910037,
+            0.0013546496965772864
+          ],
+          "user_equivalent_variance": 0.01504364272022056,
+          "role": "explanatory"
+        },
+        "LM-C": {
+          "estimate": -0.007417912565510206,
+          "ci95": [
+            -0.021243819058195834,
+            0.005341272865229932
+          ],
+          "user_equivalent_variance": 0.016880327198096748,
+          "role": "explanatory"
+        },
+        "BM-C": {
+          "estimate": -0.07705581626325687,
+          "ci95": [
+            -0.10745775493594693,
+            -0.04870155980443964
+          ],
+          "user_equivalent_variance": 0.08207391258856317,
+          "role": "explanatory"
+        },
+        "LF-L0": {
+          "estimate": -0.0007386270213241191,
+          "ci95": [
+            -0.00930650139018637,
+            0.006991583514611086
+          ],
+          "user_equivalent_variance": 0.006396254932841503,
+          "role": "explanatory"
+        },
+        "BF-C": {
+          "estimate": -0.04974579829228899,
+          "ci95": [
+            -0.08048212035399696,
+            -0.019839280561154155
+          ],
+          "user_equivalent_variance": 0.08885109928211367,
+          "role": "explanatory"
+        },
+        "LM-LF": {
+          "estimate": -0.009668693506016965,
+          "ci95": [
+            -0.020480089788411506,
+            -0.0002003668663404586
+          ],
+          "user_equivalent_variance": 0.010172565822116477,
+          "role": "explanatory"
+        },
+        "BM-BF": {
+          "estimate": -0.027310017970967933,
+          "ci95": [
+            -0.048811729088099456,
+            -0.005896907254883923
+          ],
+          "user_equivalent_variance": 0.044741865292953036,
+          "role": "explanatory"
+        },
+        "LM-LD": {
+          "estimate": 0.0033620880617625387,
+          "ci95": [
+            -0.006690380879520377,
+            0.01289005938080469
+          ],
+          "user_equivalent_variance": 0.009043338534686808,
+          "role": "explanatory"
+        },
+        "BM-BD": {
+          "estimate": -0.009355151135956042,
+          "ci95": [
+            -0.0306396173167328,
+            0.01218925476505994
+          ],
+          "user_equivalent_variance": 0.044092521917931664,
+          "role": "explanatory"
+        }
+      }
+    },
+    "Office_Products": {
+      "users": 472,
+      "methods": {
+        "C": {
+          "ndcg10": 0.2674257643854764,
+          "hr10": 0.413135593220339
+        },
+        "L0": {
+          "ndcg10": 0.25964165550776513,
+          "hr10": 0.4025423728813559
+        },
+        "LF": {
+          "ndcg10": 0.26538765865245034,
+          "hr10": 0.4258474576271186
+        },
+        "LM": {
+          "ndcg10": 0.25661933674355136,
+          "hr10": 0.4004237288135593
+        },
+        "BF": {
+          "ndcg10": 0.18087391358401536,
+          "hr10": 0.3453389830508475
+        },
+        "BM": {
+          "ndcg10": 0.1690925175536528,
+          "hr10": 0.3114406779661017
+        },
+        "LD": {
+          "ndcg10": 0.25998616724370593,
+          "hr10": 0.4067796610169492
+        },
+        "BD": {
+          "ndcg10": 0.16784995922801227,
+          "hr10": 0.326271186440678
+        }
+      },
+      "effects": {
+        "J": {
+          "estimate": 0.09531092806760975,
+          "ci95": [
+            0.06650526701080946,
+            0.12525922284279217
+          ],
+          "user_equivalent_variance": 0.10530276123781888,
+          "role": "sole_primary"
+        },
+        "I": {
+          "estimate": 0.003013074121463543,
+          "ci95": [
+            -0.020471723335782826,
+            0.026196671875512712
+          ],
+          "user_equivalent_variance": 0.06544896116739089,
+          "role": "explanatory"
+        },
+        "LM-L0": {
+          "estimate": -0.003022318764213786,
+          "ci95": [
+            -0.011735911894257522,
+            0.005295671600514278
+          ],
+          "user_equivalent_variance": 0.00905283265085399,
+          "role": "explanatory"
+        },
+        "LM-C": {
+          "estimate": -0.010806427641925041,
+          "ci95": [
+            -0.02155223196893642,
+            -0.00033058326297129834
+          ],
+          "user_equivalent_variance": 0.013987446334751144,
+          "role": "explanatory"
+        },
+        "BM-C": {
+          "estimate": -0.0983332468318235,
+          "ci95": [
+            -0.12713777646717944,
+            -0.07015585684181766
+          ],
+          "user_equivalent_variance": 0.09990623535846443,
+          "role": "explanatory"
+        },
+        "LF-L0": {
+          "estimate": 0.0057460031446852295,
+          "ci95": [
+            -0.0018995814497586672,
+            0.013275602508770589
+          ],
+          "user_equivalent_variance": 0.007116551018896898,
+          "role": "explanatory"
+        },
+        "BF-C": {
+          "estimate": -0.086551850801461,
+          "ci95": [
+            -0.11577852167543842,
+            -0.057660992616049775
+          ],
+          "user_equivalent_variance": 0.10335597170214686,
+          "role": "explanatory"
+        },
+        "LM-LF": {
+          "estimate": -0.00876832190889901,
+          "ci95": [
+            -0.01698673131074783,
+            -0.0008460238370104867
+          ],
+          "user_equivalent_variance": 0.0081488338271411,
+          "role": "explanatory"
+        },
+        "BM-BF": {
+          "estimate": -0.011781396030362557,
+          "ci95": [
+            -0.03367952518634933,
+            0.010211983749363236
+          ],
+          "user_equivalent_variance": 0.05868843682357005,
+          "role": "explanatory"
+        },
+        "LM-LD": {
+          "estimate": -0.003366830500154575,
+          "ci95": [
+            -0.010479257000601558,
+            0.0029690659533088038
+          ],
+          "user_equivalent_variance": 0.005692499086941661,
+          "role": "explanatory"
+        },
+        "BM-BD": {
+          "estimate": 0.0012425583256405303,
+          "ci95": [
+            -0.016869621828240207,
+            0.02004626026181655
+          ],
+          "user_equivalent_variance": 0.04206249568761419,
+          "role": "explanatory"
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "strict_zero_sensitivity": {
+      "users": 840,
+      "effects": {
+        "J": {
+          "estimate": 0.08198763293552008,
+          "ci95": [
+            0.06202166501704236,
+            0.10327386280802744
+          ],
+          "user_equivalent_variance": 0.09398308110270157,
+          "role": "sole_primary"
+        },
+        "I": {
+          "estimate": 0.008589533790591344,
+          "ci95": [
+            -0.008334524908184242,
+            0.025357701099716037
+          ],
+          "user_equivalent_variance": 0.06251448603098848,
+          "role": "explanatory"
+        },
+        "LM-L0": {
+          "estimate": -0.007024072885312385,
+          "ci95": [
+            -0.014966595780355751,
+            0.0003741152457998199
+          ],
+          "user_equivalent_variance": 0.013148027863162543,
+          "role": "explanatory"
+        },
+        "LM-C": {
+          "estimate": -0.010512411513209969,
+          "ci95": [
+            -0.019415202564869505,
+            -0.0020328920184342486
+          ],
+          "user_equivalent_variance": 0.016586083202481408,
+          "role": "explanatory"
+        },
+        "BM-C": {
+          "estimate": -0.08901170582083241,
+          "ci95": [
+            -0.10988984486839883,
+            -0.06879256886001886
+          ],
+          "user_equivalent_variance": 0.09203317650913134,
+          "role": "explanatory"
+        },
+        "LF-L0": {
+          "estimate": 0.002970804680819278,
+          "ci95": [
+            -0.0026363176528927923,
+            0.008421898060786356
+          ],
+          "user_equivalent_variance": 0.00686915912059498,
+          "role": "explanatory"
+        },
+        "BF-C": {
+          "estimate": -0.07042729446410946,
+          "ci95": [
+            -0.09122890961122868,
+            -0.04964702579691918
+          ],
+          "user_equivalent_variance": 0.09508283378910792,
+          "role": "explanatory"
+        },
+        "LM-LF": {
+          "estimate": -0.009994877566131663,
+          "ci95": [
+            -0.01711058058704947,
+            -0.0034273626284479688
+          ],
+          "user_equivalent_variance": 0.010256530609103054,
+          "role": "explanatory"
+        },
+        "BM-BF": {
+          "estimate": -0.01858441135672301,
+          "ci95": [
+            -0.034452096006595705,
+            -0.0028440955574733436
+          ],
+          "user_equivalent_variance": 0.05425951574802754,
+          "role": "explanatory"
+        },
+        "LM-LD": {
+          "estimate": -0.0016093995111242205,
+          "ci95": [
+            -0.008034032028868553,
+            0.004528843669349652
+          ],
+          "user_equivalent_variance": 0.00855921916082421,
+          "role": "explanatory"
+        },
+        "BM-BD": {
+          "estimate": -0.003400247724201767,
+          "ci95": [
+            -0.0171754684465065,
+            0.010842250411777533
+          ],
+          "user_equivalent_variance": 0.042949413931087144,
+          "role": "explanatory"
+        }
+      }
+    },
+    "common_valid_sensitivity": {
+      "users": 831,
+      "effects": {
+        "J": {
+          "estimate": 0.08283366142324439,
+          "ci95": [
+            0.06224515344247392,
+            0.10415381879545176
+          ],
+          "user_equivalent_variance": 0.0947248251768568,
+          "role": "sole_primary"
+        },
+        "I": {
+          "estimate": 0.009809612791060929,
+          "ci95": [
+            -0.007085757148759048,
+            0.026440699190380702
+          ],
+          "user_equivalent_variance": 0.06113078312853201,
+          "role": "explanatory"
+        },
+        "LM-L0": {
+          "estimate": -0.006415039448538866,
+          "ci95": [
+            -0.01427693425696776,
+            0.0007478246387855285
+          ],
+          "user_equivalent_variance": 0.012071363268182178,
+          "role": "explanatory"
+        },
+        "LM-C": {
+          "estimate": -0.009512509075886579,
+          "ci95": [
+            -0.018189569618480762,
+            -0.0011430366907637661
+          ],
+          "user_equivalent_variance": 0.015647060235483498,
+          "role": "explanatory"
+        },
+        "BM-C": {
+          "estimate": -0.08924870087178323,
+          "ci95": [
+            -0.11011033891629612,
+            -0.06877608189080908
+          ],
+          "user_equivalent_variance": 0.09336056918641185,
+          "role": "explanatory"
+        },
+        "LF-L0": {
+          "estimate": 0.002846966750275309,
+          "ci95": [
+            -0.0028765695111575033,
+            0.008412521814616688
+          ],
+          "user_equivalent_variance": 0.0068916751008475715,
+          "role": "explanatory"
+        },
+        "BF-C": {
+          "estimate": -0.07017708188190816,
+          "ci95": [
+            -0.09174188183747242,
+            -0.048836759933837966
+          ],
+          "user_equivalent_variance": 0.09857558752569744,
+          "role": "explanatory"
+        },
+        "LM-LF": {
+          "estimate": -0.009262006198814171,
+          "ci95": [
+            -0.015949863547316517,
+            -0.003001469456114844
+          ],
+          "user_equivalent_variance": 0.00916017130484058,
+          "role": "explanatory"
+        },
+        "BM-BF": {
+          "estimate": -0.01907161898987511,
+          "ci95": [
+            -0.03492472327939518,
+            -0.0032080189004905237
+          ],
+          "user_equivalent_variance": 0.05418579868886482,
+          "role": "explanatory"
+        },
+        "LM-LD": {
+          "estimate": -0.0004234603963229187,
+          "ci95": [
+            -0.006305290963361536,
+            0.005233852687646369
+          ],
+          "user_equivalent_variance": 0.007156990840180071,
+          "role": "explanatory"
+        },
+        "BM-BD": {
+          "estimate": -0.0038381966566339546,
+          "ci95": [
+            -0.018001500370906247,
+            0.010110450721893854
+          ],
+          "user_equivalent_variance": 0.04264833710231096,
+          "role": "explanatory"
+        }
+      }
+    },
+    "no_summary_fallback_sensitivity": {
+      "users": 834,
+      "effects": {
+        "J": {
+          "estimate": 0.08367727080818975,
+          "ci95": [
+            0.06296528968473944,
+            0.10416076919130143
+          ],
+          "user_equivalent_variance": 0.09291254660221733,
+          "role": "sole_primary"
+        },
+        "I": {
+          "estimate": 0.009249310782895303,
+          "ci95": [
+            -0.007366222341889317,
+            0.025984895721601352
+          ],
+          "user_equivalent_variance": 0.05994142425345499,
+          "role": "explanatory"
+        },
+        "LM-L0": {
+          "estimate": -0.005703151571667176,
+          "ci95": [
+            -0.013281156471378086,
+            0.0013638508493462364
+          ],
+          "user_equivalent_variance": 0.01175064816613861,
+          "role": "explanatory"
+        },
+        "LM-C": {
+          "estimate": -0.008632489109742108,
+          "ci95": [
+            -0.017124432537146645,
+            -0.0004961296075430928
+          ],
+          "user_equivalent_variance": 0.014995118893545717,
+          "role": "explanatory"
+        },
+        "BM-C": {
+          "estimate": -0.08938042237985688,
+          "ci95": [
+            -0.10997338734158445,
+            -0.06848023506230343
+          ],
+          "user_equivalent_variance": 0.09223700347811274,
+          "role": "explanatory"
+        },
+        "LF-L0": {
+          "estimate": 0.0035255380580865143,
+          "ci95": [
+            -0.0020908140794821386,
+            0.008978155666914235
+          ],
+          "user_equivalent_variance": 0.006662933263291376,
+          "role": "explanatory"
+        },
+        "BF-C": {
+          "estimate": -0.07090242196720793,
+          "ci95": [
+            -0.09227242889693994,
+            -0.05009409493723593
+          ],
+          "user_equivalent_variance": 0.09833720508664692,
+          "role": "explanatory"
+        },
+        "LM-LF": {
+          "estimate": -0.00922868962975369,
+          "ci95": [
+            -0.015866200208711215,
+            -0.002965563059968466
+          ],
+          "user_equivalent_variance": 0.009130111776028287,
+          "role": "explanatory"
+        },
+        "BM-BF": {
+          "estimate": -0.018478000412649,
+          "ci95": [
+            -0.03409457100067337,
+            -0.002917553580965982
+          ],
+          "user_equivalent_variance": 0.052820927064598504,
+          "role": "explanatory"
+        },
+        "LM-LD": {
+          "estimate": 0.00017758322620582088,
+          "ci95": [
+            -0.005642193509167921,
+            0.005690181627004872
+          ],
+          "user_equivalent_variance": 0.006949719441946696,
+          "role": "explanatory"
+        },
+        "BM-BD": {
+          "estimate": -0.003034726130383447,
+          "ci95": [
+            -0.016781137695854022,
+            0.01092409730261919
+          ],
+          "user_equivalent_variance": 0.04252261754583919,
+          "role": "explanatory"
+        }
+      }
+    }
+  },
+  "invalid_counts": {
+    "C": 0,
+    "L0": 3,
+    "LF": 3,
+    "LM": 3,
+    "BF": 0,
+    "BM": 0,
+    "LD": 2,
+    "BD": 0
+  },
+  "source_summary_fallback_users": 6,
+  "llm_hit_attribution": {
+    "restored_cf_hits_after_l0_lost": 3,
+    "new_hits_beyond_cf_and_l0": 8,
+    "lost_l0_hits_with_memory": 15
+  },
+  "fusion_top10_changed_users": {
+    "BF": 840,
+    "BM": 840,
+    "BD": 840
+  },
+  "cost": {
+    "physical_calls": 4200,
+    "unknown_usage_calls": 0,
+    "by_condition": {
+      "M": {
+        "calls": 840,
+        "prompt_tokens": 457663,
+        "completion_tokens": 71350,
+        "elapsed_seconds_sum": 6615.610720423982
+      },
+      "L0": {
+        "calls": 840,
+        "prompt_tokens": 4440411,
+        "completion_tokens": 45360,
+        "elapsed_seconds_sum": 5851.264219703153
+      },
+      "LF": {
+        "calls": 840,
+        "prompt_tokens": 4814225,
+        "completion_tokens": 45360,
+        "elapsed_seconds_sum": 5884.601775128394
+      },
+      "LM": {
+        "calls": 840,
+        "prompt_tokens": 4514883,
+        "completion_tokens": 45360,
+        "elapsed_seconds_sum": 5852.804539533332
+      },
+      "LD": {
+        "calls": 840,
+        "prompt_tokens": 4514883,
+        "completion_tokens": 45360,
+        "elapsed_seconds_sum": 5860.45437432453
+      }
+    },
+    "caveat": "Writer cost is paid once per constructed memory; reuse is hypothetical unless measured; elapsed sums are not wall time. Encoder token audit reported separately."
+  },
+  "hypothetical_token_amortization": {
+    "1": {
+      "LM_reader_plus_amortized_writer_tokens_per_user": 6058.638095238095,
+      "LF_reader_tokens_per_user": 5785.2202380952385,
+      "hypothetical_reuse_count": 1
+    },
+    "5": {
+      "LM_reader_plus_amortized_writer_tokens_per_user": 5554.81619047619,
+      "LF_reader_tokens_per_user": 5785.2202380952385,
+      "hypothetical_reuse_count": 5
+    },
+    "20": {
+      "LM_reader_plus_amortized_writer_tokens_per_user": 5460.349583333334,
+      "LF_reader_tokens_per_user": 5785.2202380952385,
+      "hypothetical_reuse_count": 20
+    }
+  },
+  "precision": {
+    "created_utc": "2026-11-12T08:16:13.139568+00:00",
+    "users": 840,
+    "sample_size_rule": "Original fixed 840 fresh users; no outcome-driven change",
+    "approximate_required_n_for_delta_001_power_80": 4670.986924187844,
+    "precision_limited": true,
+    "development_cluster_variance_J": 0.05950999083610699,
+    "competitive_freeze_sha256": "266171dc95c7d45c92a5df0c8b1a220c7a5bb855008a6d53ff5f06c1e919436b",
+    "prepared_sha256": "e5b44327c500e682b03ef95660a3b45b5f50267b8040f0c882838a2424a85f8e",
+    "execution_freeze_sha256": "345939ee2f60fcd14dc6229d1602468f1b55a793e6afa59bf78335f02dbc5b4b",
+    "quality_direction_used_to_gate": false,
+    "recovery_freeze_sha256": "3aad0486075eb178ac9541410c93d52c9c137ed9851654265dffcb86a862d76f"
+  },
+  "natural_retrieval_coverage": 0.039285714285714285,
+  "provenance": {
+    "confirmation_analysis_sha256": "1d62f7a957ba5b7c7624b22308f90f9c684064400e738a775f5bf4ffcc8c9e02",
+    "report_source_sha256": "91d162ef53d26d43923547fbf18edd6d2989831603c03e4ac97ed70a807d1e54",
+    "assessment_frozen_before_confirmation": {
+      "created_utc": "2026-11-12T05:40:51.740830+00:00",
+      "report_source_sha256": "91d162ef53d26d43923547fbf18edd6d2989831603c03e4ac97ed70a807d1e54",
+      "confirmation_results_observed": false,
+      "primary": "J",
+      "meaningful_delta": 0.01,
+      "rule": "J direction plus separate reader increment, net CF contrast, fixed and development-selected fusion; no direction-based exclusions or changes",
+      "additional_competitive_intervals": "explanatory only, no new confirmatory endpoints",
+      "expected_users": 840
+    }
+  }
+}

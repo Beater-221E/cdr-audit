@@ -1,0 +1,53 @@
+{
+  "protocol": "memory_boundary_v6",
+  "requests": 800,
+  "cases": 8608,
+  "conditions": [
+    "cf_compressed128",
+    "cf_cross_summary128",
+    "cf_none",
+    "cf_recent128",
+    "cf_recent256",
+    "cf_recent64",
+    "cf_retrieved128",
+    "cf_source_cross128",
+    "cf_source_none",
+    "cf_source_summary128",
+    "cf_summary128",
+    "cf_summary256",
+    "cf_summary64",
+    "cf_updated128",
+    "content_none",
+    "content_summary128",
+    "sas_none",
+    "sas_recent128",
+    "sas_summary128",
+    "text20_summary128",
+    "text50_raw",
+    "text50_retrieved128",
+    "text50_summary128"
+  ],
+  "cases_sha256": "372f2c2b455a257932a44aee3418c0e8bcb533a4ad5f3df7858bbf5ae79ae894",
+  "source_requests_sha256": "74314556c309a35df983d5df358c56ef3d205e56a6b877aa678166d668c7ba15",
+  "writer_physical_calls": 2851,
+  "writer_input_tokens": 1125926,
+  "writer_output_tokens": 195908,
+  "writer_hit_caps": 0,
+  "evidence_sha256": "cd7b539b82e289ac45b660c48d28e96e1259151a38f0bf5dd8931a9f3e56bf7e",
+  "visible_targets": 470,
+  "max_prepared_input_tokens": 4365,
+  "primary_tests": [
+    {
+      "id": "H1",
+      "contrast": "cf_retrieved128 minus cf_compressed128",
+      "metric": "ndcg_at_10",
+      "interpretation": "Concrete facts versus an LLM summary generated from exactly the same selected facts, fixed CF20 scores/order; report measured API-token difference alongside quality"
+    },
+    {
+      "id": "H2",
+      "contrast": "mean(cf_summary128-cf_none | target history 1-4) minus mean(cf_summary128-cf_none | target history 5+)",
+      "metric": "ndcg_at_10",
+      "interpretation": "Does incremental personal-summary value differ by available history length? Observational strata, not a causal effect of history length."
+    }
+  ]
+}

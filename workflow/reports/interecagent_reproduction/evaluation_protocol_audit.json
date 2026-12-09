@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "official_paper_and_source_audited_original_metrics_not_reproduced",
+  "audit_date": "2026-11-09",
+  "audit_scope": "只读核查正式论文、官方仓库评测入口、预处理代码及官方 issue；未请求模型、未生成测试样本。",
+  "publication": {
+    "title": "Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations",
+    "venue": "ACM Transactions on Information Systems",
+    "venue_type": "journal_not_conference",
+    "year": 2025,
+    "published_date": "2025-06-16",
+    "volume": 43,
+    "issue": 4,
+    "article_number": 96,
+    "pages": "1–33",
+    "doi": "10.1145/3731446",
+    "primary_url": "https://doi.org/10.1145/3731446",
+    "indexed_full_text_url": "https://doi.org/10.1145%2F3731446",
+    "access_note": "正式 DOI 全文通过网页检索索引读取；直接打开 DOI 返回 403。方法边界据正式版第 4、5 节核对。"
+  },
+  "memory_setting_correction": {
+    "supersedes_overbroad_claim": "不能笼统声称原论文没有长期记忆实验，或所有原论文实验都关闭长期记忆。",
+    "one_turn_and_session_wise": "第 5.1.1 节：单轮评测采用 session-wise 设置，关闭长期记忆；短程 session-wise 模拟中长期记忆也不激活。",
+    "long_chat": "第 4.2、5.2.2 节和表 5：最长 50 轮，比较启用与未启用长期记忆，报告 Hit@50、AT@50。",
+    "long_context": "第 4.3、5.1.1、5.2.2 节和表 6：GPT-4 从用户历史合成多日对话，新会话开始时加载；InteRecAgent 可将该上下文载入长期记忆，报告 Hit@5、AT@5。",
+    "research_boundary": "长期记忆增益并非尚无人实验的新命题；我们需要新增的是固定行为状态、工具结果或轨迹后的文字边际价值归因。原长期记忆可能改变工具输入，不能视作 reader-only 文字增量。"
+  },
+  "paper_protocol": {
+    "source_sections": ["5.1.1", "5.1.2", "5.1.3", "5.2.2"],
+    "domains": ["Steam", "MovieLens", "Amazon Beauty"],
+    "split": "leave-one-out train/validation/test；工具在 train+validation 上训练",
+    "sample_sizes_described": {
+      "session_wise_simulator": 1000,
+      "one_turn_nominal": 500,
+      "lifelong_simulator": 100
+    },
+    "one_turn_table_3_counts": {"Beauty": 492, "Steam": 495, "MovieLens": 496},
+    "one_turn_input": "由 GPT-4 从用户历史生成的对话上下文",
+    "retrieval_metric": "Recall@5：从整个目录检索",
+    "ranking_metric": "NDCG@20：用户问题提供 1 个目标和 19 个采样候选",
+    "session_simulator_metrics": {"success": "Hit@5", "turns": "AT@5", "failure_turn_value": 6},
+    "lifelong_metrics": {"long_chat": ["Hit@50", "AT@50"], "long_context": ["Hit@5", "AT@5"]},
+    "interpretation_limit": "用户模拟器知道目标及其属性，结果衡量模拟交互成功，不等同真实用户满意度或纯离线下一项预测。"
+  },
+  "downloaded_resource_bundle": {
+    "status": "downloaded_archive_verified_by_parent",
+    "source": "https://github.com/microsoft/RecAI/tree/main/InteRecAgent#usage",
+    "official_download_url": "https://drive.google.com/file/d/1nSw2cuoi_WEOnHRg_eIyLWGBAjHdelsg/view?usp=drive_link",
+    "archive_name": "all_resources.zip",
+    "bytes": 497403134,
+    "sha256": "3b640d44458674bbde19c51949cf8141d9ec3bcd223410bcd29eecef22f45863",
+    "inventory_reported_by_parent": "三个领域各 5 个工具资源：item .ftr、SASRec-SASRec.pth、相似度 .npy、columns.json、settings.json；未含测试 JSONL。",
+    "claim_limit": "该包提供工具资产，下载成功本身不代表原论文指标可立即复现。"
+  },
+  "official_evaluation_entrypoints": [
+    {
+      "name": "single_turn_retrieval",
+      "url": "https://github.com/microsoft/RecAI/blob/main/InteRecAgent/eval/one_turn_eval.py",
+      "minimum_input_fields": ["context", "target"],
+      "field_meaning": "context 为对话字符串，target 为目标标题字符串。",
+      "source_lines": "199–213, 220, 336",
+      "actual_scorer": "对答复和目标标题清理字符后，使用 rapidfuzz partial_ratio > 80 判定命中；原脚本返回 hit。",
+      "missing_for_original_metric": "论文所用各领域固定对话及目标；目录、采样身份和标题映射一致性。"
+    },
+    {
+      "name": "single_turn_ranking",
+      "url": "https://github.com/microsoft/RecAI/blob/main/InteRecAgent/eval/one_turn_eval_ranking.py",
+      "minimum_input_fields": ["question", "target"],
+      "field_meaning": "question 已包含对话和固定候选；target 为标题。",
+      "source_lines": "265–288, 291–330",
+      "actual_scorer": "解析生成 JSON 的目标排名，目标缺失或解析失败记 0；正排名按 1/log2(rank+1) 计分，k 默认 20。",
+      "scorer_audit_note": "原函数未显式验证完整候选排列或将所有 rank>k 截为 0。复现原实现与新增严格评分必须分别报告。",
+      "missing_for_original_metric": "原论文固定 question/target，尤其原始 19 个负候选及顺序；重新抽候选不能称精确重现原数值。"
+    },
+    {
+      "name": "session_wise_simulator",
+      "url": "https://github.com/microsoft/RecAI/blob/main/InteRecAgent/eval/user_simulator.py",
+      "minimum_input_fields": ["history", "target"],
+      "field_meaning": "两个字符串；target_info 由脚本从项目 item 表查找后传给模拟器。",
+      "source_lines": "323–326, 367–431",
+      "actual_scorer": "多轮模拟；标题 fuzzy hit 停止，失败计 max_turns+1。",
+      "input_schema_caveat": "simulator.set(**d, target_info=...) 直接展开行字典，额外 id/task 字段需显式剥离适配，不能原样传入。",
+      "missing_for_original_metric": "固定 history/target 实例、原模拟器与 agent 模型和生成设置。长期分支还需要生成的长对话及初始化协议。"
+    }
+  ],
+  "generation_code_found": {
+    "official_issue": "https://github.com/microsoft/RecAI/issues/107",
+    "issue_date": "2026-01-15",
+    "issue_evidence": "提问者报告资源包缺 simulator_test_data.jsonl，随后自行关闭并称源码含脚本；回复未给具体路径，不能据此断言原测试文件已找到。",
+    "confirmed_path": "InteRecAgent/preprocess/prepare_amazon.ipynb",
+    "primary_url": "https://github.com/microsoft/RecAI/blob/main/InteRecAgent/preprocess/prepare_amazon.ipynb",
+    "raw_url": "https://raw.githubusercontent.com/microsoft/RecAI/main/InteRecAgent/preprocess/prepare_amazon.ipynb",
+    "source_lines": "1007–1124",
+    "output": "simulator_test_data_900.jsonl",
+    "fields": ["history", "target"],
+    "sample_size": 900,
+    "sample_random_state": 2024,
+    "history_limit_items": 10,
+    "history_title_limit_characters": 50,
+    "required_preprocessed_inputs": ["train.tsv", "valid.tsv", "test.tsv", "user_history.tsv", "products.ftr"],
+    "upstream_inputs": "notebook 上游从 Beauty 2014 reviews/meta 构建时间切分、用户/item 映射与表；这些中间历史文件不在已下载工具包内。",
+    "verified_limit": "该脚本可以生成模拟器输入，但 900 样本与正式版 1000 描述不一致，且不生成单轮 context 或 ranking question；不能称为已找到正式论文完整冻结测试集。"
+  },
+  "download_search_result": {
+    "status": "no_verified_separate_original_evaluation_download_found_in_audited_locations",
+    "checked": ["InteRecAgent README", "InteRecAgent eval 目录及三个 Python 入口", "InteRecAgent preprocess 三个领域 notebook", "正式论文数据及实现链接", "官方 issue #107"],
+    "qualification": "此结论仅限本轮核查位置，不声称作者从未发布过数据。Steam/Movie notebook 中未找到 simulator/context 生成段；Beauty 的生成段已确认。",
+    "neighbor_project": "RecLM-eval 有独立 Steam 示例包和通用生成管线；尚未证明与 InteRecAgent 论文样本/ID 映射/对话相同，不能替代原始测试集而声称原数值复现。"
+  },
+  "concrete_next_inputs": [
+    "原始单轮 context/target 与 ranking question/target JSONL，或可追溯至论文设置的完整确定性生成材料。",
+    "与预训练工具资源一致的用户历史、held-out 标签、item 映射和 train/validation/test 划分。",
+    "模拟评测固定 history/target；长期评测另外需要长对话上下文、生成提示和长期记忆初始化。",
+    "固定演示集合、工具参数、agent/模拟器模型版本和采样配置，核对脚本默认值与论文设置的差异。"
+  ],
+  "allowed_progress_without_original_test_files": "可以先验证官方工具和原生调用轨迹，再从可追溯公开行为数据构造明确标注的新测试集；此时报告架构复现或新基准结果，不能宣称原论文指标已复现。",
+  "no_model_calls_or_metric_claims": true
+}

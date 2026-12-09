@@ -1,0 +1,123 @@
+{
+  "outcome_blind": true,
+  "api_calls": 0,
+  "source": "runs/memory_boundary_v6/llm/glm53flash/shard_0/calls.jsonl",
+  "groups": {
+    "valid": {
+      "n": 1160,
+      "finish": {
+        "stop": 1159,
+        "length": 1
+      },
+      "status": {
+        "ok": 1160
+      },
+      "reasoning_positive": 1156,
+      "reasoning_sum": 96021,
+      "reasoning_mean": 82.77672413793104,
+      "output_sum": 138838,
+      "at_cap": 1,
+      "empty": 0
+    },
+    "invalid": {
+      "n": 120,
+      "finish": {
+        "stop": 81,
+        "length": 39
+      },
+      "status": {
+        "ok": 105,
+        "empty_content": 15
+      },
+      "reasoning_positive": 120,
+      "reasoning_sum": 18376,
+      "reasoning_mean": 153.13333333333333,
+      "output_sum": 22763,
+      "at_cap": 39,
+      "empty": 15
+    },
+    "all": {
+      "n": 1280,
+      "finish": {
+        "stop": 1240,
+        "length": 40
+      },
+      "status": {
+        "ok": 1265,
+        "empty_content": 15
+      },
+      "reasoning_positive": 1276,
+      "reasoning_sum": 114397,
+      "reasoning_mean": 89.37265625,
+      "output_sum": 161601,
+      "at_cap": 40,
+      "empty": 15
+    }
+  },
+  "disabled_thinking_requested": {
+    "enable_thinking": false
+  },
+  "format_error_by_finish_reason": {
+    "stop/not_json_or_exact_bare_alias_array": 81,
+    "length/empty_content": 15,
+    "length/not_json_or_exact_bare_alias_array": 24
+  },
+  "output_form_by_finish_reason": {
+    "stop/code_fence": 81,
+    "length/empty": 15,
+    "length/array_like": 20,
+    "length/code_fence": 4
+  },
+  "validity_finish_reason_reasoning": {
+    "valid/stop/reasoning": 1155,
+    "invalid/stop/reasoning": 81,
+    "invalid/length/reasoning": 39,
+    "valid/length/reasoning": 1,
+    "valid/stop/no_reasoning": 4
+  },
+  "methods": {
+    "cf_none": {
+      "calls": 256,
+      "invalid": 20,
+      "length": 0,
+      "reasoning_positive": 252,
+      "reasoning_mean": 22.625
+    },
+    "cf_recent128": {
+      "calls": 256,
+      "invalid": 14,
+      "length": 5,
+      "reasoning_positive": 256,
+      "reasoning_mean": 94.859375
+    },
+    "cf_retrieved128": {
+      "calls": 256,
+      "invalid": 11,
+      "length": 6,
+      "reasoning_positive": 256,
+      "reasoning_mean": 94.04296875
+    },
+    "cf_compressed128": {
+      "calls": 256,
+      "invalid": 28,
+      "length": 8,
+      "reasoning_positive": 256,
+      "reasoning_mean": 104.5078125
+    },
+    "cf_summary128": {
+      "calls": 256,
+      "invalid": 47,
+      "length": 21,
+      "reasoning_positive": 256,
+      "reasoning_mean": 130.828125
+    }
+  },
+  "model_returned": {
+    "api-glm-5.3-flash": 1280
+  },
+  "system_fingerprint": {
+    "vllm-0.32.1rc1.dev555+geca54bd1d-tp4-1a06b080": 1280
+  },
+  "interpretation": "Thinking-disable request was not effective according to provider usage. Only 39 of 120 invalid outputs reached the completion cap; 81 stopped normally. Not a clean no-thinking replication of GLM5.3.",
+  "strict_format_independently_recomputed": true
+}

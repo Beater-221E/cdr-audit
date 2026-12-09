@@ -1,0 +1,9 @@
+{
+  "stage": "complete",
+  "experiment": "new_domain",
+  "request_stage": "reader",
+  "updated_utc": "2026-11-13T04:41:09.940462+00:00",
+  "planned": 1116,
+  "completed": 1116,
+  "invalid": 3
+}

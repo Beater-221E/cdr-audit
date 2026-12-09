@@ -1,0 +1,20 @@
+{
+  "scope": "Frozen target-selection audit only; no LLM outcomes inspected",
+  "prepared": "runs/memory_boundary_v6/prepared",
+  "selection_code": "scripts/prepare_memory_boundary.py",
+  "requests": 800,
+  "cutoff_timestamp": 1609459200,
+  "target_rule": "Scan retained positive target-domain events at or after cutoff by timestamp groups. Select first singleton warm unseen event with an earlier warm target-domain prefix. Append skipped groups to strict prefix.",
+  "users_with_skipped_postcutoff_target_domain_events": 170,
+  "users_whose_target_is_first_postcutoff_retained_event": 630,
+  "skipped_timestamp_groups_before_selected_targets": 694,
+  "skipped_group_reasons_in_code_priority_order": {
+    "tied_timestamp": 0,
+    "cold_target": 620,
+    "repeat_target": 1,
+    "no_warm_prefix": 73
+  },
+  "verification": "Independently replayed all retained strict target histories in timestamp groups, reconstructing seen items and warm-prefix eligibility; no request had an earlier eligible postcutoff event.",
+  "no_earlier_eligible_event": true,
+  "interpretation": "Next eligible warm unseen positive interaction, not necessarily the literal next interaction after the global cutoff. Counts concern the already-positive-filtered retained data, not all original platform activity."
+}

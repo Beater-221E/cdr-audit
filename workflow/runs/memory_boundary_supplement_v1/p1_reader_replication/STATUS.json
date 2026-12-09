@@ -1,0 +1,9 @@
+{
+  "stage": "halted_technical_error",
+  "updated_utc": "2026-11-12T23:40:13.594128+00:00",
+  "experiment": "p1_reader_replication",
+  "planned": 2520,
+  "completed": 1,
+  "invalid": 1,
+  "error": "RuntimeError: Technical request failure persisted; stop new submissions and inspect ledger"
+}

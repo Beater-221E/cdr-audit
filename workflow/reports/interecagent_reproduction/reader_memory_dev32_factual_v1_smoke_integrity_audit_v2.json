@@ -1,0 +1,101 @@
+{
+  "schema": "reader_memory_factual_integrity_audit_v1",
+  "status": "passed",
+  "stage": "smoke",
+  "memories_checked": 32,
+  "tools_equal_to_v2_and_fixture": 64,
+  "preflight_prompts_differ_only_in_memory": 64,
+  "actual_call_chains_checked": 8,
+  "invalid_rankings": [
+    {
+      "request_id": "v7-5aa7953911f1e02b8524",
+      "order": "shuffle",
+      "errors": [
+        "unknown_or_nonstring_id"
+      ]
+    }
+  ],
+  "actual_usage": {
+    "prompt_tokens": 45799,
+    "completion_tokens": 546,
+    "total_tokens": 46345
+  },
+  "client_ledger_complete": true,
+  "server_execution_reconciled": false,
+  "scope": "Offline artifact chain only. Reconcile server physical completions separately. Invalid model rankings are retained with frozen scoring/fallback.",
+  "labels_read": false,
+  "llm_calls_issued": 0,
+  "run_ids": [
+    "reader-factual-878f0b63b5484bac",
+    "reader-factual-1baa3656febc4e63",
+    "reader-factual-b5179a887fe34ffe"
+  ],
+  "checks": [
+    {
+      "request_id": "v7-a921ca087c5e99ca9f0b",
+      "order": "cf",
+      "client_call_id": "reader-factual-878f0b63b5484bac-5b6a4f8fc1fd9e80961e002e",
+      "payload_sha256": "06b6cd58f56d782d2713aa408f4779577239f51460e3be25520d226a7ba03f9b",
+      "actual_prompt_tokens": 5769,
+      "valid_ranking": true
+    },
+    {
+      "request_id": "v7-a921ca087c5e99ca9f0b",
+      "order": "shuffle",
+      "client_call_id": "reader-factual-878f0b63b5484bac-b6cc303f1f824cdcb8f0a766",
+      "payload_sha256": "c1aa056a4fd005e60cb801dc4429677e208d66951f82544fff32db9d0c03e570",
+      "actual_prompt_tokens": 5769,
+      "valid_ranking": true
+    },
+    {
+      "request_id": "v7-6b3531cb156cb6f7b95b",
+      "order": "cf",
+      "client_call_id": "reader-factual-1baa3656febc4e63-0577602bdee7db2a2fb75758",
+      "payload_sha256": "5370d9cfc965bb5c5c310e76a505d2ae71bcde3069c79bce129ee84dcd70f864",
+      "actual_prompt_tokens": 5915,
+      "valid_ranking": true
+    },
+    {
+      "request_id": "v7-6b3531cb156cb6f7b95b",
+      "order": "shuffle",
+      "client_call_id": "reader-factual-1baa3656febc4e63-99fc77c4a9473e2d58f4cb93",
+      "payload_sha256": "c7d56832882b1b203fc6e73f229dd804a88a4814806f64325bd9fc901af8e7cd",
+      "actual_prompt_tokens": 5915,
+      "valid_ranking": true
+    },
+    {
+      "request_id": "v7-5aa7953911f1e02b8524",
+      "order": "cf",
+      "client_call_id": "reader-factual-1baa3656febc4e63-2d51084f7f401910340192f8",
+      "payload_sha256": "edc9e9f0e5346eb10eba4c69f0926b8f5cb90928097a872f9c454e67ad8a54a3",
+      "actual_prompt_tokens": 5605,
+      "valid_ranking": true
+    },
+    {
+      "request_id": "v7-5aa7953911f1e02b8524",
+      "order": "shuffle",
+      "client_call_id": "reader-factual-1baa3656febc4e63-835dd83940057a3e6480ee81",
+      "payload_sha256": "9241cf60aeb6a61b86a855d0556339588d78dafb8d255966a705d9a1febe1fe8",
+      "actual_prompt_tokens": 5604,
+      "valid_ranking": false
+    },
+    {
+      "request_id": "v7-e3ba5e4127929350b8c0",
+      "order": "cf",
+      "client_call_id": "reader-factual-b5179a887fe34ffe-1052dc350fd4f29c57647aad",
+      "payload_sha256": "a96e4111f881dd8d75c09cd8f2a7aba2b61d31cebff7660d6cff065e03281f0f",
+      "actual_prompt_tokens": 5611,
+      "valid_ranking": true
+    },
+    {
+      "request_id": "v7-e3ba5e4127929350b8c0",
+      "order": "shuffle",
+      "client_call_id": "reader-factual-b5179a887fe34ffe-c6f9a10f03b899e7e42c794b",
+      "payload_sha256": "1ef7e08a884fa1df7e98c644326971253f0fb92dcf4df55d3af46e4006306e61",
+      "actual_prompt_tokens": 5611,
+      "valid_ranking": true
+    }
+  ],
+  "auditor_sha256": "1078f10aee8a5112107e69e7121274584b1aee9726fc34095c4dc9d8eb4b98d3",
+  "audited_utc": "2026-11-11T07:41:31.582850+00:00"
+}

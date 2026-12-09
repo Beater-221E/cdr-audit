@@ -1,0 +1,29 @@
+{
+  "scope": "development E3; same previous64 users; no confirmation",
+  "created_at_utc": "2026-11-06T10:36:21.632371+00:00",
+  "selection_sha256": "9bca2694d59e459d0c6e4eae4d325598eb3df367a807ffdc635bf60bf666eb5b",
+  "base_cases_sha256": "04fb86a1f502f14f0decbc265912d803b96aba5690f47748b9c6e921b91a825b",
+  "item_metadata_sha256": "c24b2a047ed67bc8014976bfc619a739a534a705fed49c930ce6c7fe6b110c77",
+  "retriever": "TF-IDF fitted training catalog; history max similarity to fixed visible CF20; no target identity or rating used for selection",
+  "budgets": [
+    64,
+    128
+  ],
+  "same_evidence_pair": "retrieved_facts128 and retrieved_prose128; both fit128",
+  "reader_conditions": [
+    "recent_facts64",
+    "retrieved_facts64",
+    "recent_facts128",
+    "retrieved_facts128",
+    "retrieved_prose128",
+    "wrong_retrieved_facts128",
+    "retrieved_summary128"
+  ],
+  "wrong_memory": "Frozen attribution E2 donor, same domain and historical eligibility; retrieve donor history against recipient CF20; no donor rematching or outcome-based exclusions; event counts and actual token lengths may differ",
+  "event_rendering": "Existing item_text truncates title/categories; full rendered events are selected without further token truncation. Facts/prose share identical dates, ratings and rendered item metadata.",
+  "writer": "fixed Qwen2.5-3B BF16; supplied exactly retrieved_facts128 evidence",
+  "code_sha256": "ad1742f207202e0662d7a7816401edf43f4ed9508e04b80ea1e412b435ab8efe",
+  "cases_sha256": "dc7bd916b487099aefcafac0a23cbb65866c46c0ecabe9833f8b662da2c7fc39",
+  "cases": 448,
+  "writer_memories_sha256": "5bc84d7402f74f4b9d24cbf320f4bfd7641647a8c02131c34cd75864c6dca269"
+}

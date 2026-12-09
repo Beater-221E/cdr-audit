@@ -1,0 +1,62 @@
+{
+  "schema": "local-attention-v10-resource-audit",
+  "recorded_utc": "2026-11-09T16:05:24.633236+00:00",
+  "inspection": "Existing pods only; no pod creation/deletion, no hosted API; original servers left running. GPU measurements before the short smoke.",
+  "pods": [
+    {
+      "name": "user-1928703",
+      "gpu": "NVIDIA L40S",
+      "gpu_total_mib_each": 46068,
+      "used_mib": [
+        20551,
+        20115
+      ],
+      "gpu_utilization_pct": [
+        0,
+        0
+      ],
+      "resident_processes": {
+        "18563": "serve_local_qwen_v4.py --port18081 --gpus0,1",
+        "18566": "existing worker GPU0",
+        "18567": "existing worker GPU1"
+      }
+    },
+    {
+      "name": "user-1929223",
+      "gpu": "NVIDIA L40S",
+      "gpu_total_mib_each": 46068,
+      "used_mib": [
+        24435,
+        28759,
+        32801,
+        26085
+      ],
+      "gpu_utilization_pct": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "smoke_device": {
+    "pod": "user-1928703",
+    "device": "cuda:1",
+    "process_finished": true
+  },
+  "model_manifest": "runs/local_qwen25_7b_v1/model_manifest_v4.json",
+  "model_manifest_sha256": "53b2fa5379af860328d113faf6c77fada613317f641456c3c5da689c9e58340a",
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "tokenizers": "0.23.1",
+    "accelerate": "1.14.0",
+    "python": "3.11.16"
+  },
+  "model_identity_sha256": "a20ae373175ebafd03d98b8898487cc415aa394ead8f1a02e895ec078f737bc7",
+  "limitations": [
+    "Utilization is an instantaneous observation, not a reservation.",
+    "Arbitrary additive masks can choose a numerically different SDPA kernel; use force_bias=True delta=0 as the steering baseline.",
+    "Smoke attention checks describe local attention distributions, not recommendation quality."
+  ]
+}

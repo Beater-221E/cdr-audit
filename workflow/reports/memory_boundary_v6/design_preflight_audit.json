@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "core_users": 800,
+  "auxiliary_users": 256,
+  "prepared_cases": 8608,
+  "core_methods": [
+    "cf_compressed128",
+    "cf_none",
+    "cf_recent128",
+    "cf_retrieved128",
+    "cf_summary128"
+  ],
+  "H1_exact_evidence": true,
+  "primary_candidate_payload_identical": true,
+  "auxiliary_hash_selection_exact": true,
+  "persistent_writer_uses_only_history": true,
+  "cross_preserves_all_target_evidence": true,
+  "text50_retrieval_uses_full50": true,
+  "audit": "Frozen prepared-input design preflight",
+  "reviewed_utc": "2026-11-07T06:24:00.559182+00:00",
+  "model_inference_calls": 0,
+  "provider_api_calls": 0,
+  "reader_quality_read": false,
+  "raw_data_audit_repeated": false,
+  "manifest_chain_verified": true,
+  "cases_by_method": {
+    "cf_compressed128": 800,
+    "cf_cross_summary128": 256,
+    "cf_none": 800,
+    "cf_recent128": 800,
+    "cf_recent256": 256,
+    "cf_recent64": 256,
+    "cf_retrieved128": 800,
+    "cf_source_cross128": 256,
+    "cf_source_none": 256,
+    "cf_source_summary128": 256,
+    "cf_summary128": 800,
+    "cf_summary256": 256,
+    "cf_summary64": 256,
+    "cf_updated128": 256,
+    "content_none": 256,
+    "content_summary128": 256,
+    "sas_none": 256,
+    "sas_recent128": 256,
+    "sas_summary128": 256,
+    "text20_summary128": 256,
+    "text50_raw": 256,
+    "text50_retrieved128": 256,
+    "text50_summary128": 256
+  },
+  "users_by_domain": {
+    "Office_Products": 400,
+    "Industrial_and_Scientific": 400
+  },
+  "auxiliary_by_domain": {
+    "Office_Products": 128,
+    "Industrial_and_Scientific": 128
+  },
+  "files_read": [
+    "cases.json",
+    "manifest.json",
+    "DONE.json",
+    "requests.json",
+    "selection.json",
+    "writer_jobs.json"
+  ],
+  "source_sha256": {
+    "cases.json": "bba2dffd5502871d25acef1901741b1737b1c556d8416a4302796e086338b740",
+    "manifest.json": "9aaafcc80047c62f1906288a2a4cf3a7d328d5de61ebc2956be18243b8e3b0af",
+    "DONE.json": "5c68c6fc36703926757f64afa270aabc7b3089dcfefeb06a2080bbdfc083699f",
+    "requests.json": "621fe6456e570149c618394831db5990c7cc734d3b6120e1c3078c64f6fb67b5",
+    "selection.json": "340880c4314967802b58d9271f09264bc5c77c306de390cca7f8188176221efd",
+    "writer_jobs.json": "96ce5fa737026c2641a94b6e7e4d1af5c2fa7234efa1c49e7b620faa07a831cc"
+  },
+  "report_script_sha256": "5585250c74dee1580be0170e684152ec67d18c12f26c15f96fb67407335feab9",
+  "interpretation": "H1 compares identical selected evidence and candidate payloads; reference caps do not establish equal actual API token budgets. Domain/history groups remain observational."
+}

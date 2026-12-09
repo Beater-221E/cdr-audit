@@ -1,0 +1,26 @@
+{
+  "status": "final_assets_frozen_before_confirmation",
+  "created_utc": "2026-11-08T11:09:49.907487+00:00",
+  "input_sha256": {
+    "runs/evidence_coverage_v7/gates/technical_preflight_v3_approved.json": "00a2745b4a2b7d1ee3f7d5def20aba78a6a1c3679cd94b1165e050b1e40f10fd",
+    "configs/evidence_coverage_v7_protocol_v3.json": "c97080db48632a383b981c95edabadc661aa43384bcf1f9844b8e3d95b992b6a",
+    "runs/evidence_coverage_v7/backend/cf.npz": "542c1cb263bb620956a15c9198133b9d373d9e40c4d1f40e55ff2191e8cd7350",
+    "reports/evidence_coverage_v7/power_v3/sample_size_plan.json": "4c6a3cec37076dc6500938f90098f1ed2659698b03fcc9295d92c53a0fa4a1d8",
+    "runs/evidence_coverage_v7/prepared/confirmation_v3/requests.json": "7e4a2c7a302a2d59954ac0171fc4d1e4ab2e408b3cb3daf0ff71bb6efb815db4",
+    "runs/evidence_coverage_v7/prepared/DONE.json": "9b0316a03605aca2b62b04d19ef8d93f1696adb857165686d371a569d3a4cdc4",
+    "runs/evidence_coverage_v7/scored/DONE.json": "ea72cb1fe43d6d93528bbd3e3942711b5d16580caced83b6269290ccc37bba2a",
+    "runs/evidence_coverage_v7/text/confirmation_v3/text.json": "56d5eef5592679c5d6a4e9f3dece7e0d45b7b6ed0511736ea4618648fde406f8",
+    "runs/evidence_coverage_v7/text/confirmation_v3/manifest.json": "bb8904416be0048c6493a4e0e5feda62678097a862c5538360e39d296db920f5",
+    "runs/evidence_coverage_v7/auxiliary_v3/DONE.json": "7c5dc8fbbad709bdc4dd50149a2af7a421a18a083678ee033ea86e7cfb749ae3",
+    "runs/evidence_coverage_v7/auxiliary_v3/jobs.json": "c42f4ca27d46c419ec900e8f6119b1c549013cca7262f22fb909414bb65abb74",
+    "runs/evidence_coverage_v7/auxiliary_v3/provenance.json": "a4885b5883e07d8b4e503fa9d232c41b6af6a97e622437ccf49d662820299d87",
+    "runs/evidence_coverage_v7/api_v3/provider_identity.json": "5f2c4716598a8548238f340c3066b950960692f6ad65f892dd29855799d060d4",
+    "runs/evidence_coverage_v7/api_v3/development/pilot_DONE.json": "f7551eb5236bd549ab05f25c941d814ed5fb0e5ad776e8ef2a3edce0a36b8cd5",
+    "runs/evidence_coverage_v7/api_v3/development/repeats_DONE.json": "05a8ae7cca0dc344b7d940ddfee40f28e8c86d7b055e3668ed73f1857fcda0ce",
+    "reports/evidence_coverage_v7/repeatability_final_v3.json": "4b36752c872840229b4226e84379813f3ec63850d32438828cf6a98dfb66626e",
+    "runs/evidence_coverage_v7/api_v3/development/call_results_snapshot.jsonl": "faaa06bf0064f953e141faafacebb9767e5bfe58e2d17ec50df29da4c5478e10",
+    "runs/evidence_coverage_v7/api_v3/development/calls_snapshot.jsonl": "a5095395c401af39530cc935751df0a173a4f394d423072b6a1409541aac24fa"
+  },
+  "confirmation_results_observed": false,
+  "selection_uses_only_prespecified_pilot_variances": true
+}

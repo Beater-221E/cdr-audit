@@ -1,0 +1,41 @@
+{
+  "schema": "memory-position-v1-offline-freeze",
+  "created_at_utc": "2026-11-16T02:55:52.621754+00:00",
+  "scope": "PAP, protocol, exact requests, labels, design samples and offline preparation/validation code",
+  "not_authorization": true,
+  "model_calls_at_freeze": 0,
+  "reader_calls_authorized_at_freeze": 0,
+  "max_reader_calls_if_separately_authorized": 2576,
+  "writer_cap": 0,
+  "encoder_cap": 0,
+  "execution_code": "Not implemented or frozen; must be frozen separately before any inference",
+  "bootstrap_code": "Not implemented or frozen; method is prespecified in PAP",
+  "mutable_future_outputs": [
+    "STATUS.json",
+    "reader/",
+    "analysis.json",
+    "effects.csv",
+    "means.csv",
+    "per_user.csv",
+    "repeat_disagreement.csv",
+    "mechanism_report_v3.md",
+    "decision.md"
+  ],
+  "files_sha256": {
+    "runs/memory_position_v1/protocol.json": "94da2ad6ee14cadc2b340c3446eccdc626c66b1c5693655b12d5b65ae5fe1657",
+    "runs/memory_position_v1/prepare_position.py": "57bd52f1f5f32731bf932937294e6e14b017adf809d8e1ec6c7fd95acbb94ba4",
+    "runs/memory_position_v1/validate_preparation.py": "6881f65cc5951fba06a90c3dc83ce39c9ef5469632c8d318dcd5789af656a637",
+    "runs/memory_position_v1/freeze_preparation.py": "8bbd9d253807d957b88e5685184ddaf0ea8ac5facba872fb5e3cec5a48c35b59",
+    "runs/memory_position_v1/prepared_requests.json": "51b94138de6962bba19be3076d190da1923b2ed04fafd3f33e4083a4ae86273a",
+    "runs/memory_position_v1/evaluation_labels.json": "d29180df81995082aafc0a71a75b2f87019db1a27fae13159098eefd1119ba32",
+    "runs/memory_position_v1/sample_manifest.csv": "a523734d7bbdf4895b110f81249a602c57b005fbe583c61c0803a6d99910f766",
+    "runs/memory_position_v1/technical_sample_manifest.csv": "a028a0a8560d2a498114a2d9a8c64b6de1d3de969b0b3a83249b15938454a4d2",
+    "runs/memory_position_v1/component_audit.json": "b8074ae6318f6d60f530a6744d252e17feadb42e5be9d62d9c9034bc21c8b30a",
+    "runs/memory_position_v1/input_manifest.json": "2b3135cc16388025a21e4a3c0c598b8bbd97198ade14eeaa587aa22434e18124",
+    "runs/memory_position_v1/source_reading_inventory.json": "d6c1ab8009ea357c22b748f89a0848739c32d33e29c4cd49438e30acb3546e24",
+    "runs/memory_position_v1/preparation_validation.json": "e96cf0fb6d010117eb70a0c228ee47639d857687c1b0a6c81a9af1eea7ea22cd",
+    "reports/memory_position_v1/pre_analysis_plan_position_v1.md": "457196e7c928376684b5c6e1ee79160a83096dc2131195a1b0f0f7e01a5e2957",
+    "reports/memory_position_v1/VALIDATION.json": "dd8ad83aa3f76366eea66983b7909f38f736d5c33d8419f0fa3f3b05bed1fdcf",
+    "reports/memory_position_v1/context_reading_inventory.json": "5a65f67e16e83c3a0d2b69964060a039c8610af933fbe97f859df5963c0de824"
+  }
+}

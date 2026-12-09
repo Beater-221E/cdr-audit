@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "cohort_users": 256,
+  "matched_user_target_history": true,
+  "metric": "ndcg_at_10",
+  "contrasts": [
+    {
+      "reader": "glm53",
+      "subset": "all_256",
+      "users": 256,
+      "mean": 0.029566494498846897,
+      "ci_low": 0.0068204867996840505,
+      "ci_high": 0.05264803439014975,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "reader": "glm53",
+      "subset": "within_reader_both_valid",
+      "users": 256,
+      "mean": 0.029566494498846897,
+      "ci_low": 0.006884395115239029,
+      "ci_high": 0.05291698462479946,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "reader": "glm53",
+      "subset": "both_readers_all_four_valid",
+      "users": 218,
+      "mean": 0.0356851948504525,
+      "ci_low": 0.01051473584785257,
+      "ci_high": 0.06226486625124455,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "reader": "glm53flash",
+      "subset": "all_256",
+      "users": 256,
+      "mean": 0.027802760491665003,
+      "ci_low": 0.001488619521531236,
+      "ci_high": 0.05442527880612833,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "reader": "glm53flash",
+      "subset": "within_reader_both_valid",
+      "users": 218,
+      "mean": 0.03181007038659965,
+      "ci_low": 0.007511934939133112,
+      "ci_high": 0.05792631342793961,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "reader": "glm53flash",
+      "subset": "both_readers_all_four_valid",
+      "users": 218,
+      "mean": 0.03181007038659965,
+      "ci_low": 0.006501029235646782,
+      "ci_high": 0.0572785148442177,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "reader": "flash_minus_glm_H1",
+      "subset": "all_256",
+      "users": 256,
+      "mean": -0.0017637340071818945,
+      "ci_low": -0.03176189362027779,
+      "ci_high": 0.028155220510243193,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "reader": "flash_minus_glm_H1",
+      "subset": "both_readers_all_four_valid",
+      "users": 218,
+      "mean": -0.0038751244638528465,
+      "ci_low": -0.033231377018449984,
+      "ci_high": 0.025122291141743584,
+      "bootstrap_replicates": 20000
+    }
+  ],
+  "reported_flash_H1": [
+    {
+      "reader": "glm53flash",
+      "contrast": "H1_facts_minus_compressed",
+      "metric": "ndcg_at_10",
+      "analysis": "intention_to_treat",
+      "users": 256,
+      "mean": 0.027802760491665003,
+      "ci_low": 0.0019455995791095287,
+      "ci_high": 0.053978983844170124,
+      "bootstrap_replicates": 20000
+    }
+  ],
+  "provider_api_calls": 0,
+  "interpretation": "Original Flash only: thinking settings were not matched, and format/cap failures differed by method. Unadjusted descriptive bootstrap intervals; valid-only subsets may be selection biased. Frozen parser and fallback unchanged. All model comparisons use the same 256 users, never 800 vs 256."
+}

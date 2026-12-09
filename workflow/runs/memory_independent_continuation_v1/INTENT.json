@@ -1,0 +1,60 @@
+{
+  "schema": "memory-independent-continuation-intent-v1",
+  "status": "DESIGN_ONLY_NOT_FROZEN_NOT_LAUNCHED",
+  "authorization": "User asked to complete all remaining experiments if scientifically necessary, and subsequently authorized retrying read-only checks and continuing.",
+  "original_run": "runs/memory_independent_confirmation_v1",
+  "original_status_preserved": "HALTED at positive control format gate",
+  "original_records": 1986,
+  "scientific_decision": "Complete the already planned layout control and second reader to assess presentation and reader dependence. Do not expand the experiment tree to seek a positive or negative result.",
+  "remaining_stages": [
+    {
+      "stage": "layout",
+      "calls": 392,
+      "change": "Original frozen fact lines versus a single paragraph of the identical whitespace-normalized text",
+      "unchanged": "All 196 users, source facts, candidates, CF fields, reader instructions, tokenizer checks, decoding, exact-ten parser, and original confidence procedure",
+      "scope": "Whitespace layout only; not a semantically equivalent summary or a pure compression intervention"
+    },
+    {
+      "stage": "mistral",
+      "technical_calls": 16,
+      "formal_calls": 1372,
+      "change": "Original planned Mistral reader replication",
+      "unchanged": "All original frozen users, source texts, arms, repeated payloads, decoding, parsing, primary hypotheses and sensitivity analyses",
+      "resource_gate": "Verify spare GPU memory and model/service identities; never stop an unverified or pre-existing service"
+    },
+    {
+      "stage": "synthetic_positive_v2",
+      "calls": 190,
+      "cases": 95,
+      "conditions": ["MATCH", "MISMATCH"],
+      "design": "Each synthetic pool contains 10 candidates with one preferred attribute and 40 with another. Reverse only the stated preference between conditions. Keep candidate identities, order, CF values and exact-ten output requirement fixed within each case.",
+      "selection": "Freeze deterministic cases, seed, balance, complete prompts and request hashes before inference; no outcome-dependent case selection",
+      "primary_diagnostic": "Paired difference in the fraction of top-ten items belonging to the predefined ten-item group",
+      "analysis": "Case-paired bootstrap 95% CI and format-validity rates; report strict-zero and paired common-valid sensitivity separately",
+      "scope": "Basic synthetic preference responsiveness only; not real-user recommendation accuracy, summary factuality, or a unified mechanism",
+      "old_control": "Preserve all 10 original calls, including five single-item format failures. Do not reclassify them as valid or pool them with v2.",
+      "gate": "Retain exact-ten parsing and maximum four reconciled invalid outputs per arm. Statistical significance is not a technical pass criterion. A failed v2 control does not cancel analysis of other independently completed stages."
+    }
+  ],
+  "remaining_calls": 1970,
+  "total_calls_including_original": 3956,
+  "new_writer_calls": 0,
+  "new_encoder_calls": 0,
+  "automatic_retries": 0,
+  "prelaunch_required": [
+    "Read repository instructions and original analysis implementation",
+    "Verify original frozen hashes and complete sent/response/physical-receipt reconciliation",
+    "Verify no duplicate workflow and inspect current GPU resources",
+    "Implement and independently check append-only continuation and analysis",
+    "Freeze final amendment, requests, code hashes and resource preflight before inference"
+  ],
+  "interpretation_rules": [
+    "Cross-reader agreement supports replication of rewriting sensitivity, not verified semantic-equivalent style sensitivity.",
+    "Non-replication is reported as condition dependence; do not add models or domains until significance.",
+    "An own-minus-donor interval with a small positive upper bound is not evidence of equivalence when substantial negative effects remain allowed.",
+    "A summary deficit whose interval crosses zero under prespecified sensitivities is not robustly confirmed.",
+    "After these bounded stages, return to the conditional audit paper rather than adding experiments."
+  ],
+  "provisional_wall_time_after_access_and_resources_are_available": "2-4 hours including preparation, inference, reconciliation and analysis; not a live completion deadline",
+  "execution_blocker": "Read-only execution approval repeatedly timed out; ordinary sandbox cannot create a namespace. No continuation model calls have been launched."
+}

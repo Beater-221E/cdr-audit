@@ -1,0 +1,47 @@
+{
+  "logical_new_rows": 384,
+  "physical": {
+    "qwen3b": {
+      "calls": 192,
+      "input_tokens": 186502,
+      "output_tokens": 11712
+    },
+    "qwen7b": {
+      "calls": 192,
+      "input_tokens": 186502,
+      "output_tokens": 11712
+    }
+  },
+  "source_files": [
+    {
+      "path": "runs/mechanism_v2/backend_interface/qwen3b/shard_0/results.json",
+      "sha256": "6f3424487f3f75ab090737db9cfa3b708473561264751ae1b7844647ba74fa42",
+      "reused": true
+    },
+    {
+      "path": "runs/mechanism_v2/backend_followup/qwen3b/shard_0/results.json",
+      "sha256": "ba30582799cca64fd1e972da2df42a465a5c38b572906e2b749fdde849ad7f5a"
+    },
+    {
+      "path": "runs/mechanism_v2/backend_followup/qwen3b/shard_1/results.json",
+      "sha256": "5d590d8db0adfd0a184ddb024d41b86fa1991cf66cb1604c8d7bb9d1ad890506"
+    },
+    {
+      "path": "runs/mechanism_v2/backend_interface/qwen7b/shard_0/results.json",
+      "sha256": "67396ff9bc2a7a10cbc67faefcca9177ed650bcbb6d48547284e5bffd01c2ef1",
+      "reused": true
+    },
+    {
+      "path": "runs/mechanism_v2/backend_followup/qwen7b/shard_0/results.json",
+      "sha256": "cf5a677ead19f23a90749ab386bc8ae82ba905d8d5d57cc26dd6a3217e0e7c5a"
+    },
+    {
+      "path": "runs/mechanism_v2/backend_followup/qwen7b/shard_1/results.json",
+      "sha256": "04a37de12ae75f6ec8c3f103e615a4652e28ccd38ad7b81a072ca71f4279106b"
+    }
+  ],
+  "prepared_cases_sha256": "f6868414b415f42e4f7fbccd227576b07c356ee68938ee4224ae40a9ceea871f",
+  "complete": true,
+  "rows_including_reused_interface": 768,
+  "scope": "Post-E3 and post-interface discovery follow-up. Same64 inspected users; one fixed permutation and matched donor; exploratory, not independent confirmation."
+}

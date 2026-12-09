@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "audit_scope": "Independent data-only reconstruction; no recommendation outcomes read",
+  "requests": 800,
+  "distinct_users": 800,
+  "v5_user_overlap": 0,
+  "train_user_overlap": 0,
+  "all_bank_excluded_from_training": true,
+  "train_events": 1082287,
+  "train_sha256": "4c65e5b47321e2c027955f110dd5565c3f0266ecb1cfda68044d2918d97c3eac",
+  "training_unchanged": true,
+  "raw_input_lines": {
+    "Industrial_and_Scientific": 298755,
+    "Office_Products": 1340686
+  },
+  "raw_reconstructed_eligible_by_domain": {
+    "Industrial_and_Scientific": 986,
+    "Office_Products": 1040
+  },
+  "next400_per_domain_selection_exact": true,
+  "all800_raw_target_and_prefix_reconstruction_exact": true,
+  "personal_events_checked": 6502,
+  "source_events_checked": 6430,
+  "donor_events_checked": 6458,
+  "all800_candidates_seed_reconstruction_exact": true,
+  "source_prefix_available": 768,
+  "history_groups": {
+    "5+": 466,
+    "1-4": 334
+  },
+  "donor_length_matched": 799,
+  "donor_target_overlap_requests": 1,
+  "limitations": [
+    "Processed data is rating>=4 and full-period 5-core filtered; selection bias is retained and disclosed.",
+    "Metadata is untimed; text uses title/category/brand, never average rating or future popularity.",
+    "Shared-user membership uses full period; pre-query source history is separately measured.",
+    "Injected target/sample50 measures conditional ranking, not retrieval effectiveness."
+  ],
+  "code_sha256": "fed5f6505878d6a0cbc18fbc3252583830db2fdcd5fa5e0ac475055eaaf2db88"
+}

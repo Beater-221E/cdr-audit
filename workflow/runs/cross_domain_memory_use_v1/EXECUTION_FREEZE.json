@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-11-12T05:26:52.134668+00:00",
+  "source_sha256": {
+    "scripts/prepare_cross_domain_memory_use.py": "03c812f0bc7fa9bd5c5b6b806f6a6efd6c641279a2cd1da570fa585e5a01169d",
+    "scripts/run_cross_domain_memory_use.py": "b6ffa9f0c61e7a45fce974d14bc7de89e03d59af65e5a21a09b3844090f6e45f",
+    "scripts/encode_cross_domain_memory_use.py": "cc9ea80fd936c8b85d53f385dfb225ed4e276b89be3adfc1b9f22a150d88e8e7",
+    "scripts/analyze_cross_domain_memory_use.py": "db56b78b79de536da5806e8caa9a0ff6c269e9b9b37d8b4501348e6b0792c529",
+    "scripts/cross_domain_memory_use_pipeline.py": "2fc552749cbaedbaf1854e05e185a62b51eb96e55399e7a54bb239e31e0d4561"
+  },
+  "protocol_sha256": "956d0d112eda0cc1eaae6d62ed3a92adfe84e234de19be8636d2e82d20b312a4",
+  "expected_development_users": 96,
+  "expected_confirmation_users": 840,
+  "primary": "J",
+  "confirmatory_sample_fixed_before_outcomes": true,
+  "practical_margin": 0.01,
+  "effect_direction_not_a_gate": true
+}

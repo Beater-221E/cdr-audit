@@ -1,0 +1,196 @@
+{
+  "schema": "memory-mechanism-full-v1",
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_RUN",
+  "scope": "Existing IO840 and CV372, positive-injected 50-candidate conditional top10 ranking; representation interventions, not internal attention or natural retrieval",
+  "authorization": {
+    "reader_calls_authorized": 0,
+    "model_calls_started": 0,
+    "prior_position_authorization_exhausted": true,
+    "new_explicit_authorization_required": true
+  },
+  "constraints": {
+    "top10_only": true,
+    "target_rank_outside_top10": null,
+    "rank_outside_top10_status": "RIGHT_CENSORED_GT10_OR_NA",
+    "new_writer_calls": 0,
+    "new_encoder_calls": 0,
+    "new_cohort": false,
+    "old_frozen_artifact_changes": false,
+    "automatic_retries": false,
+    "automatic_later_stages": false
+  },
+  "stage1": {
+    "status": "PREPARED_NOT_AUTHORIZED_NOT_RUN",
+    "users": {
+      "IO": 840,
+      "CV": 372
+    },
+    "arms": {
+      "IO": [
+        "L0",
+        "N",
+        "F",
+        "M",
+        "M2",
+        "E",
+        "S",
+        "G"
+      ],
+      "CV": [
+        "L0",
+        "N",
+        "F",
+        "M",
+        "E",
+        "S",
+        "G"
+      ]
+    },
+    "formal_reader_requests": 9324,
+    "technical_requests": 16,
+    "technical_unique_prompts": 8,
+    "total_attempt_cap_if_authorized": 9340,
+    "fresh_every_cell": true,
+    "reader": "Qwen2.5-7B-Instruct",
+    "temperature": 0,
+    "max_output_tokens": 256,
+    "stream": false,
+    "position": "after",
+    "candidate_pool": "original fixed per user",
+    "display_order": "CF",
+    "explicit_cf_fields": true,
+    "construction_and_schedule_salt": "memory_mechanism_full_v1_20261115",
+    "construction_spec": "runs/memory_mechanism_full_v1/text_construction.json",
+    "construction_audit": "reports/memory_mechanism_full_v1/text_construction_audit.json",
+    "max_prompt_plus_output_tokens": 6465,
+    "historical_prompt_counts_checked": 4476,
+    "io_donor_components": 420,
+    "cv_singleton_components": 372
+  },
+  "statistics": {
+    "primary_metric": "HR@10",
+    "secondary_metric": "NDCG@10",
+    "primary_contrasts": [
+      "M-N",
+      "E-M",
+      "S-M",
+      "G-M"
+    ],
+    "expected_directions": {
+      "M-N": 1,
+      "E-M": 1,
+      "S-M": -1,
+      "G-M": -1
+    },
+    "independent_reporting_families": [
+      "IO",
+      "CV"
+    ],
+    "confidence_level": 0.9875,
+    "family_correction": "Bonferroni 0.05/4, nominal bootstrap inference",
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261111,
+    "units": {
+      "IO": "420 donor components stratified by target domain",
+      "CV": "372 users, singleton components stratified by target domain"
+    },
+    "domain_weights": "frozen full-cohort target-domain proportions",
+    "hr_practical_threshold": 0.02,
+    "equivalence_rule": "Nondegenerate corrected CI strictly inside (-0.02,+0.02); crossing zero is not equivalence",
+    "secondary_confidence_level": 0.95,
+    "policies": [
+      "strict_zero_for_verified_executed_invalid_only",
+      "all_arm_common_valid",
+      "prespecified_primary_family_common_valid_sensitivity"
+    ],
+    "missing_or_unknown_requests_are_zero": false,
+    "interim_utility_analysis": false
+  },
+  "gates": {
+    "offline_independent_validation": "PASS",
+    "technical": {
+      "valid": 16,
+      "ordered_repeat_pairs_identical": 8,
+      "identity_payload_usage_server_log_mismatch_tolerance": 0
+    },
+    "formal": {
+      "IO_each_arm_min_valid": 824,
+      "IO_each_arm_stop_at_invalid": 17,
+      "CV_each_arm_min_valid": 365,
+      "CV_each_arm_stop_at_invalid": 8,
+      "max_inflight": 2,
+      "identity_or_unknown_tolerance": 0,
+      "partial_family_status": "NOT_ESTIMABLE",
+      "automatic_retry": false
+    }
+  },
+  "stage2": {
+    "status": "DESIGN_CANDIDATES_NOT_EXECUTABLE",
+    "cohort": "fixed existing IO320",
+    "options_mutually_exclusive": {
+      "20_doptimal": {
+        "rows": 20,
+        "formal_calls": 6400,
+        "rank": 20,
+        "saturated": true,
+        "assumption": "Omitted environment interactions can bias fitted text interactions"
+      },
+      "32_half_fraction": {
+        "rows": 32,
+        "formal_calls": 10240,
+        "rank_20_parameter_model": 20,
+        "rank_with_6_environment_two_way_terms": 26,
+        "defining_relation": "ABPOCR=+1",
+        "residual_aliases": [
+          "ABP=OCR",
+          "ABO=PCR",
+          "ABC=POR",
+          "ABR=POC"
+        ]
+      }
+    },
+    "technical_calls_future_unprepared": 16,
+    "primary_contrasts": 12,
+    "confidence_level": 0.9958333333333333,
+    "screen_not_confirmation": true,
+    "hard5_status": "NOT_PREPARED: original eligibility, warm universe, exclusion/time boundary, CF state and replacement difficulty require verification",
+    "design_matrix": "reports/memory_mechanism_full_v1/design_matrix.csv"
+  },
+  "stage3_4": {
+    "status": "CONDITIONAL_PROPOSALS_ONLY",
+    "automatic_execution": false,
+    "independent_confirmation_available": false,
+    "reason": "All 1212 users used in Stage1; fresh requests do not make independent people",
+    "multiple_eligible_candidates": "STOP_MULTIPLE_NONEXCLUSIVE_CANDIDATES",
+    "no_stable_candidate": "STOP_NO_STABLE_IDENTIFIED_MECHANISM",
+    "new_protocol_and_authorization_required": true
+  },
+  "human_audit": {
+    "status": "NOT_RUN",
+    "human_labels_created": 0,
+    "ai_as_human_truth": false,
+    "random_target": 120,
+    "additional_strata_max_each": 40,
+    "total_unique_max": 240,
+    "old_io_lost_available": 24,
+    "old_lost_combined_max_before_overlap": 144,
+    "causal_mediation_claim": false
+  },
+  "execution": {
+    "runner_implemented_and_frozen": false,
+    "analyzer_implemented_and_frozen": false,
+    "resource_preflight_done_this_turn": false,
+    "must_complete_before_authorized_calls": [
+      "execution implementation and independent validation",
+      "EXECUTION_FREEZE",
+      "GPU ownership and service identity/context audit"
+    ],
+    "reader_output_directory": "runs/memory_mechanism_full_v1/reader"
+  },
+  "primary_documents": [
+    "reports/memory_mechanism_full_v1/pre_analysis_plan_full_v1.md",
+    "reports/memory_mechanism_full_v1/mechanism_taxonomy.md",
+    "reports/memory_mechanism_full_v1/design_matrix.csv",
+    "reports/memory_mechanism_full_v1/preparation_independent_validation.json"
+  ]
+}

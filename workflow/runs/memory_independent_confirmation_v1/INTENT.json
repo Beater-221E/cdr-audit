@@ -1,0 +1,17 @@
+{
+  "schema": "memory-independent-confirmation-intent-v1",
+  "authorized_by": "User: 人工审查目前并不现实，除此之外的实验可以进行，请你进行后台实验",
+  "status": "OFFLINE_PREPARATION_NOT_STARTED_MODEL_CALLS",
+  "population": "Previously unused IO users; no old evaluation/development/technical users",
+  "selection_seed": 20261117,
+  "candidate_and_cf_policy": "Original frozen candidate hash seed and target CF retained",
+  "requested_users": 400,
+  "target_domain_allocation": "200 per direction, single fixed selection seed; stop if insufficient",
+  "own_donor_estimand": "M1 minus same-version donor M1, not pooled rewrites minus one donor",
+  "repeat_estimand": "Within identical preselected users, paraphrase hit disagreement minus same-text repeat hit disagreement",
+  "no_human_audit": true,
+  "no_llm_judge_substituted_for_human": true,
+  "old_frozen_runs_mutable": false,
+  "automatic_retries": 0,
+  "note": "Operational protocol, code freeze, resource check and payload hashes must be completed before any formal calls. No outcome-dependent seed, prompt, weight or sample changes."
+}

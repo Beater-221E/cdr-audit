@@ -1,0 +1,9 @@
+{
+  "status": "LAUNCHED",
+  "pid": 258844,
+  "host": "user-1928703",
+  "utc": "2026-11-17T03:58:23.009804+00:00",
+  "remaining_calls": 1970,
+  "total_budget": 3956,
+  "freeze_sha256": "1614e1a5094c0149bc55507b544915b9356b02a0e89985760873c9686cc02602"
+}

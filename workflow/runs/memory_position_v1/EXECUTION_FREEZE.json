@@ -1,0 +1,34 @@
+{
+  "schema": "memory-position-v1-execution-freeze",
+  "status": "FROZEN_FOR_AUTHORIZED_EXPERIMENT_A",
+  "created_utc": "2026-11-16T03:26:58.492160+00:00",
+  "model_calls_at_freeze": 0,
+  "reader_cap": 2576,
+  "technical_cap": 16,
+  "formal_cap": 2560,
+  "writer_cap": 0,
+  "encoder_cap": 0,
+  "automatic_retries": 0,
+  "branches_authorized": false,
+  "analysis_runtime": {
+    "python": "3.11.16 | packaged by conda-forge | (main, Aug 21 2026, 22:44:51) [GCC 14.4.0]",
+    "numpy": "2.4.6"
+  },
+  "files_sha256": {
+    "runs/memory_position_v1/run_position.py": "be51f3756a29e7b950ba812110b05dd612e47e478fd51d4497374b2076d6b9fa",
+    "runs/memory_position_v1/test_runner_offline.py": "51c6f465a920f5b12fa5cfeb00f33988fd2edf2cbacee8d926e9c21bd2b2c31d",
+    "runs/memory_position_v1/analyze_position.py": "faa377a9df68792de9f5cd82871c98eba2dd5f8d5b77dec7d011f856de1dc464",
+    "runs/memory_position_v1/analyzer_fixture_check.py": "4191038a115a0c6954602f6f8756d1653a20741957e109f1c2d2f8389b3cb7e0",
+    "runs/memory_position_v1/preflight_position.py": "51acb5206daa71d797894ccfd30d110148ba1213fa0849705a7624c3bc0fdd9d",
+    "runs/memory_position_v1/workflow_position.py": "f4346f2a4b42fb93f9fc41967a06d4cbb06a9b9f62c461509579a2d6e4531a1c",
+    "runs/memory_position_v1/finalize_execution.py": "a60a2b23ace3fadd6970449233956e56345cee28d5b418251b56a27be95fec71",
+    "runs/memory_position_v1/authorization.json": "2549845c43c2afb5e64723004240aa0efdbed37777ddc89962364acb413e88f3",
+    "runs/memory_position_v1/FREEZE.json": "eaa64d239cab937b75b2611add04e75776d641b87d9dbfec04c1f989ab469682",
+    "runs/memory_position_v1/PREFLIGHT.json": "f23c0cbb092392c0017cfc82e5defea1cc47a49bee68f918cd6697e6b9b670e0",
+    "runs/memory_position_v1/RESOURCE_CHECK.json": "e4594d2d4b61414ba6ed4289f72f261bd5c79cb9f89a15c13e92c9c552730a4d",
+    "runs/memory_position_v1/NUMERICAL_IMPLEMENTATION.json": "60910351dae4be3b64beaacf5810c3325b1c9374bdc004e0e8251e9a8b13212a",
+    "reports/memory_position_v1/runner_validation.json": "fd40b749ba4aa5266e0f80ba45a215ea0ef97bccb5c2a1a31ee562876e2438fc",
+    "reports/memory_position_v1/analyzer_validation.json": "82c9c898669cb6260d1a305edcff052095b7c927338724cf26b937c259e454c4",
+    "reports/memory_position_v1/independent_code_review.json": "78c1c1dccf078a51d2e1f984add9c1689ee2cfefe37cd37527afdcb20c09330e"
+  }
+}

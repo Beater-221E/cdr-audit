@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-11-11T12:09:23.772229+00:00",
+  "execution_lock_sha256": "9c9ca32dfe6a93241f915a959c0f5e0110e57ede542a846fa7d1b51ee2a9f307",
+  "physical_report": "$PROJECT_HOME/agent4rec/reports/cross_domain_transfer_v1/smoke_physical_runtime.json",
+  "physical_report_sha256": "940f852f59e966362c6c6f4c3773f0440472c7ecbd9d628d2923dec56e3fa812",
+  "execution_report": "$PROJECT_HOME/agent4rec/reports/cross_domain_transfer_v1/smoke_execution_integrity.json",
+  "execution_report_sha256": "9150015c3d290bbc1c68af10417580e62d99ccefcc34b0f078b7b076f28ede9f",
+  "actual_calls": 32,
+  "quality_used_for_gate": false,
+  "invalid_rankings_do_not_fail_gate": true
+}

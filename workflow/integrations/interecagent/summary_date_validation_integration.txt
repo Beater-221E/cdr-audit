@@ -1,0 +1,35 @@
+Independent calendar-date validator repair
+
+Module: summary_date_validation.py
+Tests: test_summary_date_validation.py
+No GPU calls are needed. The frozen v3 wrapper, source fixture, and all v3 outputs
+are unchanged. The v3 nine-user gate remains FAILED because unsupported purchase
+claims and incorrect item/rating counts remain independently of date formatting.
+
+Future integration
+1. Use a NEW experiment wrapper and output directory. Keep the existing JSON and
+   source-fact-ID schema parser from reader_memory_core.strict_summary. Do not
+   call frozen reader_memory_v3.strict_summary: it retains the ISO-only rule.
+2. Call validate_summary_dates(parsed_value['summary_text'], original_facts).
+3. status='contradicted': report unsupported_date_claim with its evidence; apply
+   the newly preregistered invalid-memory policy. This includes impossible dates
+   and dates absent from the source calendar units.
+4. status='verified': recognized date claims match source UTC calendar units.
+   English dates and month ranges are accepted; no ISO-only format rejection.
+5. status='needs_review': report ambiguity separately. Do not call it a factual
+   hallucination. Examples include numeric slash dates with unspecified day/month
+   convention and named month/day without a year.
+6. status='no_explicit_date': no supported date grammar was detected. This does
+   not assert that bare-year or temporal claims are correct.
+7. Save the validator result and source hash in the new manifest. Do not rewrite
+   generated summaries, alter costs, or silently rescore the historical v3 run.
+
+The validator checks calendar-unit membership, not which product a date refers
+to. Date-to-item binding, relative chronology, unsupported purchases, rating
+counts, product-title dates, and broader semantic fidelity still need review.
+Bare years and model numbers are ignored to avoid treating '2021 Planner' as a
+user-interaction date. Month ranges check their explicitly named endpoints, not
+an inferred continuous activity history.
+
+Regression command (Python 3.9, no external dependencies):
+env PYTHONDONTWRITEBYTECODE=1 .cache/interecagent-python/cpython-3.9.25-linux-x86_64-gnu/bin/python3.9 -m unittest discover -s integrations/interecagent -p test_summary_date_validation.py -v

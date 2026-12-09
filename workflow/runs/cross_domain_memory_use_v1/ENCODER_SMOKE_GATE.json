@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "purpose": "technical encoder smoke only; full experiment keeps every chunk",
+  "shape": [
+    2,
+    2560
+  ],
+  "norms": [
+    1.0,
+    1.0
+  ],
+  "torch": "2.11.0+cu128",
+  "transformers": "5.16.1",
+  "gpu": 1,
+  "quality_computed": false,
+  "encoder_script_sha256": "cc9ea80fd936c8b85d53f385dfb225ed4e276b89be3adfc1b9f22a150d88e8e7"
+}

@@ -1,0 +1,38 @@
+{
+  "version": "memory-boundary-v6-backend",
+  "frozen_unix": 1794028024.598096,
+  "requests": 800,
+  "weights_reused_without_training": true,
+  "reference": "runs/verification_v5/backend",
+  "content_reference": "runs/verification_v5/llm/prepared/content.npz",
+  "candidate_policy": "All behavioral ablations on the identical original50; no true-user CF shortlist used to test personalization.",
+  "full_catalog_policy": "Warm target-domain catalog excluding the actual user strict target history in every condition.",
+  "tie_policy": "Exact score ties sorted by native item ID.",
+  "conditions": "CF/content target last1,last3,all x source weights0,.1,1; empty; same-domain length-matched donor history; SAS/popularity baselines.",
+  "source_rule": "Domain-normalized states: target_state + lambda * source_state; each state includes rating/5 and divides by event count, matching existing tool.",
+  "empty_rule": "CF/content zero user vector yields all-zero scores and lexical ties; separately report popularity as nonpersonal prior.",
+  "donor_rule": "Same target domain, different heldout user, recipient-hash rotation of donor hash order. Prefer first donor with enough strict pre-query events, then most recent matching count. If none long enough, longest available with unmatched flag. No target-based filtering.",
+  "sas_rule": "Frozen v5 checkpoint; true target history only; same batch512 as saved reference.",
+  "costs": "All methods have zero LLM tokens; this does not imply zero compute cost.",
+  "limitations": [
+    "Processed data is rating>=4 and full-period 5-core filtered; selection bias is retained and disclosed.",
+    "Metadata is untimed; text uses title/category/brand, never average rating or future popularity.",
+    "Shared-user membership uses full period; pre-query source history is separately measured.",
+    "Injected target/sample50 measures conditional ranking, not retrieval effectiveness."
+  ],
+  "v5_user_overlap": 0,
+  "training_users": 168690,
+  "heldout_users": 4408,
+  "device": "cuda:0",
+  "batch_size": 512,
+  "input_sha256": {
+    "runs/memory_boundary_v6/prepared/requests.json": "621fe6456e570149c618394831db5990c7cc734d3b6120e1c3078c64f6fb67b5",
+    "runs/memory_boundary_v6/prepared/items.json": "4f19ce0d45884f4d57c4996c29b77864acea5ba4810d33fc05f07530537b4d13",
+    "runs/memory_boundary_v6/prepared/train_events.json": "1295bc293c1111c3dd8a16a207ba65d0c8d364002d6ad4ad0f8ccf9e4638b7e4",
+    "runs/verification_v5/backend/cf.npz": "6075e9b9959d27bc7d938f80df26481d9de27e246b6297d9b44f2e307c07ab5d",
+    "runs/verification_v5/backend/checkpoint.pt": "ea555ea078a66d85b21e86aab9dcf1fc99ac6b89f66aefb92579470354d3204d",
+    "runs/verification_v5/llm/prepared/content.npz": "36008d9f9bc3c65e2b15ad7f69d6b6e1a6f0d032b862dd09ac45e1e49e3c36db",
+    "runs/verification_v5/backend/popularity.npy": "d2ea793b8bd2361d086bf7f7c7c59559ff37bb8f7ea2d2bae170531931966646"
+  },
+  "code_sha256": "550b761eb93e849cce7e96f34d93a1eb23a2528cde1d908d2a3e2da02eec34c5"
+}

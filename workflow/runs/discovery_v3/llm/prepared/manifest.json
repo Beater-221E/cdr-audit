@@ -1,0 +1,28 @@
+{
+  "protocol": "discovery-v3",
+  "scope": "Exploratory old64; D1 state faults are hypothetical, D2 permutation is synthetic metadata corruption; real heldout interactions unchanged",
+  "registry": "reports/discovery_v3/registry.json",
+  "new_cases_per_reader": 960,
+  "reused_cases_per_reader": 384,
+  "new_methods": [
+    "d1_clean_facts",
+    "d1_lag180_facts",
+    "d1_lag180_none",
+    "d1_lag180_summary",
+    "d1_wrong_facts",
+    "d1_wrong_none",
+    "d1_wrong_summary",
+    "d2_AA_omitted",
+    "d2_AA_permuted",
+    "d2_AB_omitted",
+    "d2_AB_permuted",
+    "d2_BA_omitted",
+    "d2_BA_permuted",
+    "d2_BB_omitted",
+    "d2_BB_permuted"
+  ],
+  "cases_sha256": "e11c5ef754aad05f0318779b18135a1e9fbc0e35f67e6c32edf32c4208a99a8e",
+  "reused_cases_sha256": "dd75c8def5846b6126ed287f23e3f54aca5e4af163bf0f90982cafabb1db362b",
+  "code_sha256": "d66741b26533e19c3c3ffbe0fd18aa00b3a23613dde144f3c81b771f29ff72f0",
+  "checks": 1344
+}

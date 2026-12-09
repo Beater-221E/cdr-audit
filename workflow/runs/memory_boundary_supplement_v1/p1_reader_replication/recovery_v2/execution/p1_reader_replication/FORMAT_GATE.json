@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "production_requests": 30,
+  "invalid": 0,
+  "no_quality_metrics_examined": true
+}

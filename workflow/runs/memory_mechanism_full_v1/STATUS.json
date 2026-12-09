@@ -1,0 +1,126 @@
+{
+  "schema": "memory-mechanism-full-v1-execution",
+  "status": "COMPLETED",
+  "terminal": true,
+  "terminal_reason": null,
+  "error": null,
+  "started_utc": "2026-11-16T06:33:10.064792+00:00",
+  "updated_utc": "2026-11-16T08:47:47.584026+00:00",
+  "actual_calls": 9340,
+  "reader_cap": 9340,
+  "attempted_by_stage": {
+    "technical": 16,
+    "formal": 9324
+  },
+  "completed_records": 9340,
+  "verified_executions": 9340,
+  "unknown_executions": 0,
+  "not_attempted": 0,
+  "new_writer_calls": 0,
+  "new_encoder_calls": 0,
+  "automatic_retries": 0,
+  "branches_authorized": false,
+  "execution_freeze_sha256": "d2e43cc150252bf4290190ea6f19d4c4010f6567c3071c8e5714ef90d195c828",
+  "final_integrity": {
+    "status": "PASS",
+    "frozen_inputs_verified": true,
+    "execution_code_verified": true,
+    "physical_log_reconciliation_verified": true,
+    "no_unknown_executions": true,
+    "attempt_count_matches_records": true,
+    "final_server_identity_verified": true
+  },
+  "final_integrity_verified": true,
+  "physical_reconciliation_verified": true,
+  "stage_counts": {
+    "technical": {
+      "records": 16,
+      "valid": 16
+    },
+    "formal": {
+      "records": 9324,
+      "valid": 9300,
+      "invalid": 24
+    }
+  },
+  "formal_arm_counts": {
+    "IO": {
+      "L0": {
+        "valid": 837,
+        "invalid": 3
+      },
+      "N": {
+        "valid": 838,
+        "invalid": 2
+      },
+      "F": {
+        "valid": 837,
+        "invalid": 3
+      },
+      "M": {
+        "valid": 837,
+        "invalid": 3
+      },
+      "M2": {
+        "valid": 839,
+        "invalid": 1
+      },
+      "E": {
+        "valid": 839,
+        "invalid": 1
+      },
+      "S": {
+        "valid": 838,
+        "invalid": 2
+      },
+      "G": {
+        "valid": 838,
+        "invalid": 2
+      }
+    },
+    "CV": {
+      "L0": {
+        "valid": 372
+      },
+      "N": {
+        "valid": 372
+      },
+      "F": {
+        "valid": 369,
+        "invalid": 3
+      },
+      "M": {
+        "valid": 372
+      },
+      "E": {
+        "valid": 370,
+        "invalid": 2
+      },
+      "S": {
+        "valid": 371,
+        "invalid": 1
+      },
+      "G": {
+        "valid": 371,
+        "invalid": 1
+      }
+    }
+  },
+  "exact_repeat_pairs": {
+    "technical": {
+      "CV/N": 1,
+      "IO/F": 1,
+      "CV/M": 1,
+      "CV/G": 1,
+      "IO/L0": 1,
+      "IO/M2": 1,
+      "CV/E": 1,
+      "IO/S": 1
+    }
+  },
+  "failed_repeat_pairs": {
+    "technical": {}
+  },
+  "technical_gate": "PASS",
+  "formal_gate": "PASS"
+}

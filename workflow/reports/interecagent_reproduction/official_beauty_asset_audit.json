@@ -1,0 +1,364 @@
+{
+  "schema": "interecagent_official_beauty_asset_audit_v1",
+  "recorded_utc": "2026-11-10T03:11:36Z",
+  "local_date": "2026-11-09",
+  "scope": {
+    "resource_directory": "$PROJECT_HOME/agent4rec/third_party/artifacts/interecagent/resources/beauty_product",
+    "archive": "$PROJECT_HOME/agent4rec/third_party/artifacts/interecagent/all_resources.zip",
+    "inspected": "The five extracted Beauty files and the upstream gallery/candidate-buffer source. Other archive domains and benchmark packages were not audited.",
+    "operations": [
+      "read JSON settings and column descriptions",
+      "read product Feather table on CPU",
+      "read NPY header without deserializing object arrays",
+      "read checkpoint ZIP directory and inspect pickle opcodes with pickletools",
+      "read upstream source"
+    ],
+    "model_weight_deserialization": false,
+    "arbitrary_pickle_execution": false,
+    "forward_passes": 0,
+    "llm_calls": 0,
+    "gpu_calls": 0,
+    "existing_files_modified": false,
+    "status": "Static asset audit completed; no recommendation metric reproduction claimed."
+  },
+  "files": {
+    "columns.json": {
+      "path": "$PROJECT_HOME/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/columns.json",
+      "bytes": 512
+    },
+    "item_sim.npy": {
+      "path": "$PROJECT_HOME/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/item_sim.npy",
+      "bytes": 150650210
+    },
+    "products.ftr": {
+      "path": "$PROJECT_HOME/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/products.ftr",
+      "bytes": 2972010
+    },
+    "SASRec-SASRec.pth": {
+      "path": "$PROJECT_HOME/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/SASRec-SASRec.pth",
+      "bytes": 3989729
+    },
+    "settings.json": {
+      "path": "$PROJECT_HOME/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/settings.json",
+      "bytes": 304
+    }
+  },
+  "settings": {
+    "GAME_INFO_FILE": "products.ftr",
+    "TABLE_COL_DESC_FILE": "columns.json",
+    "MODEL_CKPT_FILE": "SASRec-SASRec.pth",
+    "ITEM_SIM_FILE": "item_sim.npy",
+    "USE_COLS": [
+      "id",
+      "title",
+      "category",
+      "price",
+      "description",
+      "brand",
+      "visited_num"
+    ],
+    "CATEGORICAL_COLS": [
+      "category",
+      "brand"
+    ]
+  },
+  "product_table": {
+    "rows": 8678,
+    "columns": 7,
+    "dtypes": {
+      "id": "int64",
+      "title": "str",
+      "category": "object",
+      "price": "float64",
+      "description": "str",
+      "brand": "str",
+      "visited_num": "int64"
+    },
+    "null_counts": {
+      "id": 0,
+      "title": 0,
+      "category": 0,
+      "price": 365,
+      "description": 770,
+      "brand": 1501,
+      "visited_num": 0
+    },
+    "ids": {
+      "unique": 8678,
+      "duplicates": 0,
+      "min": 1,
+      "max": 8678,
+      "exact_contiguous_1_to_n": true,
+      "contains_zero": false,
+      "first_10_in_file_order": [
+        5660,
+        8388,
+        8598,
+        5325,
+        8532,
+        6628,
+        3059,
+        3957,
+        1852,
+        116
+      ]
+    },
+    "id_alignment": "The table is not sorted by ID. Use the explicit id field, never the Feather row position, to address the similarity matrix or model embedding.",
+    "category_value_type": "numpy.ndarray",
+    "category_first_value": [
+      "Beauty",
+      "Hair Care",
+      "Styling Products",
+      "Creams, Gels & Lotions"
+    ],
+    "category_rendering": "columns.json describes comma-separated categories; actual Feather cells are arrays. BaseGallery converts non-string category cells to comma-joined strings before setting id as its index.",
+    "duplicate_title_rows": 20,
+    "title_mapping_caution": "Titles are not unique. Exact ID mappings should be preserved for controlled evaluation; title-to-ID/fuzzy resolution must be logged and checked rather than assumed bijective.",
+    "visited_num": {
+      "min": 0,
+      "max": 346,
+      "documented_meaning": "Purchase count / item popularity",
+      "cutoff_provenance": "No event timestamps or counting cutoff supplied in these five files."
+    },
+    "absent_columns": [
+      "asin",
+      "parent_asin",
+      "user_id",
+      "timestamp",
+      "rating",
+      "history",
+      "split",
+      "target_id",
+      "label"
+    ]
+  },
+  "similarity": {
+    "shape": [
+      8679,
+      8679
+    ],
+    "dtype": "float16",
+    "npy_descr": "<f2",
+    "fortran_order": false,
+    "npy_version": [
+      1,
+      0
+    ],
+    "alignment": "Both dimensions cover integer indices 0..8678, compatible with the catalog's 1..8678 IDs plus a reserved index 0. The extra index is not an extra catalog product.",
+    "inspected_values": false,
+    "limitations": [
+      "Finiteness, symmetry, diagonal values and the source/training cutoff of the similarity scores were not checked.",
+      "No original-item-ID crosswalk or similarity-generation manifest is bundled in the Beauty directory."
+    ]
+  },
+  "checkpoint": {
+    "format": "PyTorch ZIP checkpoint with protocol-2 archive/data.pkl, tensor storage entries and archive/version",
+    "inspection_method": "pickletools.genops only; opcode arguments and storage byte sizes read statically. No pickle reducer, class or global was executed.",
+    "pickle_bytes": 20292,
+    "pickle_opcode_count": 5317,
+    "top_level_fields_observed": [
+      "config",
+      "cur_epoch",
+      "cur_step",
+      "best_valid_score",
+      "state_dict",
+      "optimizer"
+    ],
+    "global_references_observed": [
+      "torch device",
+      "numpy.core.multiarray scalar",
+      "numpy dtype",
+      "_codecs encode",
+      "collections OrderedDict",
+      "torch._utils _rebuild_tensor_v2",
+      "torch FloatStorage"
+    ],
+    "model_config": {
+      "model": "SASRec",
+      "dataset": "amazon-beauty-2014",
+      "dataloader": "SeqRecDataset",
+      "max_seq_len": 10,
+      "history_mask_mode": "autoregressive",
+      "n_layers": 2,
+      "n_heads": 4,
+      "hidden_size": 32,
+      "embedding_size": 32,
+      "inner_size": 256,
+      "dropout_prob": 0,
+      "hidden_dropout_prob": 0.5,
+      "attn_dropout_prob": 0.5,
+      "hidden_act": "gelu",
+      "layer_norm_eps": "1e-9",
+      "n_items": 8679,
+      "n_users": 15577,
+      "has_user_emb": false,
+      "has_user_bias": 0,
+      "has_item_bias": 1,
+      "use_position_emb": 0,
+      "use_pos_emb": 0,
+      "time_seq": 0,
+      "loss_type": "softmax",
+      "distance_type": "dot",
+      "seed": 2022,
+      "optimizer": "adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.000001,
+      "batch_size": 512,
+      "epochs": 100,
+      "early_stop": 10,
+      "n_sample_neg_train": 99,
+      "n_neg_train_from_sampling": 0,
+      "valid_protocol": "one_vs_all",
+      "test_protocol": "one_vs_all",
+      "key_metric": "hit@5"
+    },
+    "model_config_cautions": [
+      "Report the released UniRec configuration exactly; max_seq_len is 10 and position embeddings are disabled. Do not silently replace it with an assumed standard SASRec configuration.",
+      "Both n_sample_neg_train=99 and n_neg_train_from_sampling=0 appear in the checkpoint. Their effective precedence requires the matching UniRec training code; this audit does not resolve it.",
+      "Stored CUDA device tags describe the saved artifact, not a requirement to use GPU in this audit."
+    ],
+    "tensor_metadata": {
+      "item_bias": {
+        "shape": [
+          8679
+        ],
+        "dtype": "float32",
+        "storage_bytes": 34716
+      },
+      "item_embedding.weight": {
+        "shape": [
+          8679,
+          32
+        ],
+        "dtype": "float32",
+        "storage_bytes": 1110912
+      },
+      "transformer_layers_observed": [
+        0,
+        1
+      ],
+      "position_embedding_tensor_name_observed": false
+    },
+    "training_record": {
+      "cur_epoch": 72,
+      "cur_step": 0,
+      "logger_time_str": "2023-08-08_155321",
+      "original_dataset_path": "/home/v-huangxu/work/LLM4CRS/UniRec/data/amazon-beauty-2014",
+      "user_history_filename": "user_history",
+      "train_file_format": "user-item",
+      "valid_file_format": "user-item",
+      "test_file_format": "user-item",
+      "user_history_file_format": "user-item",
+      "stored_metric_names": [
+        "hit@5",
+        "hit@10",
+        "hit@20",
+        "ndcg@5",
+        "ndcg@10",
+        "ndcg@20"
+      ],
+      "metric_status": "These are saved validation metadata, not reproduced metrics. Values were not used as current experimental results.",
+      "event_cutoff_available": false,
+      "train_validation_test_identity_lists_available": false,
+      "timestamp_note": "logger_time_str is a training log identifier, not the time of any user interaction."
+    }
+  },
+  "verified_source_findings": [
+    {
+      "id": "default_candidate_buffer_omits_last_beauty_id",
+      "severity": "must_disclose_before_native_baseline",
+      "status": "Independently verified against actual resource IDs and upstream source; no vendor edit made.",
+      "sources": [
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/buffer/base.py",
+          "line": 17,
+          "code": "self.memory = list(range(1, len(self.item_corups)))"
+        },
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/buffer/base.py",
+          "line": 125,
+          "code": "self.memory = list(range(1, len(self.item_corups)))"
+        },
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/corups/base.py",
+          "line": 89,
+          "code": "self.corups.set_index('id', drop=True, inplace=True)"
+        },
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/corups/base.py",
+          "line": 112,
+          "code": "return len(self.corups)"
+        }
+      ],
+      "reasoning": "The catalog has 8678 rows and every integer ID from 1 to 8678. Setting id as index does not add a padding row. range(1,8678) yields only 1..8677, so initialization and clear omit ID 8678.",
+      "default_candidate_count": 8677,
+      "catalog_product_count": 8678,
+      "omitted_id": 8678,
+      "omitted_title": "Raw Unrefined Shea Butter Grade A From Ghana 3 Lbs",
+      "recovery_path": {
+        "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/buffer/base.py",
+        "line": 62,
+        "description": "init_candidates can replace memory with explicitly resolved candidate IDs. A controlled fixed-candidate path can include ID 8678, but does not fix the default catalog/reset path."
+      },
+      "implication": "Separate faithful native behavior from a declared compatibility fix. Verify identical candidate sets in every comparative condition and record any repaired baseline explicitly."
+    },
+    {
+      "id": "table_id_not_row_position",
+      "sources": [
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/corups/base.py",
+          "line": 89
+        },
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/corups/base.py",
+          "line": 187
+        },
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/corups/base.py",
+          "line": 189
+        }
+      ],
+      "finding": "Gallery retrieval uses the id index via .loc; the unsorted source table is valid under that contract. An adapter using row ordinals would be wrong."
+    },
+    {
+      "id": "category_storage_vs_rendering",
+      "sources": [
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/corups/base.py",
+          "line": 54
+        },
+        {
+          "path": "$PROJECT_HOME/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/corups/base.py",
+          "line": 57
+        }
+      ],
+      "finding": "Actual category arrays are converted to comma-joined strings by the original gallery."
+    }
+  ],
+  "evaluation_readiness": {
+    "native_tool_assets_present": [
+      "Catalog metadata",
+      "Model checkpoint and embedded configuration",
+      "Dense item similarity matrix",
+      "Settings and field descriptions"
+    ],
+    "can_claim": "The published Beauty tool assets are available with compatible ID dimensions; static integration hazards have been identified.",
+    "cannot_claim": [
+      "The tool chain has executed successfully based on this audit alone.",
+      "The original paper's recommendation metrics have been reproduced.",
+      "The released model, popularity and item-similarity priors satisfy the project's strict timestamp and heldout-user protocol."
+    ],
+    "missing_for_reproducible_paper_evaluation": [
+      "Original Beauty user-item sequences and explicit train/validation/test membership matching this checkpoint.",
+      "Event timestamps or an auditable chronological split manifest, including the training cutoff.",
+      "Original item identifiers (e.g. ASIN) and an exact mapping to the checkpoint's integer IDs.",
+      "Original user identity mapping or exclusion evidence needed to enforce heldout-user separation.",
+      "Prediction requests, heldout targets/labels and the exact candidate-construction/evaluation protocol.",
+      "Training provenance for visited_num and item_sim if those values will be used under temporal leakage controls.",
+      "Decision and disclosure for the default candidate-buffer off-by-one behavior before comparing methods.",
+      "Controlled per-request logs for candidates, user history, ranking output, validity/fallback and LLM input/output tokens."
+    ],
+    "relation_to_existing_project_data": "The released checkpoint names Amazon Beauty 2014. Existing agent4rec experiments use Amazon23 Office Products and Industrial & Scientific. No cross-catalog ID mapping or cross-domain user alignment was established by this audit; the official Beauty assets should not be silently applied to those IDs.",
+    "experiment_boundary": "Reproducing the official tool architecture and smoke-testing its assets are distinct from reproducing published quality metrics. A new evaluation using an auditable dataset and matching trained model should be labeled as such."
+  }
+}

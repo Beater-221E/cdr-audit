@@ -1,0 +1,108 @@
+{
+  "records": 1680,
+  "by_arm": {
+    "M3": {
+      "records": 840,
+      "writer_invalid": 123,
+      "raw_responses": 717,
+      "fallback_count": 123,
+      "reader_text_equals_M1": 125,
+      "payload_mismatches": 0,
+      "transport_errors": {
+        "RemoteDisconnected('Remote end closed connection without response')": 1,
+        "ConnectionResetError(104, 'Connection reset by peer')": 1,
+        "URLError(ConnectionRefusedError(111, 'Connection refused'))": 121
+      },
+      "finish_reasons": {
+        "stop": 716,
+        "length": 1
+      }
+    },
+    "M4": {
+      "records": 840,
+      "writer_invalid": 124,
+      "raw_responses": 716,
+      "fallback_count": 124,
+      "reader_text_equals_M1": 125,
+      "payload_mismatches": 0,
+      "transport_errors": {
+        "ConnectionResetError(104, 'Connection reset by peer')": 1,
+        "URLError(ConnectionRefusedError(111, 'Connection refused'))": 123
+      },
+      "finish_reasons": {
+        "stop": 716
+      }
+    }
+  },
+  "no_fallback_user_count": 653,
+  "no_fallback_exploratory_H1": {
+    "n": 647,
+    "estimate": -0.007727975270479137,
+    "ci": [
+      -0.021123132405976304,
+      0.005151983513652755
+    ],
+    "confidence": 0.975,
+    "draws": 10000,
+    "seed": 20261111,
+    "rng": "numpy.default_rng.PCG64",
+    "quantile": "linear",
+    "domain_counts": {
+      "Industrial_and_Scientific": 282,
+      "Office_Products": 365
+    },
+    "domain_weights": {
+      "Industrial_and_Scientific": 0.43585780525502316,
+      "Office_Products": 0.5641421947449768
+    },
+    "unit": "user within target domain",
+    "donor_dependency_adjusted": false
+  },
+  "no_fallback_exploratory_H2": {
+    "n": 155,
+    "estimate": 0.021505376344086023,
+    "ci": [
+      0.004301075268817204,
+      0.043010752688172046
+    ],
+    "confidence": 0.975,
+    "draws": 10000,
+    "seed": 20261111,
+    "rng": "numpy.default_rng.PCG64",
+    "quantile": "linear",
+    "domain_counts": {
+      "Industrial_and_Scientific": 80,
+      "Office_Products": 75
+    },
+    "domain_weights": {
+      "Industrial_and_Scientific": 0.5161290322580645,
+      "Office_Products": 0.4838709677419355
+    },
+    "unit": "user within target domain",
+    "donor_dependency_adjusted": false
+  },
+  "no_fallback_exploratory_M1_minus_M4": {
+    "n": 648,
+    "estimate": 0.018518518518518517,
+    "ci": [
+      0.0030864197530864196,
+      0.033950617283950615
+    ],
+    "confidence": 0.95,
+    "draws": 10000,
+    "seed": 20261111,
+    "rng": "numpy.default_rng.PCG64",
+    "quantile": "linear",
+    "domain_counts": {
+      "Industrial_and_Scientific": 283,
+      "Office_Products": 365
+    },
+    "domain_weights": {
+      "Industrial_and_Scientific": 0.4367283950617284,
+      "Office_Products": 0.5632716049382716
+    },
+    "unit": "user within target domain",
+    "donor_dependency_adjusted": false
+  },
+  "interpretation": "No-fallback subset is selected by historical execution success, not randomized; it cannot restore a prospective complete experiment."
+}

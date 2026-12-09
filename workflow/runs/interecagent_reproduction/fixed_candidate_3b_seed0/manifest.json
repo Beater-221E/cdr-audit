@@ -1,0 +1,75 @@
+{
+  "scope": "Fixed-candidate adaptation of real upstream Agent planning/execution/reader; not native SASRec/full-menu reproduction",
+  "vendor_commit": "0959ecb05b0794748426e73e6efc1b6b35ec433d",
+  "arguments": {
+    "requests": "/home/user/agent4rec/runs/interecagent_reproduction/real_pilot_v1/requests.json",
+    "tool_states": "/home/user/agent4rec/runs/interecagent_reproduction/real_pilot_v1/tool_states.json",
+    "labels": "/home/user/agent4rec/runs/interecagent_reproduction/real_pilot_v1/labels.json",
+    "vendor_dir": "/home/user/agent4rec/third_party/RecAI/InteRecAgent",
+    "base_url": "http://127.0.0.1:18091/v1",
+    "engine": "Qwen2.5-3B-Instruct",
+    "api_key_env": "INTERECAGENT_API_KEY",
+    "output_dir": "/home/user/agent4rec/runs/interecagent_reproduction/fixed_candidate_3b_seed0",
+    "arms": [
+      "no_text",
+      "recent_history_titles"
+    ],
+    "limit": 16,
+    "timeout": 180,
+    "seed": 0,
+    "preflight_only": false
+  },
+  "input_hashes": {
+    "requests": "faa8473c1acc2afeda7297761dd6769b2495dea34e549dbf906ed0430c0fb0ae",
+    "tool_states": "c749063124f0ba8f73ef70805afb18c398fc7f0fd1f09503aa532441489e0093"
+  },
+  "source_sha256": "0b03b02e1a8513f6d03eeb49467445daddad21851aef54ea1bc07fdde179d488",
+  "audit_source_sha256": "d34b7b582fbf8c4f171e8885cdf4ab753b525ca982f0d53186199e6c6f996a5d",
+  "sampling_seed": {
+    "value": 0,
+    "scope": "same explicit seed on every planner/reader API request; None omits the field"
+  },
+  "request_ids": [
+    "v7-c26172e254081079661e",
+    "v7-fcaa19dbb0ea6ab0b5a2",
+    "v7-580ea9808f251fee98d9",
+    "v7-788bb08f15c5c4716953",
+    "v7-2c99098b65cd8570361f",
+    "v7-12e6e0ee13531b8dd9b0",
+    "v7-8f4be966e48742f33897",
+    "v7-a89cd6a8fd7dfbf04062",
+    "v7-b2ea2d2a2b153723bf23",
+    "v7-99105d635309dbcf5653",
+    "v7-b217890dc8fbcf598f38",
+    "v7-6d6e55507b5e3aa6ff3a",
+    "v7-ecb20a24507ed1c24396",
+    "v7-8ab8ca2ec644309e14ff",
+    "v7-136feb6ba886031138d9",
+    "v7-3f599340d143b7fc4630"
+  ],
+  "backend": "Frozen original full target-domain SVD raw scores; planner arguments never change state",
+  "memory": "no_text versus up to 10 latest target-domain history titles; no source history or LLM summary",
+  "candidate_visibility": "Planner receives pool size only; each Map output exposes at most 10 titles/aliases. Multiple native calls can expose more; every map is audited against the CF prefix.",
+  "upstream_preserved": [
+    "CRSAgentPlanFirstOpenAI.run/plan_and_exe/parser/reader",
+    "ToolBox JSON plan execution",
+    "CandidateBuffer",
+    "MapTool",
+    "planner temperature 0",
+    "reader temperature 1",
+    "native max_tokens=512 and stop strings",
+    "native auto-map fallback requests 5"
+  ],
+  "adaptations": [
+    "two-tool-specific planning prompt",
+    "fixed metadata corpus adapter",
+    "frozen SVD score tool instead of SASRec/full menu",
+    "new agent/state/client per request and arm"
+  ],
+  "labels": "Not read until all generation completes; preflight never reads labels",
+  "metric_policy": "Raw actual-output quality retains invalid entry positions without CF filling; strict protocol-invalid-as-zero NDCG and Recall are separately reported. Neither policy silently repairs outputs.",
+  "recall_ceiling": "Only protocol-valid outputs are bounded by CF Recall@10: every map must expose a prefix of the CF ranking of length <=10, all final aliases must be exposed, and the final list must contain 10 unique legal entries. Raw invalid outputs may exceed this ceiling and are reported separately.",
+  "memory_build_tokens": 0,
+  "memory_update_tokens": 0,
+  "memory_cost_note": "Deterministic title serialization, not an LLM summary construction experiment"
+}

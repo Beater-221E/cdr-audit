@@ -1,0 +1,14 @@
+{
+  "stage": "development_only_no_llm",
+  "host_pid": 1561791,
+  "exec_session_id": 16123,
+  "started_utc": "2026-11-11T23:51:13.938455+00:00",
+  "script": "scripts/history_budget_feasibility_v1.py",
+  "output": "runs/history_budget_v1/feasibility",
+  "python": ".cache/interecagent-python/cpython-3.9.25-linux-x86_64-gnu/bin/python3.9",
+  "pythonpath": ".venvs/interecagent/lib/python3.9/site-packages",
+  "openblas_num_threads": 2,
+  "omp_num_threads": 2,
+  "automatic_llm_launch": false,
+  "status_source": "feasibility/DONE.json"
+}

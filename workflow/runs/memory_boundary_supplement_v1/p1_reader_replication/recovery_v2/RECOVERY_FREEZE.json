@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-11-13T00:06:58.944754+00:00",
+  "original_freeze_sha256": "cefda155e5d824dbe726d363dbd0804db71f997daf590d67778407bc6a527d20",
+  "files": {
+    "scripts/serve_supplement_mistral_recovery_v2.py": "fcbb2e3c53d43630faaca25a823533f35bde8bf38c9a0d0e72e5d6a40f839e79",
+    "scripts/analyze_mistral_recovery_v2.py": "cdd321b07b88790758afbbe36017b99589bb01648b5bf344447ac1810af9bff1",
+    "scripts/cuda_host_bridge_v1.py": "572810b52d89f56fe2511576ee82c781b57b4d2176279404d02ba7173e86c93f",
+    "scripts/prepare_mistral_recovery_v2.py": "18608c6709c9fd3b15f3b9b86370116704efa50fbfee744ee5f9a5a79a9b2dba",
+    "scripts/recover_mistral_replication_v2.py": "eef446bc0b18a32bc7d24c307717f14a3b2c377099a99d483ced797d375e5c47",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/TECHNICAL_ADDENDUM.json": "32ee67cf99696c81f2791932cd8a59ecbec80431513d52449fb9df46dcf70848",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/SERVER_DIFF.patch": "2c45fd27a83ced2c34e539d1ca4bae3aba6794ac0616e3e3c4e5d11ef2f705d0",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/ANALYSIS_DIFF.patch": "5aefc92194ffea45c6396df32abb5821606123e002a8ae404ef1b1b255d33aca",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/COPY_VALIDATION.json": "383ba6f63e79b9965aa4888ed95fe1db3385a0e781a65fee019ade1e18d6cfa0",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/EXTENDED_COPY_VALIDATION.json": "14b0018a57373522801970217b0fbf96787b0c81bb44f49d071dc1f55643d690",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/execution/protocol.json": "fd19c3c1ef3d2d952bb9ea8bb3515f0221d76ef0acb5dcc055cc0b87839b207a",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v2/execution/FREEZE.json": "cefda155e5d824dbe726d363dbd0804db71f997daf590d67778407bc6a527d20"
+  },
+  "previous_attempt_files": {
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/requests.jsonl": "710871a1e131c05e993d5affaed3f95c5d301eb93feef7b6d5b7698ced62cdf3",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/server/requests.jsonl": "a137f3075a6ea75fcd6e4d09156111dd3be1d72d55af416d98327fcda5df934d",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v1/FINISHED.json": "2ae7b77bb4432ad0d09fdc26607a8d36beeb97d641e322bf2f69ab3e39fa3be8",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v1/TECHNICAL_HALT.json": "06c03590202736e93aee0d517ec6a761cbcf519865433c881ad606609afe006c",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/recovery_v1/GPU_COPY_DIAGNOSTIC.json": "f6f1280b1e735c964e3c71944900e8e0a153ce64499815eb6b06d555d615b481",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/readers/88aacc0d05cbbe25f4f5f6be79c3c569726cba37eebee58decf81e2ddbea2b65__L0.json": "775f7556ff3821381eaf34baf61caf62d8adc166d4c3e12a679f2b4a8a384e02",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/readers/88aacc0d05cbbe25f4f5f6be79c3c569726cba37eebee58decf81e2ddbea2b65__LF.json": "15b66bdfbe4b7b5556e4f6a93a900af893654fe0f802b8ae3fc60a544b5297c6",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/readers/88aacc0d05cbbe25f4f5f6be79c3c569726cba37eebee58decf81e2ddbea2b65__LM.json": "90ee3e85dbb5effcb78b32bb0edd3fcbb345ad26afcb63debeb907f0ec445cdf",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/readers/fb764629318cac2e2eb96a478f876c21d3a76e8379ebc58a783df3f26f3f3107__LF.json": "6e7d7fcb581ba338bf9af3061ec26cc9d9e7c97ac21123945053d4e28b9e6e36",
+    "runs/memory_boundary_supplement_v1/p1_reader_replication/readers/fb764629318cac2e2eb96a478f876c21d3a76e8379ebc58a783df3f26f3f3107__LM.json": "145a1e3fb8f7f96bdfa2f6fc7f98566a5f1618b7b6f6e880d988fd1d57d96f19"
+  },
+  "physical_completions_in_prior_technical_attempt": 1,
+  "planned_new_production_calls": 2520,
+  "planned_new_canary_calls": 1
+}

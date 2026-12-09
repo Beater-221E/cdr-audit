@@ -1,0 +1,13 @@
+{
+  "pid": 137970,
+  "pod": "user-1929223",
+  "launched_utc": "2026-11-12T23:26:04.229138+00:00",
+  "command": [
+    "/home/user/.conda/envs/bias/bin/python",
+    "-B",
+    "-u",
+    "/home/user/agent4rec/scripts/recover_mistral_replication_v1.py"
+  ],
+  "original_experiment": "p1_reader_replication",
+  "recovery": "resource_only_v1"
+}

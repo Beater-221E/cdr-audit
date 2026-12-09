@@ -1,0 +1,21 @@
+{
+  "schema": "interecagent-local-qwen-chat-v1",
+  "model": "Qwen2.5-3B-Instruct",
+  "model_path": "/home/user/agent4rec/data/models/Qwen2.5-3B-Instruct",
+  "gpu": 0,
+  "port": 18091,
+  "reference_model_manifest": "/home/user/agent4rec/runs/interecagent_reproduction/qwen3b_reference_v1.json",
+  "reference_manifest_sha256": "57e2c0a9b12870130fcccf379885b8cade1d5b1f607074386e7ade54b0d317f5",
+  "weight_verification": "Previously recorded weight hashes; file sizes rechecked, not rehashed at this launch",
+  "server_source_sha256": "fa70c280e265d998aeb0f3dfee12eb0b33cfd12cb7348ca38336ff6b0fb8797e",
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1"
+  },
+  "sampling": "temperature=0 greedy; >0 sampling at requested temperature/top_p, top_k=0",
+  "seed": "Per-request seed; default 0, reset before each generation",
+  "stop": "Checks decoded generated suffix each token; generation stops on first observed match; API content excludes matched string",
+  "token_accounting": "Prompt actual chat-template IDs; completion ALL generated IDs including stop-string and EOS IDs, before response trimming",
+  "created_unix": 1794295093.3153508
+}

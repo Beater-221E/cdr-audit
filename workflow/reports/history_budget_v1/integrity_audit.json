@@ -1,0 +1,44 @@
+{
+  "schema": "history-budget-independent-integrity-audit-v1",
+  "status": "PASS",
+  "reviewer": "separate protocol-audit agent, with independent numerical recomputation",
+  "scientific_stage_status": "STOP_BEFORE_LLM",
+  "done_output_hashes_verified": 6,
+  "pre_score_protocol_and_selection_hashes_verified": true,
+  "frozen_code_hashes_verified": 4,
+  "development_users": 479,
+  "development_rows": 1916,
+  "duplicate_or_missing_budget_cells": 0,
+  "fresh_confirmation_users": 282,
+  "fresh_confirmation_users_in_scored_rows": 0,
+  "development_confirmation_identity_overlap": 0,
+  "previous_526_identity_overlap_with_confirmation": 0,
+  "source_event_count_range": [1, 6],
+  "selected_alpha_all_zero": true,
+  "selected_A_B_top10_identical_for_all_cells": true,
+  "independently_recomputed": [
+    "development NDCG curves",
+    "candidate coverage counts",
+    "noninferiority margin",
+    "paired history increment",
+    "seeded development bootstrap interval",
+    "planning variance and sample size proxy",
+    "all feasibility gate decisions"
+  ],
+  "integrity_unit_tests_passed": 7,
+  "source_projection_boundary_audit": {
+    "status": "PASS",
+    "users_checked": 479,
+    "zero_source_profile_users_using_declared_fallback": 25,
+    "nonzero_source_profile_with_all_target_scores_zero": 0,
+    "detail_file": "source_projection_audit.json"
+  },
+  "new_llm_calls": 0,
+  "confirmation_targets_scored": 0,
+  "limitations": [
+    "Development confidence intervals condition on calibration and reference selection; they are exploratory.",
+    "Backend variance is a planning proxy, not a power guarantee for LLM differences or all four joint tests.",
+    "Development and confirmation domain proportions differ.",
+    "LLM prompt construction and four-arm execution were not run or certified because feasibility failed."
+  ]
+}

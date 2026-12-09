@@ -1,0 +1,10 @@
+{
+  "started_unix": 1794361671.1743855,
+  "requested_interval_seconds": 2,
+  "pods": [
+    "user-1928703",
+    "user-1929223"
+  ],
+  "measurement": "Whole-GPU utilization, not per-process utilization",
+  "new_model_calls": 0
+}

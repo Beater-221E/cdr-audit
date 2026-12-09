@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-11-15T07:02:31.562915+00:00",
+  "source_sha256": {
+    "scripts/run_memory_revision.py": "1fe44c804758549a5a9386e506485f06c190fce626551f43675195d0d305626f",
+    "scripts/run_memory_revision_encoder.py": "9ef619a8c0ecbf20be16d8086f068306aba76cfb66c4df2c7017a5076c8f2271",
+    "scripts/prepare_memory_revision.py": "6d3c489f955df10e0feb2262b091bd483cc5ffc46eb5c7d5d386d74d49c5f650",
+    "scripts/analyze_memory_revision.py": "04e0060a9b5d903300cc5090c90d338d29b6848d5cdb891ec7e3fc36413a8b5b",
+    "scripts/run_cross_domain_memory_use.py": "b6ffa9f0c61e7a45fce974d14bc7de89e03d59af65e5a21a09b3844090f6e45f",
+    "scripts/prepare_cross_domain_memory_use.py": "03c812f0bc7fa9bd5c5b6b806f6a6efd6c641279a2cd1da570fa585e5a01169d",
+    "scripts/audit_cross_domain_transfer_users_v1.py": "88eedfc37ca84d4c592e5870074f1cdf02e2296e0db151f3f5f24e30140d7a5f",
+    "scripts/encode_cross_domain_memory_use.py": "cc9ea80fd936c8b85d53f385dfb225ed4e276b89be3adfc1b9f22a150d88e8e7",
+    "scripts/analyze_cross_domain_memory_use.py": "db56b78b79de536da5806e8caa9a0ff6c269e9b9b37d8b4501348e6b0792c529",
+    "integrations/interecagent/serve_local.py": "fa70c280e265d998aeb0f3dfee12eb0b33cfd12cb7348ca38336ff6b0fb8797e"
+  },
+  "protocol_sha256": "062dcab4d956dc75d14f804f8c7952987d1f0dfa19c4145dcec7d6e66f17e45b",
+  "input_manifest_sha256": "66c63791b0119f3720504350a50e5ea276f075546dcec20975c82591f3a3e978",
+  "encoder_preflight_sha256": "4094da2ea5520ea20beb7a73b47d3d67a85f4152615c5f0eb36d8c23521ddaeb"
+}

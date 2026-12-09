@@ -1,0 +1,71 @@
+{
+  "schema": "cross_domain_transfer_recovered_completion_integrity_v1",
+  "passed": true,
+  "errors": [],
+  "users": 398,
+  "expected_reader_calls": 3184,
+  "checked_reader_rows": 3184,
+  "passed_reader_rows": 3184,
+  "strict_valid_rows": 3094,
+  "cf_fallback_rows": 90,
+  "physical_completion_rows": 3184,
+  "unique_client_call_ids": 3184,
+  "duplicate_physical_generations": 0,
+  "original_client_result_rows": 3183,
+  "effective_completion_rows": 3184,
+  "original_http_received_rows": 3183,
+  "server_recovered_rows": 1,
+  "historical_delivery_failure_rows": 1,
+  "delivery_failure_rows": 1,
+  "unresolved_delivery_failure_rows": 0,
+  "original_http_delivery_received_for_recovered_call": false,
+  "actual_usage": {
+    "prompt_tokens": 19772668,
+    "completion_tokens": 220688,
+    "total_tokens": 19993356
+  },
+  "physical_usage_totals_known_calls_only": {
+    "prompt_tokens": 19772668,
+    "completion_tokens": 220688,
+    "total_tokens": 19993356
+  },
+  "run_ids": [
+    "cross-domain-4ee069f5662d498d",
+    "cross-domain-517778a8656942c1",
+    "cross-domain-8dd7e91166d44b9b"
+  ],
+  "recovered_call_id": "cross-domain-4ee069f5662d498d-a64e3b2d0a1ad510c5616f82",
+  "latency_policy": "Recovered client latency remains null; server generation duration is separately observed. No GPU-utilization estimate is reported.",
+  "llm_calls_issued_by_audit": 0,
+  "labels_read": false,
+  "recommendation_quality_used_for_gate": false,
+  "original_cache_modified": false,
+  "recovery_sidecar": "$PROJECT_HOME/agent4rec/reports/cross_domain_transfer_v1/recovered_delivery_v1.json",
+  "recovery_sidecar_sha256": "9c0658f427816c534751762fed4cc0f579e074a1d3e2ec3a0f82d4b262f3f6a8",
+  "server_ledger_snapshots": {
+    "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server/requests.jsonl": {
+      "read_prefix_sha256": "7876db992bf2c8c2dc2f601b48fba1ef24340b970f8b26fcc7906b7c77aaabd3",
+      "read_prefix_bytes": 25436839
+    },
+    "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server_7b_gpu2_0_v2/requests.jsonl": {
+      "read_prefix_sha256": "b7083b2397b2c4bef0e5d6ad5b6f330c7bc7d418f4538b938b70137d98c1ef40",
+      "read_prefix_bytes": 24354409
+    },
+    "$PROJECT_HOME/agent4rec/runs/interecagent_reproduction/local_server_7b_gpu4_0_v2/requests.jsonl": {
+      "read_prefix_sha256": "942556d4f3e1cda3ebc8065366783b9805c5cca4e0649c3ae9195d6b5bb72a3f",
+      "read_prefix_bytes": 24217683
+    }
+  },
+  "source_sha256": {
+    "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/fixture/requests.jsonl": "8c28324010e0a6f0c546702531fed35ab0ea6447a50966538014485253e9f7c4",
+    "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/reader/EXECUTION_LOCK.json": "9c9ca32dfe6a93241f915a959c0f5e0110e57ede542a846fa7d1b51ee2a9f307",
+    "$PROJECT_HOME/agent4rec/reports/cross_domain_transfer_v1/preflight_integrity_token_capacity_v2.json": "a1505d52dca6a61d49d3f7838019862fd99a0779c67105bec250d4624fb04695",
+    "$PROJECT_HOME/agent4rec/integrations/interecagent/cross_domain_transfer_recovered_completion_audit.py": "4ac0f702445d7b5c65a085d136f72a42eb0918da41ce6a956fc7b716c1339b63",
+    "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/reader/shard0/manifest.json": "feb59ce696d8c4469bf134f08789a6af0923a480cef1d61e953f93980bacfaea",
+    "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/reader/shard1/manifest.json": "2549c3858bc6933d613e21864092c41f4794044d50adc062a3772ac4d4006f15",
+    "$PROJECT_HOME/agent4rec/runs/cross_domain_transfer_v1/reader/shard2/manifest.json": "42de8ba11146e1de488d772858c3663559df6ec017f827205b5e20e252fbfd73"
+  },
+  "created_utc": "2026-11-11T15:27:51.596346+00:00",
+  "call_sidecar": "$PROJECT_HOME/agent4rec/reports/cross_domain_transfer_v1/full_recovered_completion_audit.calls.jsonl",
+  "call_sidecar_sha256": "7d1e272e1933b73e11456d324916e0f0a96adce5d1a16d691d1b40667fe06e19"
+}

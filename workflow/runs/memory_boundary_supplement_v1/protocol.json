@@ -1,0 +1,95 @@
+{
+  "schema": "memory-boundary-follow-up-v1",
+  "created_utc": "2026-11-12T13:18:04.534403+00:00",
+  "authorization": "User explicitly requested starting the proposed supplementary experiments in the background.",
+  "status": "Prospectively fixed follow-up interventions on the already analyzed 840-person confirmation cohort; not independent held-out users.",
+  "original_experiment_read_only": true,
+  "population": 840,
+  "arms": [
+    "L0",
+    "LF",
+    "LM"
+  ],
+  "planned_calls": {
+    "p1_reader_replication": 2520,
+    "p2_cf_fields": 2520,
+    "writer": 0,
+    "encoder": 0
+  },
+  "reader_input": "Identical original F and generated M bytes; same target_domain, 50 candidates, aliases, metadata, and CF order. Target history stays implicit in CF.",
+  "condition_order": "Original per-user four-arm hash rotation with LD removed; original row order.",
+  "generation": {
+    "temperature": 0,
+    "max_tokens": 256,
+    "stream": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "context_truncation": false,
+    "quality_retries": 0
+  },
+  "format_policy": "Original strict parser; model format/length failures fall back to CF; strict-zero and common-valid sensitivities required.",
+  "technical_stopping": "Transport/protocol/identity/usage error stops further submissions; no automatic retry of ambiguous requests. First 30 production calls: >=3 invalid outputs pauses for technical review, without viewing ranking metrics.",
+  "workers": 4,
+  "timeout_seconds": 900,
+  "automatic_retries": 0,
+  "deduplication": "One process lock per experiment, persistent START/DONE ledger and payload/config hashes. Ambiguous requests require server-log reconciliation; no exactly-once service claim.",
+  "statistics": {
+    "p1_primary": "new_reader LM-LF",
+    "p2_primary": "(LM-LF)no_fields-(LM-LF)original",
+    "metric": "NDCG@10",
+    "auxiliary": "HR@10",
+    "bootstrap": 10000,
+    "seed": 20261111,
+    "unit": "Paired original donor components within target domain; fixed domain proportions",
+    "ci": [
+      0.95,
+      0.975
+    ],
+    "multiplicity": "97.5% intervals for the family of two planned primary contrasts; other contrasts explanatory",
+    "meaningful_delta": 0.01,
+    "stopping": "Fixed full cohort; no effect-dependent stopping or sample expansion"
+  },
+  "experiments": {
+    "p1_reader_replication": {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "selection_reason": "Public ungated 7B instruct model from a different family, comparable parameter scale; chosen before follow-up outputs and without a model search.",
+      "pod": "user-1929223",
+      "base_url": "http://127.0.0.1:18110/v1",
+      "server_log": "runs/memory_boundary_supplement_v1/p1_reader_replication/server/requests.jsonl",
+      "expected_server_identity": {
+        "model": "Mistral-7B-Instruct-v0.3",
+        "reference_manifest_sha256": "0b7a6b71710cf978501658872a8ea107f9ee191d900008d06a3dd53e0ddc68ad",
+        "server_source_sha256": "1a77c6fd5d9cf80edec8faa8318391e21b2258c0032d145e48c0ef4c6f5629a4",
+        "chat_template_sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826"
+      },
+      "only_change": "Reader weights and corresponding native tokenizer/chat template; same messages and greedy generation settings.",
+      "limits": "Tests reader dependence with the same Qwen-generated summaries; no independent-user, independent-domain or writer-family replication."
+    },
+    "p2_cf_fields": {
+      "model": "Qwen2.5-7B-Instruct",
+      "pod": "user-1928703",
+      "base_url": "http://127.0.0.1:18090/v1",
+      "expected_server_identity": {
+        "model": "Qwen2.5-7B-Instruct",
+        "reference_manifest_sha256": "53b2fa5379af860328d113faf6c77fada613317f641456c3c5da689c9e58340a",
+        "server_source_sha256": "fa70c280e265d998aeb0f3dfee12eb0b33cfd12cb7348ca38336ff6b0fb8797e",
+        "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+      },
+      "server_log": "runs/interecagent_reproduction/local_server/requests.jsonl",
+      "only_change": "Delete cf_score/cf_rank candidate fields and their referring system sentence; retain exact candidate order, alias/text and source evidence.",
+      "deleted_system_sentence": "Each candidate has a collaborative-filtering score and rank, which are useful recommendation evidence. ",
+      "limits": "CF order remains informative; this is not removal of all CF information or identification of an internal cognitive mechanism."
+    }
+  },
+  "human_audit": {
+    "per_outcome_stratum": 30,
+    "sampling": "Lowest sha256(user_id) within LM-LF improved/unchanged/worsened; add all six own-or-donor fallback users; deduplicate",
+    "blind_order": "sha256(canonical({episode_key, salt: human-review-order-v1}))",
+    "annotators_required": 2,
+    "model_calls": 0,
+    "status": "Materials only; independent human annotation pending",
+    "prevalence": "Outcome-stratified sample is not an unweighted estimate of whole-cohort error prevalence."
+  }
+}

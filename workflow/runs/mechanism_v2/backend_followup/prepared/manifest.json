@@ -1,0 +1,26 @@
+{
+  "protocol": "backend-order-identity-followup-v1",
+  "scope": "Post-hoc development probes motivated by observed backend-interface results; 64 previously seen users, no confirmation",
+  "cases": 192,
+  "users": 64,
+  "logical_reader_rows_for_two_models": 384,
+  "methods": [
+    "cf_sasrec_minmax_wrong_retrieved_facts128",
+    "random_sasrec_minmax_none",
+    "sasrec_sasrec_minmax_none"
+  ],
+  "cases_sha256": "f6868414b415f42e4f7fbccd227576b07c356ee68938ee4224ae40a9ceea871f",
+  "fixed": "Original CF20 membership, alias mapping, item text, SASRec raw/minmax displayed scores, reader model/system/grammar; only candidate display order or wrong-user memory changes",
+  "random_order": "Exact frozen attribution E1 random_minmax_none order, no new seed search",
+  "sasrec_order": "Descending existing raw SASRec score within original CF20; lexicographic item-ID tie break",
+  "wrong_memory": "Exact frozen E3 donor and retrieved event text; no target-based rematching or filtering",
+  "token_policy": "Actual rendered-input tokens recorded before launch; output tokens measured by existing constrained runner. Logical cases may share physical cached calls; aggregate unique generated calls separately.",
+  "source_sha256": {
+    "runs/mechanism_v2/backend_interface/prepared/cases.json": "7172bfbdb5f9fb8f039bd6711ff17b0ff7665612cb4c9674bb0f9332a298fe63",
+    "runs/mechanism_v2/backend_interface/prepared/manifest.json": "79b89fcebbd3c1a2bcf020f4fa33778bdc9001950380d6746f07b73a0d8999e5",
+    "runs/attribution_v1/prepared/cases.json": "a1f2f8f23a264ad56040c5a6580034550a53e8e92057ca3faff353809465ce1f",
+    "runs/mechanism_v2/prepared_e3/cases.json": "8b91e0492f1e2df7053184bd2e20a39037150f477c5041c4a16698bfb48546a8"
+  },
+  "code_sha256": "903c829216900871f4d88e153f29a74faccfcec77905d569288df844c5e09b37",
+  "max_prepared_input_tokens": 1170
+}

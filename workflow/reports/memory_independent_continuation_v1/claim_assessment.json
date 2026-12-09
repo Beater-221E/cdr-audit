@@ -1,0 +1,153 @@
+{
+  "created_utc": "2026-11-17T06:13:40.556219+00:00",
+  "status": "COMPLETE",
+  "inference_requires_integrity_pass": true,
+  "integrity_status": "PASS",
+  "models": {
+    "Qwen": {
+      "status": "ASSESSED",
+      "primary_family_confidence": 0.975,
+      "practical_threshold_absolute": 0.01,
+      "H1_personalization": {
+        "status": "DIRECTION_NOT_ESTABLISHED_ACROSS_REGISTERED_SENSITIVITIES",
+        "ci_by_policy": {
+          "strict_zero": [
+            -0.061224489795918366,
+            0.005102040816326531
+          ],
+          "common_valid": [
+            -0.06185567010309278,
+            0.005262027491408934
+          ],
+          "no_writer_fallback_common_valid": [
+            -0.062289744981009226,
+            0.005208333333333333
+          ]
+        },
+        "positive_gain_of_0_01_excluded_across_policies": true,
+        "equivalence_claim": false,
+        "interpretation": "An upper CI below +0.01 bounds the positive own-summary advantage in this setting; it is not two-sided equivalence and does not exclude harm."
+      },
+      "H2_rewrite_disagreement": {
+        "status": "POSITIVE_ACROSS_REGISTERED_SENSITIVITIES",
+        "ci_by_policy": {
+          "strict_zero": [
+            0.01020408163265306,
+            0.05442176870748299
+          ],
+          "common_valid": [
+            0.010380870561282932,
+            0.05470561721252077
+          ],
+          "no_writer_fallback_common_valid": [
+            0.010493559125777971,
+            0.05555555555555555
+          ]
+        },
+        "interpretation": "Excess hit disagreement under registered rewrites relative to same-payload repetition; not accuracy gain, semantic equivalence, or a pure-style effect."
+      },
+      "secondary_raw_minus_summary_ndcg": {
+        "confidence": 0.95,
+        "multiplicity_adjusted": false,
+        "ci_by_policy": {
+          "strict_zero": [
+            0.000684443929813973,
+            0.02863215584011961
+          ],
+          "common_valid": [
+            -0.0005983256722027073,
+            0.026759159362217174
+          ],
+          "no_writer_fallback_common_valid": [
+            -0.000512967081464804,
+            0.02722236728014181
+          ]
+        },
+        "positive_across_sensitivities": false
+      }
+    },
+    "Mistral": {
+      "status": "ASSESSED",
+      "primary_family_confidence": 0.975,
+      "practical_threshold_absolute": 0.01,
+      "H1_personalization": {
+        "status": "DIRECTION_NOT_ESTABLISHED_ACROSS_REGISTERED_SENSITIVITIES",
+        "ci_by_policy": {
+          "strict_zero": [
+            -0.04591836734693877,
+            0.04081632653061224
+          ],
+          "common_valid": [
+            -0.03207953650775259,
+            0.042105263157894736
+          ],
+          "no_writer_fallback_common_valid": [
+            -0.03163450145019806,
+            0.04330299143721857
+          ]
+        },
+        "positive_gain_of_0_01_excluded_across_policies": false,
+        "equivalence_claim": false,
+        "interpretation": "An upper CI below +0.01 bounds the positive own-summary advantage in this setting; it is not two-sided equivalence and does not exclude harm."
+      },
+      "H2_rewrite_disagreement": {
+        "status": "POSITIVE_ACROSS_REGISTERED_SENSITIVITIES",
+        "ci_by_policy": {
+          "strict_zero": [
+            0.013605442176870748,
+            0.06462585034013606
+          ],
+          "common_valid": [
+            0.013710638894733151,
+            0.05927051671732522
+          ],
+          "no_writer_fallback_common_valid": [
+            0.013888888888888888,
+            0.06002239641657334
+          ]
+        },
+        "interpretation": "Excess hit disagreement under registered rewrites relative to same-payload repetition; not accuracy gain, semantic equivalence, or a pure-style effect."
+      },
+      "secondary_raw_minus_summary_ndcg": {
+        "confidence": 0.95,
+        "multiplicity_adjusted": false,
+        "ci_by_policy": {
+          "strict_zero": [
+            -0.00962512924383187,
+            0.04728104106808466
+          ],
+          "common_valid": [
+            -0.0014815148051513642,
+            0.050818529557188005
+          ],
+          "no_writer_fallback_common_valid": [
+            -0.0016337583985928184,
+            0.0516054271739222
+          ]
+        },
+        "positive_across_sensitivities": false
+      }
+    }
+  },
+  "both_reader_families_complete": true,
+  "all_registered_continuation_families_complete": true,
+  "rewrite_sensitivity_supported_in_both_readers": true,
+  "unified_mechanism_established": false,
+  "pure_style_effect_established": false,
+  "summary_factuality_human_verified": false,
+  "own_donor_equivalence_established": false,
+  "new_domain_pair_replication": false,
+  "required_reporting": [
+    "Report primary 97.5% intervals separately from exploratory 95% intervals.",
+    "Compare intervals with zero and the prespecified absolute 0.01 practical threshold.",
+    "A missing or failed stage is not a negative-effect result.",
+    "Show strict-zero, common-valid, and no-writer-fallback sensitivities without selecting the favorable policy.",
+    "Summary rewriting can change content, length, tokenization and wording; no verified semantic-equivalence or unified causal mechanism claim.",
+    "Synthetic matching-group responsiveness is not real-user preference transfer.",
+    "Do not pool the stopped original synthetic control with positive_control_v2."
+  ],
+  "source_files": {
+    "analysis": "reports/memory_independent_continuation_v1/analysis.json",
+    "integrity": "reports/memory_independent_continuation_v1/integrity.json"
+  }
+}

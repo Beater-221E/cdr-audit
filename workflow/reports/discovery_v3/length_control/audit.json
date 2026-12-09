@@ -1,0 +1,60 @@
+{
+  "complete": true,
+  "status": "Post-scan synthetic length diagnostic on the same inspected64, not independent confirmation.",
+  "new_logical_rows": 512,
+  "reused_baseline_rows": 1536,
+  "new_physical_calls": 512,
+  "new_input_tokens": 480824,
+  "new_output_tokens": 31232,
+  "new_writer_calls": 0,
+  "whole_chat_tokens_exact_per_request": true,
+  "both_reader_tokenizers_verified": true,
+  "cases_sha256": "ef58bf3b39730285f212b4095f1f9d6bdb45bdd57cbf685359f9469910d9cdaf",
+  "source_main_audit_sha256": "cddf68b55ad7ce4998903be6510de9648f3b9f95128b9024e1b778525565b7e1",
+  "source_main_results_sha256": "b0798798ca6b5c513cce6b6f96a5c2670b3b67397322efafb7ff2977190ad5cc",
+  "report_script_sha256": "213e52d4d00a2105be17841e52170d85c6d0f257aee655919cc1ea458c635c78",
+  "files": [
+    {
+      "path": "runs/discovery_v3/length_control/qwen3b/shard_0",
+      "results_sha256": "9de48857276f95b58a0304cc69c400819b7f772085e1ece4baa9efbe40748e8c",
+      "ledger_sha256": "66a9fc39f6217c5fc6d117d3234a79c80323b456fdf08dc443cf92d2c65fc7bb",
+      "physical_calls": 128,
+      "cache_hits": 0
+    },
+    {
+      "path": "runs/discovery_v3/length_control/qwen3b/shard_1",
+      "results_sha256": "a007e12eda66b87fe6f0a61818ac59e475060e3a0ca37eb8c7fe82f0049e47dd",
+      "ledger_sha256": "5bab7a3df249942d07fd6fb662a6fd633890d2f61ddec053e87d689f43c28c12",
+      "physical_calls": 128,
+      "cache_hits": 0
+    },
+    {
+      "path": "runs/discovery_v3/length_control/qwen7b/shard_0",
+      "results_sha256": "add9fc61fe964e35d7d11339a4748d74a3fe2b7cee19cb7f60581be35a5077fe",
+      "ledger_sha256": "9b96ef4f0b13875e5fcd988e3b414ab9d3230b5ef67b2e808cba718b794d1ff5",
+      "physical_calls": 128,
+      "cache_hits": 0
+    },
+    {
+      "path": "runs/discovery_v3/length_control/qwen7b/shard_1",
+      "results_sha256": "1fdac5224a85bd387837da952546ac5a3b0a853b6ea465a36f728bf5ec2e0f9c",
+      "ledger_sha256": "73b4e556151f2e167ef38ff5c84e4433bd605e1e4b59634eff2f1bc754172f30",
+      "physical_calls": 128,
+      "cache_hits": 0
+    }
+  ],
+  "row_adjustment_counts": {
+    "-1": 4864,
+    "0": 256
+  },
+  "limits": {
+    "status": "Synthetic diagnostic specified after observing D1/D2 main and metadata-interaction results; not independent confirmation.",
+    "filler": " unknown",
+    "filler_token_id": 9788,
+    "fixed": "Same candidates, aliases, numeric scores, display order, system prompt, request and no personal memory.",
+    "matching": "Each candidate row including its original newline terminator has exactly the original token count. Complete serialized chat input is exactly matched for both readers.",
+    "boundary_caveat": "Bare description token counts can differ by one because the original closing bracket merges with a newline whereas unknown does not. The recorded per-row adjustment corrects this BPE boundary effect; bare descriptions are not falsely described as exactly matched.",
+    "remaining_confound": "The filler itself is new synthetic text, and per-item token lengths are preserved. This controls total length, not every effect of placeholder meaning, position or language.",
+    "tests": "For each reader/metric: four padded-minus-aligned, four padded-minus-omitted, padded crossed-minus-matched, and its difference from aligned and omitted. One post-scan Holm family of 44 across both readers and both metrics."
+  }
+}

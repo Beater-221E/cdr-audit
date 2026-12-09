@@ -1,0 +1,10 @@
+{
+  "stage": "partial_completion_technical_failure",
+  "experiments_completed": [
+    "new_domain"
+  ],
+  "errors": {
+    "alt_writer": "CalledProcessError: Command '['kubectl', 'exec', 'user-1928703', '--', '/home/user/.conda/envs/bias/bin/python', '-u', '/home/user/agent4rec/scripts/run_memory_horizontal_v1.py', '--experiment', 'alt_writer', '--stage', 'reader']' returned non-zero exit status 1."
+  },
+  "updated_utc": "2026-11-13T04:41:10.925561+00:00"
+}

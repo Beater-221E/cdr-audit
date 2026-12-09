@@ -1,0 +1,3 @@
+# Preserve the verified original CPU dependencies.
+-c requirements-cpu-contracts.lock.txt
+unirec==0.0.1a4

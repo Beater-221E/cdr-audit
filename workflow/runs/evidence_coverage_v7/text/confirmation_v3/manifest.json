@@ -1,0 +1,22 @@
+{
+  "schema": "evidence-coverage-text-v1",
+  "requests": 2000,
+  "protocol_sha256": "c97080db48632a383b981c95edabadc661aa43384bcf1f9844b8e3d95b992b6a",
+  "requests_sha256": "7e4a2c7a302a2d59954ac0171fc4d1e4ab2e408b3cb3daf0ff71bb6efb815db4",
+  "items_sha256": "87a6be1cc521a321b38596bfc950e38244ff25508776a8a8c6c0fa8f5cf15719",
+  "code_sha256": "3ef0b3a3280bb7813948758e5a65399115431a0d341fce8fdab9223a6297f0bd",
+  "tokenizer_files": {
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "reference_event_budget": 96,
+  "candidate_metadata": "v6 item_text: title90/category50, static fields only",
+  "native_item_ids_sent": false,
+  "all_selected_events_retained": true,
+  "selected_events": 4279,
+  "clipped_events": 0,
+  "text_records_sha256": "8738fd4db81f0ab3ee0c434c6226a48064f093bf830df189f8e4d8b4f6de23e9",
+  "writer_instruction_sha256": "a91f2d72ff8c7908077ec63993a5085309a4d8680487b7532e04d98cc229d7d2"
+}

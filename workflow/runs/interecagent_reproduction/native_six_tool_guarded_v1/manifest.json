@@ -1,0 +1,146 @@
+{
+  "status": "native_architecture_smoke_not_original_metric_reproduction",
+  "run_id": "interecagent-six-tools-guarded-0a5c97555f9e471e",
+  "vendor_commit": "0959ecb05b0794748426e73e6efc1b6b35ec433d",
+  "arguments": {
+    "vendor_dir": "/home/user/agent4rec/third_party/RecAI/InteRecAgent",
+    "resource_dir": "/home/user/agent4rec/third_party/artifacts/interecagent/resources/beauty_product",
+    "domain": "beauty_product",
+    "base_url": "http://127.0.0.1:18090/v1",
+    "engine": "Qwen2.5-7B-Instruct",
+    "api_key_env": "INTERECAGENT_API_KEY",
+    "query": null,
+    "query_file": null,
+    "queries_file": "/home/user/agent4rec/runs/interecagent_reproduction/six_tool_interface_cases_v1/cases.jsonl",
+    "chat_history_file": null,
+    "output_dir": "/home/user/agent4rec/runs/interecagent_reproduction/native_six_tool_guarded_v1",
+    "hf_home": "/home/user/agent4rec/.cache/interecagent-hf",
+    "demo_mode": "fixed",
+    "demo_file": null,
+    "num_demos": 3,
+    "enable_reflection": 0,
+    "reflection_limits": 3,
+    "max_candidate_num": 1000,
+    "similar_ratio": 0.05,
+    "rank_num": 100,
+    "timeout": 180,
+    "seed": 2024,
+    "require_tool_use": 1,
+    "preflight_only": false
+  },
+  "requests": [
+    {
+      "request_id": "native-smoke-popular",
+      "query": "Recommend five popular beauty products.",
+      "synthetic_request": true,
+      "scope": "workflow_only_real_catalog_no_heldout_label"
+    },
+    {
+      "request_id": "native-smoke-price",
+      "query": "Recommend five beauty products priced below 15 dollars. Use the catalog to check the price.",
+      "synthetic_request": true,
+      "scope": "workflow_only_real_catalog_no_heldout_label"
+    },
+    {
+      "request_id": "native-smoke-category",
+      "query": "Recommend five skin care products. Please use the available recommendation tools.",
+      "synthetic_request": true,
+      "scope": "workflow_only_real_catalog_no_heldout_label"
+    },
+    {
+      "request_id": "native-smoke-preference",
+      "query": "I previously liked Thermal Spa 49135 Professional U/V Gel Light Nail Dryer and Shellac Remover Wraps 100 Count. Recommend five other beauty products based on these preferences.",
+      "synthetic_request": true,
+      "scope": "workflow_only_real_catalog_no_heldout_label"
+    },
+    {
+      "request_id": "native-smoke-similarity",
+      "query": "Please recommend five beauty products similar to Thermal Spa 49135 Professional U/V Gel Light Nail Dryer.",
+      "synthetic_request": true,
+      "scope": "workflow_only_real_catalog_no_heldout_label"
+    },
+    {
+      "request_id": "native-smoke-preference_price",
+      "query": "I liked Thermal Spa 49135 Professional U/V Gel Light Nail Dryer. Recommend five other beauty products with a listed price below 20 dollars.",
+      "synthetic_request": true,
+      "scope": "workflow_only_real_catalog_no_heldout_label"
+    },
+    {
+      "request_id": "native-smoke-lookup",
+      "query": "What is the listed price of Shellac Remover Wraps 100 Count? Please check its catalog record.",
+      "synthetic_request": true,
+      "scope": "workflow_only_real_catalog_no_heldout_label"
+    },
+    {
+      "request_id": "native-smoke-store",
+      "query": "Choose one beauty product only from these two candidates: Thermal Spa 49135 Professional U/V Gel Light Nail Dryer; Shellac Remover Wraps 100 Count. Do not recommend a product outside this pair.",
+      "synthetic_request": true,
+      "scope": "workflow_only_real_catalog_no_heldout_label"
+    }
+  ],
+  "resource_hashes": {
+    "GAME_INFO_FILE": {
+      "path": "/home/user/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/products.ftr",
+      "sha256": "57b567f62d4fa033e509bfc1fd469c86d5696b3da4ab526483994946b05ae2ef"
+    },
+    "TABLE_COL_DESC_FILE": {
+      "path": "/home/user/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/columns.json",
+      "sha256": "89c9e8a98b7bfdd26543c911dacdd5756499d0e44195a364e63282847fc0ab03"
+    },
+    "MODEL_CKPT_FILE": {
+      "path": "/home/user/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/SASRec-SASRec.pth",
+      "sha256": "24f12e60847f67fdd5971ab88947dec6160c00e528cabe101047de24fc702f12"
+    },
+    "ITEM_SIM_FILE": {
+      "path": "/home/user/agent4rec/third_party/artifacts/interecagent/resources/beauty_product/item_sim.npy",
+      "sha256": "f800bf2baaab62e0415aa40d80fad5372c511d3540133ec545404345d56c644b"
+    }
+  },
+  "settings_sha256": "21659b819fa6e2b9ff227a9b7ffde38bbfe9d1c92c8b3cffc320c0c2742201ea",
+  "source_hashes": {
+    "/home/user/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/agent_plan_first_openai.py": "c3b1c3f0389234a96dff3124809118075dfce24a2ac0263809da72fd8fe9e500",
+    "/home/user/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/buffer/base.py": "b123dc39651ba3fabbdff601cebb45fbd04ab23e54241c49afdda0b7a09f4e06",
+    "/home/user/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/ranking/reco_model_tool.py": "0d0481370912e0cfa0175fcf7d76c3cbd28e5a8d5fae9c2a341f4ff18ca0908d",
+    "/home/user/agent4rec/third_party/RecAI/InteRecAgent/llm4crs/utils/open_ai.py": "f2985d9fd953d2c4da36982cae08445d55dafab0c8aef3dcca3272f323c653d2",
+    "/home/user/agent4rec/integrations/interecagent/native_smoke.py": "d34b7b582fbf8c4f171e8885cdf4ab753b525ca982f0d53186199e6c6f996a5d",
+    "/home/user/agent4rec/integrations/interecagent/candidate_buffer_adapter.py": "f872e45c446451a461fb5dd2225d6f1bf26facd71a050a8c02cfc5acb1c289bc"
+  },
+  "demo_sha256": "6b4a83480ab9c14501e813861c298f701526f7ffce07beb78634c609cb3413c1",
+  "fixed_settings": {
+    "agent_class": "CRSAgentPlanFirstOpenAI",
+    "bot_type": "chat",
+    "mode": "accuracy",
+    "reply_style": "concise",
+    "enable_shorten": false,
+    "user_profile_update": -1,
+    "enable_summarize": 1,
+    "planner_temperature": 0.0,
+    "reader_temperature": 1.0,
+    "upstream_planner_reader_max_tokens": 512,
+    "upstream_critic_max_tokens": 128,
+    "stop_words": [
+      "Obsersation",
+      "observation",
+      "Observation:",
+      "observation:"
+    ]
+  },
+  "explicit_differences": [
+    "Local Qwen replaces the paper GPT-4; this is not exact model reproduction.",
+    "Default fixed 3 demos differ from paper dynamic selection; actual mode is logged.",
+    "Reflection is off by default for smoke; actual flag is logged.",
+    "Reply style is concise rather than the demo app's detailed default; prompts are logged.",
+    "Initial/cleared candidate IDs use actual corpus IDs to fix the upstream boundary bug.",
+    "No memory intervention or recommendation quality evaluation is performed.",
+    "Recorded package versions are not assumed identical to the original environment.",
+    "TOOLBOX_DESC raw-array format, identical to unguarded rawarray control",
+    "catalog-ID buffer correction composed before safe state buffer",
+    "RecModelTool wrapped by make_similarity_guarded_ranker_class",
+    "ToolBox wrapped by make_safe_toolbox_class"
+  ],
+  "batch_isolation": "Gallery, tools and corrected buffer shared; a new official Agent, memory and API client per request.",
+  "guard_adapter": {
+    "path": "guard_manifest.json",
+    "sha256": "3e5e1b44dbb3ea147a8582406ca271895e0dbe0d6cd3f09ca9de47be0883b5f0"
+  }
+}

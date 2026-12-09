@@ -1,0 +1,15 @@
+{
+  "training": {
+    "users": 59737,
+    "items": 16921,
+    "events": 448039,
+    "dimensions": 32,
+    "explained_variance_ratio_sum": 0.08887597659238611,
+    "training_max_timestamp": 1609459004
+  },
+  "events_sha256": "e4919dfb33ed04fbef66ff68e359dfbac2cdd7949633ef174021bdfa5590521d",
+  "all_shared_users_excluded": 3068,
+  "shared_users_sha256": "ea464a4265683001bc8bcd72e35bd510c21b35fa7a25aed2924a5277624cf765",
+  "domain_only": true,
+  "checkpoint_sha256": "45f18aca3d601a2674b6cf1cf0662da669bae74488c90849b9e8db43bf7cc5db"
+}
